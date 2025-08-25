@@ -2306,7 +2306,14 @@ pt:
           downtime_by_issue: Tempo de inatividade por problema
           no_downtime_data: Sem dados de tempo de inatividade
         index:
-          no_area: Nenhuma área
+          all_product_categories: Todas as categorias
+          all_products: Todos os produtos
+          no_area: Nenhuma área disponível para exibir
+          total_active_machines: Máquinas ativas
+          total_available_machines: Máquinas disponíveis
+          total_machines: Número total de máquinas
+          total_machines_in_area: Máquinas na área
+          total_machines_in_downtime: Máquinas paradas
         non_conform_qualities_chart:
           no_data: Sem dados
           non_conform_qualities: Não conformidades de qualidade
@@ -2501,7 +2508,7 @@ pt:
         navigation:
           energy: Energia
           export: Exportar
-          machine_area: Machine area
+          machine_area: Zona
           machines: Maquinário / Linhas
           oee: TRS
           ooe: TRG

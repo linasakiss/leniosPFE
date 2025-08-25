@@ -2306,7 +2306,14 @@ de:
           downtime_by_issue: Ausfallzeiten nach Problem
           no_downtime_data: Keine Ausfallzeitdaten
         index:
-          no_area: Kein Gebiet verfügbar
+          all_product_categories: Alle Kategorien
+          all_products: Alle Produkte
+          no_area: Kein Bereich verfügbar
+          total_active_machines: Aktive Maschinen
+          total_available_machines: Verfügbare Maschinen
+          total_machines: Gesamtanzahl der Maschinen
+          total_machines_in_area: Maschinen im Bereich
+          total_machines_in_downtime: Maschinen außer Betrieb
         non_conform_qualities_chart:
           no_data: Keine Daten verfügbar
           non_conform_qualities: Qualitätsabweichungen
@@ -2501,7 +2508,7 @@ de:
         navigation:
           energy: Energie
           export: Exportieren
-          machine_area: Maschinen / Bereiche
+          machine_area: Bereich
           machines: Maschinen / Anlagen
           oee: OEE
           ooe: OOE

@@ -2306,7 +2306,14 @@ en:
           downtime_by_issue: Downtime by issue
           no_downtime_data: No downtime data
         index:
+          all_product_categories: All categories
+          all_products: All products
           no_area: No area available to display
+          total_active_machines: Active machines
+          total_available_machines: Available machines
+          total_machines: Total number of machines
+          total_machines_in_area: Machines in the area
+          total_machines_in_downtime: Machines stopped
         non_conform_qualities_chart:
           no_data: No data
           non_conform_qualities: Non conformities Quality
@@ -2501,7 +2508,7 @@ en:
         navigation:
           energy: Energy
           export: Export
-          machine_area: Machines / Areas
+          machine_area: Areas
           machines: Machines / Lines / Workstation
           oee: OEE
           ooe: OOE

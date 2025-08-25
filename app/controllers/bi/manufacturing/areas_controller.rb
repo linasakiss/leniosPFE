@@ -5,11 +5,27 @@ module Bi
         load_areas_and_selected_area
         load_machines
         initialize_metrics
+        load_products
+        load_product_categories
 
         compute_machine_metrics
 
         @downtime_data = downtime_duration_by_machine_and_category(@machines)
         @category_downtime_chart_data = flatten_to_category_duration(@downtime_data)
+
+        # New card metrics
+        @total_machines = Machine.undeleted_machine.count
+        @total_machines_in_area = @machines.count
+        machines_in_downtime_ids = @machines.joins(:downtimes).where("? BETWEEN downtimes.end_datetime - (downtimes.duration * INTERVAL '1 hour') AND downtimes.end_datetime", Time.current).pluck(:id).uniq
+        @total_machines_in_downtime = machines_in_downtime_ids.size
+        machines_in_production_ids = @machines.joins(:workorders).where(workorders: { status: Workorder.statuses[:production] }).pluck(:id).uniq
+        # Refined active machines are those currently in production but NOT in downtime
+        refined_active_machine_ids = machines_in_production_ids - machines_in_downtime_ids
+        @total_active_machines = refined_active_machine_ids.count
+        # Unavailable machines include all machines that are either in downtime or already active in production
+        unavailable_machine_ids = (refined_active_machine_ids + machines_in_downtime_ids).uniq
+        # Total available machines are those in the area that are not in the unavailable list
+        @total_available_machines = @total_machines_in_area - @machines.where(id: unavailable_machine_ids).count
       end
 
       def area_machine
@@ -41,10 +57,22 @@ module Bi
         @machine_occupency = {}
       end
 
+      def load_products
+        @products = Product.joins(:productions).distinct.order(:name)
+      end
+
+      def load_product_categories
+        @product_categories = ProductCategory.joins(products: :productions)
+                                             .distinct
+                                             .order(:name)
+      end
+
       def compute_machine_metrics
         machine_ids = @machines.map(&:id)
         downtimes = Downtime.includes(:downtime_issue).where(micro: false, machine_id: machine_ids).filtred_params(@filter_params)
         productions = Production.where(machine_id: machine_ids).filtred_params(@filter_params)
+        productions = productions.where(product_id: params[:product_id]) if params[:product_id].present?
+        productions = productions.joins(:product).where(products: { product_category_id: params[:product_category_id] }) if params[:product_category_id].present?
 
         downtimes_by_machine = downtimes.group_by(&:machine_id)
         productions_by_machine = productions.group_by(&:machine_id)
@@ -52,6 +80,8 @@ module Bi
         @machines.each do |machine|
           compute_metrics_for_machine(machine, downtimes_by_machine[machine.id] || [], productions_by_machine[machine.id] || [])
         end
+
+        @machine_oee_ooe_data = @machine_oee_ooe_data.sort_by { |data| data[:OOE] }
       end
 
       def compute_metrics_for_machine(machine, downtimes, productions)
