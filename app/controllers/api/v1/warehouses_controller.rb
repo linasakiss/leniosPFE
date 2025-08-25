@@ -69,7 +69,7 @@ module Api
 
         return render_error('Product not found') if product.nil?
 
-        batch = Batch.find_or_initialize_by(reference: batch_number)
+        batch = Batch.find_or_initialize_by(number: batch_number)
         batch.assign_attributes(
           quantity: quantity,
           product: product,
