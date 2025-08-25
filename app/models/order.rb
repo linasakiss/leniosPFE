@@ -32,6 +32,7 @@ class Order < ApplicationRecord
   validates :duedate, presence: true
   validates :number, uniqueness: true # rubocop:disable Rails/UniqueValidationWithoutIndex
   validates :reference, uniqueness: { allow_blank: true }
+  validates :foreign_id, uniqueness: { allow_nil: true }
 
   after_commit :assign_number_and_status, :on_create_integrations_callbacks, on: :create
   after_commit :update_portal_order, :on_update_integrations_callbacks, :update_duedate_workorder, on: :update

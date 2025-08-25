@@ -4,7 +4,7 @@ class Integration < ApplicationRecord
   store :flow_parameters, coder: JSON
   store :hidden_fields, coder: JSON
   store :connection_paramaters, coder: JSON
-
+  store :connection_warehouse, coder: JSON
   enum status: { desactivated: 0, active: 1 }
 
   scope :active, -> { where(status: :active) }

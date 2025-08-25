@@ -197,6 +197,7 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.datetime "created_at", precision: 6
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
+    t.string "foreign_id"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
@@ -305,7 +306,9 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.text "note"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.string "reference"
+    t.integer "foreign_id"
     t.index ["company_id"], name: "index_customers_on_company_id"
+    t.index ["foreign_id"], name: "index_customers_on_foreign_id", unique: true, where: "(foreign_id IS NOT NULL)"
     t.index ["reference"], name: "index_customers_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
     t.index ["uuid"], name: "index_customers_on_uuid", unique: true
   end
@@ -352,7 +355,9 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.integer "foreign_id"
     t.index ["company_id"], name: "index_delivery_notes_on_company_id"
+    t.index ["foreign_id"], name: "index_delivery_notes_on_foreign_id", unique: true, where: "(foreign_id IS NOT NULL)"
     t.index ["order_id"], name: "index_delivery_notes_on_order_id"
     t.index ["uuid"], name: "index_delivery_notes_on_uuid", unique: true
     t.index ["warehouse_id"], name: "index_delivery_notes_on_warehouse_id"
@@ -524,6 +529,7 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "flow_parameters", default: "{}", null: false
+    t.jsonb "connection_warehouse"
     t.index ["id", "type"], name: "index_integrations_on_id_and_type"
   end
 
@@ -613,6 +619,48 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "read", default: false
     t.index ["origin_type", "origin_id"], name: "index_notifications_on_origin"
+  end
+
+  create_table "oauth_access_grants", force: :cascade do |t|
+    t.bigint "resource_owner_id", null: false
+    t.bigint "application_id", null: false
+    t.string "token", null: false
+    t.integer "expires_in", null: false
+    t.text "redirect_uri", null: false
+    t.string "scopes", default: "", null: false
+    t.datetime "created_at", null: false
+    t.datetime "revoked_at"
+    t.index ["application_id"], name: "index_oauth_access_grants_on_application_id"
+    t.index ["resource_owner_id"], name: "index_oauth_access_grants_on_resource_owner_id"
+    t.index ["token"], name: "index_oauth_access_grants_on_token", unique: true
+  end
+
+  create_table "oauth_access_tokens", force: :cascade do |t|
+    t.bigint "resource_owner_id"
+    t.bigint "application_id", null: false
+    t.string "token", null: false
+    t.string "refresh_token"
+    t.integer "expires_in"
+    t.string "scopes"
+    t.datetime "created_at", null: false
+    t.datetime "revoked_at"
+    t.string "previous_refresh_token", default: "", null: false
+    t.index ["application_id"], name: "index_oauth_access_tokens_on_application_id"
+    t.index ["refresh_token"], name: "index_oauth_access_tokens_on_refresh_token", unique: true
+    t.index ["resource_owner_id"], name: "index_oauth_access_tokens_on_resource_owner_id"
+    t.index ["token"], name: "index_oauth_access_tokens_on_token", unique: true
+  end
+
+  create_table "oauth_applications", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "uid", null: false
+    t.string "secret", null: false
+    t.text "redirect_uri", null: false
+    t.string "scopes", default: "", null: false
+    t.boolean "confidential", default: true, null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["uid"], name: "index_oauth_applications_on_uid", unique: true
   end
 
   create_table "operation_associations", force: :cascade do |t|
@@ -738,8 +786,10 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.jsonb "custom_properties", default: {}, null: false
     t.string "ordered_by_type"
     t.bigint "ordered_by_id"
+    t.integer "foreign_id"
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
+    t.index ["foreign_id"], name: "index_orders_on_foreign_id", unique: true, where: "(foreign_id IS NOT NULL)"
     t.index ["internal"], name: "index_orders_on_internal"
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
@@ -956,9 +1006,11 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.float "consumed_electricity_cost"
     t.string "consumed_electricity_unit"
     t.float "cost"
+    t.integer "foreign_id"
     t.index ["batch_id"], name: "index_productions_on_batch_id"
     t.index ["bom_id"], name: "index_productions_on_bom_id"
     t.index ["company_id"], name: "index_productions_on_company_id"
+    t.index ["foreign_id"], name: "index_productions_on_foreign_id", unique: true, where: "(foreign_id IS NOT NULL)"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["operation_id"], name: "index_productions_on_operation_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
@@ -996,11 +1048,13 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
+    t.integer "foreign_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
     t.index ["customer_reference"], name: "index_products_on_customer_reference"
     t.index ["default_warehouse_id"], name: "index_products_on_default_warehouse_id"
+    t.index ["foreign_id"], name: "index_products_on_foreign_id", unique: true, where: "(foreign_id IS NOT NULL)"
     t.index ["foreign_portal_id"], name: "index_products_on_foreign_portal_id"
     t.index ["product_category_id"], name: "index_products_on_product_category_id"
     t.index ["reference"], name: "index_products_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
@@ -1182,6 +1236,10 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "foreign_id"
+    t.string "reference"
+    t.index ["foreign_id"], name: "index_suppliers_on_foreign_id", unique: true, where: "(foreign_id IS NOT NULL)"
+    t.index ["reference"], name: "index_suppliers_on_reference", unique: true
     t.index ["uuid"], name: "index_suppliers_on_uuid"
   end
 
@@ -1248,8 +1306,10 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.string "reference"
     t.jsonb "custom_properties", default: {}, null: false
     t.bigint "stock_picking_id"
+    t.integer "foreign_id"
     t.index ["batch_id"], name: "index_transactions_on_batch_id"
     t.index ["delivery_note_id"], name: "index_transactions_on_delivery_note_id"
+    t.index ["foreign_id"], name: "index_transactions_on_foreign_id", where: "(foreign_id IS NOT NULL)"
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
@@ -1451,6 +1511,8 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
   add_foreign_key "iterations", "workorders"
   add_foreign_key "machines_operators", "machines"
   add_foreign_key "machines_operators", "operators"
+  add_foreign_key "oauth_access_grants", "oauth_applications", column: "application_id"
+  add_foreign_key "oauth_access_tokens", "oauth_applications", column: "application_id"
   add_foreign_key "operation_associations", "operations"
   add_foreign_key "operation_associations", "products"
   add_foreign_key "operation_quality_controls", "operations"

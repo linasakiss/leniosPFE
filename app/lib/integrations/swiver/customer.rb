@@ -1,0 +1,30 @@
+module Integrations
+  module Swiver
+    class Customer < Client
+      ATTRIBUTES = %i[
+        id name phone1 phone2 phone3 type email contact_address registration
+        company_name reference enabled debt turnover debit credit balance
+        contact_phones fax
+      ].freeze
+
+      ENDPOINT = '/customers/'.freeze
+
+      attr_reader(*ATTRIBUTES)
+
+      def initialize(api_key, attrs = {})
+        super(api_key)
+        attrs.each do |key, value|
+          instance_variable_set("@#{key}", value) if ATTRIBUTES.include?(key.to_sym)
+        end
+      end
+
+      def self.update(api_key, customer_id, updates)
+        resource = new(api_key)
+        response = resource.request(:put, "#{ENDPOINT}#{customer_id}", updates.slice(*ATTRIBUTES).compact)
+        return nil unless response && response['data']
+
+        new(api_key, response['data'])
+      end
+    end
+  end
+end

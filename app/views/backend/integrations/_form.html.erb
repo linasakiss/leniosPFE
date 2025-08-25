@@ -1,26 +1,43 @@
-
 <div class="w-full p-4 mb-4">
   <%= image_tag "backend/integrations/#{@integration.type.downcase}.png", width: '200', class: 'mx-auto' %>
 </div>
 <div class="p-2">
   <%= form_with model: @integration, url: integrations_path do |f| %>
     <% if @integration.errors.any? %>
-        <div id="error_explanation">
-            <ul>
-                <% @integration.errors.full_messages.each do |message| %>
-                    <li><%= message %></li>
-                <% end %>
-            </ul>
-        </div>
+      <div id="error_explanation">
+        <ul>
+          <% @integration.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
     <% end %>
     <%= f.hidden_field :type, value: @integration.type %>
     <%= hidden_field_tag :type, @integration.type %>
     <% @integration.connection_paramaters.keys.each do |connection_param| %>
-      <div class="input-field" >
+      <div class="input-field">
         <%= f.label connection_param %>
         <%= f.text_field connection_param %>
       </div>
     <% end %>
+    <% if @integration.respond_to?(:row_material_warehouse_id) && @integration.respond_to?(:finished_product_warehouse_id) %>
+      <div class="input-field">
+      <p> <%= f.label :row_material_warehouse_id, t('.row_material_warehouse', default: 'Raw Material Warehouse') %> </p>
+        <%= f.select :connection_warehouse_row_material_warehouse_id, 
+                    options_from_collection_for_select(Warehouse.undeleted_warehouse, :id, :name, @integration.row_material_warehouse_id),
+                    { prompt: true }, 
+                    class: 'select2 browser-default' %>
+      </div>
+
+      <div class="input-field">
+        <p> <%= f.label :finished_product_warehouse_id, t('.finished_product_warehouse', default: 'Finished Product Warehouse') %> </p>
+        <%= f.select :connection_warehouse_finished_product_warehouse_id, 
+                    options_from_collection_for_select(Warehouse.undeleted_warehouse, :id, :name, @integration.finished_product_warehouse_id),
+                    { prompt: true }, 
+                    class: 'select2 browser-default' %>
+      </div>
+    <% end %>
+
     <div class="actions">
       <%= f.submit class: 'btn' %>
     </div>

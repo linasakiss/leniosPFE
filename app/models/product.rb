@@ -21,6 +21,7 @@ class Product < ApplicationRecord
 
   default_scope { order('is_final_product DESC NULLS LAST, name ASC') }
 
+  validates :foreign_id, uniqueness: { allow_nil: true }
   validates :reference, uniqueness: { allow_blank: true }
   validates :code, uniqueness: { allow_blank: true }
   validates :name, presence: true

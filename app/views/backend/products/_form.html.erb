@@ -9,10 +9,17 @@
       </div>
     <% end %>
 
-    <div class="input-field">
-      <i class="material-icons prefix">bookmark_border</i>
-      <%= f.label :name %>
-      <%= f.text_field :name %>
+    <div class="input-field grid grid-cols-4 gap-1">
+      <div class="col-span-3">
+        <i class="material-icons prefix">bookmark_border</i>
+        <%= f.label :name %>
+        <%= f.text_field :name %>
+      </div>
+      <div>
+        <%= f.label :unit, class: 'active' %>
+				<%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s) %>
+      </div>
+     
     </div>
 
     <div class="input-field" >

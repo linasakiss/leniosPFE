@@ -6,6 +6,7 @@ class Customer < ApplicationRecord
   has_one :portal, foreign_key: :supplier_customer_id, primary_key: :uuid, inverse_of: :supplier_customer, dependent: :destroy
   validates :name, presence: true
   validates :reference, uniqueness: { allow_blank: true }
+  validates :foreign_id, uniqueness: { allow_nil: true }
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

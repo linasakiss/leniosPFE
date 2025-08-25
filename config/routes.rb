@@ -1,8 +1,10 @@
 Rails.application.routes.draw do
+  use_doorkeeper
   devise_for :adminusers, skip: [:registrations], controllers: {
     sessions: 'adminusers/sessions'
     # passwords: 'adminusers/passwords'
   }
+
   devise_for :users, skip: [:registrations], controllers: {
     sessions: 'users/sessions',
     passwords: 'users/passwords',
@@ -826,6 +828,7 @@ Rails.application.routes.draw do
       namespace :v1 do
         get 'ping', to: 'base#ping'
         post 'register_make_webhook', to: 'base#register_make_webhook'
+        post 'swiver', to: 'swiver#receive'
         resources :consumed_articles
         resources :productions
         resources :products do

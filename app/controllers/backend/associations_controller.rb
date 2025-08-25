@@ -47,6 +47,7 @@ module Backend
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_product') if params[:product].blank?
 
       component = Product.find_or_create_by!(name: params[:product].strip)
+      component.update!(unit: association_params[:unit])
       @association = CustomPropertyDecorator.new(Association.new)
       @association.assign_attributes(association_params)
       @association.component = component

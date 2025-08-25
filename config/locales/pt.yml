@@ -342,6 +342,7 @@ pt:
         reference: Referência
         transactions: transações
         type: Tipo
+        unit: Unidade
         weight: Peso (em KG)
         workorders: ordens de trabalho
       product_categories:
@@ -1513,11 +1514,17 @@ pt:
         notice: Integração iniciada com sucesso
       edit:
         back: Retornar
+        finished_product_warehouse: Armazém de produto acabado
+        row_material_warehouse: Armazém de material em linha
+        select_warehouse: Depósito de seleção
       execute_action:
         alert: Erro ou ação não encontrada
         notice: Sucesso!
         notice_print: Etiqueta impressa com sucesso!
         notice_sync: Sucesso na sincronização!
+      form:
+        finished_product_warehouse: Armazém de produto acabado
+        row_material_warehouse: Armazém de material em linha
       integration:
         active: Permitir ?
         configure: Configurar
@@ -1525,6 +1532,7 @@ pt:
           make: Automatize seus processos e integre qualquer aplicação com o Make.
           odoo: Integre e sincronize seus dados Odoo com Leanios.
           quermes: Integre e conecte suas impressoras com Leanios.
+          swiver: Integre e sincronize seus dados Swiver com Leanios.
         integrate: Integrar
         title:
           odoo: Você usa o ERP Odoo?

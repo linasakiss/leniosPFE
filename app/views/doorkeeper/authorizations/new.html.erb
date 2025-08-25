@@ -1,0 +1,70 @@
+<header class="page-header text-center !mt-2" role="banner">
+  <%= image_tag 'leanios-logo.png', class: 'mb-6 mx-auto', width: 200  %>
+  <h1 class="!text-2xl !font-bold"><%= t('.title') %></h1>
+</header>
+
+<main role="main" class="text-center">
+  <p class="text-xl">
+    <%= raw t('.prompt', client_name: content_tag(:strong, class: 'text-info') { @pre_auth.client.name }) %>
+  </p>
+  <div class="p-1">
+    <div class="max-w-sm w-full bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200 p-3 flex items-center space-x-4 mx-auto">
+      <div class="flex-shrink-0 w-16 h-16 rounded-full bg-gray-100 border border-gray-300 flex items-center justify-center overflow-hidden">
+        <% if current_company.logo.attached? %>
+          <%= image_tag(url_for(current_company.logo), class: "w-full h-full object-contain") %>
+        <% else %>
+          <span class="text-gray-500 font-bold text-lg">
+            <%= current_company.name[0].upcase %>
+          </span>
+        <% end %>
+      </div>
+
+      <div class="flex-1 min-w-0">
+        <h2 class="text-xl font-semibold text-gray-800 truncate">
+          <%= current_company.name %>
+        </h2>
+        <p class="text-sm text-gray-500 truncate">
+          <%= link_to current_company.link, current_company.link, target: "_blank", rel: "noopener", class: "hover:underline text-blue-500" %>
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <% if @pre_auth.scopes.count > 0 %>
+    <div id="oauth-permissions" class="text-center mt-2 mx-auto">
+      <p><%= t('.able_to') %>:</p>
+
+      <ul class="text-info text-center">
+        <% @pre_auth.scopes.each do |scope| %>
+          <li><%= t scope, scope: [:doorkeeper, :scopes] %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= form_tag oauth_authorization_path, method: :post do %>
+      <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
+      <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
+      <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
+      <%= hidden_field_tag :response_type, @pre_auth.response_type, id: nil %>
+      <%= hidden_field_tag :response_mode, @pre_auth.response_mode, id: nil %>
+      <%= hidden_field_tag :scope, @pre_auth.scope, id: nil %>
+      <%= hidden_field_tag :code_challenge, @pre_auth.code_challenge, id: nil %>
+      <%= hidden_field_tag :code_challenge_method, @pre_auth.code_challenge_method, id: nil %>
+      <%= submit_tag t('doorkeeper.authorizations.buttons.authorize'), class: "btn btn-success btn-lg btn-block !rounded-full" %>
+    <% end %>
+    <%= form_tag oauth_authorization_path, method: :delete do %>
+      <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
+      <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
+      <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
+      <%= hidden_field_tag :response_type, @pre_auth.response_type, id: nil %>
+      <%= hidden_field_tag :response_mode, @pre_auth.response_mode, id: nil %>
+      <%= hidden_field_tag :scope, @pre_auth.scope, id: nil %>
+      <%= hidden_field_tag :code_challenge, @pre_auth.code_challenge, id: nil %>
+      <%= hidden_field_tag :code_challenge_method, @pre_auth.code_challenge_method, id: nil %>
+      <%= submit_tag t('doorkeeper.authorizations.buttons.deny'), class: "btn btn-danger btn-lg btn-block !rounded-full" %>
+    <% end %>
+  </div>
+</main>

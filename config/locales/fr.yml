@@ -342,6 +342,7 @@ fr:
         reference: Référence
         transactions: Mouvement de stock
         type: Type
+        unit: Unité
         weight: Poids (en KG)
         workorders: OFs
       product_categories:
@@ -1513,11 +1514,17 @@ fr:
         notice: Intégration intialisée avec succés
       edit:
         back: Retour
+        finished_product_warehouse: Entrepôt de produits finis
+        row_material_warehouse: Entrepôt de matériaux premiere
+        select_warehouse: Selectionner Entrepôt
       execute_action:
         alert: Erreur ou action introuvable
         notice: Succés!
         notice_print: Étiquette imprimée avec succès !
         notice_sync: Synchronisation réussie !
+      form:
+        finished_product_warehouse: Entrepôt de produits finis
+        row_material_warehouse: Entrepôt de matériaux premiere
       integration:
         active: Activer ?
         configure: Configurer
@@ -1525,6 +1532,7 @@ fr:
           make: Automatiser vos processus et integrer n'importe quel application avec Make.
           odoo: Intégrer et synchrnoser vos données odoo avec Leanios.
           quermes: Intégrer et connecter vos imprimantes avec Leanios.
+          swiver: Intégrer swiver et Leanios
         integrate: Intégrer
         title:
           odoo: Vous utilisez Odoo ERP?

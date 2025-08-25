@@ -19,43 +19,43 @@
                             <%= category.name %>
                         </div>
                     <% end %>
-                    <%= component :info_caption, attribute: t('activerecord.models.product_category'), value: (@product.product_categories.any? ? '' : 'N/A') %>
+                    <%= component :info_caption, format: 'small', attribute: t('activerecord.models.product_category'), value: (@product.product_categories.any? ? '' : 'N/A') %>
                 </dl>
             </div>
             <div class="col s6 m4" >
-              <%= component :info_caption, attribute: t('activerecord.attributes.product.expiration_date'), value: @product.expiration_date || 'N/A' %>
+              <%= component :info_caption, format: 'small', attribute: t('activerecord.attributes.product.expiration_date'), value: @product.expiration_date || 'N/A' %>
             </div>
             <div class="col s6 m4">
-              <%= component :info_caption, attribute: t('activerecord.attributes.product.weight'), value: @product.try(:weight) || 'N/A' %>
+              <%= component :info_caption, format: 'small', attribute: t('activerecord.attributes.product.weight'), value: @product.try(:weight) || 'N/A' %>
             </div>
         </div>
         <div class="row scroll-x">
             <div class="col s6 m4">
-                <%= component :info_caption, attribute: t('.reference'), value: @product.reference || 'N/A' %>
+                <%= component :info_caption, format: 'small', attribute: t('.reference'), value: @product.reference || 'N/A' %>
             </div>
             <div class="col s6 m4">
-                <%= component :info_caption, attribute: t('.customer_reference'), value: @product.customer_reference || 'N/A' %>
+                <%= component :info_caption, format: 'small', attribute: t('.customer_reference'), value: @product.customer_reference || 'N/A' %>
             </div>
             <div class="col s6 m4">
-                <%= component :info_caption, attribute: t('.code'), value: (@product.code.presence || 'N/A') %>
+                <%= component :info_caption, format: 'small', attribute: t('.code'), value: (@product.code.presence || 'N/A') %>
             </div>
             <div class="col s6 m4">
-                <%= component :info_caption, attribute: t('activerecord.attributes.product.is_component'), value: bool_to_icon(@product.is_component) || 'N/A' %>
+                <%= component :info_caption, format: 'small', attribute: t('activerecord.attributes.product.is_component'), value: bool_to_icon(@product.is_component) || 'N/A' %>
             </div>
             <div class="col s6 m4">
-                <%= component :info_caption, attribute: t('activerecord.attributes.product.is_semi_finished'), value: bool_to_icon(@product.is_semi_finished) || 'N/A' %>
+                <%= component :info_caption, format: 'small', attribute: t('activerecord.attributes.product.is_semi_finished'), value: bool_to_icon(@product.is_semi_finished) || 'N/A' %>
             </div>
             <div class="col s6 m4">
-                <%= component :info_caption, attribute: t('activerecord.attributes.product.is_final_product'), value: bool_to_icon(@product.is_final_product) || 'N/A' %>
+                <%= component :info_caption, format: 'small', attribute: t('activerecord.attributes.product.is_final_product'), value: bool_to_icon(@product.is_final_product) || 'N/A' %>
             </div>
             <div class="col s6 m4">
-                <%= component :info_caption, attribute: t('.stock_min'), value: @product.stock_min || 'N/A' %>
+                <%= component :info_caption, format: 'small', attribute: t('.stock_min'), value: @product.stock_min || 'N/A' %>
             </div>
             <div class="col s6 m4">
-                <%= component :info_caption, attribute: t('.stock_max'), value: @product.stock_max || 'N/A' %>
+                <%= component :info_caption, format: 'small', attribute: t('.stock_max'), value: @product.stock_max || 'N/A' %>
             </div>
             <div class="col s6 m4">
-                <%= component :info_caption, attribute: t('.lead_time'), value: @product.lead_time || 'N/A' %>
+                <%= component :info_caption, format: 'small', attribute: t('.lead_time'), value: @product.lead_time || 'N/A' %>
             </div>
         </div>
 
@@ -63,23 +63,23 @@
             <div class="row">
                 <div class="col s4">
                     <dl>
-                          <%= component :info_caption, attribute: t('.material_cost'), value:  "#{@product.material_cost }  (#{ @product.buy_price || 0 })", unit: @current_company.default_currency%>
+                          <%= component :info_caption, format: 'small', attribute: t('.material_cost'), value:  "#{@product.material_cost }  (#{ @product.buy_price || 0 })", unit: @current_company.default_currency%>
                     </dl>
                 </div>
                 <div class="col s4">
                     <dl>
-                        <%= component :info_caption, attribute: t('.selling_price'), value: "#{@product.sell_price }", unit: @current_company.default_currency %>
+                        <%= component :info_caption, format: 'small', attribute: t('.selling_price'), value: "#{@product.sell_price }", unit: @current_company.default_currency %>
                     </dl>
                 </div>
                 <div class="col s4">
                     <dl>
-                        <%= component :info_caption, attribute: t('.min_sell_price') , value: "#{@product.min_sell_price(Time.zone.now) }", unit: @current_company.default_currency %>
+                        <%= component :info_caption, format: 'small', attribute: t('.min_sell_price') , value: "#{@product.min_sell_price(Time.zone.now) }", unit: @current_company.default_currency %>
                     </dl>
                 </div>
             </div>
             <div class="row center-align">
                 <dl>
-                    <%= component :info_caption, attribute: t('.wording'), value: @product.tag_name %>
+                    <%= component :info_caption, format: 'small', attribute: t('.wording'), value: @product.tag_name %>
                 </dl>
             </div>
             <div class="row">

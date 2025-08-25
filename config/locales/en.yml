@@ -55,7 +55,7 @@ en:
         non_conformity_consumable: Non Conformity Consumable
         proportion: Proportion
         scrapable: Presence of Scrap
-        unit: Unity
+        unit: Unit
         variable_consumption: Variable Consumption
         wastable: Presence Of Waste
       batch:
@@ -142,7 +142,7 @@ en:
         quantity: Total Quantity
         report: Production Report
         scrap_rate: Waste rate
-        unit: Unity
+        unit: Unit
       custom_property:
         field_type: Type
         label: Designation
@@ -342,6 +342,7 @@ en:
         reference: Reference
         transactions: Inventory movement
         type: Type
+        unit: Unit
         weight: Weight (in KG)
         workorders: WOs
       product_categories:
@@ -569,7 +570,7 @@ en:
         reusable: Reusable
         scrap_quantity: Qty Scrap
         type: Type
-        unit: Unity
+        unit: Unit
       workorder:
         actions: Actions
         client: Client
@@ -1513,11 +1514,17 @@ en:
         notice: Integration initiated successfully
       edit:
         back: Return
+        finished_product_warehouse: Finished product warehouse
+        row_material_warehouse: Row material warehouse
+        select_warehouse: Select warehouse
       execute_action:
         alert: Error or action not found
         notice: Success!
         notice_print: Label printed Successfully!
         notice_sync: Synchronization success!
+      form:
+        finished_product_warehouse: Finished product warehouse
+        row_material_warehouse: Row material warehouse
       integration:
         active: Enable ?
         configure: Configure
@@ -1525,6 +1532,7 @@ en:
           make: Automate your processes and integrate any application with Make.
           odoo: Integrate and sync your odoo data with Leanios.
           quermes: Integrate and connect your printers with Leanios.
+          swiver: Integrate Swiver with Leanios.
         integrate: Integrate
         title:
           odoo: Do you use Odoo ERP?
@@ -1589,7 +1597,7 @@ en:
         quantity: Quantity
         sample_quantity: Sample quantity
         time: Time
-        unity: Unity
+        unity: Unit
         valeur_max: Max Value
         valeur_min: Min Value
       operation:

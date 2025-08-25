@@ -342,6 +342,7 @@ de:
         reference: Referenz
         transactions: Transaktionen
         type: Typ
+        unit: Einheit
         weight: Gewicht (in kg)
         workorders: Arbeit Aufträge
       product_categories:
@@ -1513,11 +1514,17 @@ de:
         notice: Integration erfolgreich initialisiert
       edit:
         back: Zurück
+        finished_product_warehouse: Lager für fertige Produkte
+        row_material_warehouse: Zeilenmateriallager
+        select_warehouse: Lager auswählen
       execute_action:
         alert: Fehler oder Aktion nicht gefunden
         notice: Erfolg!
         notice_print: Etikett erfolgreich gedruckt!
         notice_sync: Erfolgreiche Synchronisation!
+      form:
+        finished_product_warehouse: Lager für fertige Produkte
+        row_material_warehouse: Zeilenmateriallager
       integration:
         active: Aktivieren ?
         configure: Konfigurieren
@@ -1525,6 +1532,7 @@ de:
           make: Automatisieren Sie Ihre Prozesse und integrieren Sie jede Anwendung mit Make.
           odoo: Integration und Synchronisation Ihre Odoo Daten mit Leanios
           quermes: Integrieren und verbinden Sie Ihre Drucker mit Leanios.
+          swiver: Integration und Synchronisation Ihre Swiver Daten mit Leanios
         integrate: Integrieren
         title:
           odoo: Nutzen Sie Odoo ERP?
