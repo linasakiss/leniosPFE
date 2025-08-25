@@ -20,7 +20,7 @@ module Manufacturing
 
       @productions = case current_tab
                      when 'internal'
-                       @productions.joins(:workorder).where(workorders: { internal: true })
+                       @productions.left_joins(:workorder).where(workorders: { internal: true }).or(@productions.where(workorder_id: nil))
                      when 'external'
                        @productions.joins(:workorder).where(workorders: { internal: false })
                      else
@@ -31,7 +31,7 @@ module Manufacturing
       @productions = @productions.paginate(page: params[:page], per_page: 100)
 
       # Compteurs onglets (sans filtres, juste pour l’affichage)
-      @open_internal_productions_workorders = Production.joins(:workorder).where(workorders: { internal: true })
+      @open_internal_productions_workorders = Production.left_joins(:workorder).where(workorders: { internal: true }).or(Production.where(workorder_id: nil))
       @open_external_productions_workorders = Production.joins(:workorder).where(workorders: { internal: false })
       @all_productions_count = Production.count
 
@@ -48,6 +48,7 @@ module Manufacturing
 
       case params[:action_type]
       when 'reject'
+
         quality_check.update(conform: false)
       when 'validate'
         quality_check.update(conform: true)
