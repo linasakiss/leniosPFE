@@ -4,6 +4,7 @@ fr:
   Error updating default scale: Erreur de mise à jour de l'échelle par défaut
   activerecord:
     attributes:
+      actions: Actions
       adminuser:
         created_at: Crée le
         email: Email
@@ -65,6 +66,7 @@ fr:
         expiration_date: Date d'expiration
         history: History
         locked_quantity: Qté Allouée
+        next_quality_check_date: Date du prochain contrôle qualité
         number: N du Lot
         product: Produit
         production: Nom de la production
@@ -339,6 +341,7 @@ fr:
         new: "+ Ajouter Produit"
         product_category: Catégorie d'article
         quantity: Quantité
+        recheck_past: La vérification a dépassé
         reference: Référence
         transactions: Mouvement de stock
         type: Type
@@ -557,6 +560,7 @@ fr:
         name: Nom
         note: Avis
         reference: Référence
+        warehouse: Entrepôt
         warehouse_areas: Zones / Sous-Entrepôts
       waste:
         common: Matiére
@@ -945,6 +949,10 @@ fr:
   auto_generate_subworkorders: Générer automatiquement des ordres partiels
   backend:
     alerts:
+      alerts_recheck:
+        alerts_products_list_recheck: liste d'alerts de produit a revérifier
+        no_recheck_alerts: Aucune alerte de vérification
+        quality_recheck: Vérification de la qualité
       create:
         Alerts were successfully created: Les alertes ont été créées avec succès
         must be selected: Doit être sélectionné
@@ -973,6 +981,7 @@ fr:
         stock_picking_notifications: Notifications de prélèvements des stocks
       tabs_headers:
         alertes: Alertes
+        alerts_products_list_recheck: Alerts products list recheck
         stock_pickings_notifications: Notifications de prélèvements des stocks
       update:
         Alert was successfully updated: L'alerte a été mise à jour avec succès
@@ -1119,6 +1128,7 @@ fr:
       add_scale: Ajouter une balance
       add_sensor: Ajouter un capteur
       alert_list: Alert list
+      alerts_products_list_recheck: liste d'alerts de produit a revérifier
       app:
         edit: Modifier
         index: Liste des applications
@@ -1296,6 +1306,7 @@ fr:
         new_inventory: Ajouter inventaire
         quality_control: Contrôle qualité
         quality_control_report: Rapport de contrôle qualité
+        quality_report: Rapport qualité
         stock_management: Gestion de stock
       workorders:
         aps_board: Tableau de planification
@@ -1728,6 +1739,7 @@ fr:
       estimation:
         estimation: Estimation
       form:
+        alert_duration: Durée de l'alerte
         article_references: Références de l'article ? (Optionelle)
         close: Fermer
         code: Code à barre / Code-QR
@@ -1780,6 +1792,7 @@ fr:
           material_cost: Coût total des matières (Prix d'achat)
           min_sell_price: Prix minimal de vente
           price_history: Historique des prix
+          recheck_alert_duration: Durée avant l'alerte de revérification
           reference: Référence
           refresh_sel_price: Actualiser le prix d'achat et de vente
           selling_price: Dernier Prix de vente
@@ -1964,21 +1977,15 @@ fr:
         quality_control_transaction_form:
           all_part: Toutes les pièces
           back: Retour
-          batch_number: Batch number
-          batch_quality_report: Batch quality report
           product: Produit
-          product_name: Product name
           quality_submit: Soumission de qualité
           quality_validation: Quality validation
-          recheck_date: Recheck date
-          reference: Reference
           rejected: Rejected
           select_product: Sélectionner un produit
           select_transaction: Sélectionner une transaction
           total: Total
           transaction: Transaction
           transfer_after_quality: Transfer after quality
-          update: Update
           validated: Validated
         transaction_form:
           add_supplier: Ajouter un fournisseur
@@ -1989,6 +1996,7 @@ fr:
           entry_in_stock: Entrée en stock
           out_of_stock: Sortie de stock
           quantity: quantités
+          recheck_date: Date de revérification
           select_product: Choisir l’article
           submit_btn: Confirmer
           transfer_to_another_stock: Transfert vers un autre stock
@@ -3676,6 +3684,23 @@ fr:
   notify_company_info:
     get_company_infos:
       weekly_company_mail: Courrier hebdomadaire de l'entreprise
+  notify_quality_check_mailer:
+    alert:
+      batch_number: Numéro de lot
+      cordially: Cordialement
+      days_remaining: Jours restants
+      dear: Cher/Chère
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Si vous avez des questions ou besoin d'aide, veuillez nous
+      leanios_team: Équipe Leanios
+      please_review_the_batch_details_and_take_necessary_action_at_your_earliest_convenience: Veuillez vérifier les détails du lot et prendre les mesures nécessaires dès que possible.
+      product_details: Détails du produit
+      product_name: Nom du produit
+      quality_check_date: Date du contrôle qualité
+      quantity: Quantité
+      that_the_quality_check_date_for_the_following_product_is_approaching: La date de contrôle qualité du produit suivant approche
+      view_batch_details: Afficher les détails du lot
+      warehouse_name: Nom de l'entrepôt
+      we_would_like_to_inform_you: Nous tenons à vous informer
   notify_stock_admin:
     stock_admin:
       batch_details: Détails du lot
@@ -4433,6 +4458,9 @@ fr:
           alerts_products_list: liste des alertes produits
           alerts_products_list_DLC: liste des alertes produits dlc
           alerts_products_list_min_max: liste des alertes produits min/max
+          alerts_products_list_recheck: Liste des alerts  de produits revérifier
+          no_recheck_alerts: Aucune alerte de vérification
+          quality_recheck: Vérification de la qualité
           search: Search
       warehouses_panel:
         add_warehouse: ajouter un entrepôt

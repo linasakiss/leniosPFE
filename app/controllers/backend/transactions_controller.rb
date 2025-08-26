@@ -69,25 +69,23 @@ module Backend
       @selected_batch = @batch&.id
       @selected_batch_product = @batch&.product
       @warehouse_batches = @warehouse_batches.where(product_id: @batch&.product)
-      
     end
-    
+
     def new_quality_and_transfer
       @warehouse   = Warehouse.find(params[:warehouse_id])
       @batch       = Batch.find(params[:batch_id])
-    
+
       # Initialize transaction linked to batch + product
       @transaction = Transaction.new(
         warehouse: @warehouse,
         product_id: @batch.product_id,
         batch_id: @batch.id
       )
-    
+
       @order_id = params[:order_id]
       @products = Product.all
     end
-    
-    
+
     def new_quality_control
       @products = @warehouse.products
       @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse)
@@ -96,9 +94,9 @@ module Backend
       elsif params[:transaction_id].present?
         @transaction = Transaction.find(params[:transaction_id])
       end
-      
+
       @batch = @transaction.batch if @transaction&.batch_id.present?
-      
+
       Operation.where(product_id: @product, operation_type: 'quality_control').each do |op|
         @op_quality = op.operation_quality_controls
       end
@@ -107,7 +105,7 @@ module Backend
 
       QualityCheck.where(checkable: @transaction, assigned: false).update_all(assigned: true)
     end
-    
+
     def create_quality
       if params[:quality_check][:quantity].present?
         process_multiple_quality_checks
@@ -151,7 +149,7 @@ module Backend
       @transaction.transactorable = @transactorable
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
-    
+
       if @transaction.transaction_type == 'in'
         if @transaction.batch
           CustomPropertyDecorator.new(@transaction.batch)
@@ -163,11 +161,11 @@ module Backend
       else
         @transaction.batch_id = params[:transaction][:batch_id]
       end
-    
+
       if @transaction.batch&.quality_check_validated == false
         return redirect_to @warehouse, alert: t('.batch_failed_quality_check')
       end
-      
+
       if params[:transaction][:batch_attributes].present?
         batch_params = params[:transaction][:batch_attributes]
         if batch_params[:id].present?
@@ -175,7 +173,6 @@ module Backend
           @batch.update(batch_params.permit(:next_quality_check_date))
         end
       end
-      
 
       Transaction.transaction do
         if @transaction.save
@@ -245,7 +242,7 @@ module Backend
     def batch_params
       params.require(:transaction).fetch(:batch_attributes, {}).permit(
         :id, :number, :supplier_id, :expiration_date,
-        :unit_price, :production_date, :product_id, :batch_group_id,:next_quality_check_date, :quality_check_validated,
+        :unit_price, :production_date, :product_id, :batch_group_id, :next_quality_check_date, :quality_check_validated,
         *batch_custom_properties
       )
     end

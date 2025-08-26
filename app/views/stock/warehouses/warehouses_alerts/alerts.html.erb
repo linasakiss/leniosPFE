@@ -1,6 +1,7 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link @warehouse.name + t('backend.breadcrumb.warehouses.alerts') %>
+    <%= bc_link @warehouse.name , warehouse_path(@warehouse) %>
+    <%= bc_link  t('backend.breadcrumb.warehouses.alerts') %>
 <% end %>
  <div class="panel" id="warehouses-products">
   <div class="panel-heading">
@@ -8,9 +9,9 @@
     <div class="col s6">
       <div class="panel-heading">
         <h4><%= t('.alerts_products_list') %>
-<span class="badge">
-  total <%= @min_max_warehouses_products.count + @dlc_batches.count + @recheck_batches&.count %>
-</span>
+          <span class="badge">
+            total <%= @min_max_warehouses_products.count + @dlc_batches.count + @recheck_batches&.count %>
+          </span>
         </h4>
       </div>
     </div>
@@ -111,9 +112,9 @@
       <th><%= t('activerecord.attributes.batch.number') %></th>
       <th><%= t('activerecord.attributes.product.name') %></th>
       <th><%= t('activerecord.attributes.batch.next_quality_check_date') %></th>
-      <th><%= t('activerecord.attributes.product.recheck_alert_past') %></th>
+      <th><%= t('activerecord.attributes.product.recheck_past') %></th>
       <th><%= t('activerecord.attributes.warehouse.warehouse') %></th>
-      <th><%= t('activerecord.attributes.actions') %></th> <!-- new Actions column -->
+      <th><%= t('activerecord.attributes.actions') %></th> 
     </tr>
   </thead>
   <tbody>
@@ -121,7 +122,7 @@
       <tr>
         <td><%= batch.number %></td>
         <td><%= batch.product.name %></td>
-        <td><%= l(batch.next_quality_check_date, format: :short) %></td>
+        <td><%= batch.next_quality_check_date.strftime("%d %b %Y") %></td>
         <td><%= alert_duration_days(batch) %></td>
         <td><%= batch.last_warehouse&.name || "N/A" %></td>
         <td>

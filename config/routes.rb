@@ -298,6 +298,7 @@ Rails.application.routes.draw do
       resources :alerts do
         collection do
           get :stock_picking_notifications
+          get :alerts_recheck
         end
       end
       resources :notifications do

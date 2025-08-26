@@ -50,10 +50,10 @@ module Stock
     def count_alerts(warehouses_products)
       min_max_count = warehouses_products.sum { |wp| wp.stock_max_alert_exists ? 1 : 0 } +
                       warehouses_products.sum { |wp| wp.stock_min_alert_exists ? 1 : 0 }
-    
+
       dlc_count = warehouses_products.sum { |wp| wp.dlc_alert_exists ? 1 : 0 }
       recheck_count = warehouses_products.first&.warehouse&.recheck_batches&.count || 0
-    
+
       {
         min_max_alerts_count: min_max_count,
         dlc_alerts_count: dlc_count,
@@ -61,7 +61,6 @@ module Stock
         alert_count: min_max_count + dlc_count + recheck_count
       }
     end
-    
 
     def alerts
       @warehouse = Warehouse.undeleted_warehouse.find(params[:warehouse_id])
@@ -84,12 +83,11 @@ module Stock
 
     def stock_alerts
       @warehouse = Warehouse.find(params[:id])
-    
+
       @min_max_warehouses_products = @warehouse.min_max_alerts.paginate(page: params[:page], per_page: 20)
       @dlc_batches = @warehouse.dlc_batches.paginate(page: params[:page], per_page: 20)
       @recheck_batches = @warehouse.recheck_batches.paginate(page: params[:page], per_page: 20)
     end
-    
 
     def generate_xlsx_csv
       @warehouses_products = WarehousesProduct.includes(:product, :warehouse).where('quantity > 0').order(warehouse_id: :asc).all

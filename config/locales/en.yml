@@ -4,6 +4,7 @@ en:
   Error updating default scale: Error updating default scale
   activerecord:
     attributes:
+      actions: Actions
       adminuser:
         created_at: Created at
         email: E-mail
@@ -65,6 +66,7 @@ en:
         expiration_date: Expiration date
         history: History
         locked_quantity: Qty Allocated
+        next_quality_check_date: Next quality check date
         number: Batch No.
         product: Product
         production: Production Name
@@ -339,6 +341,7 @@ en:
         new: "+ Add Product"
         product_category: Item category
         quantity: Quantity
+        recheck_past: Recheck past
         reference: Reference
         transactions: Inventory movement
         type: Type
@@ -557,6 +560,7 @@ en:
         name: Name
         note: Notice
         reference: Reference
+        warehouse: Warehouse
         warehouse_areas: Zones / Sub-Warehouses
       waste:
         common: Material
@@ -945,6 +949,10 @@ en:
   auto_generate_subworkorders: Auto generate subworkorders
   backend:
     alerts:
+      alerts_recheck:
+        alerts_products_list_recheck: Alerts products list recheck
+        no_recheck_alerts: No recheck alerts
+        quality_recheck: Quality recheck
       create:
         Alerts were successfully created: Alerts were successfully created
         must be selected: Must be selected
@@ -973,6 +981,7 @@ en:
         stock_picking_notifications: Stock picking notifications
       tabs_headers:
         alertes: Alertes
+        alerts_products_list_recheck: Alerts products list recheck
         stock_pickings_notifications: Stock pickings notifications
       update:
         Alert was successfully updated: Alert was successfully updated
@@ -1119,6 +1128,7 @@ en:
       add_scale: Add scale
       add_sensor: add sensor
       alert_list: Alert list
+      alerts_products_list_recheck: Alerts products list recheck
       app:
         edit: Edit
         index: List of apps
@@ -1296,6 +1306,7 @@ en:
         new_inventory: Add inventory adjustment
         quality_control: Quality control
         quality_control_report: Quality control report
+        quality_report: Quality report
         stock_management: Inventory Management
       workorders:
         aps_board: Planning board
@@ -1728,6 +1739,7 @@ en:
       estimation:
         estimation: Estimate
       form:
+        alert_duration: Alert duration
         article_references: Article references? (Optional)
         close: Close
         code: Barcode / QR-Code
@@ -1780,6 +1792,7 @@ en:
           material_cost: Total Material Cost (Purchase Price)
           min_sell_price: Min Sell Price
           price_history: Price history
+          recheck_alert_duration: Recheck alert duration
           reference: Reference
           refresh_sel_price: Update buy and sell price
           selling_price: Last Selling price
@@ -1964,21 +1977,15 @@ en:
         quality_control_transaction_form:
           all_part: All part
           back: Back
-          batch_number: Batch number
-          batch_quality_report: Batch quality report
           product: Product
-          product_name: Product name
           quality_submit: Quality submit
           quality_validation: Quality validation
-          recheck_date: Recheck date
-          reference: Reference
           rejected: Rejected
           select_product: Select product
           select_transaction: Select transaction
           total: Total
           transaction: Transaction
           transfer_after_quality: Transfer after quality
-          update: Update
           validated: Validated
         transaction_form:
           add_supplier: Add supplier
@@ -1989,6 +1996,7 @@ en:
           entry_in_stock: Inbound Movement
           out_of_stock: Outbound Movement
           quantity: quantities
+          recheck_date: Recheck date
           select_product: Choose an item
           submit_btn: To confirm
           transfer_to_another_stock: Transfer to Another Stock
@@ -3676,6 +3684,23 @@ en:
   notify_company_info:
     get_company_infos:
       weekly_company_mail: Weekly company mail
+  notify_quality_check_mailer:
+    alert:
+      batch_number: Batch number
+      cordially: Cordially
+      days_remaining: Days remaining
+      dear: Dear
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: If you have any questions or need further assistance please contact us at
+      leanios_team: Leanios team
+      please_review_the_batch_details_and_take_necessary_action_at_your_earliest_convenience: Please review the batch details and take necessary action at your earliest convenience
+      product_details: Product details
+      product_name: Product name
+      quality_check_date: Quality check date
+      quantity: Quantity
+      that_the_quality_check_date_for_the_following_product_is_approaching: That the quality check date for the following product is approaching
+      view_batch_details: View batch details
+      warehouse_name: Warehouse name
+      we_would_like_to_inform_you: We would like to inform you
   notify_stock_admin:
     stock_admin:
       batch_details: Batch details
@@ -4433,6 +4458,9 @@ en:
           alerts_products_list: Alerts products list
           alerts_products_list_DLC: Alerts products list dlc
           alerts_products_list_min_max: Alerts products list min max
+          alerts_products_list_recheck: Alerts products list recheck
+          no_recheck_alerts: No recheck alerts
+          quality_recheck: Quality recheck
           search: Search
       warehouses_panel:
         add_warehouse: add warehouse
