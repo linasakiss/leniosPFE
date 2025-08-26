@@ -3,7 +3,7 @@
       <% if @scale %>
         <% unless  @workorder&.current_iteration&.allocated_products&.where(product_id: local_assigns[:association]&.component&.id).present? %>
           <div class="w-full text-left">
-            <% @required_quantity = association.proportion.to_f * @workorder.current_iteration&.quantity.to_f%>
+            <% @required_quantity = (association&.proportion.to_f * @workorder&.current_iteration&.quantity.to_f) / association&.bom&.associations&.sum(&:proportion).to_f %>
             <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm" id= <%= "batch_product-#{association.component_id}"%>>
               <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(local_assigns[:association]&.component&.quantity, @required_quantity) %>"><%= @required_quantity.round(2) %></span>
               <span class="inline-flex px-2 truncate" id="product_name"><%= local_assigns[:association]&.component&.name %></span>

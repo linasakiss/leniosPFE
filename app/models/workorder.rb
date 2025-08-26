@@ -447,7 +447,7 @@ class Workorder < ApplicationRecord
     (quantity / packaging_quantity).floor.times do
       iterations.create(quantity: packaging_quantity)
     end
-    # iterations.create(quantity: quantity % packaging_quantity) unless (quantity % packaging_quantity).zero?
+    iterations.create(quantity: quantity % packaging_quantity) unless (quantity % packaging_quantity).zero?
     update_column(:current_iteration_id, iterations.order(id: :asc).first.id)
   end
 
