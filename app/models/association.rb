@@ -1,6 +1,7 @@
 class Association < ApplicationRecord
   belongs_to :component, class_name: 'Product', inverse_of: 'component_associations'
   belongs_to :final_product, class_name: 'Product', inverse_of: 'final_product_associations'
+  belongs_to :operation, optional: true
   belongs_to :bom
 
   has_many :allocated_products, dependent: :destroy

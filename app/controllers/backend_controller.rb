@@ -18,7 +18,7 @@ class BackendController < ApplicationController
   end
 
   def default_url_options
-    { host: "https://#{@current_company.subdomain}.#{Rails.configuration.x.host.name}" }
+    { host: "https://#{@current_company&.subdomain}.#{Rails.configuration.x.host.name}" }
   end
 
   def redirect_pending_users

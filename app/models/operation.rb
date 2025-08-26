@@ -7,7 +7,7 @@ class Operation < ApplicationRecord
   has_many :machines, through: :operations_machines
   has_many :operation_quality_controls, dependent: :destroy
   has_many :quality_checks, dependent: :destroy
-  has_many :productions, dependent: :restrict_with_error
+  has_many :productions, dependent: :nullify
   has_many :operation_associations, dependent: :destroy
   has_one_attached :document
 
@@ -75,7 +75,11 @@ class Operation < ApplicationRecord
   end
 
   def neighbor_operations
-    bom.operations&.where(step: (step - 2..step + 1))
+    if bom.operations&.production_operations&.count&. > 3
+      bom.operations&.production_operations&.where(step: (step - 2..step + 1))
+    else
+      bom.operations&.production_operations
+    end
   end
 
   def next_operation

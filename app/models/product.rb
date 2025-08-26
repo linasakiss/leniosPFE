@@ -21,6 +21,7 @@ class Product < ApplicationRecord
 
   default_scope { order('is_final_product DESC NULLS LAST, name ASC') }
 
+  validates :foreign_id, uniqueness: { allow_nil: true }
   validates :reference, uniqueness: { allow_blank: true }
   validates :code, uniqueness: { allow_blank: true }
   validates :name, presence: true
@@ -110,7 +111,7 @@ class Product < ApplicationRecord
   end
 
   def min_sell_price(order_time)
-    prices.select { |price| price.price_type == '1' && price.created_at < order_time }.min_by(&:created_at)&.min_sell_price || 0.0
+    prices.where(price_type: '1').where('created_at < ?', order_time).order(created_at: :desc).limit(1).first&.min_sell_price || 0.0
   end
 
   # def self.max_producable_products_based_on_components_availability_and_schedule

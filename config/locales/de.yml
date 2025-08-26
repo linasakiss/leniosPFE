@@ -345,6 +345,7 @@ de:
         reference: Referenz
         transactions: Transaktionen
         type: Typ
+        unit: Einheit
         weight: Gewicht (in kg)
         workorders: Arbeit Aufträge
       product_categories:
@@ -781,6 +782,14 @@ de:
         total_quantity: Gesamtmenge
         total_sell_price: Gesamtverkaufspreis
         warehouse_name: Lagername
+      mrp_pdf:
+        components: Komponente
+        existing_stock: Bestand
+        generated_at: Erstellt am %{time}
+        projected_stock: Voraussichtlicher Restbestand
+        remaining_per_workorder: Verbleibende Menge pro Arbeitsauftrag
+        required_quantity: Noch benötigte Menge
+        title: MRP-BERICHT
       production_cost_pdf:
         no_chart_data: Keine Diagrammdaten
         no_data: Keine Daten
@@ -883,6 +892,21 @@ de:
       waste_pdf:
         no_products_in_category: Keine Produkte in dieser Kategorie
         title: Abfallbericht
+      workorders_pdf:
+        area: Bereiche
+        created_at: Erstellt am
+        due_date: Fälligkeitsdatum
+        external: Extern
+        internal: Intern
+        machine: Machine
+        no_workorder_found: Kein Arbeitsauftrag gefunden
+        number: Nummer
+        operation: Vorgang
+        product: Produkt
+        quantity: Menge
+        status: Status
+        workorders: Arbeitsaufträge
+        workorders_list: Arbeitsauftragsliste
   admin:
     adminusers:
       create:
@@ -1021,6 +1045,7 @@ de:
         global_waste_consumable_description: Prüfen Sie, ob dieses Material verbraucht werden muss, wenn der Gesamtabfall/Schrott deklariert wird
         non_conformity_consumable_description: Ankreuzen wenn dieses Material verbraucht werden muss, wenn das Produkt „%{product}“ für nicht konform erklärt wird
         scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
+        select_operation: Wählen Sie eine Operation
         update_association: Aktualisieren Sie die Produktzuordnung
         variable_consumption_description: Überprüfen Sie, ob der Verbrauch dieses Materials oder Verbrauchsmaterials variabel ist. Wenn dieses Kontrollkästchen aktiviert ist, wird der Produktionsmitarbeiter aufgefordert, den Verbrauch dieses Materials manuell einzugeben.
         waste_description: Prüfen Sie, ob der Verbrauch dieses Materials wiederverwendet oder recycelt werden kann. Wenn dieses Kästchen angekreuzt ist, muss der Produktionsbetreiber bei den Produktionsmeldungen manuell angeben, ob das Material zur Wiederverwendung gelagert oder entsorgt werden soll.
@@ -1035,6 +1060,7 @@ de:
         new_bom: Neue Bom
         non_conformity_consumable_description: Ankreuzen wenn dieses Material verbraucht werden muss, wenn das Produkt „%{product}“ für nicht konform erklärt wird
         scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
+        select_operation: Wählen Sie eine Operation
         submit_text: Rohstoff hinzufügen
         variable_consumption_description: Überprüfen Sie, ob der Verbrauch dieses Materials oder Verbrauchsmaterials variabel ist. Wenn dieses Kontrollkästchen aktiviert ist, wird der Produktionsmitarbeiter aufgefordert, den Verbrauch dieses Materials während der Deklaration manuell einzugeben.
         waste_description: Prüfen Sie, ob der Verbrauch dieses Materials wiederverwendet oder recycelt werden kann. Wenn dieses Kästchen angekreuzt ist, muss der Produktionsbetreiber bei den Produktionsmeldungen manuell angeben, ob das Material zur Wiederverwendung gelagert oder entsorgt werden soll.
@@ -1314,6 +1340,7 @@ de:
         deleted_associations: gelöschte Komponente
         deleted_workorder: Herstellungsauftrag Gelöscht
         deleted_workorders: Herstellungsauftrag Gelöscht
+        liste_workorders: Liste der Fertigungsaufträge
         workorders_history: Geschichte der Arbeitsaufträge
     companies:
       costum_update_title:
@@ -1498,11 +1525,17 @@ de:
         notice: Integration erfolgreich initialisiert
       edit:
         back: Zurück
+        finished_product_warehouse: Lager für fertige Produkte
+        row_material_warehouse: Zeilenmateriallager
+        select_warehouse: Lager auswählen
       execute_action:
         alert: Fehler oder Aktion nicht gefunden
         notice: Erfolg!
         notice_print: Etikett erfolgreich gedruckt!
         notice_sync: Erfolgreiche Synchronisation!
+      form:
+        finished_product_warehouse: Lager für fertige Produkte
+        row_material_warehouse: Zeilenmateriallager
       integration:
         active: Aktivieren ?
         configure: Konfigurieren
@@ -1510,6 +1543,7 @@ de:
           make: Automatisieren Sie Ihre Prozesse und integrieren Sie jede Anwendung mit Make.
           odoo: Integration und Synchronisation Ihre Odoo Daten mit Leanios
           quermes: Integrieren und verbinden Sie Ihre Drucker mit Leanios.
+          swiver: Integration und Synchronisation Ihre Swiver Daten mit Leanios
         integrate: Integrieren
         title:
           odoo: Nutzen Sie Odoo ERP?
@@ -1737,6 +1771,7 @@ de:
       estimate:
         estimate: Schätzen
       estimation:
+        Total_estimated_time: Geschätzte Gesamtzeit
         estimation: Schätzung
       form:
         alert_duration: Dauer der Warnmeldung
@@ -1799,6 +1834,9 @@ de:
           stock_max: Maximaler Lager
           stock_min: Minimaler Lager
           wording: Wortlaut
+        real_time_stock_check_details:
+          real_time_stock_check: Bestandsprüfung in Echtzeit
+          submit_real_time_stock_check: Prüfen
         stock:
           in_stock: Auf Lager
           out_stock: Nicht vorrätig
@@ -1861,6 +1899,11 @@ de:
       product_picture:
         delete_confirmation: Möchten Sie dieses Produktbild wirklich löschen?
         delete_product_picture: Produktbild löschen
+      real_time_stock_check:
+        error_from_integration: Fehler bei der Integration
+        no_active_integration: Keine aktive Integration
+        no_stock_message: In keinem Lager sind Artikel vorrätig.
+        real_time_stock_check_notice: Die Lagerbestandsinformationen wurden erfolgreich aktualisiert.
       update:
         product_updated: Der Artikel wurde erfolgreich aktualisiert
       update_picture:
@@ -1998,6 +2041,7 @@ de:
           quantity: Menge
           recheck_date: Datum der erneuten Überprüfung
           select_product: Artikel auswählen
+          select_warehouse: Lager auswählen
           submit_btn: Bestätigen
           transfer_to_another_stock: In eine andere Aktie übertragen
           transfert_note: Interner Warentransfer an
@@ -2046,9 +2090,6 @@ de:
       update:
         alert: Ein Fehler ist aufgetreten
         notice: Die Lagerbewegung wurde erfolgreich geändert
-      update_destination_warehouse:
-        intern_transaction_from: Interner Warentransfer von
-        intern_transaction_to: Interner Warentransfer an
     users:
       accept:
         user_accept: Benutzeranforderung akzeptieren
@@ -2163,7 +2204,7 @@ de:
         quality_control: Qualitätskontrolle
         search: Forschen
         stock_exit: Ausverkauft
-        transfer_stock: Umbuchung in ein anderes Lager
+        transfer_stock: Umbuchung in ein anderes übertragen
         view_qr_code: qr-code anzeigen
         warehouse_text: In diesem Lager wurde keine Bewegung erfasst. Beginnen Sie mit dem Hinzufügen eines Eintrags zum Lager.
       update:
@@ -2292,7 +2333,14 @@ de:
           downtime_by_issue: Ausfallzeiten nach Problem
           no_downtime_data: Keine Ausfallzeitdaten
         index:
-          no_area: Kein Gebiet verfügbar
+          all_product_categories: Alle Kategorien
+          all_products: Alle Produkte
+          no_area: Kein Bereich verfügbar
+          total_active_machines: Aktive Maschinen
+          total_available_machines: Verfügbare Maschinen
+          total_machines: Gesamtanzahl der Maschinen
+          total_machines_in_area: Maschinen im Bereich
+          total_machines_in_downtime: Maschinen außer Betrieb
         non_conform_qualities_chart:
           no_data: Keine Daten verfügbar
           non_conform_qualities: Qualitätsabweichungen
@@ -2487,7 +2535,7 @@ de:
         navigation:
           energy: Energie
           export: Exportieren
-          machine_area: Maschinen / Bereiche
+          machine_area: Bereich
           machines: Maschinen / Anlagen
           oee: OEE
           ooe: OOE
@@ -2959,6 +3007,9 @@ de:
         estimated_time: Geschätzte Dauer
         planned_time: Geplante Dauer
         put_waiting: Auf warten setzen
+      mrp:
+        export: Export
+        projected_remaining_stock: Voraussichtlicher Restbestand
       pending_workorder:
         choose_collaborator: Machiennbediener Auswählen
         choose_machine: Maschine auswählen
@@ -3048,8 +3099,8 @@ de:
         notice: Die Ausfallzeitkategorie wurde aktualisiert
     downtime_issues_import:
       new:
-        back: Back
-        import: Import
+        back: zurück
+        import: Importieren
     downtimes:
       create:
         notice: Ausfallzeit wurde erfolgreich hinzugefügt
@@ -3472,7 +3523,7 @@ de:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
       index:
-        liste_workorders: Liste der Fertigungsaufträge
+        export: Exportieren
       machine:
         add_downtime: Pause
         add_production: Produktion hinzufügen
@@ -3858,6 +3909,7 @@ de:
         back: Zurück
       order:
         archive: Archivieren
+        remaining_time: Verbleibende Zeit
       order_extended:
         add_delivery_note: Lieferschein hinzufügen
         add_production: Produktionsbericht hinzufügen
@@ -4510,6 +4562,7 @@ de:
         back: Zurück
       index:
         add_supplier: Lieferanten hinzufügen
+        import: Importieren
         no_suppliers: Die Liste ist leer. Fügen Sie zunächst einen Lieferanten hinzu
         panel_heading: Liste der Lieferanten
       new:

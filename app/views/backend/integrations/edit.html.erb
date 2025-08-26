@@ -31,6 +31,33 @@
                 <%= f.text_field connection_param %>
               </div>
             <% end %>
+    <% if @integration.respond_to?(:row_material_warehouse_id) && @integration.respond_to?(:finished_product_warehouse_id) %>
+              <div class="input-field">
+                <p><%= label_tag :connection_warehouse_row_material_warehouse_id, t('.row_material_warehouse') %></p>
+                <%= select_tag "#{@integration.model_name.param_key}[connection_warehouse_row_material_warehouse_id]",
+                      options_from_collection_for_select(
+                        Warehouse.undeleted_warehouse, 
+                        :id, 
+                        :name, 
+                        @integration.connection_warehouse["row_material_warehouse_id"]
+                      ),
+                      prompt: t('.select_warehouse'),
+                      class: 'select2 browser-default' %>
+              </div>
+
+              <div class="input-field">
+                <p><%= label_tag :connection_warehouse_finished_product_warehouse_id, t('.finished_product_warehouse') %></p>
+                <%= select_tag "#{@integration.model_name.param_key}[connection_warehouse_finished_product_warehouse_id]",
+                      options_from_collection_for_select(
+                        Warehouse.undeleted_warehouse, 
+                        :id, 
+                        :name, 
+                        @integration.connection_warehouse["finished_product_warehouse_id"]
+                      ),
+                      prompt: t('.select_warehouse'),
+                      class: 'select2 browser-default' %>
+              </div>
+            <% end %>
             <%= f.submit class: 'btn' %>
           <% end %>
         </div>

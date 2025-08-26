@@ -6,7 +6,7 @@
 
 <% if @current_company.manufacturing_smart_planner_feature %>
   <% content_for :subnav do %>
-    <div class="center-align flex gap-2">
+    <div class="center-align flex gap-2 print:hidden">
       <%= render 'partials/subnav_link', path: production_board_path, text: t('backend.breadcrumb.workorders.board'), icon_key: 'dashboard' %>
       <%= render 'partials/subnav_link', path: board_aps_path, text: t('.aps_board'), icon_key: 'event_note' %>
     </div>
@@ -52,7 +52,7 @@
       </div>-->
 
       <div class="panel-body" id="planning-panel">
-        <div id="smart-scanner" class="input-field my-1">
+        <div id="smart-scanner" class="input-field my-1 print:hidden">
           <%= label_tag :smart_scan %>
           <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-plan-workorder' %>
         </div>

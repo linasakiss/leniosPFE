@@ -345,6 +345,7 @@ pt:
         reference: Referência
         transactions: transações
         type: Tipo
+        unit: Unidade
         weight: Peso (em KG)
         workorders: ordens de trabalho
       product_categories:
@@ -781,6 +782,14 @@ pt:
         total_quantity: Quantidade total
         total_sell_price: Preço total de venda
         warehouse_name: Nome do Armazém
+      mrp_pdf:
+        components: Componentes
+        existing_stock: Estoque existente
+        generated_at: Gerado em %{time}
+        projected_stock: Estoque restante previsto
+        remaining_per_workorder: Quantidade restante por ordem de produção
+        required_quantity: Quantidade ainda necessária
+        title: RELATÓRIO MRP
       production_cost_pdf:
         no_chart_data: Sem dados do gráfico
         no_data: Sem dados
@@ -883,6 +892,21 @@ pt:
       waste_pdf:
         no_products_in_category: Nenhum produto nesta categoria
         title: Relatório de resíduos
+      workorders_pdf:
+        area: Área
+        created_at: Criado em
+        due_date: Data de vencimento
+        external: Externo
+        internal: Interno
+        machine: máquina
+        no_workorder_found: Nenhuma ordem de trabalho encontrada
+        number: Número
+        operation: Operação
+        product: Produto
+        quantity: Quantidade
+        status: Status
+        workorders: Ordens de trabalho
+        workorders_list: Lista de ordens de trabalho
   admin:
     adminusers:
       create:
@@ -1021,6 +1045,7 @@ pt:
         global_waste_consumable_description: Verifique se este material deve ser consumido se o resíduo/sucata geral for declarado
         non_conformity_consumable_description: Marque se este material deve ser consumido caso o produto "%{product}" seja declarado não conforme
         scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
+        select_operation: Selecionar operação
         update_association: Atualizar associação
         variable_consumption_description: Verifique se o consumo deste material ou consumível é variável. Se esta caixa estiver marcada, o operador de produção será solicitado a inserir o consumo deste material manualmente.
         waste_description: Verifique se o consumo deste material pode ser reutilizado ou reciclado. Se esta caixa for assinalada, o operador de produção terá de indicar manualmente se o material deve ser armazenado para reutilização ou eliminado durante as declarações de produção
@@ -1035,6 +1060,7 @@ pt:
         new_bom: Nova Bom
         non_conformity_consumable_description: Marque se este material deve ser consumido caso o produto "%{product}" seja declarado não conforme
         scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
+        select_operation: Selecionar operação
         submit_text: Adicionar Matéria Prima
         variable_consumption_description: Verifique se o consumo deste material ou consumível é variável. Se esta caixa estiver marcada, o operador de produção será solicitado a inserir o consumo deste material manualmente durante as declarações.
         waste_description: Verifique se o consumo deste material pode ser reutilizado ou reciclado. Se esta caixa for assinalada, o operador de produção terá de indicar manualmente se o material deve ser armazenado para reutilização ou eliminado durante as declarações de produção
@@ -1314,6 +1340,7 @@ pt:
         deleted_associations: Componente excluído
         deleted_workorder: Ordem de produção excluída
         deleted_workorders: Ordens de produção excluídas
+        liste_workorders: Lista de ordens de produção
         workorders_history: histórico de ordens de serviço
     companies:
       costum_update_title:
@@ -1498,11 +1525,17 @@ pt:
         notice: Integração iniciada com sucesso
       edit:
         back: Retornar
+        finished_product_warehouse: Armazém de produto acabado
+        row_material_warehouse: Armazém de material em linha
+        select_warehouse: Depósito de seleção
       execute_action:
         alert: Erro ou ação não encontrada
         notice: Sucesso!
         notice_print: Etiqueta impressa com sucesso!
         notice_sync: Sucesso na sincronização!
+      form:
+        finished_product_warehouse: Armazém de produto acabado
+        row_material_warehouse: Armazém de material em linha
       integration:
         active: Permitir ?
         configure: Configurar
@@ -1510,6 +1543,7 @@ pt:
           make: Automatize seus processos e integre qualquer aplicação com o Make.
           odoo: Integre e sincronize seus dados Odoo com Leanios.
           quermes: Integre e conecte suas impressoras com Leanios.
+          swiver: Integre e sincronize seus dados Swiver com Leanios.
         integrate: Integrar
         title:
           odoo: Você usa o ERP Odoo?
@@ -1737,6 +1771,7 @@ pt:
       estimate:
         estimate: Estimar
       estimation:
+        Total_estimated_time: Tempo total estimado
         estimation: Estimativa
       form:
         alert_duration: Duração do alerta
@@ -1799,6 +1834,9 @@ pt:
           stock_max: Estoque máximo
           stock_min: Estoque mínimo
           wording: redação
+        real_time_stock_check_details:
+          real_time_stock_check: Verificação de stock em tempo real
+          submit_real_time_stock_check: Verificar
         stock:
           in_stock: Entrada em estoque
           out_stock: Fora de estoque
@@ -1861,6 +1899,11 @@ pt:
       product_picture:
         delete_confirmation: Tem a certeza que pretende eliminar esta imagem do produto?
         delete_product_picture: Apagar imagem do produto
+      real_time_stock_check:
+        error_from_integration: Erro de integração
+        no_active_integration: Nenhuma integração ativa
+        no_stock_message: Não há stock disponível em nenhum armazém.
+        real_time_stock_check_notice: As informações de stock foram atualizadas com sucesso.
       update:
         product_updated: O artigo foi atualizado com sucesso
       update_picture:
@@ -1998,6 +2041,7 @@ pt:
           quantity: quantidades
           recheck_date: Data de nova verificação
           select_product: Escolher item
+          select_warehouse: Selecionar o armazém
           submit_btn: Confirmar
           transfer_to_another_stock: Transferência para outro estoque
           transfert_note: Transferência interna para
@@ -2046,9 +2090,6 @@ pt:
       update:
         alert: ocorreu um erro
         notice: O movimento foi atualizado com sucesso
-      update_destination_warehouse:
-        intern_transaction_from: transferência interna de
-        intern_transaction_to: transferência interna para
     users:
       accept:
         user_accept: solicitação do usuário aceitar
@@ -2163,7 +2204,7 @@ pt:
         quality_control: Controlo de qualidade
         search: Pesquisar
         stock_exit: Fora de estoque
-        transfer_stock: Transferir para outro estoque
+        transfer_stock: Transferir para outro armazém
         view_qr_code: Ver código qr
         warehouse_text: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.
       update:
@@ -2292,7 +2333,14 @@ pt:
           downtime_by_issue: Tempo de inatividade por problema
           no_downtime_data: Sem dados de tempo de inatividade
         index:
-          no_area: Nenhuma área
+          all_product_categories: Todas as categorias
+          all_products: Todos os produtos
+          no_area: Nenhuma área disponível para exibir
+          total_active_machines: Máquinas ativas
+          total_available_machines: Máquinas disponíveis
+          total_machines: Número total de máquinas
+          total_machines_in_area: Máquinas na área
+          total_machines_in_downtime: Máquinas paradas
         non_conform_qualities_chart:
           no_data: Sem dados
           non_conform_qualities: Não conformidades de qualidade
@@ -2487,7 +2535,7 @@ pt:
         navigation:
           energy: Energia
           export: Exportar
-          machine_area: Machine area
+          machine_area: Zona
           machines: Maquinário / Linhas
           oee: TRS
           ooe: TRG
@@ -2959,6 +3007,9 @@ pt:
         estimated_time: Duração estimada
         planned_time: Duração planejada
         put_waiting: Aguarde
+      mrp:
+        export: Exportar
+        projected_remaining_stock: Estoque projetado
       pending_workorder:
         choose_collaborator: Escolha Operador/Equipe
         choose_machine: Máquina de Coro
@@ -3048,8 +3099,8 @@ pt:
         notice: A categoria de tempo de inatividade foi atualizada
     downtime_issues_import:
       new:
-        back: Back
-        import: Import
+        back: costas
+        import: Importar
     downtimes:
       create:
         notice: Tempo de inatividade adicionado com sucesso
@@ -3472,7 +3523,7 @@ pt:
         alert: ocorreu um erro
         notice: A ordem de produção foi excluída com sucesso
       index:
-        liste_workorders: Lista de ordens de produção
+        export: Exportar
       machine:
         add_downtime: Intervalo
         add_production: Adicionar produção
@@ -3858,6 +3909,7 @@ pt:
         back: Retornar
       order:
         archive: Arquivo
+        remaining_time: Tempo restante
       order_extended:
         add_delivery_note: Adicionar uma nota de entrega
         add_production: Adicionar produção
@@ -4510,6 +4562,7 @@ pt:
         back: Retornar
       index:
         add_supplier: Adicionar fornecedor
+        import: Import
         no_suppliers: A lista está vazia. Comece adicionando um fornecedor
         panel_heading: Lista de fornecedores
       new:

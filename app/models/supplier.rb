@@ -3,6 +3,8 @@ class Supplier < ApplicationRecord
 
   belongs_to :company, optional: true
   validates :name, presence: true
+  validates :foreign_id, uniqueness: { allow_nil: true }
+  validates :reference, uniqueness: { allow_blank: true }
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

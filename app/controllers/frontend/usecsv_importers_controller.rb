@@ -108,6 +108,20 @@ module Frontend
       render json: {}, status: :ok
     end
 
+    def import_suppliers
+      suppliers_params['rows'].map do |supplier|
+        supplier = Supplier.find_or_create_by(name: supplier['name']) do |s|
+          s.created_at = Time.zone.now
+          s.updated_at = Time.zone.now
+          s.contact_name = supplier['contact_name']
+          s.email = supplier['email']
+          s.telephone = supplier['telephone']
+          s.save if s.changed?
+        end
+      end
+      render json: {}, status: :ok
+    end
+
     def import_productions
       productions = productions_params['rows'].map do |production|
         final_product = Product.find_or_initialize_by(reference: production['reference'])
@@ -255,6 +269,10 @@ module Frontend
 
     def productions_params
       params.require(:usecsv_importer).permit(rows: %i[number user_id quantity date total_weight duration machine_reference order_id reference])
+    end
+
+    def suppliers_params
+      params.require(:usecsv_importer).permit(rows: %i[name contact_name email telephone])
     end
 
     def switch_tenant_and_adminuser_check

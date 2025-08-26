@@ -280,6 +280,7 @@ module Ordering
         redirect_to board_orders_path, notice: t('users.sessions.order_notice3') and return
       else
         @products ||= Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true) # Ensure products are loaded
+        @customers = Customer.all
         flash[:alert] = t('users.sessions.order_alert')
         render :new and return
       end

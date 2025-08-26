@@ -345,6 +345,7 @@ fr:
         reference: Référence
         transactions: Mouvement de stock
         type: Type
+        unit: Unité
         weight: Poids (en KG)
         workorders: OFs
       product_categories:
@@ -781,6 +782,14 @@ fr:
         total_quantity: Quantitée Totale
         total_sell_price: prix de vente Total
         warehouse_name: Nom Entrepôt
+      mrp_pdf:
+        components: Composant
+        existing_stock: Stock existant
+        generated_at: Généré le %{time}
+        projected_stock: Stock restant prévisionnel
+        remaining_per_workorder: Quantité restante par ordre de fabrication
+        required_quantity: Qté. encore requise
+        title: RAPPORT MRP
       production_cost_pdf:
         no_chart_data: Pas de données du graphique
         no_data: Pas de données
@@ -883,6 +892,21 @@ fr:
       waste_pdf:
         no_products_in_category: Aucun produit dans cette catégorie
         title: Rapport sur les déchets
+      workorders_pdf:
+        area: Zone
+        created_at: Créé le
+        due_date: Date d'échéance
+        external: Externe
+        internal: Interne
+        machine: Machine
+        no_workorder_found: Aucun ordre de fabrication trouvé
+        number: Numéro
+        operation: Opération
+        product: Produit
+        quantity: Quantité
+        status: Statut
+        workorders: Ordres de fabrication
+        workorders_list: Liste des ordres de fabrication
   admin:
     adminusers:
       create:
@@ -1021,6 +1045,7 @@ fr:
         global_waste_consumable_description: Cocher si cette matière doit être consommée si les déchets /rebuts globaux sont déclarés
         non_conformity_consumable_description: Côcher si cette matière doit être consommée si le produit "%{product}" est déclaré non-conforme
         scrapable_description: Côcher si ce consommable peut présenter des chutes ou rebuts inévitable lors de la production
+        select_operation: Sélectionner l'opération
         update_association: Mettre a jour l'association
         variable_consumption_description: Côcher si la consommation de cette matière ou consommable est variable. Si cette case est coché l'opérateur de la production sera demander à insérer la consommation de cette matière manuellement.
         waste_description: Côcher si la consommation de ce matériau peut être réutilisée ou recyclée. Si cette case est cochée, l'opérateur de production devra indiquer manuellement si la matière doit être stockée en vue d'une réutilisation ou mise au rebut lors des déclarations de production.
@@ -1035,6 +1060,7 @@ fr:
         new_bom: Nouveau Process
         non_conformity_consumable_description: Côcher si cette matière doit être consommée si le produit "%{product}" est déclaré non-conforme
         scrapable_description: Côcher si ce consommable peut présenter des chutes ou rebuts inévitable lors de la production
+        select_operation: Sélectionner l'opération
         submit_text: Ajouter Matiere Premiere
         variable_consumption_description: Côcher si la consommation de cette matière ou consommable est variable. Si cette case est coché l'opérateur de la production sera demander à insérer la consommation de cette matière manuellement lors des declarations.
         waste_description: Côcher si la consommation de ce matériau peut être réutilisée ou recyclée. Si cette case est cochée, l'opérateur de production devra indiquer manuellement si la matière doit être stockée en vue d'une réutilisation ou mise au rebut lors des déclarations de production.
@@ -1314,6 +1340,7 @@ fr:
         deleted_associations: Composant Supprimé
         deleted_workorder: Ordre de Fabrication Supprimée
         deleted_workorders: Ordres de Fabrication Supprimées
+        liste_workorders: liste des ordres de fabrication
         workorders_history: Historique
     companies:
       costum_update_title:
@@ -1498,11 +1525,17 @@ fr:
         notice: Intégration intialisée avec succés
       edit:
         back: Retour
+        finished_product_warehouse: Entrepôt de produits finis
+        row_material_warehouse: Entrepôt de matériaux premiere
+        select_warehouse: Selectionner Entrepôt
       execute_action:
         alert: Erreur ou action introuvable
         notice: Succés!
         notice_print: Étiquette imprimée avec succès !
         notice_sync: Synchronisation réussie !
+      form:
+        finished_product_warehouse: Entrepôt de produits finis
+        row_material_warehouse: Entrepôt de matériaux premiere
       integration:
         active: Activer ?
         configure: Configurer
@@ -1510,6 +1543,7 @@ fr:
           make: Automatiser vos processus et integrer n'importe quel application avec Make.
           odoo: Intégrer et synchrnoser vos données odoo avec Leanios.
           quermes: Intégrer et connecter vos imprimantes avec Leanios.
+          swiver: Intégrer swiver et Leanios
         integrate: Intégrer
         title:
           odoo: Vous utilisez Odoo ERP?
@@ -1737,6 +1771,7 @@ fr:
       estimate:
         estimate: Estimer
       estimation:
+        Total_estimated_time: Temps total estimé
         estimation: Estimation
       form:
         alert_duration: Durée de l'alerte
@@ -1799,6 +1834,9 @@ fr:
           stock_max: Stock maximum
           stock_min: Stock minimum
           wording: libellé
+        real_time_stock_check_details:
+          real_time_stock_check: Vérification des stocks en temps réel
+          submit_real_time_stock_check: Vérifier
         stock:
           in_stock: Entrée en Stock
           out_stock: Sortie de Stock
@@ -1861,6 +1899,11 @@ fr:
       product_picture:
         delete_confirmation: Êtes-vous sûr de vouloir supprimer cette image du produit ?
         delete_product_picture: Supprimer l'image du produit
+      real_time_stock_check:
+        error_from_integration: Erreur provenant de l'intégration.
+        no_active_integration: Aucune intégration active.
+        no_stock_message: Aucun stock disponible dans aucun entrepôt.
+        real_time_stock_check_notice: Les informations sur les stocks ont été actualisées avec succès.
       update:
         product_updated: l'article a été mis a jour avec succès
       update_picture:
@@ -1998,8 +2041,9 @@ fr:
           quantity: quantités
           recheck_date: Date de revérification
           select_product: Choisir l’article
+          select_warehouse: Sélectionner l'entrepôt
           submit_btn: Confirmer
-          transfer_to_another_stock: Transfert vers un autre stock
+          transfer_to_another_stock: Transfert vers un autre entrepôt
           transfert_note: Transfert interne vers
           unit_price: Prix unitaire
       index:
@@ -2046,9 +2090,6 @@ fr:
       update:
         alert: Une Erreur a eu lieu
         notice: Le mouvement a été mis à jour avec success
-      update_destination_warehouse:
-        intern_transaction_from: transfert interne de
-        intern_transaction_to: transfert interne vers
     users:
       accept:
         user_accept: demande de l'utilisateur accepter
@@ -2163,7 +2204,7 @@ fr:
         quality_control: Contrôle de qualité
         search: Rechercher
         stock_exit: Sortie de stock
-        transfer_stock: Transferer vers un autre stock
+        transfer_stock: Transferer vers un autre entrepôt
         view_qr_code: Voir le code qr
         warehouse_text: Aucun mouvement n'est enregistree sur cet entrepôt. Commencer par ajouter une entrée en Stock.
       update:
@@ -2292,7 +2333,14 @@ fr:
           downtime_by_issue: Temps d'arrêt par problème
           no_downtime_data: Aucune donnée de temps d'arrêt
         index:
+          all_product_categories: Toutes les catégories
+          all_products: Tous les produits
           no_area: Aucune zone disponible
+          total_active_machines: Machines actives
+          total_available_machines: Machines disponibles
+          total_machines: Nombre total de machines
+          total_machines_in_area: Machines dans la zone
+          total_machines_in_downtime: Machines en arrêt
         non_conform_qualities_chart:
           no_data: Pas de données
           non_conform_qualities: Non-conformités qualité
@@ -2959,6 +3007,9 @@ fr:
         estimated_time: Durée estimée
         planned_time: Durée planifiée
         put_waiting: Metter en attente
+      mrp:
+        export: Export
+        projected_remaining_stock: Stock restant prévisionnel
       pending_workorder:
         choose_collaborator: Choisir Opérateur / Équipe
         choose_machine: Choir Machine
@@ -3048,8 +3099,8 @@ fr:
         notice: La catégorie de temps d'arrêt a été mise à jour
     downtime_issues_import:
       new:
-        back: Back
-        import: Import
+        back: Retour
+        import: Importer
     downtimes:
       create:
         notice: Temps d'arrêt a été ajouté avec succès
@@ -3472,7 +3523,7 @@ fr:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
       index:
-        liste_workorders: Liste des ordres de fabrication
+        export: Exporter
       machine:
         add_downtime: Temps d'arret
         add_production: Ajouter une production
@@ -3858,6 +3909,7 @@ fr:
         back: Retour
       order:
         archive: Archiver
+        remaining_time: Temps restant
       order_extended:
         add_delivery_note: Ajouter Un bon de livraison
         add_production: Ajouter une Production
@@ -4510,6 +4562,7 @@ fr:
         back: Retour
       index:
         add_supplier: Ajouter Fournisseur
+        import: Importer
         no_suppliers: La liste est vide. Commencer par ajouter un fournisseur
         panel_heading: Liste Des Fournisseurs
       new:

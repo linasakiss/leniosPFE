@@ -1,0 +1,165 @@
+class Swiver < Integration
+  validate :token_is_working_save_default_data
+  after_update_commit :create_and_sync_customer_and_supplier, if: :just_activated?
+
+  store_attributes :connection_paramaters do
+    api_key String, default: 'Générer un jeton sur votre compte swiver  Paramètres > Intégrations'
+  end
+
+  store_attributes :connection_warehouse do
+    row_material_warehouse_id Integer, default: nil
+    finished_product_warehouse_id Integer, default: nil
+  end
+
+  store_attributes :hidden_fields do
+    default_warehouse_id Integer, default: ''
+    integration_id Integer, default: nil
+    company_id Integer, default: nil
+    units Hash, default: {}
+    leanios_customer Integer, default: nil
+    leanios_supplier Integer, default: nil
+  end
+
+  def token_is_working_save_default_data
+    my_integration = Integrations::Swiver::Me.ping(api_key)
+    warehouses = Integrations::Swiver::Warehouse.where(api_key, is_default: true)
+    swiver_units = Integrations::Swiver::Unit.all(api_key)
+
+    if warehouses.empty? || swiver_units.empty? || !my_integration
+      errors.add(:api_key, :not_valid)
+      return false
+    end
+
+    self.default_warehouse_id = warehouses.first.id
+    self.integration_id = my_integration.id
+    self.company_id = my_integration.company['id']
+    self.units = swiver_units.each_with_object({}) do |unit, hash|
+      hash[unit.code.to_s] = unit.id
+    end
+    return true if default_warehouse_id && swiver_units.any? && company_id && integration_id
+
+    false
+  end
+
+  def just_activated?
+    saved_change_to_status? && active?
+  end
+
+  def create_and_sync_customer_and_supplier
+    self[:hidden_fields] ||= {}
+
+    return unless integration_id && company_id && default_warehouse_id.present?
+
+    if leanios_customer.blank?
+      customer = create_leanios_customer
+      if customer&.persisted?
+        self.leanios_customer = customer.id
+        save(validate: false)
+        Integrations::Swiver::Flows::SyncCustomer.new(Apartment::Tenant.current).send_to_swiver(customer)
+      else
+        errors.add(:base, 'Failed to create Leanios customer')
+      end
+    end
+
+    return if leanios_supplier.present?
+
+    supplier = create_leanios_supplier
+    if supplier&.persisted?
+      self.leanios_supplier = supplier.id
+      save(validate: false)
+      Integrations::Swiver::Flows::SyncSupplier.new(Apartment::Tenant.current).send_supplier_to_swiver(supplier)
+    else
+      errors.add(:base, 'Failed to create Leanios supplier')
+    end
+  end
+
+  def create_leanios_customer
+    customer_params = {
+      name: 'Leanios',
+      contact_name: 'Leanios Customer',
+      telephone: '00000000',
+      email: 'LeaniosCompany@gmail.com',
+      note: 'Created automatically by Swiver integration'
+    }
+
+    begin
+      new_customer = ::Customer.create(customer_params)
+      if new_customer.persisted?
+        Rails.logger.info "Customer created in Leanios: #{new_customer.name}"
+        return new_customer
+      else
+        Rails.logger.error "Failed to create customer in Leanios: #{new_customer.errors.full_messages.join(', ')}"
+      end
+    rescue StandardError => e
+      Rails.logger.error "Error while creating customer in Leanios: #{e.message}"
+    end
+
+    nil
+  end
+
+  def create_leanios_supplier
+    supplier_params = {
+      name: 'Leanios',
+      contact_name: 'Leanios Supplier',
+      telephone: '00000000',
+      email: 'LeaniosCompany@gmail.com'
+    }
+
+    begin
+      new_supplier = ::Supplier.create(supplier_params)
+      if new_supplier.persisted?
+        Rails.logger.info "Supplier created in Leanios: #{new_supplier.name}"
+        return new_supplier
+      else
+        Rails.logger.error "Failed to create supplier in Leanios: #{new_supplier.errors.full_messages.join(', ')}"
+      end
+    rescue StandardError => e
+      Rails.logger.error "Error while creating supplier in Leanios: #{e.message}"
+    end
+
+    nil
+  end
+
+  def on_update_callbacks(object)
+    method_name = "on_#{object.class.to_s.downcase}_update_callbacks"
+    public_send(method_name, object) if respond_to?(method_name)
+  end
+
+  def on_create_callbacks(object)
+    method_name = "on_#{object.class.to_s.downcase}_create_callbacks"
+    public_send(method_name, object) if respond_to?(method_name)
+  end
+
+  def on_product_create_callbacks(product_id)
+    Integrations::Swiver::Flows::SyncProduct.new(Apartment::Tenant.current).send_to_swiver(product_id)
+  end
+
+  def on_product_update_callbacks(product_id); end
+
+  def on_customer_create_callbacks(customer_id)
+    Integrations::Swiver::Flows::SyncCustomer.new(Apartment::Tenant.current).send_to_swiver(customer_id)
+  end
+
+  def on_customer_update_callbacks(customer_id); end
+
+  def on_production_create_callbacks(production_id)
+    settings = Company.find_by(subdomain: Apartment::Tenant.current)&.settings
+    return unless settings
+
+    leanios_production = Production.find_by(id: production_id)
+    return unless leanios_production
+
+    sync = Integrations::Swiver::Flows::SyncProductionToSwiver.new(Apartment::Tenant.current)
+
+    if settings['production_auto_sync_final_products_stock'] == true
+      sync.sync_in_transaction(production_id)
+    end
+
+    if settings['production_auto_sync_raw_material_stock'] == true
+      sync.sync_out_transaction(production_id)
+    end
+    return if settings['production_auto_sync_final_products_stock'] || settings['production_auto_sync_raw_material_stock']
+
+    Rails.logger.info 'Skipped SyncProductionToSwiver: both sync settings are disabled'
+  end
+end

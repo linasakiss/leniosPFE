@@ -34,17 +34,20 @@ module Backend
     def new
       @bom = Bom.find(params[:bom_id]) if params[:bom_id]
       @association = CustomPropertyDecorator.new(Association.new)
+      @operations = @bom.operations.production_operations.order(:step, :id)
     end
 
     def edit
       @product = @association.component
       @bom = @association.bom
+      @operations = @bom.operations.production_operations.order(:step, :id)
     end
 
     def create
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_product') if params[:product].blank?
 
       component = Product.find_or_create_by!(name: params[:product].strip)
+      component.update!(unit: association_params[:unit])
       @association = CustomPropertyDecorator.new(Association.new)
       @association.assign_attributes(association_params)
       @association.component = component
@@ -69,6 +72,7 @@ module Backend
           format.html { redirect_to products_navigator_path(params[:association][:parent_product_id], bom_id: params[:association][:parent_bom_id]), notice: t('.association_updated') }
           format.json { render :show, status: :ok, location: @association.final_product }
         else
+          @operations = @bom.operations.production_operations.order(:step, :id)
           format.html { render :edit }
           format.json { render json: @association.errors, status: :unprocessable_entity }
         end
@@ -94,7 +98,7 @@ module Backend
     end
 
     def association_params
-      params.require(:association).permit(:component_id, :final_product_id, :bom_id, :proportion, :unit, :wastable, :variable_consumption, :scrapable, :flat, :non_conformity_consumable, :global_waste_consumable, :tolerance, :order, :reusable, *custom_properties)
+      params.require(:association).permit(:component_id, :final_product_id, :bom_id, :proportion, :unit, :wastable, :variable_consumption, :scrapable, :flat, :non_conformity_consumable, :global_waste_consumable, :tolerance, :order, :reusable, :operation_id, *custom_properties)
     end
 
     def decorate_association

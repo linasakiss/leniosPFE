@@ -24,7 +24,7 @@ module Api
         customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
 
         @order.customer = customer if order_params[:internal] == false || @order.internal == false && customer.present?
-        if @order.update(order_params.except(:customer_ref))
+        if @order.update(order_params.except(:customer_ref, :customer_name))
           render json: @order.serialized, status: :ok
         else
           render json: { errors: @order.errors.full_messages }, status: :unprocessable_entity
@@ -33,9 +33,18 @@ module Api
 
       def create
         @order = CustomPropertyDecorator.new(Order.new)
-        customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
+        if order_params[:customer_ref] && order_params[:internal] == false
+          customer = Customer.find_by(reference: order_params[:customer_ref])
+          customer ||= Customer.find_or_create_by(reference: order_params[:customer_ref])
+          customer.name = order_params[:customer_name] if order_params[:customer_name].present?
+          @order.customer = customer if customer.present?
+          customer.save if customer.changed?
+        elsif order_params[:internal] == false && order_params[:customer_ref].blank?
+          render json: { error: 'customer_ref_required_for_external_order' }, status: :unprocessable_entity
+          return
+        end
 
-        @order.assign_attributes(order_params.except(:customer_ref))
+        @order.assign_attributes(order_params.except(:customer_ref, :customer_name))
         order_params[:internal] == false || @order.internal == false && customer.present? ? @order.customer = customer : @order.internal = true
         if @order.save
           @order.update(ordered_by: @current_app)
@@ -55,6 +64,7 @@ module Api
           :reference,
           :duedate,
           :customer_ref,
+          :customer_name,
           :step,
           :note,
           :user_id,

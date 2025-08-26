@@ -9,6 +9,9 @@
     <div class="center-align">
         <%= render 'partials/subnav_link', path: new_supplier_path, text: t('.add_supplier'), icon_key: 'add_circle_outline' %>
     </div>
+		<button type="button" id="import-opeators-button" class="btn mt-4" onclick="importData()" title= <%= t('.import') %> >
+			<%= icon('upload') %>
+		</button>
 <% end %>
 
 
@@ -79,4 +82,13 @@
         window.location.href = '/suppliers';
     })
 
+  function importData() {
+    useCsvPlugin({
+      importerKey: "57349e29-1b2e-407d-8e23-3213bc0b5d1a",
+      user: { userId: "<%= current_user.uuid %>" },
+      metadata: { 
+        subdomain: "<%= @current_company.subdomain %>"
+      }
+    });
+  }
 </script>

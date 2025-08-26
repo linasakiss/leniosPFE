@@ -22,8 +22,30 @@
   <%= bc_link 'MRP' %>
 <% end %>
 <div class="panel">
-  <div class="panel-heading">
+  <div class="panel-heading flex justify-between">
     <h4>MRP</h4>
+    <div class="leanios-dropdown relative">
+      <div class="absolute right-2 top-2 p-2 text-white font-bold bg-gradient-to-r from-blue-700 to-blue-800 rounded-lg flex items-center cursor-pointer">
+        <i class="material-icons mr-1" style="font-size: 20px; vertical-align: middle;">file_upload</i>
+        <%= t('.export') %>
+      </div>
+      <div class="leanios-dropdown-content absolute right-2 top-8 text-white bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg hidden group-hover:block">
+        <div class="flex flex-col gap-2">
+          <% if params[:workorder_ids].present? %>
+            <%= link_to export_xlsx_aps_path(workorder_ids: params[:workorder_ids]) do %>
+              <div class="flex items-center justify-center text-white rounded-xl h-10 w-full bg-gradient-to-r from-blue-400 to-blue-500">
+                XLSX
+              </div>
+            <% end %>
+            <%= link_to export_pdf_aps_path(workorder_ids: params[:workorder_ids]), target: "_blank" do %>
+              <div class="flex items-center justify-center text-white rounded-xl h-10 w-full bg-gradient-to-r from-blue-400 to-blue-500">
+                PDF
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="panel-body">
     <% @global_mrp.each do |component_id, quantity_required| %>
@@ -36,6 +58,14 @@
         <div class="inline-flex flex-col text-center mr-4">
           <span class="text-xs mb-1 my-1"><%= t('manufacturing.workorders.workorder_components.thead.required_quantity') %> </span>
           <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement !w-max px-2"><%= formatted_number(quantity_required.round(3)) %></span>
+        </div>
+        <div class="inline-flex flex-col text-center mr-4">
+          <span class="text-xs mb-1 my-1">
+            <%= t('.projected_remaining_stock') %>
+          </span>
+          <span class="text-center text-sm p-1 rounded !w-max px-2 text-white <%= required_quantity_to_color((component&.quantity || 0) - quantity_required, 0) %>">
+            <%= formatted_number(((component&.quantity || 0) - quantity_required).round(3)) %>
+          </span>
         </div>
         <div class="inline-flex gap-6">
           <% remaining = component&.quantity %>

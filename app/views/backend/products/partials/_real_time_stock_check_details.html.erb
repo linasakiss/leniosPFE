@@ -1,0 +1,13 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.real_time_stock_check') %></h4>
+
+  </div>
+  <div class="panel-body center-align">
+    <div class="grid-grid-cols-1">
+      <%= turbo_frame_tag 'new_new' do %>
+        <%= link_to t('.submit_real_time_stock_check'), real_time_stock_check_product_path(@product.id), class: "btn  hover:bg-gray-100 overflow-hidden whitespace-nowrap" %>
+      <% end %>
+    </div>
+  </div>
+</div>

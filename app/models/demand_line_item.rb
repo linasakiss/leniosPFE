@@ -2,7 +2,7 @@ class DemandLineItem < ApplicationRecord
   include Storext.model
 
   store :data, coder: JSON
-
+  validate :product_not_used_in_other_line_items
   validate :validate_minimum_sel_price
 
   belongs_to :product
@@ -62,7 +62,25 @@ class DemandLineItem < ApplicationRecord
     errors.add :unit_sell_price, :min_sell_price_not_met
   end
 
+  def product_not_used_in_other_line_items
+    return true unless order && product_id
+
+    existing = order.demand_line_items.any? { |item| item != self && item.product_id == product_id }
+
+    errors.add :product_id if existing
+  end
+
   def update_or_create_workorder
+    return unless order && product
+
+    old_product_id = product_id_before_last_save
+
+    if old_product_id.present? && old_product_id != product_id
+
+      old_workorders = order.workorders.where(product_id: old_product_id, demand_line_item_id: id)
+      old_workorders.destroy_all
+    end
+
     related_workorders = order.workorders.where(product: product) || workorders
     if related_workorders.any?
       related_workorders.each do |workorder|

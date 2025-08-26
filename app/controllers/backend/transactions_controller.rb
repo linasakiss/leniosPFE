@@ -281,7 +281,6 @@ module Backend
 
     def update_destination_warehouse
       destination_warehouse = Warehouse.find(params[:destination_warehouse_id])
-      @transaction.update_column(:note, "#{t('.intern_transaction_to')} #{destination_warehouse.name}")
       destination_warehouse.products << @transaction.product unless destination_warehouse.products.include?(@transaction.product)
       destination_warehouse.transactions.create(
         product: @transaction.product,
@@ -292,7 +291,7 @@ module Backend
         transactorable: @transaction.transactorable,
         date: @transaction.date,
         order_id: @transaction.order_id,
-        note: "#{t('.intern_transaction_from')} #{@warehouse.name}",
+        note: @transaction.note,
         batch_id: @transaction.batch_id
       )
     end

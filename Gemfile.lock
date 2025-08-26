@@ -217,6 +217,8 @@ GEM
       warden (~> 1.2.3)
     diff-lcs (1.5.0)
     docile (1.4.0)
+    doorkeeper (5.8.1)
+      railties (>= 5)
     dotenv (2.8.1)
     dotenv-rails (2.8.1)
       dotenv (= 2.8.1)
@@ -680,6 +682,7 @@ DEPENDENCIES
   delayed_job_recurring
   delayed_job_web
   devise (~> 4.8, >= 4.8.1)
+  doorkeeper (~> 5.8)
   dotenv-rails
   easy_translate
   exception_notification

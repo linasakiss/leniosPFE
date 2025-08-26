@@ -3,7 +3,7 @@
       <% if @scale %>
         <% unless  @workorder&.current_iteration&.allocated_products&.where(product_id: local_assigns[:association]&.component&.id).present? %>
           <div class="w-full text-left">
-            <% @required_quantity = association.proportion.to_f * @workorder.current_iteration&.quantity.to_f%>
+            <% @required_quantity = (association&.proportion.to_f * @workorder&.current_iteration&.quantity.to_f) / association&.bom&.associations&.sum(&:proportion).to_f %>
             <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm" id= <%= "batch_product-#{association.component_id}"%>>
               <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(local_assigns[:association]&.component&.quantity, @required_quantity) %>"><%= @required_quantity.round(2) %></span>
               <span class="inline-flex px-2 truncate" id="product_name"><%= local_assigns[:association]&.component&.name %></span>
@@ -17,7 +17,7 @@
             <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(local_assigns[:association]&.component&.quantity, local_assigns[:association].required_component_quantity(parent_workorder)) %>"><%= formatted_number(local_assigns[:association]&.component&.quantity.round(3)) %></span>
             <span class="inline-flex px-2 truncate" id="product_name"><%= local_assigns[:association]&.component&.name %></span>
           </div>
-          <label class="ml-4" id="checkbox_id-<%= association.component&.id%>">
+          <label class="ml-4 print:hidden" id="checkbox_id-<%= association.component&.id%>">
             <input name="assign-batch" type="checkbox"id="checkbox-product-<%= association.component&.id%>" data-target="allocated-products-<%= association.id %>" class="checkbox-toggle-div" <%= 'checked' if parent_workorder.allocated_products.for_product(association.component.id).any? %>/>
             <span class="my-2"><%= t('.identify_batch') %></span>
           </label>
@@ -44,7 +44,7 @@
           </div>
         </div>
         <% if @current_company.features['stock_picking_view_feature'] && @workorder.machine_id.present? %>
-          <div class="flex flex-col items-center justify-center">
+          <div class="flex flex-col items-center justify-center print:hidden">
             <% if StockPicking.exists?(product_id: association.component_id, origin_document_id: @workorder.id, origin_document_type: 'Workorder') %>
               <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created')do %>
                 <i class="material-icons">check</i>
@@ -60,7 +60,7 @@
       <div class="">
         <%= component :edit_me do %>
 
-          <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'inline-block text-purple-500 bg-transparent border border-solid border-purple-500 hover:bg-purple-500 hover:text-white active:bg-purple-600 font-bold uppercase text-xs px-4 py-2 rounded-full outline-none focus:outline-none mr-1 mb-2 ease-linear transition-all duration-150 edit-me-activator w-full' %>
+          <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'inline-block text-purple-500 bg-transparent border border-solid border-purple-500 hover:bg-purple-500 hover:text-white active:bg-purple-600 font-bold uppercase text-xs px-4 py-2 rounded-full outline-none focus:outline-none mr-1 mb-2 ease-linear transition-all duration-150 edit-me-activator w-full print:hidden' %>
 
           <%= form_for Workorder.new, url: manufacturing_workorders_path(id: @workorder.id), method: :post, remote: true do |f| %>
             <%= f.hidden_field :internal, value: true %>

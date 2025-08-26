@@ -56,7 +56,7 @@ en:
         non_conformity_consumable: Non Conformity Consumable
         proportion: Proportion
         scrapable: Presence of Scrap
-        unit: Unity
+        unit: Unit
         variable_consumption: Variable Consumption
         wastable: Presence Of Waste
       batch:
@@ -144,7 +144,7 @@ en:
         quantity: Total Quantity
         report: Production Report
         scrap_rate: Waste rate
-        unit: Unity
+        unit: Unit
       custom_property:
         field_type: Type
         label: Designation
@@ -345,6 +345,7 @@ en:
         reference: Reference
         transactions: Inventory movement
         type: Type
+        unit: Unit
         weight: Weight (in KG)
         workorders: WOs
       product_categories:
@@ -573,7 +574,7 @@ en:
         reusable: Reusable
         scrap_quantity: Qty Scrap
         type: Type
-        unit: Unity
+        unit: Unit
       workorder:
         actions: Actions
         client: Client
@@ -781,6 +782,14 @@ en:
         total_quantity: Total Quantity
         total_sell_price: Total selling price
         warehouse_name: Name Warehouse
+      mrp_pdf:
+        components: Component
+        existing_stock: Existing stock
+        generated_at: Generated on %{time}
+        projected_stock: Projected remaining stock
+        remaining_per_workorder: Remaining quantity per work order
+        required_quantity: Qty still required
+        title: MRP REPORT
       production_cost_pdf:
         no_chart_data: No chart data
         no_data: No data
@@ -883,6 +892,21 @@ en:
       waste_pdf:
         no_products_in_category: No products in this category
         title: Waste Report
+      workorders_pdf:
+        area: Area
+        created_at: Created at
+        due_date: Due date
+        external: External
+        internal: Internal
+        machine: Machine
+        no_workorder_found: No workorder found
+        number: Number
+        operation: Operation
+        product: Product
+        quantity: Quantity
+        status: Status
+        workorders: Workorders
+        workorders_list: Workorders list
   admin:
     adminusers:
       create:
@@ -1021,6 +1045,7 @@ en:
         global_waste_consumable_description: Check if this consumable may have scrap or scrap that is inevitable during production
         non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
         scrapable_description: Check if this consumable may have scrap  that is inevitable during production
+        select_operation: Select operation
         update_association: Update association
         variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked the production operator will be asked to enter the consumption of this material manually.
         waste_description: Check if the consumption of this material  can be reused or recycled. If this box is checked, the production operator will be required to manually indicate whether the material should be stored for reuse or discarded during production declarations.
@@ -1035,6 +1060,7 @@ en:
         new_bom: New Bom
         non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
         scrapable_description: Check if this consumable may have scrap  that is inevitable during production
+        select_operation: Select operation
         submit_text: Add Raw Material
         variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked, the production operator will be asked to insert the consumption of this material manually during the declarations.
         waste_description: Check if the consumption of this material  can be reused or recycled. If this box is checked, the production operator will be required to manually indicate whether the material should be stored for reuse or discarded during production declarations.
@@ -1314,6 +1340,7 @@ en:
         deleted_associations: Deleted component
         deleted_workorder: Deleted workorder
         deleted_workorders: Deleted workorders
+        liste_workorders: List of workorders
         workorders_history: Workorders History
     companies:
       costum_update_title:
@@ -1498,11 +1525,17 @@ en:
         notice: Integration initiated successfully
       edit:
         back: Return
+        finished_product_warehouse: Finished product warehouse
+        row_material_warehouse: Row material warehouse
+        select_warehouse: Select warehouse
       execute_action:
         alert: Error or action not found
         notice: Success!
         notice_print: Label printed Successfully!
         notice_sync: Synchronization success!
+      form:
+        finished_product_warehouse: Finished product warehouse
+        row_material_warehouse: Row material warehouse
       integration:
         active: Enable ?
         configure: Configure
@@ -1510,6 +1543,7 @@ en:
           make: Automate your processes and integrate any application with Make.
           odoo: Integrate and sync your odoo data with Leanios.
           quermes: Integrate and connect your printers with Leanios.
+          swiver: Integrate Swiver with Leanios.
         integrate: Integrate
         title:
           odoo: Do you use Odoo ERP?
@@ -1574,7 +1608,7 @@ en:
         quantity: Quantity
         sample_quantity: Sample quantity
         time: Time
-        unity: Unity
+        unity: Unit
         valeur_max: Max Value
         valeur_min: Min Value
       operation:
@@ -1737,6 +1771,7 @@ en:
       estimate:
         estimate: Estimate
       estimation:
+        Total_estimated_time: Total estimated time
         estimation: Estimate
       form:
         alert_duration: Alert duration
@@ -1799,6 +1834,9 @@ en:
           stock_max: Maximum Stock
           stock_min: Minimum Stock
           wording: Tags
+        real_time_stock_check_details:
+          real_time_stock_check: Real-time stock check
+          submit_real_time_stock_check: Check
         stock:
           in_stock: Inbound Movement
           out_stock: Outbound Movement
@@ -1861,6 +1899,11 @@ en:
       product_picture:
         delete_confirmation: Are you sure you want to delete this product picture?
         delete_product_picture: Delete product picture
+      real_time_stock_check:
+        error_from_integration: Error from integration
+        no_active_integration: No active integration
+        no_stock_message: No stock message
+        real_time_stock_check_notice: Real time stock check notice
       update:
         product_updated: the article has been updated successfully
       update_picture:
@@ -1998,6 +2041,7 @@ en:
           quantity: quantities
           recheck_date: Recheck date
           select_product: Choose an item
+          select_warehouse: Select warehouse
           submit_btn: To confirm
           transfer_to_another_stock: Transfer to Another Stock
           transfert_note: Internal transfer to
@@ -2046,9 +2090,6 @@ en:
       update:
         alert: An error has occurred
         notice: The movement has been updated successfully
-      update_destination_warehouse:
-        intern_transaction_from: internal transfer of
-        intern_transaction_to: internal transfer to
     users:
       accept:
         user_accept: user request accept
@@ -2163,7 +2204,7 @@ en:
         quality_control: Quality control
         search: To research
         stock_exit: Outbound Movement
-        transfer_stock: Transfer to another stock
+        transfer_stock: Transfer to another warehouse
         view_qr_code: View qr code
         warehouse_text: No movement is recorded on this warehouse. Start by adding a Stock entry.
       update:
@@ -2292,7 +2333,14 @@ en:
           downtime_by_issue: Downtime by issue
           no_downtime_data: No downtime data
         index:
+          all_product_categories: All categories
+          all_products: All products
           no_area: No area available to display
+          total_active_machines: Active machines
+          total_available_machines: Available machines
+          total_machines: Total number of machines
+          total_machines_in_area: Machines in the area
+          total_machines_in_downtime: Machines stopped
         non_conform_qualities_chart:
           no_data: No data
           non_conform_qualities: Non conformities Quality
@@ -2487,7 +2535,7 @@ en:
         navigation:
           energy: Energy
           export: Export
-          machine_area: Machines / Areas
+          machine_area: Areas
           machines: Machines / Lines / Workstation
           oee: OEE
           ooe: OOE
@@ -2959,6 +3007,9 @@ en:
         estimated_time: Estimated duration
         planned_time: Planned duration
         put_waiting: Hold
+      mrp:
+        export: Export
+        projected_remaining_stock: Projected remaining stock
       pending_workorder:
         choose_collaborator: Choose Team Leader / Team
         choose_machine: Choose Machine
@@ -3472,7 +3523,7 @@ en:
         alert: An error has occurred
         notice: Production Order has been successfully deleted
       index:
-        liste_workorders: Liste of workorders
+        export: Export
       machine:
         add_downtime: Downtime
         add_production: Add production
@@ -3858,6 +3909,7 @@ en:
         back: Return
       order:
         archive: Archive
+        remaining_time: Remaining time
       order_extended:
         add_delivery_note: Add a delivery note
         add_production: Add Production
@@ -4510,6 +4562,7 @@ en:
         back: Return
       index:
         add_supplier: Add Supplier
+        import: Import
         no_suppliers: The list is empty. Start by adding a supplier
         panel_heading: List of Suppliers
       new:

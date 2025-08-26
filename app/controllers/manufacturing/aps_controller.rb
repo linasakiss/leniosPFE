@@ -2,8 +2,7 @@ module Manufacturing
   class ApsController < ManufacturingController
     include ActionView::RecordIdentifier
 
-    before_action :set_workorder, except: %i[board machine_lane mrp]
-
+    before_action :set_workorder, except: %i[board machine_lane mrp export_xlsx export_pdf]
     def board
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
       workorders = Workorder.includes({ order: :customer }, { product: :picture_attachment }, :machine).where(machine_id: nil)
@@ -49,6 +48,33 @@ module Manufacturing
       @workorders = Workorder.includes(:order).where(id: params[:workorder_ids]).order('orders.duedate ASC')
       @workorders_mrp = @workorders.mrp
       @global_mrp = @workorders.global_mrp
+    end
+
+    def export_xlsx
+      @workorders = Workorder.includes(:order).where(id: params[:workorder_ids]).order('orders.duedate ASC')
+      @workorders_mrp = @workorders.mrp
+      @global_mrp = @workorders.global_mrp
+
+      xlsx_content = MrpXlsx.new(@workorders_mrp, @global_mrp).generate
+      send_data xlsx_content,
+                filename: "mrp_#{Time.zone.now.strftime('%Y%m%d_%H%M%S')}.xlsx",
+                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                disposition: 'attachment'
+    end
+
+    def export_pdf
+      @workorders = Workorder.includes(:order)
+                             .where(id: params[:workorder_ids].uniq)
+                             .order('orders.duedate ASC')
+      @workorders_mrp = @workorders.mrp
+      @global_mrp = @workorders.global_mrp
+
+      pdf_content = MrpPdf.new(@workorders_mrp, @global_mrp).generate
+
+      send_data pdf_content,
+                filename: "mrp_#{Time.zone.now.strftime('%Y%m%d_%H%M%S')}.pdf",
+                type: 'application/pdf',
+                disposition: 'inline'
     end
 
     private

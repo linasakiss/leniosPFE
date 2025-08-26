@@ -1,5 +1,6 @@
 class Bom < ApplicationRecord
   has_many :associations, dependent: :destroy
+  has_many :productions, dependent: :nullify
   belongs_to :product
   has_many :operations, -> { order 'step asc' }, dependent: :destroy, inverse_of: :bom
 

@@ -1,14 +1,13 @@
 <div class="product-card grid grid-col-1 relative" id="<%= dom_id(product) %>">
   <%= render partial: 'backend/products/estimate', bom: @bom unless local_assigns[:without_component] %>
-  <div class="border-2 rounded-xl p-4 mb-2 mx-auto w-full">
-    <div class="grid grid-cols-5">
-      <div class="col-span-1 relative">
-        <%= render 'backend/products/product_picture', product: product %>
-      </div>
-      <div class="card-content col-span-4 center-align whitespace-normal">
-        <span class="card-title block break-words"><%= product.name %></span>
-        <small><%= t('activerecord.attributes.product.name') %></small>
-      </div>
+  <div class="card mb-0">
+    <div class="card-image">
+      <%= render 'backend/products/product_picture', product: product %>
+    </div>
+    <div class="card-content center-align whitespace-normal">
+      <span class="card-title block break-words"><%= product.name %></span>
+      <small><b><%= t('activerecord.attributes.product.name') %></b></small>
+      <small class="block text-xs mt-1"><b><%= t('activerecord.attributes.product.unit') %>: </b> <%= product.unit || 'N/A' %></small>
     </div>
   </div>
   <% if user_has_role_admin? %>

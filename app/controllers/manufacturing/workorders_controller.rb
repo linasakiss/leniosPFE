@@ -25,6 +25,41 @@ module Manufacturing
       @open_external_workorders = workorders.external.filtred_params(filters).order(status: :asc, duedate: :desc).paginate(page: params[:page], per_page: 25)
     end
 
+    def export_pdf
+      filters = params.permit(:since, :till, :status, :area_id)
+
+      workorders = Workorder.includes(:product, :machine, order: :customer)
+
+      internal_workorders = workorders.internal.filtred_params(filters)
+      external_workorders = workorders.external.filtred_params(filters)
+
+      @current_company = current_user.company || Company.first
+
+      pdf = WorkordersPdf.new(internal_workorders, external_workorders, view_context, @current_company, filters)
+
+      filename = "#{[@current_company.name.parameterize, 'workorders', ("since-#{filters[:since]}" if filters[:since].present?), ("till-#{filters[:till]}" if filters[:till].present?)].compact.join('_')}.pdf"
+      send_data pdf.render, filename: filename, type: 'application/pdf', disposition: 'inline'
+    end
+
+    def export_xlsx
+      filters = params.permit(:since, :till, :status, :area_id)
+
+      workorders = Workorder.includes(:product, :machine, order: :customer)
+
+      internal_workorders = workorders.internal.filtred_params(filters)
+      external_workorders = workorders.external.filtred_params(filters)
+
+      current_company = current_user.company || Company.first
+
+      package = WorkordersXlsx.new(internal_workorders, external_workorders, current_company, filters).generate
+
+      filename = "#{[current_company.name.parameterize, 'workorders', ("since-#{filters[:since]}" if filters[:since].present?), ("till-#{filters[:till]}" if filters[:till].present?)].compact.join('_')}.xlsx"
+      send_data package.to_stream.read,
+                filename: filename,
+                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                disposition: 'inline'
+    end
+
     def production_operator_scanner
       @workorder = Workorder.find(params[:id])
       @packaging = Packaging.find_by(product_id: @workorder.product_id)

@@ -18,6 +18,7 @@
             <%= render 'backend/products/partials/details', bom: bom %>
           </div>
           <div class="col m6 s12">
+            <%= render 'backend/products/partials/real_time_stock_check_details', product: @product if @product.reference.present? && Serverless.active.any? %>
             <%= render 'backend/products/partials/custom_properties', product: @product %>
             <%= render 'backend/products/partials/characteristics', product: @product %>
             <%= render 'backend/packagings/packagings', product: @product %>
@@ -66,7 +67,7 @@
               </table>
               <br>
               <div class="row center-align">
-                  <%= link_to t('.production_list'), productions_path(@machine, product_id: @product.id), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+                <%= link_to t('.production_list'), productions_path(@machine, product_id: @product.id), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
               </div>
               <br>
             <% else %>
@@ -90,16 +91,13 @@
                 <% @bom = @product.default_bom || @product.boms.undeleted_bom.first if @bom.nil? %>
                 <div class ="grid grid-cols-2 gap-2">
                   <%= select_tag 'bom_id', options_from_collection_for_select(@product.boms.undeleted_bom.order(:created_at), :id, :name, @bom&.id ), prompt: false, class: 'browser-default', data: { action: 'change->navigate#to', url: products_navigator_path(@product), param_key: 'bom_id' } if @product.boms.undeleted_bom.any?%>
-        
                   <%= link_to icon('add', 'vertical-mid-align') + t('.new_bom'), new_product_bom_path(@product, origin: :overview), class: '!text-white bg-purple-700 hover:bg-purple-800 focus:outline-none focus:ring-4 focus:ring-purple-300 font-medium rounded-full text-sm px-5 py-2.5 text-center mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900 w-fit', id: "new_bom", 'data-turbo-frame': "new_bom-#{@product.id}" %>
                 </div>
                 <% if @bom %>
-                
                   <div class="absolute right-2 top-2 flex flex-wrap">
                     <div class="status <%= @bom&.status %>">
                       <%= t("activerecord.attributes.bom.status.#{@bom&.status}") %>
                     </div>
-
                     <%= component :dropdown,
                         css_class: 'relative inline-block text-left group z-40 ml-4',
                         trigger_css_class: 'cursor-pointer',
@@ -117,32 +115,27 @@
                         data: { confirm: t('backend.products.product_overview.confirm_delete') },
                         class: "block hover:bg-gray-100 overflow-hidden whitespace-nowrap px-4 py-2 !text-red-600",
                         role: "menuitem" %>
-                        </hr class="border border-t-violet-100">
-                      <%= link_to t('backend.products.product_overview.history_associations'),
+                    </hr class="border border-t-violet-100">
+                    <%= link_to t('backend.products.product_overview.history_associations'),
                         history_associations_product_path(@product.id),
                         class: "block hover:bg-gray-100 overflow-hidden whitespace-nowrap px-4 py-2",
                         role: "menuitem" %>
-                      <%= link_to t('backend.products.product_overview.deleted_associations'),
+                    <%= link_to t('backend.products.product_overview.deleted_associations'),
                         deleted_items_associations_url(@product, @bom),
                         class: "block hover:bg-gray-100 overflow-hidden whitespace-nowrap px-4 py-2" %>
-                    <% end %>
-                  </div>
-                <% end %>
-              
-              <% end %>
-            
-          
-              <%= turbo_frame_tag "new" do %>
-                <div id="new-bom" class="col s12">
-
-                  <%= render '/backend/boms/bom', bom: @bom if @bom %>
+                  <% end %>
                 </div>
               <% end %>
-            <% end %> 
-          </div>
+            <% end %>
+            <%= turbo_frame_tag "new" do %>
+              <div id="new-bom" class="col s12">
+                <%= render '/backend/boms/bom', bom: @bom if @bom %>
+              </div>
+            <% end %>
+          <% end %>
         </div>
       </div>
-
     </div>
   </div>
+</div>
 </div>

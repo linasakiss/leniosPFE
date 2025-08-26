@@ -17,10 +17,10 @@
     <% if @order_totals[order.id] %>
     <% totals = @order_totals[order.id] %>
     <div >
-      <div><strong>Remaining:</strong>
+      <div><strong><%= t('.remaining_time') %> </strong>
         <% if totals[:remaining_min] == 0 && totals[:remaining_max] == 0 %>
           N/A
-        <% elsif totals[:remaining_min] == totals[:remaining_max] %>
+        <% elsif format_hours_and_minutes(totals[:remaining_min]) == format_hours_and_minutes(totals[:remaining_max]) %>
           <%= format_hours_and_minutes(totals[:remaining_min]) %>
         <% else %>
           <%= format_hours_and_minutes(totals[:remaining_min]) %> (min),

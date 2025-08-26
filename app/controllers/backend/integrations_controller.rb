@@ -26,7 +26,7 @@ module Backend
 
     def update
       respond_to do |format|
-        if @integration.update(integration_params.merge(status: integration_params[:status].to_i))
+        if @integration.update(integration_params)
           format.html { redirect_to integrations_path, notice: t('.notice') }
           format.json { render :show, status: :ok, location: @integration }
         else
@@ -72,7 +72,26 @@ module Backend
     end
 
     def integration_params
-      params.require(@integration.type.downcase).permit(@integration.connection_paramaters.keys.push(:status, :type))
+      base_params = params
+                    .require(@integration.type.downcase)
+                    .permit(@integration.connection_paramaters.keys + %i[status type])
+
+      if base_params[:status].present? && base_params[:status] =~ /\A\d+\z/
+        base_params[:status] = Integration.statuses.key(base_params[:status].to_i)
+      end
+
+      row_id = params.dig(@integration.type.downcase, :connection_warehouse_row_material_warehouse_id)
+      finished_id = params.dig(@integration.type.downcase, :connection_warehouse_finished_product_warehouse_id)
+
+      connection_warehouse = @integration.connection_warehouse || {}
+
+      if row_id.present? || finished_id.present?
+        connection_warehouse['row_material_warehouse_id'] = row_id
+        connection_warehouse['finished_product_warehouse_id'] = finished_id
+      end
+
+      base_params[:connection_warehouse] = connection_warehouse
+      base_params
     end
   end
 end

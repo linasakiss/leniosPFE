@@ -433,7 +433,7 @@ class Production < ApplicationRecord
   end
 
   def calculate_and_save_consumed_articles
-    return unless (complete? || progress?) && product
+    return unless complete? || progress?
 
     # Check this, not sure if this logic will be valid for all customers
     total_non_conformity_consumed_quantity = 0
@@ -448,6 +448,8 @@ class Production < ApplicationRecord
                      product.default_bom&.associations
                    end
     associations&.includes(:component)&.order(variable_consumption: :asc)&.each do |association|
+      next unless product && association.operation.nil? || (association.operation_id.present? && operation_id == association.operation_id)
+
       scrap_quantity = wastes.find_by(product: association.component)&.scrap_quantity || 0
       consumed_articles.find_or_initialize_by(product: association.component).tap do |consumed_article|
         # When product non-conformity

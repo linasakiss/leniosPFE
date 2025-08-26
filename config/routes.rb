@@ -1,8 +1,10 @@
 Rails.application.routes.draw do
+  use_doorkeeper
   devise_for :adminusers, skip: [:registrations], controllers: {
     sessions: 'adminusers/sessions'
     # passwords: 'adminusers/passwords'
   }
+
   devise_for :users, skip: [:registrations], controllers: {
     sessions: 'users/sessions',
     passwords: 'users/passwords',
@@ -41,6 +43,7 @@ Rails.application.routes.draw do
         post 'import_associations'
         post 'import_downtime_issues'
         post 'import_productions'
+        post 'import_suppliers'
       end
     end
   end
@@ -363,6 +366,7 @@ Rails.application.routes.draw do
           delete :destroy_picture
           get 'estimation'
           get 'history_associations'
+          get 'real_time_stock_check'
         end
       end
 
@@ -774,12 +778,18 @@ Rails.application.routes.draw do
           get 'new_internal'
           post 'create_internal_order'
         end
+        collection do
+          get :export_pdf
+          get :export_xlsx
+        end
       end
 
       resources :aps, as: 'aps', only: [:update] do
         collection do
           get 'board'
           get 'mrp'
+          get :export_xlsx
+          get :export_pdf
         end
         member do
           put 'set_workorder_to_waiting'
@@ -823,6 +833,7 @@ Rails.application.routes.draw do
       namespace :v1 do
         get 'ping', to: 'base#ping'
         post 'register_make_webhook', to: 'base#register_make_webhook'
+        post 'swiver', to: 'swiver#receive'
         resources :consumed_articles
         resources :productions
         resources :products do
@@ -835,6 +846,7 @@ Rails.application.routes.draw do
         resources :warehouses do
           resources :transactions, only: [:show]
           patch :update_warehouses_product_quantity, on: :collection
+          put :update_warehouses_product_quantity, on: :collection # for Sage integration, it uses PUT instead of PATCH
         end
         resources :orders do
           resources :workorders
