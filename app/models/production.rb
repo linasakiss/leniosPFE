@@ -680,7 +680,7 @@ class Production < ApplicationRecord
   def create_final_product_transactions
     return if sub_productions.any?
 
-    Rails.logger.info 'Creating Final product transaction'
+    return unless product
 
     transaction_batch = Batch.create(quantity: quantity, product_id: product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_date: date || Time.zone.now)
     update_column(:batch_id, transaction_batch.id) if transaction_batch

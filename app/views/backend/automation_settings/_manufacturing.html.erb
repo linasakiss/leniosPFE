@@ -53,7 +53,7 @@
       </div>
       <div class="row <%= 'hide' unless @current_company.production_auto_sync_raw_material_stock %> mb-0">
         <div class="col s7 mt-1">
-          <%= t('backend.automation_settings.settings.production_auto_sync_raw_material_default_warehouse_id') %>
+          <%= t('backend.automation_settings.settings.production_auto_sync_raw_material_default_warehouse_id').html_safe %>
         </div>
         <div class="col s5" id="raw_material_default_warehouse_id">
           <%= f.collection_select :production_auto_sync_raw_material_default_warehouse_id, Warehouse.undeleted_warehouse, :id, :name %>
@@ -72,7 +72,7 @@
       </div>
       <div class="row <%= 'hide' unless @current_company.add_default_warehouse_batch_transaction %> mb-0">
         <div class="col s7 mt-1">
-          <%= t('backend.automation_settings.settings.add_default_warehouse_batch_transaction_warehouse_id') %>
+          <%= t('backend.automation_settings.settings.add_default_warehouse_batch_transaction_warehouse_id').html_safe %>
         </div>
         <div class="col s5">
           <%= f.collection_select :add_default_warehouse_batch_transaction_warehouse_id, Warehouse.undeleted_warehouse, :id, :name %>
@@ -90,7 +90,7 @@
       </div>
       <div class="row <%= 'hide' unless @current_company.default_warehouse_reusable_waste %> mb-0">
         <div class="col s7 mt-1">
-          <%= t('backend.automation_settings.settings.default_warehouse_reusable_waste_warehouse') %>
+          <%= t('backend.automation_settings.settings.default_warehouse_reusable_waste_warehouse').html_safe %>
         </div>
         <div class="col s5">
           <%= f.collection_select :default_reusable_waste_warehouse_id, Warehouse.undeleted_warehouse, :id, :name %>
