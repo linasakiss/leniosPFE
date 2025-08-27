@@ -1,6 +1,6 @@
 <div class="panel mx-4">
   <div class="panel-heading">
-    <h4><%= t('.daily_energy_sensor')+ ' ' + @daily_energy_grouped[0][0][0] if @daily_energy_grouped%></h4>
+    <h4>  <%= "#{t('.daily_energy_sensor')} #{@daily_energy_grouped&.dig(0, 0, 0)}" if @daily_energy_grouped.present? %></h4>
   </div>
   <div class="panel-body">
     <% @daily_energy_grouped.each_with_index do |daily_energy, index| %>
