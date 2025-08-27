@@ -4,17 +4,10 @@
   <%= bc_link t('backend.breadcrumb.sensor'), sensor_path %>
 <% end %>
 
-<% if  @sensor %>
-    <div class="p-20">
-        <div class="panel">
-            <div class="subnav valign-wrapper bivision-shadow z-20 print:absolute">
-                    <div class="grid grid-cols-2 gap-4">
-                      <%= render 'partials/date_range_filters', search_path: sensor_path(@sensor.id) %>
-                    </div>
-                </div>
-            </div>
-        <div>
-<% end %>
+<% content_for :subnav do %>
+  <%= render 'partials/date_range_filters', search_path: sensor_path(@sensor) %>
+<% end if @sensor.present? %>
+
 
 <div class="panel">
   <div class="panel-heading">
