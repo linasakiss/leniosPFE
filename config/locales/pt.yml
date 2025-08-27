@@ -1528,6 +1528,7 @@ pt:
         finished_product_warehouse: Armazém de produto acabado
         row_material_warehouse: Armazém de material em linha
         select_warehouse: Depósito de seleção
+        stock_flow: Sincronização automática do stock
       execute_action:
         alert: Erro ou ação não encontrada
         notice: Sucesso!
@@ -1536,6 +1537,7 @@ pt:
       form:
         finished_product_warehouse: Armazém de produto acabado
         row_material_warehouse: Armazém de material em linha
+        stock_flow: Sincronização automática do stock
       integration:
         active: Permitir ?
         configure: Configurar

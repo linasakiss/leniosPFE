@@ -1528,6 +1528,7 @@ fr:
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
         select_warehouse: Selectionner Entrepôt
+        stock_flow: Synchronisation automatique des stocks
       execute_action:
         alert: Erreur ou action introuvable
         notice: Succés!
@@ -1536,6 +1537,7 @@ fr:
       form:
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
+        stock_flow: Synchronisation automatique des stocks
       integration:
         active: Activer ?
         configure: Configurer

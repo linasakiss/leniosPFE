@@ -32,6 +32,10 @@
               </div>
             <% end %>
     <% if @integration.respond_to?(:row_material_warehouse_id) && @integration.respond_to?(:finished_product_warehouse_id) %>
+            <label>
+                <%= f.check_box :connection_warehouse_stock_flow, { checked: @integration.connection_warehouse["stock_flow"] == true }, "true", "false" %>
+              <span class="text-black"><%= t('.stock_flow', default: 'Enable Stock Flow') %></span>
+            </label>
               <div class="input-field">
                 <p><%= label_tag :connection_warehouse_row_material_warehouse_id, t('.row_material_warehouse') %></p>
                 <%= select_tag "#{@integration.model_name.param_key}[connection_warehouse_row_material_warehouse_id]",

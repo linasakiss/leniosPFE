@@ -1528,6 +1528,7 @@ de:
         finished_product_warehouse: Lager für fertige Produkte
         row_material_warehouse: Zeilenmateriallager
         select_warehouse: Lager auswählen
+        stock_flow: Aktien automatisch synchronisieren
       execute_action:
         alert: Fehler oder Aktion nicht gefunden
         notice: Erfolg!
@@ -1536,6 +1537,7 @@ de:
       form:
         finished_product_warehouse: Lager für fertige Produkte
         row_material_warehouse: Zeilenmateriallager
+        stock_flow: Aktien automatisch synchronisieren
       integration:
         active: Aktivieren ?
         configure: Konfigurieren

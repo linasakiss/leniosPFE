@@ -9,6 +9,7 @@ class Swiver < Integration
   store_attributes :connection_warehouse do
     row_material_warehouse_id Integer, default: nil
     finished_product_warehouse_id Integer, default: nil
+    stock_flow Boolean, default: false
   end
 
   store_attributes :hidden_fields do
@@ -143,8 +144,9 @@ class Swiver < Integration
   def on_customer_update_callbacks(customer_id); end
 
   def on_production_create_callbacks(production_id)
-    settings = Company.find_by(subdomain: Apartment::Tenant.current)&.settings
-    return unless settings
+    company = Company.find_by(subdomain: Apartment::Tenant.current)
+    settings = company&.settings
+    return unless settings && connection_warehouse['stock_flow'] == true
 
     leanios_production = Production.find_by(id: production_id)
     return unless leanios_production
