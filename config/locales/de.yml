@@ -4,6 +4,7 @@ de:
   Error updating default scale: Fehler beim Aktualisieren der Standardskala
   activerecord:
     attributes:
+      actions: Maßnahmen
       adminuser:
         created_at: Erstellt am
         email: E-mail
@@ -65,6 +66,7 @@ de:
         expiration_date: Ablaufdatum
         history: Geschichte
         locked_quantity: Zugeordnete Menge
+        next_quality_check_date: Nächstes Datum für Qualitätsprüfung
         number: Chargennummer
         product: Artikel
         production: Name der Produktion
@@ -339,6 +341,7 @@ de:
         new: "+ Produkt hinzufügen"
         product_category: Kategorie des Artikels
         quantity: Menge
+        recheck_past: Vergangene Überprüfungen erneut überprüfen
         reference: Referenz
         transactions: Transaktionen
         type: Typ
@@ -558,6 +561,7 @@ de:
         name: Bezeichnung
         note: Notiz
         reference: Referenz
+        warehouse: Lager
         warehouse_areas: Zonen / Unterlager
       waste:
         common: Rohrmaterisl
@@ -969,6 +973,10 @@ de:
   auto_generate_subworkorders: Automatische Generierung von Unteraufträgen
   backend:
     alerts:
+      alerts_recheck:
+        alerts_products_list_recheck: Liste der Produkte mit Warnmeldungen erneut überprüfen
+        no_recheck_alerts: Keine Warnmeldungen erneut überprüfen
+        quality_recheck: Qualität erneut überprüfen
       create:
         Alerts were successfully created: Warnungen wurden erfolgreich erstellt
         must be selected: Muss ausgewählt werden
@@ -997,6 +1005,7 @@ de:
         stock_picking_notifications: Kommissionierungsbenachrichtigungen
       tabs_headers:
         alertes: Alertes
+        alerts_products_list_recheck: Liste der Produkte mit erneuter Überprüfung
         stock_pickings_notifications: Stockpicking-Benachrichtigungen
       update:
         Alert was successfully updated: Warnung wurde erfolgreich aktualisiert
@@ -1145,6 +1154,7 @@ de:
       add_scale: Skala hinzufügen
       add_sensor: Sensor hinzufügen
       alert_list: Alert list
+      alerts_products_list_recheck: Liste der Produkte mit erneuter Überprüfung
       app:
         edit: Bearbeiten
         index: Liste der Anwendungen
@@ -1322,6 +1332,7 @@ de:
         new_inventory: Inventar hinzufügen
         quality_control: Qualitätskontrolle
         quality_control_report: Bericht über die Qualitätskontrolle
+        quality_report: Qualitätsbericht
         stock_management: Lagerverwaltung
       workorders:
         aps_board: Planungstabelle
@@ -1763,6 +1774,7 @@ de:
         Total_estimated_time: Geschätzte Gesamtzeit
         estimation: Schätzung
       form:
+        alert_duration: Dauer der Warnmeldung
         article_references: Artikelreferenzen? (Optional)
         close: Schließen
         code: Barcode / QR-Code
@@ -1815,6 +1827,7 @@ de:
           material_cost: Gesamtkosten materialkosten (Kaufpreis)
           min_sell_price: Minimale Veraufspreis
           price_history: Preisentwicklung
+          recheck_alert_duration: Dauer der erneuten Überprüfung
           reference: Referenz
           refresh_sel_price: Aktualisieren Sie den Einkaufs- und Verkaufspreis
           selling_price: Letzte Verkaufspreis
@@ -1983,6 +1996,7 @@ de:
       create:
         alert: Das ausgewählte Element wurde nicht gefunden. Bitte fügen Sie es zuerst dem System hinzu
         alert_unknown: Ein Fehler ist aufgetreten
+        batch_failed_quality_check: Batch failed quality check
         created: Die Lagerbewegung wurde erfolgreich angelegt
         intern_transaction_from: Interner Warentransfer von
         intern_transaction_to: Interner Warentransfer an
@@ -2008,10 +2022,14 @@ de:
           back: Zurück
           product: Produkt
           quality_submit: Qualität einreichen
+          quality_validation: Quality validation
+          rejected: Rejected
           select_product: Produkt auswählen
           select_transaction: Transaktion auswählen
           total: Gesamt
           transaction: Transaktion
+          transfer_after_quality: Transfer after quality
+          validated: Validated
         transaction_form:
           add_supplier: Lieferant hinzufügen
           back: Zurück
@@ -2021,6 +2039,7 @@ de:
           entry_in_stock: Eintrag im Lager
           out_of_stock: Ausverkauft
           quantity: Menge
+          recheck_date: Datum der erneuten Überprüfung
           select_product: Artikel auswählen
           select_warehouse: Lager auswählen
           submit_btn: Bestätigen
@@ -2051,6 +2070,14 @@ de:
         quality_defect_name: Kriterien für die Qualitätskontrolle
         type: Art
         value: Wert
+      quality_report:
+        back: Back
+        batch_number: Batch number
+        batch_quality_report: Batch quality report
+        product_name: Product name
+        recheck_date: Recheck date
+        reference: Reference
+        update: Update
       transaction:
         confirm: Sind Sie sicher, dass Sie diese Transaktion löschen möchten?
         delete: Löschen
@@ -3708,6 +3735,23 @@ de:
   notify_company_info:
     get_company_infos:
       weekly_company_mail: Wöchentliche Firmenpost
+  notify_quality_check_mailer:
+    alert:
+      batch_number: Chargennummer
+      cordially: Mit freundlichen Grüßen
+      days_remaining: Verbleibende Tage
+      dear: Sehr geehrte Damen und Herren,
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Wenn Sie Fragen haben oder weitere Hilfe benötigen, kontaktieren Sie uns bitte unter
+      leanios_team: Leanios Team
+      please_review_the_batch_details_and_take_necessary_action_at_your_earliest_convenience: Bitte überprüfen Sie die Chargendetails und ergreifen Sie so schnell wie möglich die erforderlichen Maßnahmen.
+      product_details: Produktdetails
+      product_name: Produktname
+      quality_check_date: Datum der Qualitätsprüfung
+      quantity: Menge
+      that_the_quality_check_date_for_the_following_product_is_approaching: Das Datum der Qualitätsprüfung für das folgende Produkt rückt näher
+      view_batch_details: Chargendetails anzeigen
+      warehouse_name: Name des Lagers
+      we_would_like_to_inform_you: Wir möchten Sie darüber informieren
   notify_stock_admin:
     stock_admin:
       batch_details: Angaben zur Charge
@@ -4077,6 +4121,18 @@ de:
     machine_details:
       in_production: In der Produktion
       pending: Anhängig
+    next_quality_checks:
+      actions: Actions
+      batch_number: Batch number
+      created_at: Created at
+      created_by: Created by
+      new_quality_check: New quality check
+      next_quality_checks: Next quality checks
+      product_name: Product name
+      qc_stock: Qc stock
+      recheck_date: Recheck date
+      reference: Reference
+      warehouse: Warehouse
     pending_workorder:
       tooltip:
         already_produced: Bereits produziert
@@ -4182,6 +4238,9 @@ de:
       update_printer:
         failure: Fehlerhafter Drucker nicht aktualisiert
         success: Der Drucker wurde erfolgreich aktualisiert.
+      update_quality_status:
+        update_failed: Update failed
+        updated_successfully: Updated successfully
     breadcrumb:
       Home: Startseite
       NewStockPicking: Neue Auswahl von Aktien
@@ -4451,6 +4510,9 @@ de:
           alerts_products_list: Liste der Produktwarnungen
           alerts_products_list_DLC: Liste der Produktwarnungen dlc
           alerts_products_list_min_max: Liste der Produktwarnungen Min. Max.
+          alerts_products_list_recheck: Liste der Produkte mit Warnmeldungen erneut überprüfen
+          no_recheck_alerts: Keine Warnmeldungen zur erneuten Überprüfung
+          quality_recheck: Qualitätsüberprüfung
           search: Suchen
       warehouses_panel:
         add_warehouse: Lager hinzufügen

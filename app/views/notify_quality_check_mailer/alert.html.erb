@@ -1,0 +1,39 @@
+<p>
+  <p><strong><%= @user&.company&.name %></strong><br></p>
+
+  <p><%= t('.dear') %> <%= @user&.full_name %>,</p>
+
+  <p>
+    <%= t('.we_would_like_to_inform_you') %> 
+    <%= t('.that_the_quality_check_date_for_the_following_product_is_approaching') %>:
+  </p>
+
+  <p>
+   <strong>    <%= t('.days_remaining') %>:</strong>  <%= @quality_check_date.present? ? ( (@quality_check_date.to_date - Date.current).to_i ) : 'N/A' %><br>
+  </p>
+
+  <p>
+    <strong><%= t('.product_details') %>:</strong><br>
+    <%= t('.product_name') %>: <%= @product&.name %><br>
+    <%= t('.batch_number') %>: <%= @batch&.number %><br>
+    <%= t('.quantity') %>: <%= @batch&.quantity %><br>
+    <%= t('.quality_check_date') %>: <%= @quality_check_date.present? ? l(@quality_check_date, format: :long) : 'N/A' %><br>
+    <%= t('.warehouse_name') %>: <%= @warehouse&.name %>
+    <%= t('.days_remaining') %>: <%= @quality_check_date.present? ? ( (@quality_check_date.to_date - Date.current).to_i ) : 'N/A' %>
+  </p>
+
+  <p>
+    <%= t('.please_review_the_batch_details_and_take_necessary_action_at_your_earliest_convenience') %>
+  </p>
+
+  <%= link_to t('.view_batch_details'), "https://#{@user&.company&.subdomain}.leanios.com/batches/#{@batch.id}", style: 'color: #1a73e8;' %>
+
+  <p>
+    <%= t('.if_you_have_any_questions_or_need_further_assistance_please_contact_us_at') %> <%= @support_email %>.
+  </p>
+
+  <p><%= t('.cordially') %>,</p>
+  <p><%= t('.leanios_team') %></p>
+
+  <%= link_to 'Leanios', 'https://www.leanios.com', style: 'color: #1a73e8;' %>
+</p>

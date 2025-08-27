@@ -100,6 +100,16 @@
     <%= f.label :date, t('.date') %>
     <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
   </div>
+  <% if transaction_type == 'transfert' && params[:batch_id].present? && @batch.present? %>
+    <%= f.fields_for :batch, @batch do |bf| %>
+      <%= bf.hidden_field :id, value: @batch.id %>
+      <div class="input-field mt-4">
+        <i class="material-icons prefix">fact_check</i>
+        <%= bf.label :next_quality_check_date, t('.recheck_date'), for: "next_quality_check_date_#{@batch.id}" %>
+        <%= bf.text_field :next_quality_check_date,value: @batch.next_quality_check_date&.strftime("%Y-%m-%d"),class: 'date',id: "next_quality_check_date_#{@batch.id}",autocomplete: "off" %>
+      </div>
+    <% end %>
+  <% end %>
   <div class="input-field row" >
     <% if transaction_type == 'transfert' %>
       <div class="col s6">
@@ -167,6 +177,12 @@
       <% CustomProperty.where(related_model: 'Transaction',field_type: 5).each do |custom_property_date| %>
         MaterialDateTimePicker.create($('#<%= custom_property_date.internal_name %>'));
       <% end %>
+      $('.date').datepicker({
+      format: 'yyyy-mm-dd', 
+      autoClose: true,
+      showClearBtn: true,
+      container: 'body'
+    });
     });
   </script>
 <% end %>

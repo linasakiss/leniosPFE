@@ -13,7 +13,7 @@
     <% if params[:action].in?(['qc_production', 'workorder_quality_check_report_product']) %>
         <%= render 'partials/pages_toggle',paths: [quality_control_qc_production_path, quality_control_workorder_quality_check_report_product_path],icons: ['backup_table', 'library_books'] %>
     <% else %>
-      <%= render 'partials/pages_toggle',paths: [quality_control_qc_stock_path, quality_control_transaction_quality_check_report_product_path],icons: ['backup_table', 'library_books'] %>
+      <%= render 'partials/pages_toggle',paths: [quality_control_qc_stock_path, quality_control_transaction_quality_check_report_product_path,quality_control_next_quality_checks_path],icons: ['backup_table', 'library_books','fact_check'] %>
     <% end %>
   </div>
 </div>

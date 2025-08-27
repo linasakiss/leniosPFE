@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_08_08_131053) do
+ActiveRecord::Schema.define(version: 2025_08_20_114710) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -197,6 +197,8 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.datetime "created_at", precision: 6
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
+    t.datetime "next_quality_check_date"
+    t.boolean "quality_check_validated"
     t.string "foreign_id"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
@@ -1048,6 +1050,7 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
+    t.integer "alert_duration", default: 0, null: false
     t.integer "foreign_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"

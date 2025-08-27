@@ -4,6 +4,7 @@ pt:
   Error updating default scale: Escala predefinida actualizada com êxito
   activerecord:
     attributes:
+      actions: Ações
       adminuser:
         created_at: Criou o
         email: E-mail
@@ -65,6 +66,7 @@ pt:
         expiration_date: Data de validade
         history: histórico
         locked_quantity: Quantidade alocada
+        next_quality_check_date: Próxima data de verificação de qualidade
         number: Lote N º.
         product: produtos
         production: Nome da produção
@@ -339,6 +341,7 @@ pt:
         new: "+ Adicionar produto"
         product_category: Categoria do item
         quantity: Quantia
+        recheck_past: Verificação anterior
         reference: Referência
         transactions: transações
         type: Tipo
@@ -558,6 +561,7 @@ pt:
         name: Sobrenome
         note: Perceber
         reference: Referência
+        warehouse: Armazém
         warehouse_areas: Zonas / Sub-Armazém
       waste:
         common: Matéria
@@ -969,6 +973,10 @@ pt:
   auto_generate_subworkorders: Geração automática de ordens de trabalho parciais
   backend:
     alerts:
+      alerts_recheck:
+        alerts_products_list_recheck: Nova verificação da lista de produtos com alertas
+        no_recheck_alerts: Sem alertas de nova verificação
+        quality_recheck: Nova verificação de qualidade
       create:
         Alerts were successfully created: Os alertas foram criados com êxito
         must be selected: Deve ser selecionado
@@ -997,6 +1005,7 @@ pt:
         stock_picking_notifications: Notificações de coleta de estoque
       tabs_headers:
         alertes: Alertas
+        alerts_products_list_recheck: Lista de produtos com alertas para nova verificação
         stock_pickings_notifications: Notificações de coleta de estoque
       update:
         Alert was successfully updated: O alerta foi atualizado com êxito
@@ -1145,6 +1154,7 @@ pt:
       add_scale: Adicionar escala
       add_sensor: Adicionar sensor
       alert_list: Alert list
+      alerts_products_list_recheck: Lista de produtos com alertas para nova verificação
       app:
         edit: Editar
         index: Lista de aplicativos
@@ -1322,6 +1332,7 @@ pt:
         new_inventory: Adicionar inventário
         quality_control: Controlo de qualidade
         quality_control_report: Relatório de controlo de qualidade
+        quality_report: Relatório de qualidade
         stock_management: Gestão de inventário
       workorders:
         aps_board: Placa de planejamento
@@ -1763,6 +1774,7 @@ pt:
         Total_estimated_time: Tempo total estimado
         estimation: Estimativa
       form:
+        alert_duration: Duração do alerta
         article_references: Referências do artigo? (Opcional)
         close: Perto
         code: Código de barras/código QR
@@ -1815,6 +1827,7 @@ pt:
           material_cost: Custo Total de Materiais (Preço de Compra)
           min_sell_price: Preço mínimo de venda
           price_history: Histórico de preços
+          recheck_alert_duration: Duração do alerta de nova verificação
           reference: Referência
           refresh_sel_price: Atualizar preço de compra e venda
           selling_price: Último preço de venda
@@ -1983,6 +1996,7 @@ pt:
       create:
         alert: O item selecionado não foi encontrado. Por favor, adicione-o ao sistema primeiro
         alert_unknown: ocorreu um erro
+        batch_failed_quality_check: Batch failed quality check
         created: O movimento de mercadorias foi criado com sucesso
         intern_transaction_from: transferência interna de
         intern_transaction_to: transferência interna para
@@ -2008,10 +2022,14 @@ pt:
           back: Voltar
           product: Produto
           quality_submit: Submeter qualidade
+          quality_validation: Quality validation
+          rejected: Rejected
           select_product: Selecionar produto
           select_transaction: Selecionar transação
           total: Total
           transaction: Transação
+          transfer_after_quality: Transfer after quality
+          validated: Validated
         transaction_form:
           add_supplier: Adicionar fornecedor
           back: Retornar
@@ -2021,6 +2039,7 @@ pt:
           entry_in_stock: Entrada em Estoque
           out_of_stock: Fora de estoque
           quantity: quantidades
+          recheck_date: Data de nova verificação
           select_product: Escolher item
           select_warehouse: Selecionar o armazém
           submit_btn: Confirmar
@@ -2051,6 +2070,14 @@ pt:
         quality_defect_name: Critérios de controlo da qualidade
         type: Tipos
         value: Valor
+      quality_report:
+        back: Back
+        batch_number: Batch number
+        batch_quality_report: Batch quality report
+        product_name: Product name
+        recheck_date: Recheck date
+        reference: Reference
+        update: Update
       transaction:
         confirm: Tem certeza de que deseja excluir esta transação?
         delete: Eliminar
@@ -3708,6 +3735,23 @@ pt:
   notify_company_info:
     get_company_infos:
       weekly_company_mail: Correio semanal da empresa
+  notify_quality_check_mailer:
+    alert:
+      batch_number: Número do lote
+      cordially: Cordialement
+      days_remaining: Dias restantes
+      dear: Cher/Chère
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Se tiver alguma dúvida ou precisar de mais ajuda, entre em contacto connosco em
+      leanios_team: Equipa Leanios
+      please_review_the_batch_details_and_take_necessary_action_at_your_earliest_convenience: Reveja os detalhes do lote e tome as medidas necessárias assim que possível
+      product_details: Detalhes do produto
+      product_name: Nome do produto
+      quality_check_date: Data da verificação de qualidade
+      quantity: Quantidade
+      that_the_quality_check_date_for_the_following_product_is_approaching: A data da verificação de qualidade do seguinte produto está a aproximar-se
+      view_batch_details: Ver detalhes do lote
+      warehouse_name: Nome do armazém
+      we_would_like_to_inform_you: Gostaríamos de informar
   notify_stock_admin:
     stock_admin:
       batch_details: Detalhes do lote
@@ -4077,6 +4121,18 @@ pt:
     machine_details:
       in_production: Em produção
       pending: Pendente
+    next_quality_checks:
+      actions: Actions
+      batch_number: Batch number
+      created_at: Created at
+      created_by: Created by
+      new_quality_check: New quality check
+      next_quality_checks: Next quality checks
+      product_name: Product name
+      qc_stock: Qc stock
+      recheck_date: Recheck date
+      reference: Reference
+      warehouse: Warehouse
     pending_workorder:
       tooltip:
         already_produced: Já produzido
@@ -4182,6 +4238,9 @@ pt:
       update_printer:
         failure: Falha impressora não actualizada
         success: a impressora foi actualizada com êxito
+      update_quality_status:
+        update_failed: Update failed
+        updated_successfully: Updated successfully
     breadcrumb:
       Home: Página inicial
       NewStockPicking: Retirada de stock novo
@@ -4451,6 +4510,9 @@ pt:
           alerts_products_list: lista de alertas de produtos
           alerts_products_list_DLC: lista de alertas de produtos dlc
           alerts_products_list_min_max: lista de alertas de produtos min/max
+          alerts_products_list_recheck: Lista de produtos com alertas para nova verificação
+          no_recheck_alerts: Sem alertas para nova verificação
+          quality_recheck: Nova verificação de qualidade
           search: pesquisa
       warehouses_panel:
         add_warehouse: adicionar armazém

@@ -179,6 +179,8 @@ Rails.application.routes.draw do
           get 'print_local'
           get 'history'
           patch 'update_printer'
+          patch 'update_quality_status'
+          get 'quality_report'
         end
         collection do
           get :find_batch_by_number
@@ -247,6 +249,7 @@ Rails.application.routes.draw do
         resources :transactions do
           member { get :history }
           collection do
+            get 'new_quality_and_transfer'
             get 'new_in_place'
             get 'new_quality_control', to: 'transactions#new_quality_control'
             post 'create_quality', to: 'transactions#create_quality'
@@ -298,6 +301,7 @@ Rails.application.routes.draw do
       resources :alerts do
         collection do
           get :stock_picking_notifications
+          get :alerts_recheck
         end
       end
       resources :notifications do
@@ -404,6 +408,7 @@ Rails.application.routes.draw do
         get 'quality_check_report_transaction'
         get 'charts_production'
         get 'charts_stocks'
+        get 'next_quality_checks'
       end
       get 'quality_control/prod_chart/:product_id', to: 'quality_control#prod_chart', as: :prod_chart
       get 'quality_control/stock_chart/:product_id', to: 'quality_control#stock_chart', as: :stock_chart

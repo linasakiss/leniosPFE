@@ -3,8 +3,13 @@
     <li class="w-full">
       <%= link_to  t('.alertes'), alerts_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-xl focus:outline-none dark:bg-darkelement dark:text-white font-bold #{' !bg-blue-600 !text-white' if params[:action] == 'index' }" %>
     </li>
+    <% if @current_company.features['stock_picking_view_feature'] %>
     <li class="w-full">
       <%= link_to t('.stock_pickings_notifications') , stock_picking_notifications_alerts_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-xl focus:outline-none dark:bg-darkelement dark:text-white font-bold #{' !bg-blue-600 !text-white' if params[:action] == 'stock_picking_notifications' }" %>
+    </li>
+    <%end%>
+    <li class="w-full">
+      <%= link_to t('.alerts_products_list_recheck'), alerts_recheck_alerts_path, class: "inline-block p-4 w-full bg-white text-gray-900 rounded-xl focus:outline-none dark:bg-darkelement dark:text-white font-bold #{' !bg-blue-600 !text-white' if params[:action] == 'alerts_recheck' }" %>
     </li>
   </ul>
 </div>

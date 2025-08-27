@@ -24,6 +24,7 @@ class Batch < ApplicationRecord
   has_one_attached :barcode
   after_commit :save_qr_details_and_generate_codes, on: :create
   after_update :handle_expiration_date_update, if: :saved_change_to_expiration_date?
+  after_save :schedule_quality_check_alert, if: :saved_change_to_next_quality_check_date?
 
   def save_qr_details_and_generate_codes
     details = {}
@@ -116,5 +117,37 @@ class Batch < ApplicationRecord
 
   def handle_expiration_date_update
     product.handle_lead_time_update
+  end
+
+  def last_warehouse
+    transactions.last&.warehouse
+  end
+
+  def recheck_alert?
+    return false if next_quality_check_date.blank? || product.alert_duration.blank?
+
+    Time.current >= (next_quality_check_date - product.alert_duration.days)
+  end
+
+  def current_company
+    @current_company ||= Company.find_by(subdomain: Apartment::Tenant.current)
+  end
+
+  def schedule_quality_check_alert
+    return if next_quality_check_date.blank? || product.alert_duration.blank?
+
+    alert_date = next_quality_check_date - product.alert_duration.days
+    warehouse = last_warehouse
+
+    return if warehouse.blank?
+
+    User.undeleted_user.find_each do |user|
+      if (user.has_role?(:stock_admin) || user.has_role?(:administrator)) && !user.has_role?(:read_only)
+        Delayed::Job.enqueue(
+          QualityCheckAlertJob.new(id, user.id, product.id, warehouse.id, current_company.subdomain),
+          run_at: alert_date.beginning_of_day
+        )
+      end
+    end
   end
 end

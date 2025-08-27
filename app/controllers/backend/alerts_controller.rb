@@ -1,3 +1,4 @@
+require 'will_paginate/array'
 module Backend
   class AlertsController < BackendController
     before_action :set_alerts, only: %i[destroy edit update show]
@@ -9,6 +10,10 @@ module Backend
 
     def stock_picking_notifications
       @notifications = Notification.where(origin_type: 'StockPicking').order(created_at: :desc)
+    end
+
+    def alerts_recheck
+      @recheck_batches = Batch.joins(:product).where.not(next_quality_check_date: nil).select(&:recheck_alert?).paginate(page: params[:page], per_page: 20)
     end
 
     def show; end

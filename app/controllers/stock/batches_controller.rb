@@ -62,6 +62,20 @@ module Stock
       end
     end
 
+    def update_quality_status
+      @batch = Batch.find(params[:id])
+      if @batch.update(batch_params)
+        redirect_back fallback_location: quality_report_batch_path(@batch), notice: t('.updated_successfully')
+      else
+        redirect_back fallback_location: quality_report_batch_path(@batch), alert: t('.update_failed')
+      end
+    end
+
+    def quality_report
+      @batch = Batch.find(params[:id])
+      render template: 'backend/transactions/quality_report'
+    end
+
     private
 
     def set_batch
@@ -94,6 +108,10 @@ module Stock
       else
         redirect_to params[:back_url] || batch_path(@batch), alert: t('stock.batches.print.printer_not_found')
       end
+    end
+
+    def batch_params
+      params.require(:batch).permit(:next_quality_check_date, :quality_check_validated)
     end
   end
 end
