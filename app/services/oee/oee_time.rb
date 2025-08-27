@@ -8,24 +8,25 @@ module Oee
     end
 
     def oee
-      (((quantity.to_f * (1 / cycle_time.to_f)) / (planned_opening_time * 60)) * 100).round(2)
+      productions.sum { |production| (production.performance.to_f * production.duration / total_planned_opening_time).round(2) }
     end
 
     private
 
     def planned_opening_time
-      tot = @compare ? total_opening_time(@filter_params[:compared_since], @filter_params[:compared_till]) : total_opening_time(@filter_params[:since], @filter_params[:till])
-      if @filter_params['shift_id']
-        shift = Shift.undeleted_shift.find(@filter_params['shift_id'].to_i)
-        @filter_params[:since] = @filter_params[:since].to_time if @filter_params[:since].is_a?(Date)
-        days_number = (((@filter_params[:till] - @filter_params[:since]) / 3600) / 24).round
-        tot = days_number * shift.duration
-      end
-      tot - @machine.downtimes.planned.filtred_params(@filter_params).sum(:duration)
+      total_planned_opening_time - @machine.downtimes.planned.filtred_params(@filter_params).sum(:duration)
+    end
+
+    def total_planned_opening_time
+      @compare ? total_opening_time(@filter_params[:compared_since], @filter_params[:compared_till]) : total_opening_time(@filter_params[:since], @filter_params[:till])
+    end
+
+    def productions
+      @machine.productions.filtred_params(@filter_params)
     end
 
     def quantity
-      @machine.productions.filtred_params(@filter_params).sum(:quantity)
+      productions.sum(&:quantity)
     end
 
     def cycle_time
@@ -42,15 +43,16 @@ module Oee
                           else
                             (till - since).to_f / 1.day
                           end
-
-      time_diff_in_hours = time_diff_in_days * @current_company.opening_hours_per_day
-      if @filter_params[:user_id].present?
-        shift_duration = (@current_company.opening_hours_per_day / @current_company.number_of_shifts_per_day).to_i
-        add_shift = (time_diff_in_days % 1).zero? ? 0 : shift_duration
-        (time_diff_in_days.to_i * shift_duration) + add_shift
-      else
-        time_diff_in_hours
-      end
+      opening_hours_per_day = if Shift.undeleted_shift.count == 1
+                                Shift.undeleted_shift.first.duration
+                              elsif @filter_params['shift_id']
+                                Shift.undeleted_shift.find(@filter_params['shift_id'])&.duration.to_f
+                              elsif Shift.undeleted_shift.count > 1
+                                Shift.undeleted_shift.sum(&:duration)
+                              else
+                                @current_company.opening_hours_per_day
+                              end
+      time_diff_in_days * opening_hours_per_day
     end
   end
 end

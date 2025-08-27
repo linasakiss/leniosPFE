@@ -3665,6 +3665,7 @@ fr:
         launch: Lancer
         stop: Arrêter
         stop_this_production: Arrêter cette Production
+        to_stop: Arrêter
         to_waiting: En Attente
         tooltip:
           already_produced: Quantitée déjà produite

@@ -3665,6 +3665,7 @@ en:
         launch: Start
         stop: Stop
         stop_this_production: Stop this Production
+        to_stop: Stop
         to_waiting: Pending
         tooltip:
           already_produced: Quantity already produced
