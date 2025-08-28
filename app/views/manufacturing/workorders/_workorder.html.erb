@@ -1,6 +1,6 @@
 <% cache("workorder_#{workorder.uuid}_#{workorder.updated_at.to_i}_#{@operation&.id}") do %>
   <% default_bom = workorder.product.default_bom %>
-  <% bom_quality_operations_count = default_bom&.operations&.where&.not(operation_type: "quality_control")&.count.to_f || 0 %>
+  <% bom_quality_operations_count = default_bom&.operations&.production_operations&.count.to_f || 0 %>
   <div class="workorder card relative flex flex-col min-w-0 break-words bg-white dark:bg-darkprimary dark:border dark:border-darkborder rounded-xl mb-1 xl:mb-0 pt-0 shadow-lg <%= 'internal' if workorder.internal %> <%= 'min-height' unless workorder.complete? %>" id="<%= dom_id(workorder) %>">
     <% unless workorder.machine || workorder.completed? %>
       <%= link_to icon('view_timeline'), schedule_workorder_manufacturing_workorder_path(workorder), class: "btn-floating btn-small absolute top-0 right-4" %>
@@ -74,7 +74,7 @@
             <h4 class="text-black-400 text-xl font-bold my-1">
               <%= workorder.product.name %>
             </h4>
-            <% if workorder.current_operation_id && !workorder.completed? && workorder.product&.operations&.where.not(operation_type: "quality_control")&.count > 1 %>
+            <% if workorder.current_operation_id && !workorder.completed? && workorder.product&.operations&.production_operations&.count > 1 %>
               <div class="text-xs text-white bg-sky-400 w-fit mb-2 font-bold p-1 inline mr-2"><%= workorder.current_operation&.name %></div><%= formatted_number workorder.produced_operations.fetch(workorder.current_operation_id.to_s, 0) %> <span class="text-sm"> / <%= formatted_number workorder.quantity %></span>
             <% end %>
             <% unless workorder.internal %>
@@ -131,7 +131,7 @@
       </div>
     </div>
     <div class="card-reveal left-align !overflow-visible relative">
-      <% if (default_bom && default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
+      <% if (default_bom && default_bom.operations&.production_operations.count.to_f <= 1) %>
         <% if workorder.machine.blank? %>
           <%= form_for(workorder, url: manufacturing_workorder_path(workorder), html: {method: :put, class: 'relative mt-16', data: { turbo: false }}) do |f| %>
               <% @users ||= users %>
@@ -142,7 +142,7 @@
               </div>
               <div class="input-field">
                 <i class="material-icons prefix">settings_applications</i>
-                <% machines = workorder.product&.operations&.where.not(operation_type: "quality_control")&.includes(:operations_machines => :machine)&.flat_map(&:operations_machines).map(&:machine).any? ? workorder.product&.operations&.where.not(operation_type: "quality_control")&.includes(:operations_machines => :machine)&.flat_map(&:operations_machines).map(&:machine) : @machines %>
+                <% machines = workorder.product&.operations&.production_operations&.includes(:operations_machines => :machine)&.flat_map(&:operations_machines).map(&:machine).any? ? workorder.product&.operations&.production_operations&.includes(:operations_machines => :machine)&.flat_map(&:operations_machines).map(&:machine).uniq : @machines %>
                 <%= f.collection_select :machine_id,  machines , :id, :name, prompt: t('.choose_machine'), selected: workorder.machine_id %>
               </div>
               <%= f.submit "#{ 're' if workorder.complete? }" + t('.launch'), class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
@@ -165,7 +165,7 @@
             <%= turbo_frame_tag "workorder_operations#{workorder.id}", data: { controller: 'navigate' } do %>
               <div class="input-field">
                 <i class="material-icons prefix">assignment</i>
-                <%= f.collection_select :operation_id, workorder.product&.default_bom&.operations&.where&.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_operation'), selected: params[:operation_id].presence || @operation&.id || workorder.current_operation_id }, required: true, data: { action: 'change->navigate#to', url: production_board_path(workorder_id: workorder.id), param_key: 'operation_id' }  %>
+                <%= f.collection_select :operation_id, workorder.product&.default_bom&.operations&.production_operations, :id, :name, { prompt: t('.choose_operation'), selected: params[:operation_id].presence || @operation&.id || workorder.current_operation_id }, required: true, data: { action: 'change->navigate#to', url: production_board_path(workorder_id: workorder.id), param_key: 'operation_id' }  %>
               </div>
               <div class="input-field">
                 <i class="material-icons prefix">settings_applications</i>
