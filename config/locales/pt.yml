@@ -2334,6 +2334,11 @@ pt:
         downtime_chart_by_issue:
           downtime_by_issue: Tempo de inatividade por problema
           no_downtime_data: Sem dados de tempo de inatividade
+        downtime_issues_chart:
+          cumulative_percentage: Percentual acumulado de paradas (%)
+          downtime_percentage: Percentual de paradas (%)
+          no_data: Sem dados
+          pareto_of_downtimes: 'Pareto de paradas '
         index:
           all_product_categories: Todas as categorias
           all_products: Todos os produtos

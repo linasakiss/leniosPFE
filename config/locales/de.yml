@@ -2334,6 +2334,11 @@ de:
         downtime_chart_by_issue:
           downtime_by_issue: Ausfallzeiten nach Problem
           no_downtime_data: Keine Ausfallzeitdaten
+        downtime_issues_chart:
+          cumulative_percentage: Kumulativer Ausfallprozentsatz (%)
+          downtime_percentage: Ausfallprozentsatz (%)
+          no_data: Keine Daten
+          pareto_of_downtimes: 'Pareto der Stillstandszeiten '
         index:
           all_product_categories: Alle Kategorien
           all_products: Alle Produkte

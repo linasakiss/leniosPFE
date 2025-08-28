@@ -2334,6 +2334,11 @@ en:
         downtime_chart_by_issue:
           downtime_by_issue: Downtime by issue
           no_downtime_data: No downtime data
+        downtime_issues_chart:
+          cumulative_percentage: Cumulative downtime percentage (%)
+          downtime_percentage: Downtime percentage (%)
+          no_data: No data
+          pareto_of_downtimes: 'Pareto of Downtimes '
         index:
           all_product_categories: All categories
           all_products: All products

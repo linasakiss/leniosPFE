@@ -1,0 +1,115 @@
+<div class="w-full mt-6">
+  <% if @pareto_data.present? %>
+    <% @pareto_data.each_with_index do |category_data, index| %>
+      <div class="panel mt-3">
+        <div class="panel-body">
+          <div class="panel-heading">
+            <h4><%= t(".pareto_of_downtimes")%> - <%= category_data[:category] %></h4>
+          </div>
+          <canvas id="paretoChart<%= index %>" height="120"></canvas>
+          <script type="module">
+            const sortedIssues<%= index %> = <%= raw category_data[:issues].to_json %>
+              .sort((a, b) => b.downtime_percentage - a.downtime_percentage);
+
+            const labels<%= index %> = sortedIssues<%= index %>.map(issue => issue.issue);
+            const percentages<%= index %> = sortedIssues<%= index %>.map(issue => issue.downtime_percentage);
+
+            const categoryCumulative<%= index %> = [];
+            let totalPercentage<%= index %> = 0;
+
+            percentages<%= index %>.forEach(function(percent) {
+              totalPercentage<%= index %> += percent;
+              categoryCumulative<%= index %>.push(totalPercentage<%= index %>.toFixed(2));
+            });
+
+            const ctx<%= index %> = document.getElementById('paretoChart<%= index %>');
+
+            new Chart(ctx<%= index %>, {
+              data: {
+                labels: labels<%= index %>,
+                datasets: [
+                  {
+                    type: 'bar',
+                    label: '<%= t(".downtime_percentage") %>',
+                    data: percentages<%= index %>,
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1,
+                    yAxisID: 'y',
+                  },
+                  {
+                    type: 'line',
+                    label: '<%= t(".cumulative_percentage") %>',
+                    data: categoryCumulative<%= index %>,
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 2,
+                    pointBackgroundColor: 'red',
+                    fill: false,
+                    yAxisID: 'y1',
+                  }
+                ]
+              },
+              options: {
+                responsive: true,
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    position: 'right',
+                    title: { display: true, text: '<%= t(".downtime_percentage") %>' },
+                    ticks: {
+                      callback: function(value) {
+                        return value + '%';
+                      }
+                    }
+                  },
+                  y1: {
+                    beginAtZero: true,
+                    position: 'left',
+                    min: 0,
+                    max: 100,
+                    title: { display: true, text: '<%= t(".cumulative_percentage") %>' },
+                    grid: { drawOnChartArea: false },
+                    ticks: {
+                      callback: function(value) {
+                        return value + '%';
+                      }
+                    }
+                  },
+                  x: {
+                    ticks: {
+                      maxRotation: 0,
+                      minRotation: 0
+                    }
+                  }
+                },
+                plugins: {
+                  tooltip: {
+                    callbacks: {
+                      label: function(context) {
+                        let label = context.dataset.label || '';
+                        if (label) {
+                          label += ': ';
+                        }
+                        label += context.raw + '%';
+                        return label;
+                      }
+                    }
+                  }
+                }
+              }
+            });
+          </script>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="panel mt-3">
+      <div class="panel-heading">
+        <h4><%= t(".pareto_of_downtimes")%></h4>
+      </div>
+      <div class="panel-body text-center flex items-center justify-center" style="height: 400px;">
+        <p><%= t(".no_data") %></p>
+      </div>
+    </div>
+  <% end %>
+</div>
