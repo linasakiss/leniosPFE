@@ -1528,6 +1528,7 @@ fr:
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
         select_warehouse: Selectionner Entrepôt
+        stock_flow: Synchronisation automatique des stocks
       execute_action:
         alert: Erreur ou action introuvable
         notice: Succés!
@@ -1536,6 +1537,7 @@ fr:
       form:
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
+        stock_flow: Synchronisation automatique des stocks
       integration:
         active: Activer ?
         configure: Configurer
@@ -2332,6 +2334,11 @@ fr:
         downtime_chart_by_issue:
           downtime_by_issue: Temps d'arrêt par problème
           no_downtime_data: Aucune donnée de temps d'arrêt
+        downtime_issues_chart:
+          cumulative_percentage: Pourcentage cumulatif des arrêts (%)
+          downtime_percentage: Pourcentage des arrêts (%)
+          no_data: Pas de données
+          pareto_of_downtimes: 'Diagramme Pareto des temps d''arrêt '
         index:
           all_product_categories: Toutes les catégories
           all_products: Tous les produits
@@ -3663,6 +3670,7 @@ fr:
         launch: Lancer
         stop: Arrêter
         stop_this_production: Arrêter cette Production
+        to_stop: Arrêter
         to_waiting: En Attente
         tooltip:
           already_produced: Quantitée déjà produite

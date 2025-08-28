@@ -27,7 +27,9 @@
     <% end %>
   </ul>
 </div>
-
+<div class="flex items-center justify-center mt-4">
+  <%= render 'partials/pages_toggle', paths: [oee_time_bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]), bi_manufacturing_oee_index_path(since: params[:since], till: params[:till])], icons: ['access_time', 'assessment'] %>
+</div>
 <% @areas.each do |area| %>
   <% if area.machines.any? %>
     <% unique_filter_id = "machine-filter-#{area.id}" %>

@@ -64,18 +64,19 @@
   <br>
   <%= render 'partials/pages_toggle', paths: [oee_time_bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]), bi_manufacturing_oee_index_path(since: params[:since], till: params[:till])], icons: ['access_time', 'assessment'] %>
 
-    <div class="md:col-start-2 grid grid-cols-4 gap-4 mt-1 col-span-4">
-      <% @machines.each do |machine| %>
-        <div class="flex flex-col items-center">
-          <%= link_to oee_machine_bi_manufacturing_oee_index_path(machine,since: params[:since], till: params[:till]) do %>
-            <%= render 'manufacturing/operator_views/oee_gauge', oee: @machine_oees[machine.name] || 0 %>
-            <div class="panel-heading center-align">
-              <h4><%= machine.name %></h4>
-            </div>
-          </div>
-        <% end %>
+    <div class="md:col-start-2 grid grid-cols-4 gap-x-8 gap-y-6 mt-1 col-span-4">
+  <% @machines.each do |machine| %>
+    <div class="flex flex-col items-center">
+      <%= link_to machine_bi_manufacturing_oee_path(machine, since: params[:since], till: params[:till]) do %>
+        <%= render 'manufacturing/operator_views/oee_gauge', oee: @machine_oees[machine.name] || 0 %>
+        <div class="panel-heading text-center">
+          <h4><%= machine.name %></h4>
+        </div>
       <% end %>
     </div>
+  <% end %>
+</div>
+
   <br>
 </div>
 

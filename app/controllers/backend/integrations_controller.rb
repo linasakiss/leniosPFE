@@ -80,14 +80,16 @@ module Backend
         base_params[:status] = Integration.statuses.key(base_params[:status].to_i)
       end
 
-      row_id = params.dig(@integration.type.downcase, :connection_warehouse_row_material_warehouse_id)
-      finished_id = params.dig(@integration.type.downcase, :connection_warehouse_finished_product_warehouse_id)
+      row_id       = params.dig(@integration.type.downcase, :connection_warehouse_row_material_warehouse_id)
+      finished_id  = params.dig(@integration.type.downcase, :connection_warehouse_finished_product_warehouse_id)
+      stock_flow   = params.dig(@integration.type.downcase, :connection_warehouse_stock_flow)
 
       connection_warehouse = @integration.connection_warehouse || {}
 
-      if row_id.present? || finished_id.present?
-        connection_warehouse['row_material_warehouse_id'] = row_id
-        connection_warehouse['finished_product_warehouse_id'] = finished_id
+      if row_id.present? || finished_id.present? || stock_flow.present?
+        connection_warehouse['row_material_warehouse_id']      = row_id
+        connection_warehouse['finished_product_warehouse_id']  = finished_id
+        connection_warehouse['stock_flow']                     = ActiveModel::Type::Boolean.new.cast(stock_flow)
       end
 
       base_params[:connection_warehouse] = connection_warehouse

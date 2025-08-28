@@ -151,7 +151,7 @@
           <div class="w-full mt-12">
             <p class="center-align mt-0 grey-text"><%= t('.stop_this_production') %></p>
             <%= link_to t('.add_production'), new_production_modal_manufacturing_workorder_path(workorder, origin_path: production_board_path), class: 'btn-small light-green', id: "add-suspend-production", data: {turbo_frame: 'new_production_form'} %>
-            <%= link_to t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
+            <%= link_to workorder.production? ? t('.to_stop') : t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
           </div>
         <% end %>
       <% else %>
@@ -178,7 +178,7 @@
           <div class="w-full mt-12">
             <p class="center-align mt-0 grey-text"><%= t('.stop_this_production') %></p>
             <%= link_to t('.add_production'), new_production_modal_manufacturing_workorder_path(workorder, origin_path: production_board_path), class: 'btn-small light-green', id: "add-suspend-production", data: {turbo_frame: 'new_production_form'} %>
-            <%= link_to t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
+            <%= link_to workorder.production? ? t('.to_stop') : t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
           </div>
         <% end %>
       <% end %>

@@ -12,6 +12,7 @@ module Bi
 
         @downtime_data = downtime_duration_by_machine_and_category(@machines)
         @category_downtime_chart_data = flatten_to_category_duration(@downtime_data)
+        @pareto_data = downtime_percentages_by_category(@machines)
 
         # New card metrics
         @total_machines = Machine.undeleted_machine.count
@@ -149,6 +150,45 @@ module Bi
 
       def area_params
         params.permit(:since, :till).to_h
+      end
+
+      def downtime_percentages_by_category(machines)
+        filtered_downtimes = Downtime.filtred_params(@filter_params)
+                                     .where(machine_id: machines.map(&:id))
+                                     .includes(:downtime_issue, :downtime_category)
+
+        categories = []
+
+        filtered_downtimes.group_by(&:downtime_category).each do |category, downtimes_by_cat|
+          category_name = category&.name || 'Uncategorized'
+          total_duration = downtimes_by_cat.sum(&:duration).round(2)
+
+          issues = downtimes_by_cat.group_by(&:downtime_issue).map do |issue, dts_by_issue|
+            issue_name = issue&.safe_name || 'Unknown'
+            issue_duration = dts_by_issue.sum(&:duration).round(2)
+            percent = total_duration.positive? ? ((issue_duration / total_duration) * 100).round(2) : 0
+
+            {
+              issue: issue_name,
+              downtime_percentage: percent
+            }
+          end
+
+          categories << {
+            category: category_name,
+            total_duration: total_duration,
+            issues: issues
+          }
+        end
+
+        total_duration_all = categories.sum { |c| c[:total_duration] }
+        cumulative = 0
+        categories.each do |c|
+          cumulative += c[:total_duration]
+          c[:cumulative_percentage] = total_duration_all.positive? ? (cumulative / total_duration_all * 100).round(2) : 0
+        end
+
+        categories
       end
     end
   end

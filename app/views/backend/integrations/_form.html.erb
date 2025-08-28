@@ -21,6 +21,11 @@
       </div>
     <% end %>
     <% if @integration.respond_to?(:row_material_warehouse_id) && @integration.respond_to?(:finished_product_warehouse_id) %>
+      <label>
+        <%= f.check_box :connection_warehouse_stock_flow, {}, "true", "false" %>
+        <span class="text-black"><%= t('.stock_flow', default: 'Enable Stock Flow') %></span>          
+      </label>
+
       <div class="input-field">
       <p> <%= f.label :row_material_warehouse_id, t('.row_material_warehouse', default: 'Raw Material Warehouse') %> </p>
         <%= f.select :connection_warehouse_row_material_warehouse_id, 
@@ -36,6 +41,8 @@
                     { prompt: true }, 
                     class: 'select2 browser-default' %>
       </div>
+
+
     <% end %>
 
     <div class="actions">

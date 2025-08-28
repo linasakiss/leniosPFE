@@ -1528,6 +1528,7 @@ pt:
         finished_product_warehouse: Armazém de produto acabado
         row_material_warehouse: Armazém de material em linha
         select_warehouse: Depósito de seleção
+        stock_flow: Sincronização automática do stock
       execute_action:
         alert: Erro ou ação não encontrada
         notice: Sucesso!
@@ -1536,6 +1537,7 @@ pt:
       form:
         finished_product_warehouse: Armazém de produto acabado
         row_material_warehouse: Armazém de material em linha
+        stock_flow: Sincronização automática do stock
       integration:
         active: Permitir ?
         configure: Configurar
@@ -2332,6 +2334,11 @@ pt:
         downtime_chart_by_issue:
           downtime_by_issue: Tempo de inatividade por problema
           no_downtime_data: Sem dados de tempo de inatividade
+        downtime_issues_chart:
+          cumulative_percentage: Percentual acumulado de paradas (%)
+          downtime_percentage: Percentual de paradas (%)
+          no_data: Sem dados
+          pareto_of_downtimes: 'Pareto de paradas '
         index:
           all_product_categories: Todas as categorias
           all_products: Todos os produtos
@@ -3663,6 +3670,7 @@ pt:
         launch: Lançar
         stop: Pare
         stop_this_production: Parar esta produção
+        to_stop: Parar
         to_waiting: Pendente
         tooltip:
           already_produced: Quantidade já produzida

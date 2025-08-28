@@ -1528,6 +1528,7 @@ en:
         finished_product_warehouse: Finished product warehouse
         row_material_warehouse: Row material warehouse
         select_warehouse: Select warehouse
+        stock_flow: Auto sync stock
       execute_action:
         alert: Error or action not found
         notice: Success!
@@ -1536,6 +1537,7 @@ en:
       form:
         finished_product_warehouse: Finished product warehouse
         row_material_warehouse: Row material warehouse
+        stock_flow: Auto sync stock
       integration:
         active: Enable ?
         configure: Configure
@@ -2332,6 +2334,11 @@ en:
         downtime_chart_by_issue:
           downtime_by_issue: Downtime by issue
           no_downtime_data: No downtime data
+        downtime_issues_chart:
+          cumulative_percentage: Cumulative downtime percentage (%)
+          downtime_percentage: Downtime percentage (%)
+          no_data: No data
+          pareto_of_downtimes: 'Pareto of Downtimes '
         index:
           all_product_categories: All categories
           all_products: All products
@@ -3663,6 +3670,7 @@ en:
         launch: Start
         stop: Stop
         stop_this_production: Stop this Production
+        to_stop: Stop
         to_waiting: Pending
         tooltip:
           already_produced: Quantity already produced
