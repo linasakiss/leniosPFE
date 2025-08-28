@@ -2407,6 +2407,13 @@ pt:
         oee_machine:
           products: Itens
           shifts: Todos
+        oee_operator:
+          all_operators: Todos os operadores
+          all_products: Todos os produtos
+          all_shifts: Todos os turnos
+          duration: Duração (h)
+          oee_value: Valor OEE
+          operator_name: Nome do operador
         oee_time:
           all_operators: Todos os Operadores
           all_products: Todos os itens

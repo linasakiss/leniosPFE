@@ -2407,6 +2407,13 @@ de:
         oee_machine:
           products: Produktes
           shifts: Verschiebungen
+        oee_operator:
+          all_operators: Alle Bediener
+          all_products: Alle Produkte
+          all_shifts: Alle Schichten
+          duration: Dauer (h)
+          oee_value: OEE-Wert
+          operator_name: Name des Bedieners
         oee_time:
           all_operators: Alle Maschinenbediener
           all_products: Alle Produkte

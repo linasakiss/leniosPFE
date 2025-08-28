@@ -1,6 +1,6 @@
 module Oee
   class OeeTime
-    def initialize(current_company, machine, filter_params = {}, compare = false)
+    def initialize(current_company, machine = nil, filter_params = {}, compare = false)
       @current_company = current_company
       @machine = machine
       @filter_params = filter_params
@@ -9,6 +9,10 @@ module Oee
 
     def oee
       productions.sum { |production| (production.performance.to_f * production.duration / total_planned_opening_time).round(2) }
+    end
+
+    def productions_druration
+      productions.sum(&:duration)
     end
 
     private
@@ -22,7 +26,11 @@ module Oee
     end
 
     def productions
-      @machine.productions.filtred_params(@filter_params)
+      if @machine
+        @machine.productions.filtred_params(@filter_params)
+      else
+        Production.filtred_params(@filter_params)
+      end
     end
 
     def quantity

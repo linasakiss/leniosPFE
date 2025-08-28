@@ -81,75 +81,21 @@
         <!-- Cartes machines -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4">
           <% @machines.select { |m| m.area_id == area.id }.each do |machine| %>
-            <% name         = machine.name %>
-            <% performance  = @machine_performances[name] %>
-            <% quality      = @machine_qualities[name] %>
-            <% availability = @machine_availabilities[name] %>
-            <% ooe          = @machine_ooes[name] %>
-
-            <div class="bg-gray-50 rounded-xl px-3 py-5 shadow-md hover:shadow-lg transition duration-300">
-              <div class="text-center font-semibold text-gray-800 mb-2">
-                <%= name %>
-              </div>
-
-              <div class="grid grid-cols-3 text-xs text-gray-600 mb-2 text-center">
-                <div>
-                  <div class="font-bold text-blue-600 text-lg">
-                    <%= performance %>%
-                  </div>
-                  <div><%= t('.performance') %></div>
-                </div>
-                <div>
-                  <div class="font-bold text-green-600 text-lg">
-                    <%= quality.present? ? "#{quality.round(2)}%" : "N/A" %>
-                  </div>
-                  <div><%= t('.quality') %></div>
-                </div>
-                <div>
-                  <div class="font-bold text-yellow-600 text-lg">
-                    <%= availability %>%
-                  </div>
-                  <div><%= t('.availability') %></div>
-                </div>
-              </div>
-
-              <div class="h-48">
-                <%= column_chart(
-                      {
-                        "#{t('.performance')}": performance,
-                        "#{t('.quality')}": quality,
-                        "#{t('.availability')}": availability
-                      },
-                      height: "18vh",
-                      max: 100,
-                      colors: ['#1976d2'],
-                      download: { filename: chart_file_name },
-                      id: "chart-#{area.id}-#{machine.id}"
-                    ) %>
-              </div>
-
-              <div class="mt-2 text-sm text-gray-700">
-                <%= t('.ooe') %>: 
-                <span class="font-bold text-indigo-600 text-lg"><%= ooe %>%</span>
-                <div class="relative w-full bg-gray-200 rounded-full h-2 mt-1">
-                  <div class="bg-indigo-600 h-2 rounded-full" style="width: <%= ooe %>%"></div>
-                  
-                  <% if machine.ooe.present? && machine.ooe > 0 %>
-                    <div class="absolute border-l-4 border-red-500 h-4 -top-1" style="left: <%= machine.ooe %>%"></div>
-                    <div class="absolute text-gray-500 text-xs top-3" style="left: calc(<%= machine.ooe %>% - 10px)">
-                      <%= machine.ooe %>%
-                    </div>
-                  <% end %>
-                </div>
-              </div>
-            </div>
+            <%= render 'ooe_per_machine', machine: machine %>
           <% end %>
         </div>
       <% end %>
     </div>
   <% end %>
 <% end %>
-
+<div class="panel p-8 mt-6">
+  <!-- Cartes des machines -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4">
+    <% @machines.where(area_id: nil).each do |machine| %>
+      <%= render 'ooe_per_machine', machine: machine %>
+    <% end %>
+  </div>
+</div>
 <%= component :fullscreen_button, class: 'fixed' %>
 
 <script type="text/javascript">

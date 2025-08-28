@@ -1,0 +1,56 @@
+<% name = machine.name %>
+<% performance = @machine_performances[name] %>
+<% quality = @machine_qualities[name] %>
+<% availability = @machine_availabilities[name] %>
+<% oee = @machine_oees[name] %>
+<% area = machine.area %>
+
+<div class="panel px-3 py-5 hover:shadow-lg transition duration-300">
+  <div class="text-center font-semibold text-gray-800 mb-2">
+    <%= name %>
+  </div>
+
+  <div class="grid grid-cols-3 text-xs text-gray-600 mb-2 text-center">
+    <div>
+      <div class="font-bold text-blue-600 text-lg"><%= performance %>%</div>
+      <div><%= t('bi.manufacturing.oee.index.performance') %></div>
+    </div>
+    <div>
+      <div class="font-bold text-green-600 text-lg">  <%= quality.present? ? "#{quality.round(2)}%" : "N/A" %></div>
+      <div><%= t('bi.manufacturing.oee.index.quality') %></div>
+    </div>
+    <div>
+      <div class="font-bold text-yellow-600 text-lg"><%= availability %>%</div>
+      <div><%= t('bi.manufacturing.oee.index.availability') %></div>
+    </div>
+  </div>
+
+  <div class="h-48">
+    <%= column_chart(
+          {
+            "#{t('bi.manufacturing.oee.index.performance')}": performance,
+            "#{t('bi.manufacturing.oee.index.quality')}": quality,
+            "#{t('bi.manufacturing.oee.index.availability')}": availability
+          },
+          height: "18vh", max: 100, colors: ['#1976d2'],
+          download: { filename: chart_file_name },
+          id: "chart-#{area&.id}-#{machine.id}"
+        ) %>
+  </div>
+
+  <div class="mt-2 text-sm text-gray-700">
+    <%= t('bi.manufacturing.oee.index.oee') %>: 
+    <span class="font-bold text-indigo-600 text-lg"><%= oee %>%</span>
+    <div class="relative w-full bg-gray-200 rounded-full h-2 mt-1">
+      <div class="bg-indigo-600 h-2 rounded-full" style="width: <%= oee %>%"></div>
+      
+      <% if machine.oee.present? && machine.oee > 0 %>
+        <div class="absolute border-l-4 border-red-500 h-4 -top-1" style="left: <%= machine.oee %>%"></div>
+        <div class="absolute text-gray-500 text-xs top-3" style="left: calc(<%= machine.oee %>% - 10px)">
+          <%= machine.oee %>%
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+</div>

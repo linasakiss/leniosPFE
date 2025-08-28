@@ -2407,6 +2407,13 @@ en:
         oee_machine:
           products: Products
           shifts: Shifts
+        oee_operator:
+          all_operators: All operators
+          all_products: All products
+          all_shifts: All shifts
+          duration: Duration (h)
+          oee_value: Oee value
+          operator_name: Operator name
         oee_time:
           all_operators: All Operators
           all_products: All products
