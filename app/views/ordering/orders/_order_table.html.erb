@@ -11,7 +11,7 @@
   <td><%= order.custom_properties[custom_property.internal_name] %></td>
   <% end %>
   <% end %>
-  <% order_totals = order.totals_cache['order_totals'] || {} %>
+  <% order_totals = order.totals_cache&.dig('order_totals') || {} %>
 <td>
 
   <% if order_totals['estimated_min'].to_f.zero? && order_totals['estimated_max'].to_f.zero? %>

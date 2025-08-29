@@ -59,12 +59,12 @@ module Ordering
       @line_item_stocked = @order.line_item_stocked
       @total_stocked = @order.total_stocked
       @materials, @total_materials = prepare_materials_data(@order)
-      @line_item_times = @order.totals_cache.except('order_totals').transform_values { |v| v.transform_keys(&:to_sym) }
+      @line_item_times = @order.totals_cache&.except('order_totals')&.transform_values { |v| v.transform_keys(&:to_sym) }
     end
 
     def sum_cached_totals(orders)
       orders.each_with_object({ estimated_min: 0, estimated_max: 0, remaining_min: 0, remaining_max: 0 }) do |order, acc|
-        next if order.totals_cache['order_totals'].blank?
+        next if order.totals_cache.blank? || order.totals_cache['order_totals'].blank?
 
         totals = order.totals_cache['order_totals']
         acc[:estimated_min] += totals['estimated_min'].to_f
