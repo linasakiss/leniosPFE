@@ -44,6 +44,31 @@ class Workorder < ApplicationRecord
   after_commit :update_duedate_workorder, on: %i[create]
   after_update_commit :update_remaining_quantity, :update_cost
   after_update_commit :update_order_step, if: -> { current_company.order_step_sync_based_on_workorder_status }
+  after_update_commit :update_totals!
+
+  def update_totals!
+    return if order.blank?
+
+    order_workorders = order.workorders.includes(:productions)
+
+    order.demand_line_items.includes(:product).each do |line_item|
+      product  = line_item.product
+      quantity = line_item.quantity.to_f
+
+      totals = order.compute_product_estimates(product, quantity, order_workorders, Set.new)
+
+      line_item.update_columns(
+        estimated_min: totals[:estimated_min],
+        estimated_max: totals[:estimated_max],
+        remaining_min: totals[:remaining_min],
+        remaining_max: totals[:remaining_max]
+      )
+
+      Rails.logger.debug "===> Updating totals for Order ##{order.id}, LineItem ##{line_item.id}, totals: #{totals.inspect}"
+    end
+
+    order.update_totals_cache
+  end
 
   def update_order_step
     return unless order
