@@ -11,11 +11,11 @@ module Bi
           @machines = if selected_machine_ids.any?
                         area.machines.undeleted_machine.where(id: selected_machine_ids)
                       else
-                        area.machines.undeleted_machine.order(name: :asc)
+                        area.machines.undeleted_machine.order(:sort)
                       end
         else
           @areas = Area.includes(:machines).order(name: :asc)
-          @machines = Machine.undeleted_machine.order(name: :asc)
+          @machines = Machine.undeleted_machine.order(:sort)
         end
         machine_ids = @machines.map(&:id)
 
@@ -40,12 +40,21 @@ module Bi
       end
 
       def oee_time
-        @machines = Machine.undeleted_machine.order(name: :asc).all
+        @machines = Machine.undeleted_machine.order(:sort)
         @machine_oees = {}
-
         @machines.each do |machine|
           oee = Oee::OeeTime.new(@current_company, machine, params)
           @machine_oees[machine.name] = oee.oee
+        end
+      end
+
+      def oee_operator
+        @users = User.filtred_params(params).with_any_role(:production_admin, :production)
+        @user_oees = {}
+
+        @users.each do |user|
+          oee = Oee::OeeTime.new(@current_company, nil, params.merge(user_id: user.id))
+          @user_oees[user.full_name] = [oee.oee, oee.productions_druration, user.id]
         end
       end
 

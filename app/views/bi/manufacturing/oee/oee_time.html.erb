@@ -50,7 +50,7 @@
     <% end %>
   </a>
   <ul id='products-dropdown' class='dropdown-content'>
-      <li><%= link_to t('.all_products'), oee_time_bi_manufacturing_oee_index_path(permitted_filter_params.except(:is_final_product)) %></li>
+      <li><%= link_to t('.all_products'), oee_time_bi_manufacturing_oee_index_path(permitted_filter_params.except(:product_id)) %></li>
     <% Product.where(is_final_product: true).each do |product| %>
       <li><%= link_to product.name, oee_time_bi_manufacturing_oee_index_path(permitted_filter_params.merge(product_id: product.id)) %></li>
     <% end %>
@@ -62,10 +62,14 @@
 
 <div class="panel">
   <br>
-  <%= render 'partials/pages_toggle', paths: [oee_time_bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]), bi_manufacturing_oee_index_path(since: params[:since], till: params[:till])], icons: ['access_time', 'assessment'] %>
+  <%= render 'partials/pages_toggle',
+    paths: [bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]),
+      oee_time_bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]),
+      oee_operator_bi_manufacturing_oee_index_path(since: params[:since], till: params[:till])],
+    icons: ['assessment', 'access_time', 'person'] %>
 
     <div class="md:col-start-2 grid grid-cols-4 gap-x-8 gap-y-6 mt-1 col-span-4">
-  <% @machines.each do |machine| %>
+  <% @machines.order(:sort).each do |machine| %>
     <div class="flex flex-col items-center">
       <%= link_to machine_bi_manufacturing_oee_path(machine, since: params[:since], till: params[:till]) do %>
         <%= render 'manufacturing/operator_views/oee_gauge', oee: @machine_oees[machine.name] || 0 %>
@@ -75,7 +79,6 @@
       <% end %>
     </div>
   <% end %>
-</div>
 
   <br>
 </div>

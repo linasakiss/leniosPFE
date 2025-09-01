@@ -14,20 +14,20 @@ module Ordering
     def pending_orders
       @pending_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc, duedate: :asc).where(step: 'pending')
       @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
-      @order_totals = calculate_orders_totals(@orders)
-      @pending_orders_total = sum_order_totals(calculate_orders_totals(@pending_orders))
+      @order_totals = extract_orders_totals(@orders)
+      @pending_orders_total = sum_cached_totals(@pending_orders)
     end
 
     def production_orders
       @production_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'production')
       @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
-      @order_totals = calculate_orders_totals(@orders)
+      @order_totals = extract_orders_totals(@orders)
     end
 
     def delivered_orders
       @delivered_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'delivered')
       @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
-      @order_totals = calculate_orders_totals(@orders)
+      @order_totals = extract_orders_totals(@orders)
     end
 
     def index
@@ -35,15 +35,15 @@ module Ordering
       @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
       @customer = Customer.find(params['customer']) if params['customer'].present?
 
-      @order_totals = calculate_orders_totals(@orders)
+      @order_totals = extract_orders_totals(@orders)
     end
 
     def board
       @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
       @stock_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'stocked')
-      @order_totals = calculate_orders_totals(@orders)
+      @order_totals = extract_orders_totals(@orders)
       @pending_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc, duedate: :asc).where(step: 'pending')
-      @pending_orders_total = sum_order_totals(calculate_orders_totals(@pending_orders))
+      @pending_orders_total = sum_cached_totals(@pending_orders)
     end
 
     def show
@@ -59,134 +59,50 @@ module Ordering
       @line_item_stocked = @order.line_item_stocked
       @total_stocked = @order.total_stocked
       @materials, @total_materials = prepare_materials_data(@order)
-
-      @line_item_times = calculate_line_items_estimated_and_remaining_times(@order)
+      @line_item_times = @order.totals_cache&.except('order_totals')&.transform_values { |v| v.transform_keys(&:to_sym) }
     end
 
-    def calculate_line_items_estimated_and_remaining_times(order)
-      results = {}
+    def sum_cached_totals(orders)
+      orders.each_with_object({ estimated_min: 0, estimated_max: 0, remaining_min: 0, remaining_max: 0 }) do |order, acc|
+        next if order.totals_cache.blank? || order.totals_cache['order_totals'].blank?
 
-      order.demand_line_items.includes(:product, :workorders).each do |line_item|
-        product = line_item.product
-        quantity = line_item.quantity.to_f
-        order_workorders = Workorder.where(order_id: order.id)
-        totals = compute_product_estimates(product, quantity, order_workorders, Set.new)
-
-        results[line_item.id] = {
-          estimated_min: totals[:estimated_min],
-          estimated_max: totals[:estimated_max],
-          remaining_min: totals[:remaining_min],
-          remaining_max: totals[:remaining_max]
-        }
+        totals = order.totals_cache['order_totals']
+        acc[:estimated_min] += totals['estimated_min'].to_f
+        acc[:estimated_max] += totals['estimated_max'].to_f
+        acc[:remaining_min] += totals['remaining_min'].to_f
+        acc[:remaining_max] += totals['remaining_max'].to_f
       end
-
-      results
     end
 
-    def compute_product_estimates(product, quantity, scoped_workorders, visited_products)
-      return { estimated_min: 0, estimated_max: 0, remaining_min: 0, remaining_max: 0 } if visited_products.include?(product.id)
-
-      visited_products << product.id
-
-      total_estimated_min = 0.0
-      total_estimated_max = 0.0
-      total_remaining_min = 0.0
-      total_remaining_max = 0.0
-
-      workorders = scoped_workorders.select { |wo| wo.product_id == product.id }
-
-      product.operations.each do |operation|
-        oms = operation.operations_machines.select { |om| om.batch_size.to_f.positive? }
-        next if oms.empty?
-
-        time_per_unit_values = oms.map { |om| om.batch_duration.to_f / om.batch_size }
-        min_time_per_unit = time_per_unit_values.min
-        max_time_per_unit = time_per_unit_values.max
-
-        estimated_min = quantity * min_time_per_unit
-        estimated_max = quantity * max_time_per_unit
-
-        produced_time_min = 0.0
-        produced_time_max = 0.0
-
-        workorders.each do |wo|
-          wo.productions.where(operation_id: operation.id).pluck(:quantity).each do |qty|
-            produced_time_min += qty.to_f * min_time_per_unit
-            produced_time_max += qty.to_f * max_time_per_unit
-          end
-        end
-
-        remaining_min = [estimated_min - produced_time_min, 0].max
-        remaining_max = [estimated_max - produced_time_max, 0].max
-
-        total_estimated_min += estimated_min
-        total_estimated_max += estimated_max
-        total_remaining_min += remaining_min
-        total_remaining_max += remaining_max
-      end
-
-      if product.default_bom&.associations
-        product.default_bom.associations.each do |assoc|
-          component = Product.find_by(id: assoc.component_id)
-          next unless component
-
-          component_quantity = assoc.proportion.to_f * quantity
-
-          component_totals = compute_product_estimates(component, component_quantity, scoped_workorders, visited_products)
-
-          total_estimated_min += component_totals[:estimated_min]
-          total_estimated_max += component_totals[:estimated_max]
-          total_remaining_min += component_totals[:remaining_min]
-          total_remaining_max += component_totals[:remaining_max]
-        end
-      end
-
-      {
-        estimated_min: total_estimated_min,
-        estimated_max: total_estimated_max,
-        remaining_min: total_remaining_min,
-        remaining_max: total_remaining_max
-      }
-    end
-
-    def calculate_orders_totals(orders)
+    def extract_orders_totals(orders)
       return {} if orders.blank?
 
       orders.each_with_object({}) do |order, result|
-        totals = { estimated_min: 0.0, estimated_max: 0.0, remaining_min: 0.0, remaining_max: 0.0 }
-
-        calculate_line_items_estimated_and_remaining_times(order).values.each do |t|
-          totals[:estimated_min] += t[:estimated_min]
-          totals[:estimated_max] += t[:estimated_max]
-          totals[:remaining_min] += t[:remaining_min]
-          totals[:remaining_max] += t[:remaining_max]
-        end
-
-        result[order.id] = totals
-      end
-    end
-
-    def sum_order_totals(totals_hash)
-      totals_hash.values.each_with_object({ estimated_min: 0.0, estimated_max: 0.0, remaining_min: 0.0, remaining_max: 0.0 }) do |t, acc|
-        acc[:estimated_min] += t[:estimated_min]
-        acc[:estimated_max] += t[:estimated_max]
-        acc[:remaining_min] += t[:remaining_min]
-        acc[:remaining_max] += t[:remaining_max]
+        cache = order.totals_cache || {}
+        order_totals = cache['order_totals'] || {}
+        result[order.id] = {
+          estimated_min: order_totals['estimated_min'].to_f,
+          estimated_max: order_totals['estimated_max'].to_f,
+          remaining_min: order_totals['remaining_min'].to_f,
+          remaining_max: order_totals['remaining_max'].to_f
+        }
       end
     end
 
     def refresh_pending_orders_total
       @pending_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by)
                               .where(step: 'pending')
-      pending_orders_total = sum_order_totals(calculate_orders_totals(@pending_orders))
 
-      pending_orders_total = if (pending_orders_total[:remaining_min]).zero? && (pending_orders_total[:remaining_max]).zero?
+      totals = sum_cached_totals(@pending_orders)
+
+      pending_orders_total = if totals[:remaining_min].zero? && totals[:remaining_max].zero?
                                'N/A'
-                             elsif pending_orders_total[:remaining_min] == pending_orders_total[:remaining_max]
-                               format_hours_and_minutes(pending_orders_total[:remaining_min])
+                             elsif totals[:remaining_min] == totals[:remaining_max]
+                               format_hours_and_minutes(totals[:remaining_min])
                              else
-                               "#{format_hours_and_minutes(pending_orders_total[:remaining_min])} (min), #{format_hours_and_minutes(pending_orders_total[:remaining_max])} (max)"
+                               "#{format_hours_and_minutes(totals[:remaining_min])} (min), #{format_hours_and_minutes(totals[:remaining_max])} (max)"
                              end
+
       render json: { pending_orders_total: pending_orders_total }, status: :ok
     end
 

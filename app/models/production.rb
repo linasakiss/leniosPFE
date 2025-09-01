@@ -76,13 +76,18 @@ class Production < ApplicationRecord
              :caluclate_defective_quantity,
              :enqueue_consumption_calculations,
              :change_wo_estimated_finish_datetime,
-             :calculate_quality_and_performance
+             :calculate_quality_and_performance,
+             :recalculate_workorder_totals
 
   after_update :check_product_changed?, :run_important_update_callbacks, :update_total_cost
 
   after_commit :enqueue_goals_calculations, :enqueue_labor_time_calculation, :assign_quality_defects, :assign_shift, on: %i[create update]
 
   before_destroy :update_workorder_produced_quantity_callback, :on_destroy_integrations_callbacks
+
+  def recalculate_workorder_totals
+    workorder.update_totals!
+  end
 
   def current_company
     current_company ||= Company.find_by(subdomain: Apartment::Tenant.current)

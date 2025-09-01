@@ -51,7 +51,7 @@
     <% end %>
   </a>
   <ul id='products-dropdown' class='dropdown-content'>
-      <li><%= link_to t('bi.manufacturing.oee.oee_time.all_products'), machine_bi_manufacturing_oee_path(@machine, permitted_filter_params.except(:is_final_product)) %></li>
+      <li><%= link_to t('bi.manufacturing.oee.oee_time.all_products'), machine_bi_manufacturing_oee_path(@machine, permitted_filter_params.except(:product_id)) %></li>
     <% Product.where(is_final_product: true).each do |product| %>
       <li><%= link_to product.name, machine_bi_manufacturing_oee_path(@machine, permitted_filter_params.merge(product_id: product.id)) %></li>
     <% end %>

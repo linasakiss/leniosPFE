@@ -1,0 +1,92 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.oee'), oee_operator_bi_manufacturing_oee_index_path  %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: oee_operator_bi_manufacturing_oee_index_path %>
+
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:shift_id].present? || params[:product_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :user_id, :compared_since, :compared_till, :shift_id, :product_id) %>
+
+  <!-- Users Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
+    <% if params[:user_id].present? %>
+      <%= User.undeleted_user.find(params[:user_id]).full_name %>
+    <% else %>
+      <%= t('.all_operators') %>
+    <% end %>
+  </a>
+  <ul id='users-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_operators'), oee_operator_bi_manufacturing_oee_index_path(permitted_filter_params.except(:user_id)) %></li>
+    <% @users.each do |user| %>
+      <li><%= link_to user.full_name, oee_operator_bi_manufacturing_oee_index_path(permitted_filter_params.merge(user_id: user.id)), class: 'dropdown-button' %></li>
+    <% end %>
+  </ul>
+  <!-- End Users Filter -->
+
+  <!-- Shifts Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='shifts-dropdown'>
+    <% if params[:shift_id].present? %>
+      <%= Shift.undeleted_shift.find(params[:shift_id]).name %>
+    <% else %>
+      <%= t('.all_shifts') %>
+    <% end %>
+  </a>
+  <ul id='shifts-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_shifts'), oee_operator_bi_manufacturing_oee_index_path(permitted_filter_params.except(:shift_id)) %></li>
+    <% Shift.all.order(created_at: :asc).each do |shift| %>
+      <li><%= link_to shift.name, oee_operator_bi_manufacturing_oee_index_path(permitted_filter_params.merge(shift_id: shift.id)), class: 'dropdown-button' %></li>
+    <% end %>
+  </ul>
+  <!-- End Shifts Filter -->
+
+  <!-- Products Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='products-dropdown'>
+    <% if params[:product_id].present? %>
+      <%= Product.find(params[:product_id]).name %>
+    <% else %>
+      <%= t('.all_products') %>
+    <% end %>
+  </a>
+
+  <ul id='products-dropdown' class='dropdown-content'>
+      <li><%= link_to t('.all_products'), oee_operator_bi_manufacturing_oee_index_path(permitted_filter_params.except(:product_id)) %></li>
+    <% Product.where(is_final_product: true).each do |product| %>
+      <li><%= link_to product.name, oee_operator_bi_manufacturing_oee_index_path(permitted_filter_params.merge(product_id: product.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Products Filter -->
+
+  <%= link_to icon('close'), oee_operator_bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+<div class="panel mt-4 p-6 shadow-lg rounded-lg">
+  <%= render 'partials/pages_toggle',
+    paths: [
+      bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]),
+      oee_time_bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]),
+      oee_operator_bi_manufacturing_oee_index_path(since: params[:since], till: params[:till])
+    ],
+    icons: ['assessment', 'access_time', 'person'] %>
+
+  <div class="overflow-x-auto mt-4">
+    <table class="table-auto w-full border-collapse border border-gray-200 shadow-sm">
+      <thead class="bg-blue-600 text-white">
+        <tr>
+          <th class="border border-gray-200 px-4 py-3 text-center"><%= t('.operator_name') %></th>
+          <th class="border border-gray-200 px-4 py-3 text-center"><%= t('.oee_value') %></th>
+          <th class="border border-gray-200 px-4 py-3 text-center"><%= t('.duration') %></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @user_oees.sort_by { |_, oee| -oee[0] }.each_with_index do |(name, oee), index| %>
+          <tr class="hover:bg-gray-100">
+            <td class="border border-gray-200 px-4 py-2 text-center font-medium"><%= link_to name, productions_path(since: params[:since], till: params[:till], user_id: oee[2], product_id: params[:product_id], shift_id: params[:shift_id]) %></td>
+            <td class="border border-gray-200 px-4 py-2 text-center text-blue-600 font-semibold"><%= number_to_percentage(oee[0], precision: 2) %></td>
+            <td class="border border-gray-200 px-4 py-2 text-center"><%= formatted_number(oee[1]) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

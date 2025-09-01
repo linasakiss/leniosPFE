@@ -5,7 +5,7 @@
 
 <% content_for :subnav do %>
 
-    <%= render 'partials/subnav_search', path: orders_path %>
+    <%= render 'partials/subnav_search', path: orders_path, class: "w-64" %>
     <div class="print:hidden">
       <%= render 'partials/subnav_link', path: '#', text: t('.filter'), icon_key: 'filter_list', class_name: 'filter-icon' %>
     </div>

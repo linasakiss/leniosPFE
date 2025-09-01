@@ -57,8 +57,6 @@
               <td><strong><%= formatted_number(ordered_total  - total_produced) %></strong></td>
             </tr>
             <% order.demand_line_items.includes(:product).each do |line_item| %>
-            <% times = @line_item_times[line_item.id] || {} %>
-
             <tr>
               <td><%= icon('device_hub', 'vertical-mid-align mr-1 text-sm') if line_item.product.components.any? %><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
               <td><%= formatted_number line_item.quantity %></td>
@@ -67,24 +65,24 @@
               <td><%= formatted_number line_item.workorders.sum(:produced_quantity) %></td>
               <td><%= formatted_number line_item.workorders.sum(&:remaining) %></td>
               <td>
-                <% if times[:estimated_min].to_f == 0 && times[:estimated_max].to_f == 0 %>
+                <% if line_item.estimated_min.to_f.zero? && line_item.estimated_max.to_f.zero? %>
                   N/A
-                <% elsif format_hours_and_minutes(times[:remaining_min]) == format_hours_and_minutes(times[:remaining_max]) %>
-                  <%= format_hours_and_minutes(times[:estimated_min]) %>
+                <% elsif line_item.estimated_min.to_f == line_item.estimated_max.to_f %>
+                  <%= format_hours_and_minutes(line_item.estimated_min) %>
                 <% else %>
-                  <%= format_hours_and_minutes(times[:estimated_min]) %> (min) <br>
-                  <%= format_hours_and_minutes(times[:estimated_max]) %> (max)
+                  <%= format_hours_and_minutes(line_item.estimated_min) %> (min) <br>
+                  <%= format_hours_and_minutes(line_item.estimated_max) %> (max)
                 <% end %>
               </td>
 
               <td>
-                <% if times[:remaining_min].to_f == 0 && times[:remaining_max].to_f == 0 %>
+                <% if line_item.remaining_min.to_f.zero? && line_item.remaining_max.to_f.zero? %>
                   N/A
-                <% elsif times[:remaining_min].to_f == times[:remaining_max].to_f %>
-                  <%= format_hours_and_minutes(times[:remaining_min]) %>
+                <% elsif line_item.remaining_min.to_f == line_item.remaining_max.to_f %>
+                  <%= format_hours_and_minutes(line_item.remaining_min) %>
                 <% else %>
-                  <%= format_hours_and_minutes(times[:remaining_min]) %> (min) <br>
-                  <%= format_hours_and_minutes(times[:remaining_max]) %> (max)
+                  <%= format_hours_and_minutes(line_item.remaining_min) %> (min) <br>
+                  <%= format_hours_and_minutes(line_item.remaining_max) %> (max)
                 <% end %>
               </td>
               <td>

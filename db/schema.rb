@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_08_20_114710) do
+ActiveRecord::Schema.define(version: 2025_08_28_153414) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -378,6 +378,10 @@ ActiveRecord::Schema.define(version: 2025_08_20_114710) do
     t.jsonb "data", default: {}, null: false
     t.string "reference"
     t.float "total_sell_price", default: 0.0
+    t.float "estimated_min"
+    t.float "estimated_max"
+    t.float "remaining_min"
+    t.float "remaining_max"
     t.index ["order_id"], name: "index_demand_line_items_on_order_id"
     t.index ["product_id"], name: "index_demand_line_items_on_product_id"
     t.index ["uuid"], name: "index_demand_line_items_on_uuid"
@@ -789,6 +793,7 @@ ActiveRecord::Schema.define(version: 2025_08_20_114710) do
     t.string "ordered_by_type"
     t.bigint "ordered_by_id"
     t.integer "foreign_id"
+    t.jsonb "totals_cache"
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["foreign_id"], name: "index_orders_on_foreign_id", unique: true, where: "(foreign_id IS NOT NULL)"

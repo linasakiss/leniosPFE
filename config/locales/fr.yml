@@ -2407,6 +2407,13 @@ fr:
         oee_machine:
           products: Products
           shifts: Postes
+        oee_operator:
+          all_operators: Tous les opérateurs
+          all_products: Tous les produits
+          all_shifts: Tous les quarts de travail
+          duration: Durée (h)
+          oee_value: Valeur OEE
+          operator_name: Nom de l'opérateur
         oee_time:
           all_operators: Tous les Opérateurs
           all_products: Tous les articles

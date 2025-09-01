@@ -84,6 +84,7 @@ class User < ApplicationRecord
     if params[:search].present?
       result = result.where('firstname ilike :search OR lastname ilike :search OR email ilike :search', search: "%#{params[:search].strip}%")
     end
+    result = result.where(id: params[:user_id]) if params[:user_id]
 
     result
   end

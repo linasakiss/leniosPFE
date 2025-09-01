@@ -539,6 +539,7 @@ Rails.application.routes.draw do
           collection do
             match '/', to: 'oee#index', via: %i[get post], as: :index
             get 'oee_time'
+            get :oee_operator
           end
 
           member do

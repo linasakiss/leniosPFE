@@ -18,6 +18,39 @@ class DemandLineItem < ApplicationRecord
   after_commit :update_or_create_workorder, :update_sell_price, :update_line_item_total_sell_price, on: %i[create update]
   after_commit :on_update_integrations_callbacks, on: :update
 
+  after_save :update_estimates
+  after_destroy { order&.update_totals_cache }
+
+  # Recalculate full estimate only when created/updated
+  def update_estimates
+    return unless order && product
+
+    totals = order.compute_product_estimates(product, quantity, order.workorders, Set.new)
+
+    update_columns(
+      estimated_min: totals[:estimated_min],
+      estimated_max: totals[:estimated_max],
+      remaining_min: totals[:remaining_min],
+      remaining_max: totals[:remaining_max],
+      updated_at: Time.current
+    )
+
+    order.update_totals_cache
+  end
+
+  def refresh_remaining_times
+    return unless order && product
+
+    totals = order.compute_product_estimates(product, quantity, order.workorders, Set.new)
+
+    update_columns(
+      remaining_min: totals[:remaining_min],
+      remaining_max: totals[:remaining_max],
+      updated_at: Time.current
+    )
+
+    order.update_totals_cache
+  end
   store_attributes :data do
     unit_sell_price Float, default: 0
   end

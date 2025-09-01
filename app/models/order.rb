@@ -37,6 +37,7 @@ class Order < ApplicationRecord
   after_commit :assign_number_and_status, :on_create_integrations_callbacks, on: :create
   after_commit :update_portal_order, :on_update_integrations_callbacks, :update_duedate_workorder, on: :update
   before_destroy :on_destroy_integrations_callbacks
+  after_commit :update_totals_cache, on: %i[create update]
 
   enum step: { 'pending' => 0, 'production' => 1, 'stocked' => 2, 'delivered' => 3, 'archived' => 4 }
 
@@ -203,5 +204,94 @@ class Order < ApplicationRecord
     return unless workorders
 
     workorders.update_all(duedate: duedate)
+  end
+
+  def update_totals_cache
+    agg = demand_line_items
+          .unscope(:order)
+          .select(
+            "COALESCE(SUM(estimated_min), 0) AS est_min,
+         COALESCE(SUM(estimated_max), 0) AS est_max,
+         COALESCE(SUM(remaining_min), 0) AS rem_min,
+         COALESCE(SUM(remaining_max), 0) AS rem_max"
+          )
+          .take
+
+    totals = {
+      order_totals: {
+        estimated_min: agg[:est_min].to_f,
+        estimated_max: agg[:est_max].to_f,
+        remaining_min: agg[:rem_min].to_f,
+        remaining_max: agg[:rem_max].to_f
+      }
+    }
+
+    update_column(:totals_cache, totals)
+  end
+
+  def compute_product_estimates(product, quantity, scoped_workorders, visited_products)
+    return { estimated_min: 0, estimated_max: 0, remaining_min: 0, remaining_max: 0 } if visited_products.include?(product.id)
+
+    visited_products << product.id
+
+    total_estimated_min = 0.0
+    total_estimated_max = 0.0
+    total_remaining_min = 0.0
+    total_remaining_max = 0.0
+
+    workorders = scoped_workorders.select { |wo| wo.product_id == product.id }
+
+    product.operations.each do |operation|
+      oms = operation.operations_machines.select { |om| om.batch_size.to_f.positive? }
+      next if oms.empty?
+
+      time_per_unit_values = oms.map { |om| om.batch_duration.to_f / om.batch_size }
+      min_time_per_unit = time_per_unit_values.min
+      max_time_per_unit = time_per_unit_values.max
+
+      estimated_min = quantity * min_time_per_unit
+      estimated_max = quantity * max_time_per_unit
+
+      produced_time_min = 0.0
+      produced_time_max = 0.0
+
+      workorders.each do |wo|
+        wo.productions.where(operation_id: operation.id).pluck(:quantity).each do |qty|
+          produced_time_min += qty.to_f * min_time_per_unit
+          produced_time_max += qty.to_f * max_time_per_unit
+        end
+      end
+
+      remaining_min = [estimated_min - produced_time_min, 0].max
+      remaining_max = [estimated_max - produced_time_max, 0].max
+
+      total_estimated_min += estimated_min
+      total_estimated_max += estimated_max
+      total_remaining_min += remaining_min
+      total_remaining_max += remaining_max
+    end
+
+    if product.default_bom&.associations
+      product.default_bom.associations.each do |assoc|
+        component = Product.find_by(id: assoc.component_id)
+        next unless component
+
+        component_quantity = assoc.proportion.to_f * quantity
+
+        component_totals = compute_product_estimates(component, component_quantity, scoped_workorders, visited_products)
+
+        total_estimated_min += component_totals[:estimated_min]
+        total_estimated_max += component_totals[:estimated_max]
+        total_remaining_min += component_totals[:remaining_min]
+        total_remaining_max += component_totals[:remaining_max]
+      end
+    end
+
+    {
+      estimated_min: total_estimated_min,
+      estimated_max: total_estimated_max,
+      remaining_min: total_remaining_min,
+      remaining_max: total_remaining_max
+    }
   end
 end

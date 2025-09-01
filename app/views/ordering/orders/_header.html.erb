@@ -7,7 +7,7 @@
     <th><%= t('activerecord.attributes.order.note') %></th>
     <th><%= t('activerecord.attributes.order.estimated_time') %></th>
     <th><%= t('activerecord.attributes.order.remaining_time') %></th>
-    <th><%= t('activerecord.attributes.order.action') %></th>
+    <th class="w-48"><%= t('activerecord.attributes.order.action') %></th>
     <% CustomProperty.where(related_model: 'Order').each do |custom_property| %>
     <th><%=  custom_property.label.capitalize %></th>
     <% end %> 

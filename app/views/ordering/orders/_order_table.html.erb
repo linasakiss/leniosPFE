@@ -11,27 +11,30 @@
   <td><%= order.custom_properties[custom_property.internal_name] %></td>
   <% end %>
   <% end %>
-  <% order_totals = @order_totals[order.id] %>
-  <td>
-    <% if order_totals[:estimated_min] == 0 && order_totals[:estimated_max] == 0 %>
+  <% order_totals = order.totals_cache&.dig('order_totals') || {} %>
+<td>
+
+  <% if order_totals['estimated_min'].to_f.zero? && order_totals['estimated_max'].to_f.zero? %>
     N/A
-    <% elsif format_hours_and_minutes(order_totals[:remaining_min]) == format_hours_and_minutes(order_totals[:remaining_max]) %>
-    <%= format_hours_and_minutes(order_totals[:estimated_min]) %>
-    <% else %>
-    <%= format_hours_and_minutes(order_totals[:estimated_min]) %> (min) <br>
-    <%= format_hours_and_minutes(order_totals[:estimated_max]) %> (max)
-    <% end %>
-  </td>
-  <td>
-    <% if order_totals[:remaining_min] == 0 && order_totals[:remaining_max] == 0 %>
+  <% elsif format_hours_and_minutes(order_totals['estimated_min']) == format_hours_and_minutes(order_totals['estimated_max']) %>
+    <%= format_hours_and_minutes(order_totals['estimated_min']) %>
+  <% else %>
+    <%= format_hours_and_minutes(order_totals['estimated_min']) %> (min) <br>
+    <%= format_hours_and_minutes(order_totals['estimated_max']) %> (max)
+  <% end %>
+</td>
+
+<td>
+  <% if order_totals['remaining_min'].to_f.zero? && order_totals['remaining_max'].to_f.zero? %>
     N/A
-    <% elsif format_hours_and_minutes(order_totals[:remaining_min]) == format_hours_and_minutes(order_totals[:remaining_max]) %>
-    <%= format_hours_and_minutes(order_totals[:remaining_min]) %>
-    <% else %>
-    <%= format_hours_and_minutes(order_totals[:remaining_min]) %> (min) <br>
-    <%= format_hours_and_minutes(order_totals[:remaining_max]) %> (max)
-    <% end %>
-  </td>
+  <% elsif format_hours_and_minutes(order_totals['remaining_min']) == format_hours_and_minutes(order_totals['remaining_max']) %>
+    <%= format_hours_and_minutes(order_totals['remaining_min']) %>
+  <% else %>
+    <%= format_hours_and_minutes(order_totals['remaining_min']) %> (min) <br>
+    <%= format_hours_and_minutes(order_totals['remaining_max']) %> (max)
+  <% end %>
+</td>
+
   <td>
     <%= link_to icon('edit'),edit_order_path(order), class: "btn-floating" %>
     <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>

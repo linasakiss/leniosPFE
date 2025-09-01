@@ -1,9 +1,12 @@
 <div class="center-align">
   <div class="print:hidden">
-    <% paths.each_with_index do |path, index|%>
-      <% since_till_pattern = /[?&]since=[^&]*|[?&]till=[^&]*/ %>
-      <%= link_to icon(icons[index]), path, class: "btn-floating waves-effect waves-light #{ request.env['PATH_INFO'] == path.to_s.gsub(/\?.*$/, '') ? 'disabled' : 'orange accent-2' }" %>
+    <% paths.each_with_index do |path, index| %>
+      <% current_path = path.to_s.gsub(/\?.*$/, '') %>
+      <% active = request.path == current_path %>
+
+      <%= link_to icon(icons[index]), path,
+        class: "btn-floating waves-effect waves-light #{ active ? 'disabled' : 'orange accent-2' }",
+        title: icons[index].humanize %>
     <% end %>
   </div>
 </div>
-
