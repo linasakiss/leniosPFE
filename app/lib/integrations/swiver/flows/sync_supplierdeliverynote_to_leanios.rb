@@ -33,16 +33,14 @@ module Integrations
         end
 
         def sync_transaction(swiver_supplierdeliverynote)
-          leanios_supplier = ::Supplier.find_by(foreign_id: swiver_supplierdeliverynote.contact['id'])
-          leanios_supplier ||= sync_supplier(swiver_supplierdeliverynote)
+          leanios_supplier = find_or_create_supplier(swiver_supplierdeliverynote)
           return unless leanios_supplier
 
           warehouse_id = swiver_integration&.connection_warehouse&.[]('row_material_warehouse_id')
           transactions = []
 
           swiver_supplierdeliverynote.document_lines.each do |line|
-            product = ::Product.find_by(foreign_id: line.dig('product', 'id'))
-            product ||= sync_product(line)
+            product = find_or_create_product(line)
             next unless product
 
             quantity = line['qty'].to_f
@@ -54,7 +52,7 @@ module Integrations
             )
 
             if existing_transaction
-              Rails.logger.info "Transaction already exists for product #{product.name}, quantity #{quantity}, and delivery note #{swiver_supplierdeliverynote.id}"
+              Rails.logger.info "Transaction already exists for product #{product.name}, quantity #{quantity}, delivery note #{swiver_supplierdeliverynote.id}"
               transactions << existing_transaction
               next
             end
@@ -96,75 +94,81 @@ module Integrations
                 Rails.logger.error "Failed to create batch in Leanios: #{new_batch.errors.full_messages.join(', ')}"
               end
             rescue StandardError => e
-              Rails.logger.error "Error while creating batch and transaction in Leanios: #{e.message}"
+              Rails.logger.error "Error creating batch/transaction: #{e.message}"
             end
           end
 
           transactions
         end
 
-        def sync_supplier(swiver_supplierdeliverynote)
-          leanios_supplier = ::Supplier.find_by(foreign_id: swiver_supplierdeliverynote.contact['id'])
+        def find_or_create_supplier(swiver_supplierdeliverynote)
+          leanios_supplier = ::Supplier.find_by(reference: swiver_supplierdeliverynote.contact['reference'])
+          leanios_supplier ||= ::Supplier.find_by(foreign_id: swiver_supplierdeliverynote.contact['id'])
+
           if leanios_supplier
+            if leanios_supplier.reference.blank?
+              leanios_supplier.update(reference: swiver_supplierdeliverynote.contact['reference'])
+            elsif leanios_supplier.foreign_id.blank?
+              leanios_supplier.update(foreign_id: swiver_supplierdeliverynote.contact['id'])
+            end
             Rails.logger.info "Supplier already exists in Leanios: #{leanios_supplier.name}"
-            return leanios_supplier
+            leanios_supplier
           else
             supplier_params = {
               foreign_id: swiver_supplierdeliverynote.contact['id'],
-              name: swiver_supplierdeliverynote.contact['name'],
+              reference: swiver_supplierdeliverynote.contact['reference'],
+              name: swiver_supplierdeliverynote.contact['company_name'],
               email: swiver_supplierdeliverynote.contact['email'],
               telephone: swiver_supplierdeliverynote.contact['phone1'],
-              reference: swiver_supplierdeliverynote.contact['reference'],
-              contact_name: swiver_supplierdeliverynote.contact['company_name']
+              contact_name: swiver_supplierdeliverynote.contact['name']
             }
 
-            begin
-              new_supplier = ::Supplier.create(supplier_params)
-              if new_supplier.persisted?
-                Rails.logger.info "Supplier created in Leanios: #{new_supplier.name}"
-                return new_supplier
-              else
-                Rails.logger.error "Failed to create supplier in Leanios: #{new_supplier.errors.full_messages.join(', ')}"
-              end
-            rescue StandardError => e
-              Rails.logger.error "Error while creating supplier in Leanios: #{e.message}"
+            new_supplier = ::Supplier.create(supplier_params)
+            if new_supplier.persisted?
+              Rails.logger.info "Supplier created in Leanios: #{new_supplier.name}"
+              new_supplier
+            else
+              Rails.logger.error "Failed to create supplier in Leanios: #{new_supplier.errors.full_messages.join(', ')}"
+              nil
             end
           end
-
-          nil
         end
 
-        def sync_product(line)
+        def find_or_create_product(line)
           product_data = line['product']
           return nil unless product_data
 
-          leanios_product = ::Product.find_by(foreign_id: product_data['id'])
+          leanios_product = ::Product.find_by(reference: product_data['reference'])
+          leanios_product ||= ::Product.find_by(foreign_id: product_data['id'])
 
           if leanios_product
+            if leanios_product.reference.blank?
+              leanios_product.update(reference: product_data['reference'])
+            elsif leanios_product.foreign_id.blank?
+              leanios_product.update(foreign_id: product_data['id'])
+            end
             Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
-            return leanios_product
+            leanios_product
           else
             product_params = {
               foreign_id: product_data['id'],
-              name: product_data['name'],
               reference: product_data['reference'],
+              name: product_data['name'],
               unit: product_data.dig('unit', 'code'),
               is_component: true
             }
 
-            begin
-              new_product = ::Product.create(product_params)
-              if new_product.persisted?
-                Rails.logger.info "Product created in Leanios: #{new_product.name}"
-                return new_product
-              else
-                Rails.logger.error "Failed to create product in Leanios: #{new_product.errors.full_messages.join(', ')}"
-              end
-            rescue StandardError => e
-              Rails.logger.error "Error while creating product in Leanios: #{e.message}"
+            new_product = ::Product.create(product_params)
+            if new_product.persisted?
+              Rails.logger.info "Product created in Leanios: #{new_product.name}"
+              new_product
+            else
+              Rails.logger.error "Failed to create product in Leanios: #{new_product.errors.full_messages.join(', ')}"
+              nil
             end
           end
-
+        rescue StandardError => e
+          Rails.logger.error "Error creating product: #{e.message}"
           nil
         end
       end

@@ -86,11 +86,11 @@ module Integrations
           else
             customer_params = {
               foreign_id: contact['id'],
-              name: contact['name'],
+              name: contact['company_name'],
               email: contact['email'],
               telephone: contact['phone1'],
               reference: contact['reference'],
-              contact_name: contact['company_name']
+              contact_name: contact['name']
             }
 
             begin

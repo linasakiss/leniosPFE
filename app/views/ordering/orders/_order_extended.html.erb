@@ -17,6 +17,7 @@
   <% end %>
   <span class="card-title dark:!text-gray-600"><%= order&.customer&.name %></span>
   <span class="card-title dark:!text-gray-600"># <%= order.beautiful_number %></span>
+  <span class="card-title dark:!text-gray-600"> ref : <%= order.reference %></span>
   <p><%= order.note %></p>
   <% order.custom_properties&.each do |key, value| %>
   <p><%= key %> : <%= value.blank? ? 'N/A' : value%> </p>

@@ -3,14 +3,26 @@ module Integrations
     module Flows
       class SyncCustomer < Base
         def send_to_swiver(leanios_customer)
-          if leanios_customer.foreign_id
-            # Find the existing customer in Swiver by foreign_id
-            customer = Integrations::Swiver::Customer.find(api_key, leanios_customer.foreign_id)
-            Rails.logger.info "Customer already exists in Swiver: #{customer.reference}"
-          else
-            # Build the payload and create a new customer in Swiver
-            swiver_payload = build_swiver_payload(leanios_customer)
+          existing_customer = nil
 
+          if leanios_customer.reference.present?
+            existing_customer = Integrations::Swiver::Customer.find_by_reference(api_key, leanios_customer.reference) rescue nil
+          end
+
+          if !existing_customer && leanios_customer.foreign_id.present?
+            existing_customer = Integrations::Swiver::Customer.find(api_key, leanios_customer.foreign_id) rescue nil
+          end
+
+          if existing_customer
+            if leanios_customer.foreign_id.blank?
+              leanios_customer.update(foreign_id: existing_customer.id)
+            elsif leanios_customer.reference.blank?
+              leanios_customer.update(reference: existing_customer.reference)
+            end
+
+            Rails.logger.info "Customer already exists in Swiver: #{existing_customer.reference}"
+          else
+            swiver_payload = build_swiver_payload(leanios_customer)
             customer = Integrations::Swiver::Customer.create(api_key, swiver_payload)
 
             if customer && !customer.is_a?(Hash)

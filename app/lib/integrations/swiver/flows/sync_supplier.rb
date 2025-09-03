@@ -3,12 +3,26 @@ module Integrations
     module Flows
       class SyncSupplier < Base
         def send_supplier_to_swiver(leanios_supplier)
-          if leanios_supplier.foreign_id
-            supplier = Integrations::Swiver::Supplier.find(api_key, leanios_supplier.foreign_id)
-            Rails.logger.info "Supplier already exists in Swiver: #{supplier.reference}"
+          existing_supplier = nil
+
+          if leanios_supplier.reference.present?
+            existing_supplier = Integrations::Swiver::Supplier.find_by_reference(api_key, leanios_supplier.reference) rescue nil
+          end
+
+          if !existing_supplier && leanios_supplier.foreign_id.present?
+            existing_supplier = Integrations::Swiver::Supplier.find(api_key, leanios_supplier.foreign_id) rescue nil
+          end
+
+          if existing_supplier
+            if leanios_supplier.foreign_id.blank?
+              leanios_supplier.update(foreign_id: existing_supplier.id)
+            elsif leanios_supplier.reference.blank?
+              leanios_supplier.update(reference: existing_supplier.reference)
+            end
+
+            Rails.logger.info "Supplier already exists in Swiver: #{existing_supplier.reference}"
           else
             swiver_payload = build_swiver_payload(leanios_supplier)
-
             supplier = Integrations::Swiver::Supplier.create(api_key, swiver_payload)
 
             Rails.logger.info "Raw Swiver response: #{supplier.inspect}"
@@ -34,7 +48,7 @@ module Integrations
 
         def build_swiver_payload(leanios_supplier)
           {
-            name: leanios_supplier.name,
+            name: leanios_supplier.contact_name,
             email: leanios_supplier.email,
             phone1: leanios_supplier.telephone,
             phone2: nil,
@@ -42,7 +56,7 @@ module Integrations
             type: 1,
             fax: nil,
             registration: nil,
-            company_name: leanios_supplier.contact_name,
+            company_name: leanios_supplier.name,
             turnover: '0',
             debt: nil,
             enabled: true,
