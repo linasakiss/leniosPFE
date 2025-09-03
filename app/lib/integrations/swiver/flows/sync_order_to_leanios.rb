@@ -19,7 +19,8 @@ module Integrations
               sync_product(line)
             end
 
-            customer = ::Customer.find_by(foreign_id: swiver_order.contact['id'])
+            customer = ::Customer.find_by(foreign_id: swiver_order.contact['id']) ||
+                       ::Customer.find_by(reference: swiver_order.contact['reference'])
 
             leanios_order = ::Order.create!(
               customer_id: customer&.id,
@@ -32,7 +33,8 @@ module Integrations
             )
 
             swiver_order.document_lines.each do |line|
-              product = ::Product.find_by(foreign_id: line['product']['id'])
+              product = ::Product.find_by(foreign_id: line['product']['id']) ||
+                        ::Product.find_by(reference: line['product']['reference'])
 
               ::DemandLineItem.create!(
                 order_id: leanios_order.id,
@@ -54,22 +56,41 @@ module Integrations
         private
 
         def fetch_leanios_order(swiver_order_id)
-          Order.where(foreign_id: swiver_order_id).first
+          order = ::Order.find_by(reference: swiver_order_id) ||
+                  ::Order.find_by(foreign_id: swiver_order_id)
+
+          if order
+            if order.foreign_id.blank?
+              order.update(foreign_id: swiver_order_id)
+            elsif order.reference.blank?
+              order.update(reference: swiver_order_id)
+            end
+          end
+
+          order
         end
 
         def sync_customer(swiver_order)
-          leanios_customer = ::Customer.find_by(foreign_id: swiver_order.contact['id'])
+          contact = swiver_order.contact
+          leanios_customer = ::Customer.find_by(reference: contact['reference']) ||
+                             ::Customer.find_by(foreign_id: contact['id'])
 
           if leanios_customer
+            if leanios_customer.foreign_id.blank?
+              leanios_customer.update(foreign_id: contact['id'])
+            elsif leanios_customer.reference.blank?
+              leanios_customer.update(reference: contact['reference'])
+            end
+
             Rails.logger.info "Customer already exists in Leanios: #{leanios_customer.name}"
           else
             customer_params = {
-              foreign_id: swiver_order.contact['id'],
-              name: swiver_order.contact['name'],
-              email: swiver_order.contact['email'],
-              telephone: swiver_order.contact['phone1'],
-              reference: swiver_order.contact['reference'],
-              contact_name: swiver_order.contact['company_name']
+              foreign_id: contact['id'],
+              name: contact['name'],
+              email: contact['email'],
+              telephone: contact['phone1'],
+              reference: contact['reference'],
+              contact_name: contact['company_name']
             }
 
             begin
@@ -89,9 +110,15 @@ module Integrations
           product_data = line['product']
           return unless product_data
 
-          leanios_product = ::Product.find_by(foreign_id: product_data['id'])
+          leanios_product = ::Product.find_by(reference: product_data['reference']) ||
+                            ::Product.find_by(foreign_id: product_data['id'])
 
           if leanios_product
+            if leanios_product.foreign_id.blank?
+              leanios_product.update(foreign_id: product_data['id'])
+            elsif leanios_product.reference.blank?
+              leanios_product.update(reference: product_data['reference'])
+            end
             Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
           else
             product_params = {
