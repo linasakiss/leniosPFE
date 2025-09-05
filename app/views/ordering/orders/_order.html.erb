@@ -13,7 +13,6 @@
     </div>
     <% end %>
     <span class="card-title"><%= order&.customer&.name %></span>
-
     <% if @order_totals[order.id] %>
     <% totals = @order_totals[order.id] %>
     <div >
@@ -48,6 +47,9 @@
   <div class="card-content" style="border-bottom: 7px solid #<%= order.color %>">
     <span class="waves-effect waves-light btn-small <%= duedate_to_color(order.duedate) %>"><i class="material-icons left">access_time</i><%= l(order&.duedate, format: "%d %b") %></span>
     <span class="card-title activator"># <%= order.beautiful_number %><i class="material-icons right">more_vert</i></span>
+    <% if order.reference %>
+    <span class="card-title !text-gray-600"> ref : <%= order.reference %></span>
+    <% end %>
     <div class="row" style="margin-bottom:0px;margin-top:7px">
       <div class="col s12">
         <% case order.step %>
