@@ -6,7 +6,7 @@ module Integrations
           existing_product = nil
 
           if leanios_product.reference.present?
-            existing_product = Integrations::Swiver::Product.find_by_reference(api_key, leanios_product.reference) rescue nil
+            existing_product = Integrations::Swiver::Product.find_by(api_key, reference: leanios_product.reference) rescue nil
           end
 
           if !existing_product && leanios_product.foreign_id.present?
@@ -17,18 +17,18 @@ module Integrations
             if leanios_product.foreign_id.blank?
               leanios_product.update(foreign_id: existing_product.id)
             elsif leanios_product.reference.blank?
-              leanios_product.update(reference: existing_product.reference)
+              leanios_product.update(reference: existing_product.internal_ref)
             end
 
-            Rails.logger.info "Product already exists in Swiver: #{existing_product.reference}"
+            Rails.logger.info "Product already exists in Swiver: #{existing_product.internal_ref}"
             existing_product
           else
             swiver_payload = build_swiver_payload(leanios_product)
             product = Integrations::Swiver::Product.create(api_key, swiver_payload)
 
             if product && !product.is_a?(Hash)
-              leanios_product.update(reference: product.reference, foreign_id: product.id)
-              Rails.logger.info "Product synced successfully with Swiver: #{product.reference}"
+              leanios_product.update(reference: product.internal_ref, foreign_id: product.id)
+              Rails.logger.info "Product synced successfully with Swiver: #{product.internal_ref}"
               product
             else
               Rails.logger.error "Failed to sync product with Swiver. Errors: #{product&.dig('errors')}"

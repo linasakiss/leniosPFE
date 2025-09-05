@@ -6,7 +6,7 @@ module Integrations
           existing_supplier = nil
 
           if leanios_supplier.reference.present?
-            existing_supplier = Integrations::Swiver::Supplier.find_by_reference(api_key, leanios_supplier.reference) rescue nil
+            existing_supplier = Integrations::Swiver::Supplier.find_by(api_key, reference: leanios_supplier.reference) rescue nil
           end
 
           if !existing_supplier && leanios_supplier.foreign_id.present?

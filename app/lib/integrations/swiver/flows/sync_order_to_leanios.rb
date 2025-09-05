@@ -5,14 +5,12 @@ module Integrations
         def sync_from_swiver(swiver_order_id)
           Apartment::Tenant.switch!(@company.subdomain)
 
-          leanios_order = fetch_leanios_order(swiver_order_id)
+          swiver_order = Integrations::Swiver::Document.find(api_key, swiver_order_id)
+          leanios_order = fetch_leanios_order(swiver_order)
 
           if leanios_order
             Rails.logger.info "Order already exists in Leanios: #{leanios_order.reference}"
           else
-            swiver_order = Integrations::Swiver::Document.find(api_key, swiver_order_id)
-            Rails.logger.info "Swiver Order: #{swiver_order}"
-
             sync_customer(swiver_order)
 
             swiver_order.document_lines.each do |line|
@@ -33,8 +31,8 @@ module Integrations
             )
 
             swiver_order.document_lines.each do |line|
-              product = ::Product.find_by(foreign_id: line['product']['id']) ||
-                        ::Product.find_by(reference: line['product']['reference'])
+              product = ::Product.find_by(reference: line['product']['internal_ref']) ||
+                        ::Product.find_by(foreign_id: line['product']['id'])
 
               ::DemandLineItem.create!(
                 order_id: leanios_order.id,
@@ -55,15 +53,15 @@ module Integrations
 
         private
 
-        def fetch_leanios_order(swiver_order_id)
-          order = ::Order.find_by(reference: swiver_order_id) ||
-                  ::Order.find_by(foreign_id: swiver_order_id)
+        def fetch_leanios_order(swiver_order)
+          order = ::Order.find_by(reference: swiver_order.reference) ||
+                  ::Order.find_by(foreign_id: swiver_order.id)
 
           if order
             if order.foreign_id.blank?
-              order.update(foreign_id: swiver_order_id)
+              order.update(foreign_id: swiver_order.id)
             elsif order.reference.blank?
-              order.update(reference: swiver_order_id)
+              order.update(reference: swiver_order.reference)
             end
           end
 
@@ -86,7 +84,7 @@ module Integrations
           else
             customer_params = {
               foreign_id: contact['id'],
-              name: contact['company_name'],
+              name: contact['company_name'].presence || contact['name'] || 'Unknown Customer',
               email: contact['email'],
               telephone: contact['phone1'],
               reference: contact['reference'],
@@ -110,21 +108,31 @@ module Integrations
           product_data = line['product']
           return unless product_data
 
-          leanios_product = ::Product.find_by(reference: product_data['reference']) ||
+          internal_ref = product_data['internal_ref']
+          swiver_ref   = product_data['reference']
+
+          leanios_product = ::Product.find_by(reference: internal_ref) ||
+                            ::Product.find_by(reference: swiver_ref) ||
                             ::Product.find_by(foreign_id: product_data['id'])
 
           if leanios_product
-            if leanios_product.foreign_id.blank?
-              leanios_product.update(foreign_id: product_data['id'])
-            elsif leanios_product.reference.blank?
-              leanios_product.update(reference: product_data['reference'])
+            updates = {}
+            updates[:foreign_id] = product_data['id'] if leanios_product.foreign_id.blank?
+            updates[:reference]  = internal_ref if internal_ref.present? && leanios_product.reference != internal_ref
+
+            if updates.any?
+              leanios_product.update(updates)
+              Rails.logger.info "Updated Product #{leanios_product.name} with #{updates.inspect}"
+            else
+              Rails.logger.info "Product already up-to-date in Leanios: #{leanios_product.name}"
             end
-            Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
+
+            leanios_product
           else
             product_params = {
               foreign_id: product_data['id'],
               name: product_data['name'],
-              reference: product_data['reference'],
+              reference: internal_ref,
               unit: product_data.dig('unit', 'code'),
               is_final_product: true
             }
@@ -133,11 +141,14 @@ module Integrations
               new_product = ::Product.create(product_params)
               if new_product.persisted?
                 Rails.logger.info "Product created in Leanios: #{new_product.name}"
+                new_product
               else
                 Rails.logger.error "Failed to create product in Leanios: #{new_product.errors.full_messages.join(', ')}"
+                nil
               end
             rescue StandardError => e
               Rails.logger.error "Error while creating product in Leanios: #{e.message}"
+              nil
             end
           end
         end

@@ -6,7 +6,7 @@ module Integrations
           existing_customer = nil
 
           if leanios_customer.reference.present?
-            existing_customer = Integrations::Swiver::Customer.find_by_reference(api_key, leanios_customer.reference) rescue nil
+            existing_customer = Integrations::Swiver::Customer.find_by(api_key, reference: leanios_customer.reference) rescue nil
           end
 
           if !existing_customer && leanios_customer.foreign_id.present?

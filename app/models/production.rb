@@ -86,7 +86,7 @@ class Production < ApplicationRecord
   before_destroy :update_workorder_produced_quantity_callback, :on_destroy_integrations_callbacks
 
   def recalculate_workorder_totals
-    workorder.update_totals!
+    workorder&.update_totals!
   end
 
   def current_company

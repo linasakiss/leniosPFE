@@ -22,7 +22,7 @@ module Integrations
             Rails.logger.info "All transactions already exist in Leanios for delivery note: #{swiver_deliverynote_id}"
             return ::Transaction.where(foreign_id: swiver_deliverynote_id).first
           elsif leanios_production
-            Rails.logger.info "Production already exists in Leanios: #{leanios_production.reference}"
+            Rails.logger.info "Production already exists in Leanios: #{leanios_production.foreign_id}"
             return leanios_production
           else
             transactions = sync_transaction(swiver_supplierdeliverynote)
@@ -138,21 +138,29 @@ module Integrations
           product_data = line['product']
           return nil unless product_data
 
-          leanios_product = ::Product.find_by(reference: product_data['reference'])
-          leanios_product ||= ::Product.find_by(foreign_id: product_data['id'])
+          internal_ref = product_data['internal_ref']
+          swiver_ref   = product_data['reference']
+          leanios_product = ::Product.find_by(reference: internal_ref) ||
+                            ::Product.find_by(reference: swiver_ref) ||
+                            ::Product.find_by(foreign_id: product_data['id'])
 
           if leanios_product
-            if leanios_product.reference.blank?
-              leanios_product.update(reference: product_data['reference'])
-            elsif leanios_product.foreign_id.blank?
-              leanios_product.update(foreign_id: product_data['id'])
+            updates = {}
+            updates[:reference]  = internal_ref if internal_ref.present? && leanios_product.reference != internal_ref
+            updates[:foreign_id] = product_data['id'] if leanios_product.foreign_id.blank?
+
+            if updates.any?
+              leanios_product.update(updates)
+              Rails.logger.info "Updated Product #{leanios_product.name} with #{updates.inspect}"
+            else
+              Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
             end
-            Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
+
             leanios_product
           else
             product_params = {
               foreign_id: product_data['id'],
-              reference: product_data['reference'],
+              reference: internal_ref,
               name: product_data['name'],
               unit: product_data.dig('unit', 'code'),
               is_component: true
