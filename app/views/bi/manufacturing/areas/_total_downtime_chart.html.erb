@@ -1,0 +1,76 @@
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4><%= t('.downtime') %></h4>
+  </div>
+  <div class="panel-body">
+    <%= column_chart [
+        { 
+          name: t('.percentage'), 
+          data: @downtime_chart_data[:percentages].map { |cat, percent| [cat, percent] }, 
+          color: "#F58027",
+            library: { 
+            type: 'scatter',      
+            pointStyle: 'line',      
+            pointRadius: 8,          
+            showLine: false,         
+            yAxisID: 'y'             
+              }
+        },
+        { 
+          name: t('.total_downtime'), 
+          data: @downtime_chart_data[:bars].map { |cat, duration| [cat, duration] }, 
+          color: "#1185F2", 
+          library: { type: 'bar', yAxisID: 'y1' }
+        }
+      ],
+       id: "downtime-chart" ,
+      stacked: false,
+      messages: { empty: t('.no_data').html_safe },
+      download: { filename: t('.downtime') },
+      library: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            position: "right",
+          },
+          y1: {
+            beginAtZero: true,
+            position: "left",
+            grid: { drawOnChartArea: false }
+          }
+        }
+      } %>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      const chart = Chartkick.charts['downtime-chart'];
+      if (chart && chart.getChartObject) {
+        const chartInstance = chart.getChartObject();
+
+        if (chartInstance && chartInstance.options && chartInstance.options.plugins) {
+          chartInstance.options.plugins.tooltip = {
+            callbacks: {
+              label: function(context) {
+                let label = context.dataset.label || '';
+                const pourcentageText = '<%= t('.percentage') %>';
+
+
+                  if (context.dataset.label === pourcentageText) {
+                    label += ' ' + context.parsed.y + '%';
+                  } else {
+                    label += ' ' + context.parsed.y + ' h';
+                  }
+
+
+                return label;
+              }
+            }
+          };
+                  chartInstance.update();
+        }
+      }
+    }, 100);
+  });
+</script>

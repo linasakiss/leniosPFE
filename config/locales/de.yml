@@ -2372,6 +2372,11 @@ de:
           no_quality_data: Keine Qualitätsdaten verfügbar
           quality: Qualität
           quality_machine: Qualität pro Maschine / Bereich (in %)
+        total_downtime_chart:
+          downtime: Stillstandszeit (h)
+          no_data: keine Daten
+          percentage: Prozentsatz pro Kategorie
+          total_downtime: Stillstandszeit pro Kategorie
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energieverbrauch von
