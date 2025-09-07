@@ -2372,6 +2372,11 @@ fr:
           no_quality_data: Pas de données
           quality: Qualité
           quality_machine: Qualité par machine / zone (en %)
+        total_downtime_chart:
+          downtime: Temps d’arrêt (h)
+          no_data: Pas de données
+          percentage: Pourcentage par catégorie
+          total_downtime: Temps d’arrêt par catégorie
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consommation d'énergie de

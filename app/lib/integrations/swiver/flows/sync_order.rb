@@ -5,7 +5,7 @@ module Integrations
         def send_to_swiver(leanios_order)
           # STEP 1: Check if the order is already synced by reference
           if leanios_order.reference.present?
-            existing_document = Integrations::Swiver::Document.find_by_reference(api_key, leanios_order.reference)
+            existing_document = Integrations::Swiver::Document.find_by(api_key, reference: leanios_order.reference)
             if existing_document
               Rails.logger.info "Order already exists in Swiver with reference: #{leanios_order.reference}"
               return

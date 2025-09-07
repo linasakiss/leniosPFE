@@ -2372,6 +2372,11 @@ en:
           no_quality_data: No quality data
           quality: Quality
           quality_machine: Quality per Machines / Area (in %)
+        total_downtime_chart:
+          downtime: Downtime (h)
+          no_data: no data
+          percentage: Percentage per category
+          total_downtime: downtime per category
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energy Consumption of

@@ -13,7 +13,7 @@ module Bi
         @downtime_data = downtime_duration_by_machine_and_category(@machines)
         @category_downtime_chart_data = flatten_to_category_duration(@downtime_data)
         @pareto_data = downtime_percentages_by_category(@machines)
-
+        @downtime_chart_data = downtime_column_chart_data_with_percentage(@machines)
         # New card metrics
         @total_machines = Machine.undeleted_machine.count
         @total_machines_in_area = @machines.count
@@ -189,6 +189,35 @@ module Bi
         end
 
         categories
+      end
+
+      def downtime_column_chart_data_with_percentage(machines)
+        downtimes = Downtime.filtred_params(@filter_params)
+                            .where(machine_id: machines.map(&:id))
+                            .includes(:downtime_issue, :downtime_category)
+
+        categories = downtimes.group_by { |dt| dt.downtime_category&.name || 'Uncategorized' }
+
+        total_all_downtimes = downtimes.sum(&:duration).round(2)
+
+        bars = {}
+        percentages = {}
+
+        categories.each do |category_name, dts|
+          total_category = dts.sum(&:duration).round(2)
+          percent_of_total = total_all_downtimes.positive? ? ((total_category / total_all_downtimes) * 100).round(2) : 0
+
+          bars[category_name] = total_category
+          percentages[category_name] = percent_of_total
+        end
+
+        bars['Total'] = total_all_downtimes
+        percentages['Total'] = 100
+
+        {
+          bars: bars,
+          percentages: percentages
+        }
       end
     end
   end
