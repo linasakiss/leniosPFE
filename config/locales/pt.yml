@@ -2349,10 +2349,12 @@ pt:
           total_machines_in_area: Máquinas na área
           total_machines_in_downtime: Máquinas paradas
         non_conform_qualities_chart:
+          conform_quantity: Quantidade Produzida
           no_data: Sem dados
-          non_conform_qualities: Não conformidades de qualidade
-          non_conform_qualities_machine: Não conformidades por máquina / área (em %)
-          non_conform_target: Meta de não conformidade
+          non_conform_qualities: Taxa de Não Conformidade
+          non_conform_qualities_machine: Conformidade de Qualidade por Máquina (%)
+          non_conform_quantity: Quantidade Não Conforme
+          non_conform_target: Objetivo de Não Qualidade
         occupency_chart:
           no_occupency_data: Sem dados de ocupação
           occupency: Ocupação

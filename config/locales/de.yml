@@ -2349,10 +2349,12 @@ de:
           total_machines_in_area: Maschinen im Bereich
           total_machines_in_downtime: Maschinen außer Betrieb
         non_conform_qualities_chart:
-          no_data: Keine Daten verfügbar
-          non_conform_qualities: Qualitätsabweichungen
-          non_conform_qualities_machine: Qualitätsabweichungen pro Maschine / Bereich (in %)
-          non_conform_target: Zielwert für Abweichungen
+          conform_quantity: Produzierte Menge
+          no_data: Keine Daten
+          non_conform_qualities: Nichtkonformitätsrate
+          non_conform_qualities_machine: Qualitätskonformität pro Maschine (%)
+          non_conform_quantity: Nichtkonforme Menge
+          non_conform_target: Ziel für Nichtqualität
         occupency_chart:
           no_occupency_data: Keine Belegungsdaten verfügbar
           occupency: Belegung

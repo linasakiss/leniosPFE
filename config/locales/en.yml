@@ -2332,7 +2332,7 @@ en:
         downtime_chart_by_category:
           downtime_by_category: Downtime by category
         downtime_chart_by_issue:
-          downtime_by_issue: Downtime by issue
+          downtime_by_issue: Downtime by issue / Machine
           no_downtime_data: No downtime data
         downtime_issues_chart:
           cumulative_percentage: Cumulative downtime percentage (%)
@@ -2349,10 +2349,12 @@ en:
           total_machines_in_area: Machines in the area
           total_machines_in_downtime: Machines stopped
         non_conform_qualities_chart:
+          conform_quantity: Produced Quantity
           no_data: No data
-          non_conform_qualities: Non conformities Quality
-          non_conform_qualities_machine: Non conformities Quality per Machines / Area (in %)
-          non_conform_target: Non conformities target
+          non_conform_qualities: Non-conformity Rate
+          non_conform_qualities_machine: Quality Compliance by Machine (%)
+          non_conform_quantity: Non-conforming Quantity
+          non_conform_target: Non-quality Objective
         occupency_chart:
           no_occupency_data: No occupency data
           occupency: Occupency

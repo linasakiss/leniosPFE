@@ -2332,7 +2332,7 @@ fr:
         downtime_chart_by_category:
           downtime_by_category: Temps d'arrêt par catégorie
         downtime_chart_by_issue:
-          downtime_by_issue: Temps d'arrêt par problème
+          downtime_by_issue: Temps d'arrêt par Type / Machine
           no_downtime_data: Aucune donnée de temps d'arrêt
         downtime_issues_chart:
           cumulative_percentage: Pourcentage cumulatif des arrêts (%)
@@ -2349,10 +2349,12 @@ fr:
           total_machines_in_area: Machines dans la zone
           total_machines_in_downtime: Machines en arrêt
         non_conform_qualities_chart:
+          conform_quantity: Quantité Produite
           no_data: Pas de données
-          non_conform_qualities: Non-conformités qualité
-          non_conform_qualities_machine: Non-conformités qualité par machine / zone (en %)
-          non_conform_target: Objectif de non-conformités
+          non_conform_qualities: Taux de Non-conformité
+          non_conform_qualities_machine: Conformité Qualité par Machine (%)
+          non_conform_quantity: Quantité Non conforme
+          non_conform_target: Objectif de non Qualité
         occupency_chart:
           no_occupency_data: Pas de données
           occupency: Occupation
@@ -2362,7 +2364,7 @@ fr:
           oee: TRG (Taux de Rendement Global)
           oee_ooe_machine: TRG & TRS par machine / zone (en %)
           oee_target: Objectif TRG
-          ooe: TRE (Taux de Rendement Économique)
+          ooe: TRS (Taux de Rendement Synthétique)
           ooe_target: Objectif TRE
         performance_chart:
           no_performance_data: Pas de données
