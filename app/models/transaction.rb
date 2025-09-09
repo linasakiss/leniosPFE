@@ -213,7 +213,11 @@ class Transaction < ApplicationRecord
   end
 
   def update_batch_quantity
-    batch_quantity = batch.transactions.where(transaction_type: :in).sum(:quantity) - batch.transactions.where(transaction_type: :out).sum(:quantity)
+    batch_quantity = if batch.image_stock_source?
+                       batch.transactions.where(transaction_type: :in).sum(:quantity)
+                     else
+                       batch.transactions.where(transaction_type: :in).sum(:quantity) - batch.transactions.where(transaction_type: :out).sum(:quantity)
+                     end
     batch.update_column(:quantity, batch_quantity)
   end
 
