@@ -5,6 +5,7 @@ module Integrations
         def sync_deliverynote_from_swiver(swiver_deliverynote_id)
           Apartment::Tenant.switch!(@company.subdomain)
           swiver_deliverynote = Integrations::Swiver::Document.find(api_key, swiver_deliverynote_id)
+
           leanios_deliverynote = ::DeliveryNote.find_by(reference: swiver_deliverynote.reference) ||
                                  ::DeliveryNote.find_by(foreign_id: swiver_deliverynote.id)
 
@@ -24,6 +25,7 @@ module Integrations
             Rails.logger.info "Delivery note is related to a Production that already exists in Leanios: #{leanios_production.reference}"
             return leanios_production
           end
+
           Rails.logger.info "Swiver deliverynote: #{swiver_deliverynote}"
           sync_deliverynote(swiver_deliverynote)
         end
@@ -44,7 +46,10 @@ module Integrations
           transactions = []
 
           swiver_deliverynote.document_lines.each do |line|
-            product = ::Product.find_by(reference: line.dig('product', 'internal_ref')) ||
+            internal_ref = line.dig('product', 'internal_ref')
+            swiver_ref   = line.dig('product', 'reference')
+
+            product = ::Product.find_by(reference: internal_ref.presence || swiver_ref) ||
                       ::Product.find_by(foreign_id: line.dig('product', 'id'))
             product ||= sync_product(line)
             next unless product
@@ -99,13 +104,13 @@ module Integrations
 
           internal_ref = product_data['internal_ref']
           swiver_ref   = product_data['reference']
-          leanios_product = ::Product.find_by(reference: internal_ref) ||
-                            ::Product.find_by(reference: swiver_ref) ||
+
+          leanios_product = ::Product.find_by(reference: internal_ref.presence || swiver_ref) ||
                             ::Product.find_by(foreign_id: product_data['id'])
 
           if leanios_product
             updates = {}
-            updates[:reference]  = internal_ref if internal_ref.present? && leanios_product.reference != internal_ref
+            updates[:reference]  = internal_ref.presence || swiver_ref if leanios_product.reference.blank?
             updates[:foreign_id] = product_data['id'] if leanios_product.foreign_id.blank?
 
             if updates.any?
@@ -120,7 +125,7 @@ module Integrations
 
           product_params = {
             foreign_id: product_data['id'],
-            reference: internal_ref,
+            reference: internal_ref.presence || swiver_ref,
             name: product_data['name'],
             unit: product_data.dig('unit', 'code'),
             is_final_product: true

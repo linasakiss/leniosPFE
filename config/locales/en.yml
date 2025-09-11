@@ -292,6 +292,7 @@ en:
         estimated_time: Estimated time
         note: Notice
         number: Number
+        reference: Reference
         remaining_time: Remaining time
         step: status
       packaging:
@@ -2377,6 +2378,9 @@ en:
           no_data: no data
           percentage: Percentage per category
           total_downtime: downtime per category
+        trs_trg_chart:
+          no_data: No data
+          trs_trg_monthly: OEE & OOE per Month
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energy Consumption of

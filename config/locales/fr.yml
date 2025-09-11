@@ -292,6 +292,7 @@ fr:
         estimated_time: Temps estimé
         note: OF Num
         number: Numéro
+        reference: Référence
         remaining_time: Temps restant
         step: statut
       packaging:
@@ -2377,6 +2378,9 @@ fr:
           no_data: Pas de données
           percentage: Pourcentage par catégorie
           total_downtime: Temps d’arrêt par catégorie
+        trs_trg_chart:
+          no_data: Aucune donnée disponible.
+          trs_trg_monthly: Trs & trg par Mois
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consommation d'énergie de
@@ -2417,7 +2421,7 @@ fr:
           all_products: Tous les produits
           all_shifts: Tous les quarts de travail
           duration: Durée (h)
-          oee_value: Valeur OEE
+          oee_value: Valeur TRS
           operator_name: Nom de l'opérateur
         oee_time:
           all_operators: Tous les Opérateurs
@@ -3845,9 +3849,9 @@ fr:
       to_join: pour rejoindre votre compte Leanios.
   objectives:
     oee:
-      title: OEE (%) – Efficacité Globale des Équipements
+      title: TRS (%) – Efficacité Globale des Équipements
     ooe:
-      title: OOE (%) – Efficacité Globale des Opérations
+      title: TRG (%) – Efficacité Globale des Opérations
   operator_allocations_controller:
     absence: Absence
     presence: Presence

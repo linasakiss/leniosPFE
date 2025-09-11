@@ -31,23 +31,34 @@ module Integrations
             )
 
             swiver_order.document_lines.each do |line|
-              product = ::Product.find_by(reference: line['product']['internal_ref']) ||
-                        ::Product.find_by(foreign_id: line['product']['id'])
+              product_data = line['product']
+              internal_ref = product_data['internal_ref']
+              swiver_ref   = product_data['reference']
+
+              product = ::Product.find_by(reference: internal_ref.presence || swiver_ref) ||
+                        ::Product.find_by(foreign_id: product_data['id'])
+
+              if product.nil?
+                Rails.logger.error "❌ No matching product found for Swiver product ID #{product_data['id']} (#{swiver_ref})"
+                next
+              end
 
               ::DemandLineItem.create!(
                 order_id: leanios_order.id,
-                product_id: product&.id,
+                product_id: product.id,
                 quantity: line['qty'].to_f,
                 status: 'open',
                 duedate: swiver_order.date,
                 total_sell_price: line['unit_price'].to_f * line['qty'].to_f,
                 data: { unit_sell_price: line['unit_price'].to_f }
               )
-              Rails.logger.info "✅ Created DemandLineItem for Product ID: #{product&.id}"
+
+              Rails.logger.info "✅ Created DemandLineItem for Product ID: #{product.id}"
             end
 
             Rails.logger.info "✅ Created Leanios Order with ID: #{leanios_order.id}"
           end
+
           leanios_order
         end
 
@@ -111,8 +122,7 @@ module Integrations
           internal_ref = product_data['internal_ref']
           swiver_ref   = product_data['reference']
 
-          leanios_product = ::Product.find_by(reference: internal_ref) ||
-                            ::Product.find_by(reference: swiver_ref) ||
+          leanios_product = ::Product.find_by(reference: internal_ref.presence || swiver_ref) ||
                             ::Product.find_by(foreign_id: product_data['id'])
 
           if leanios_product
@@ -132,7 +142,7 @@ module Integrations
             product_params = {
               foreign_id: product_data['id'],
               name: product_data['name'],
-              reference: internal_ref,
+              reference: internal_ref.presence || swiver_ref,
               unit: product_data.dig('unit', 'code'),
               is_final_product: true
             }

@@ -9,7 +9,7 @@ module Integrations
           Rails.logger.info "Swiver Supplierdeliverynote: #{swiver_supplierdeliverynote}"
 
           all_synced = swiver_supplierdeliverynote.document_lines.all? do |line|
-            product = ::Product.find_by(foreign_id: line.dig('product', 'id'))
+            product = find_existing_product(line['product'])
             quantity = line['qty'].to_f
             product && ::Transaction.exists?(
               foreign_id: swiver_deliverynote_id,
@@ -102,15 +102,14 @@ module Integrations
         end
 
         def find_or_create_supplier(swiver_supplierdeliverynote)
-          leanios_supplier = ::Supplier.find_by(reference: swiver_supplierdeliverynote.contact['reference'])
-          leanios_supplier ||= ::Supplier.find_by(foreign_id: swiver_supplierdeliverynote.contact['id'])
+          leanios_supplier = ::Supplier.find_by(reference: swiver_supplierdeliverynote.contact['reference']) ||
+                             ::Supplier.find_by(foreign_id: swiver_supplierdeliverynote.contact['id'])
 
           if leanios_supplier
-            if leanios_supplier.reference.blank?
-              leanios_supplier.update(reference: swiver_supplierdeliverynote.contact['reference'])
-            elsif leanios_supplier.foreign_id.blank?
-              leanios_supplier.update(foreign_id: swiver_supplierdeliverynote.contact['id'])
-            end
+            updates = {}
+            updates[:reference]  = swiver_supplierdeliverynote.contact['reference'] if leanios_supplier.reference.blank?
+            updates[:foreign_id] = swiver_supplierdeliverynote.contact['id'] if leanios_supplier.foreign_id.blank?
+            leanios_supplier.update(updates) if updates.any?
             Rails.logger.info "Supplier already exists in Leanios: #{leanios_supplier.name}"
             leanios_supplier
           else
@@ -140,13 +139,14 @@ module Integrations
 
           internal_ref = product_data['internal_ref']
           swiver_ref   = product_data['reference']
-          leanios_product = ::Product.find_by(reference: internal_ref) ||
-                            ::Product.find_by(reference: swiver_ref) ||
+          leanios_product = ::Product.find_by(reference: internal_ref.presence || swiver_ref) ||
                             ::Product.find_by(foreign_id: product_data['id'])
 
           if leanios_product
             updates = {}
-            updates[:reference]  = internal_ref if internal_ref.present? && leanios_product.reference != internal_ref
+            if leanios_product.reference.blank? && (internal_ref.present? || swiver_ref.present?)
+              updates[:reference] = internal_ref.presence || swiver_ref
+            end
             updates[:foreign_id] = product_data['id'] if leanios_product.foreign_id.blank?
 
             if updates.any?
@@ -160,7 +160,7 @@ module Integrations
           else
             product_params = {
               foreign_id: product_data['id'],
-              reference: internal_ref,
+              reference: internal_ref.presence || swiver_ref,
               name: product_data['name'],
               unit: product_data.dig('unit', 'code'),
               is_component: true
@@ -178,6 +178,15 @@ module Integrations
         rescue StandardError => e
           Rails.logger.error "Error creating product: #{e.message}"
           nil
+        end
+
+        private
+
+        def find_existing_product(product_data)
+          return nil unless product_data
+
+          ::Product.find_by(reference: product_data['internal_ref'].presence || product_data['reference']) ||
+            ::Product.find_by(foreign_id: product_data['id'])
         end
       end
     end

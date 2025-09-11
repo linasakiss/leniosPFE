@@ -27,6 +27,45 @@ module Bi
         unavailable_machine_ids = (refined_active_machine_ids + machines_in_downtime_ids).uniq
         # Total available machines are those in the area that are not in the unavailable list
         @total_available_machines = @total_machines_in_area - @machines.where(id: unavailable_machine_ids).count
+        base_productions = Production.where(machine_id: @machines.map(&:id)).filtred_params(@filter_params)
+        base_productions = base_productions.where(product_id: params[:product_id]) if params[:product_id].present?
+        base_productions = base_productions.joins(:product).where(products: { product_category_id: params[:product_category_id] }) if params[:product_category_id].present?
+
+        months = base_productions
+                 .select("DATE_TRUNC('month', productions.date) AS month")
+                 .group("DATE_TRUNC('month', productions.date)")
+                 .order('month ASC')
+                 .map(&:month)
+
+        @machine_trs_trg_data = months.map do |month_start|
+          month_end = month_start.next_month
+
+          trs_values = []
+          trg_values = []
+
+          @machines.each do |machine|
+            month_productions = base_productions.where(machine_id: machine.id, date: month_start...month_end)
+            next if month_productions.empty?
+
+            month_downtimes = Downtime.where(machine_id: machine.id)
+                                      .filtred_params(@filter_params)
+                                      .where(created_at: month_start...month_end)
+
+            metrics = calculate_oee_ooe_for(machine, month_downtimes, month_productions)
+            trs_values << [metrics[:oee], 100].min
+            trg_values << [metrics[:ooe], 100].min
+          end
+
+          next if trs_values.empty? || trg_values.empty?
+
+          {
+            month: month_start.strftime('%b %Y'),
+            TRS: (trs_values.sum / trs_values.size).round(2),
+            TRG: (trg_values.sum / trg_values.size).round(2),
+            TRS_target: (@machines.map(&:oee).compact.sum.to_f / @machines.size),
+            TRG_target: (@machines.map(&:ooe).compact.sum.to_f / @machines.size)
+          }
+        end.compact
       end
 
       def area_machine
@@ -68,6 +107,12 @@ module Bi
                                              .order(:name)
       end
 
+      def calculate_oee_ooe_for(machine, downtimes, productions)
+        oee = Oee::Calculation.new(@current_company, machine, area_params, downtimes: downtimes, productions: productions)
+        ooe = Ooe::Calculation.new(@current_company, machine, area_params, downtimes: downtimes, productions: productions)
+        { oee: oee.oee.to_f, ooe: ooe.ooe.to_f }
+      end
+
       def compute_machine_metrics
         machine_ids = @machines.map(&:id)
         downtimes = Downtime.includes(:downtime_issue).where(micro: false, machine_id: machine_ids).filtred_params(@filter_params)
@@ -86,17 +131,17 @@ module Bi
       end
 
       def compute_metrics_for_machine(machine, downtimes, productions)
-        oee = Oee::Calculation.new(@current_company, machine, area_params, downtimes: downtimes, productions: productions)
-        ooe = Ooe::Calculation.new(@current_company, machine, area_params, downtimes: downtimes, productions: productions)
+        results = calculate_oee_ooe_for(machine, downtimes, productions)
 
         @machine_oee_ooe_data << {
           name: machine.name,
-          OEE: [oee.oee, 100].min,
-          OOE: [ooe.ooe, 100].min,
+          OEE: [results[:oee], 100].min,
+          OOE: [results[:ooe], 100].min,
           OEE_target: machine.oee.to_f,
           OOE_target: machine.ooe.to_f
         }
 
+        oee = Oee::Calculation.new(@current_company, machine, area_params, downtimes: downtimes, productions: productions)
         @machine_qualities[machine.name] = oee.quality.round(2)
         @machine_performances[machine.name] = oee.performance
         @machine_availabilities[machine.name] = oee.availability
@@ -149,7 +194,7 @@ module Bi
       end
 
       def area_params
-        params.permit(:since, :till).to_h
+        params.permit(:since, :till, :area_id, :machine_id, :start_date, :end_date).to_h
       end
 
       def downtime_percentages_by_category(machines)

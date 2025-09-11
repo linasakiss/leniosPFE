@@ -3,6 +3,7 @@
   <td><%= order&.customer&.name&.capitalize %></td>
   <td class="step_name_<%= order.id %>"><%= order&.step&.capitalize %></td>
   <td><%= l(order&.duedate, format: "%d %b, %Y") %></td>
+  <td><%= order&.reference %></td>
   <td><%= order&.note %></td>
   <% CustomProperty.where(related_model: 'Order').each do |custom_property| %>
   <% if order.custom_properties.blank? || order.custom_properties[custom_property.internal_name].blank? %>
