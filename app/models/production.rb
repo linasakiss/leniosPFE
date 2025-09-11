@@ -76,8 +76,9 @@ class Production < ApplicationRecord
              :caluclate_defective_quantity,
              :enqueue_consumption_calculations,
              :change_wo_estimated_finish_datetime,
-             :calculate_quality_and_performance,
-             :recalculate_workorder_totals
+             :calculate_quality_and_performance
+
+  after_commit :recalculate_workorder_totals, on: %i[create update destroy]
 
   after_update :check_product_changed?, :run_important_update_callbacks, :update_total_cost
 

@@ -292,6 +292,7 @@ de:
         estimated_time: Geschätzte Zeit
         note: Notiz
         number: Anzahl
+        reference: Referenz
         remaining_time: Verbleibende Zeit
         step: Status
       packaging:
@@ -2379,6 +2380,9 @@ de:
           no_data: keine Daten
           percentage: Prozentsatz pro Kategorie
           total_downtime: Stillstandszeit pro Kategorie
+        trs_trg_chart:
+          no_data: Keine Daten
+          trs_trg_monthly: Trs trg monatlich
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energieverbrauch von

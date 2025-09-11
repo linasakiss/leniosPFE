@@ -292,6 +292,7 @@ pt:
         estimated_time: Tempo estimado
         note: Perceber
         number: Número
+        reference: Referência
         remaining_time: Tempo restante
         step: status
       packaging:
@@ -2379,6 +2380,9 @@ pt:
           no_data: Sem dados
           percentage: Percentagem por categoria
           total_downtime: Tempo de inatividade por categoria
+        trs_trg_chart:
+          no_data: Sem dados
+          trs_trg_monthly: OEE & OOE por mês
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consumo de energia de
