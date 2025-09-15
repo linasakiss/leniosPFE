@@ -1,0 +1,75 @@
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4><%= t('.oee-availability-quality-performance') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { 
+        name: t('.quality'), 
+        data: @daily_results.map { |day, values| [day, values[:quality]] },
+        color: "#0000FF",
+        library: { yAxisID: 'y1' } 
+      },
+      { 
+        name: t('.availability'), 
+        data: @daily_results.map { |day, values| [day, values[:availability]] },
+        color: "#2ca02c",
+        library: { yAxisID: 'y1' } 
+      },
+      { 
+        name: t('.performance'), 
+        data: @daily_results.map { |day, values| [day, values[:performance]] },
+         color: "#ff7f0e",
+        library: { yAxisID: 'y1' } 
+      },
+      { 
+        name: t('.oee'), 
+        data: @daily_results.map { |day, values| [day, values[:oee]] },
+        color: "#F5B027", library: { type: 'line', borderWidth: 4, yAxisID: 'y' } 
+      }
+    ], suffix:"%",
+      stacked: false,
+      messages: { empty: t('.no_data').html_safe },
+      download: { filename: t('.oee-availability-quality-performance') },
+      library: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            position: "right",
+            grid: { drawTicks: false, drawOnChartArea: false }  
+          },
+          y1: {
+            beginAtZero: true,
+            position: "left",
+            grid: { drawTicks: false, drawOnChartArea: false }  
+          }
+        }
+      } %>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    Chartkick.eachChart(function(chart) {
+      if (chart.getChartObject) {
+        const ctx = chart.getChartObject();
+        if (ctx.options.scales) {
+          if (ctx.options.scales.y) {
+            ctx.options.scales.y.ticks = {
+              callback: function(value) { return value + "%" }
+            };
+            ctx.options.scales.y.grid = { drawTicks: false, drawOnChartArea: false };
+          }
+          if (ctx.options.scales.y1) {
+            ctx.options.scales.y1.ticks = {
+              callback: function(value) { return value + "%" }
+            };
+            ctx.options.scales.y1.grid = { drawTicks: false, drawOnChartArea: false };
+          }
+        }
+        ctx.update();
+      }
+    });
+  });
+</script>

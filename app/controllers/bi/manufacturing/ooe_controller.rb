@@ -19,8 +19,8 @@ module Bi
         end
         machine_ids = @machines.map(&:id)
 
-        downtimes = Downtime.where(machine_id: machine_ids).filtred_params(@filter_params)
-        productions = Production.where(machine_id: machine_ids).filtred_params(@filter_params)
+        downtimes = Downtime.where(machine_id: machine_ids).filtred_params(params)
+        productions = Production.where(machine_id: machine_ids).filtred_params(params)
 
         downtimes_by_machine = downtimes.group_by(&:machine_id)
         productions_by_machine = productions.group_by(&:machine_id)

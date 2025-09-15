@@ -27,6 +27,7 @@ module Bi
         unavailable_machine_ids = (refined_active_machine_ids + machines_in_downtime_ids).uniq
         # Total available machines are those in the area that are not in the unavailable list
         @total_available_machines = @total_machines_in_area - @machines.where(id: unavailable_machine_ids).count
+        @daily_results = build_daily_results(@machines, params)
         base_productions = Production.where(machine_id: @machines.map(&:id)).filtred_params(@filter_params)
         base_productions = base_productions.where(product_id: params[:product_id]) if params[:product_id].present?
         base_productions = base_productions.joins(:product).where(products: { product_category_id: params[:product_category_id] }) if params[:product_category_id].present?
@@ -70,9 +71,12 @@ module Bi
 
       def area_machine
         @area = Area.find(params[:id])
+        load_machines
+        initialize_metrics
+        compute_machine_metrics
 
         respond_to do |format|
-          format.turbo_stream { render partial: 'bi/manufacturing/area/area_machine', locals: { area: @area } }
+          format.turbo_stream { render partial: 'bi/manufacturing/areas/area_machine', locals: { area: @area, average_quality: @average_quality, average_performance: @average_performance, average_availability: @average_availability } }
           format.html
         end
       end
@@ -95,6 +99,9 @@ module Bi
         @machine_availabilities = {}
         @machine_non_conform_qualities_rate = {}
         @machine_occupency = {}
+        @average_quality = 0
+        @average_performance = 0
+        @average_availability = 0
         @machine_quantities = {}
         @machine_quantities_non_conform = {}
       end
@@ -117,16 +124,29 @@ module Bi
 
       def compute_machine_metrics
         machine_ids = @machines.map(&:id)
-        downtimes = Downtime.includes(:downtime_issue).where(micro: false, machine_id: machine_ids).filtred_params(@filter_params)
-        productions = Production.where(machine_id: machine_ids).filtred_params(@filter_params)
+        downtimes = Downtime.includes(:downtime_issue).where(micro: false, machine_id: machine_ids).filtred_params(params)
+        productions = Production.where(machine_id: machine_ids).filtred_params(params)
         productions = productions.where(product_id: params[:product_id]) if params[:product_id].present?
         productions = productions.joins(:product).where(products: { product_category_id: params[:product_category_id] }) if params[:product_category_id].present?
 
         downtimes_by_machine = downtimes.group_by(&:machine_id)
         productions_by_machine = productions.group_by(&:machine_id)
 
+        total_quality = 0
+        total_performance = 0
+        total_availability = 0
+
         @machines.each do |machine|
           compute_metrics_for_machine(machine, downtimes_by_machine[machine.id] || [], productions_by_machine[machine.id] || [])
+          total_quality += @machine_qualities[machine.name]
+          total_performance += @machine_performances[machine.name]
+          total_availability += @machine_availabilities[machine.name]
+        end
+
+        if @machines.any?
+          @average_quality = (total_quality / @machines.count).round(2)
+          @average_performance = (total_performance / @machines.count).round(2)
+          @average_availability = (total_availability / @machines.count).round(2)
         end
 
         @machine_oee_ooe_data = @machine_oee_ooe_data.sort_by { |data| data[:OOE] }
@@ -202,7 +222,7 @@ module Bi
       end
 
       def downtime_percentages_by_category(machines)
-        filtered_downtimes = Downtime.filtred_params(@filter_params)
+        filtered_downtimes = Downtime.filtred_params(params)
                                      .where(machine_id: machines.map(&:id))
                                      .includes(:downtime_issue, :downtime_category)
 
@@ -241,7 +261,7 @@ module Bi
       end
 
       def downtime_column_chart_data_with_percentage(machines)
-        downtimes = Downtime.filtred_params(@filter_params)
+        downtimes = Downtime.filtred_params(params)
                             .where(machine_id: machines.map(&:id))
                             .includes(:downtime_issue, :downtime_category)
 
@@ -267,6 +287,66 @@ module Bi
           bars: bars,
           percentages: percentages
         }
+      end
+
+      def build_daily_results(machines, params)
+        machine_ids = machines.map(&:id)
+
+        downtimes = Downtime.includes(:downtime_issue)
+                            .where(micro: false, machine_id: machine_ids)
+                            .filtred_params(params)
+
+        productions = Production.where(machine_id: machine_ids)
+                                .filtred_params(params)
+
+        downtimes_by_machine_day   = downtimes.group_by { |d| [d.machine_id, d.end_datetime.to_date] }
+        productions_by_machine_day = productions.group_by { |p| [p.machine_id, p.date.to_date] }
+        start_date = params[:since]&.to_date
+        end_date   = params[:till]&.to_date
+        all_days   = (start_date..end_date).to_a if start_date && end_date
+        # key = day, value = array of results for each machine
+        daily_machine_results = Hash.new { |h, k| h[k] = [] }
+        # Iterate over all unique [machine_id, day] pairs found in downtimes or productions
+        (downtimes_by_machine_day.keys + productions_by_machine_day.keys).uniq.each do |machine_id, day|
+          machine = machines.find { |m| m.id == machine_id }
+          day_downtimes   = downtimes_by_machine_day[[machine_id, day]] || []
+          day_productions = productions_by_machine_day[[machine_id, day]] || []
+
+          oee = Oee::Calculation.new(
+            @current_company,
+            machine,
+            params,
+            downtimes: day_downtimes,
+            productions: day_productions
+          )
+
+          daily_machine_results[day] << {
+            performance: oee.performance,
+            quality: oee.quality,
+            availability: oee.availability,
+            oee: [oee.oee, 100].min
+          }
+        end
+
+        default_day_results = machines.map do
+          { performance: 0, quality: 0, availability: 100, oee: 0 }
+        end
+        full_results = (all_days || daily_machine_results.keys).index_with do |day|
+          if daily_machine_results.key?(day)
+            daily_machine_results[day]
+          else
+            default_day_results
+          end
+        end
+
+        @daily_results = full_results.transform_values do |values|
+          {
+            performance: values.sum { |v| v[:performance] } / values.size.to_f,
+            quality: values.sum { |v| v[:quality] } / values.size.to_f,
+            availability: values.sum { |v| v[:availability] } / values.size.to_f,
+            oee: values.sum { |v| v[:oee] } / values.size.to_f
+          }
+        end
       end
     end
   end

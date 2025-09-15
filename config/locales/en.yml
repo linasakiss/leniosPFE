@@ -2330,6 +2330,13 @@ en:
           availability: Availability
           availability_machine: Availability per Machines / Area (in %)
           no_availability_data: No availability data
+        average_kpis_chart:
+          availability: Availability
+          no_data: No data
+          oee: Oee
+          oee-availability-quality-performance: Oee-availability-quality-performance
+          performance: Performance
+          quality: Quality
         downtime_chart_by_category:
           downtime_by_category: Downtime by category
         downtime_chart_by_issue:

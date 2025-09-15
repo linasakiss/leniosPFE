@@ -2330,6 +2330,13 @@ fr:
           availability: Disponibilité
           availability_machine: Disponibilité par Machines / Zone (en %)
           no_availability_data: Pas de données
+        average_kpis_chart:
+          availability: Disponibilité
+          no_data: Pas de données
+          oee: TRS
+          oee-availability-quality-performance: TRS - Disponibilité - Qualité - Performance
+          performance: Performance
+          quality: Qualité
         downtime_chart_by_category:
           downtime_by_category: Temps d'arrêt par catégorie
         downtime_chart_by_issue:
