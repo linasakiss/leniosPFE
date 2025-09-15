@@ -805,11 +805,12 @@ fr:
         batch_number: Numéro de lot
         commande: Commande
         consumed_articles: Articles consommés
+        custom_properties: Champs personnalisés
         details: Détails
         downtime_machine_cost: Coût de l'arrêt de la machine
         downtimes: Arrêts
         duration: Durée (Min)
-        end_date: Date fin
+        end_date: Terminé à
         end_time: Date et heure de fin
         energy_cost: Coût de l'énergie
         hours: Heures
@@ -834,6 +835,7 @@ fr:
         product_name: Nom du produit
         production_costs: Coûts de production
         production_details: Détails de production
+        property: Attribut
         quantity: Quantité
         quantity_conforme: Quantité conforme
         quantity_pallets: Nombre de palettes
@@ -860,6 +862,7 @@ fr:
         translated_date: Date traduite
         unit_weight: Poids unitaire
         validation_agent: Agent de validation
+        value: Valeur
         wastes: Déchets
         workorder: Ordre de travail
         workorder_number: Numéro de l'ordre de travail

@@ -4,7 +4,7 @@ module Backend
     before_action :find_bom, only: %i[update destroy edit activate set_default set_to_draft]
 
     def index
-      @boms = Bom.all
+      @boms = Bom.undeleted_bom
     end
 
     def new
@@ -92,7 +92,7 @@ module Backend
     def new_clone
       @products = Product.all
       @product = Product.find params[:old_product_id] if params[:old_product_id]
-      @boms = @product.boms
+      @boms = @product.boms.undeleted_bom
       @old_bom = Bom.find params[:id]
       @bom = @product.boms.new(name: "clone - #{@old_bom.name}")
     end

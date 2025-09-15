@@ -146,6 +146,7 @@ class Company < ApplicationRecord
     tracaebility_feature Boolean, default: false
     locked Boolean, default: false
     stock_picking_view_feature Boolean, default: false
+    cost_feature Boolean, default: false
   end
 
   store_attributes :customized_titles do

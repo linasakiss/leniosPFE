@@ -805,6 +805,7 @@ de:
         batch_number: Chargennummer
         commande: Bestellung
         consumed_articles: Verbrauchte Artikel
+        custom_properties: Benutzerdefinierte Eigenschaften
         details: Details
         downtime_machine_cost: Maschinenstillstandskosten
         downtimes: Stillstandszeiten
@@ -834,6 +835,7 @@ de:
         product_name: Produktname
         production_costs: Produktionskosten
         production_details: Produktionsdetails
+        property: Eigenschaft
         quantity: Menge
         quantity_conforme: Konforme Menge
         quantity_pallets: Anzahl Paletten
@@ -860,6 +862,7 @@ de:
         translated_date: Übersetztes Datum
         unit_weight: Stückgewicht
         validation_agent: Validierungsagent
+        value: Wert
         wastes: Abfälle
         workorder: Arbeitsauftrag
         workorder_number: Arbeitsauftragsnummer

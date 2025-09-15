@@ -123,7 +123,7 @@
         </ul>
       <% end %>
 
-      <% if current_user.has_role?(:administrator) %>
+      <% if current_user.has_role?(:administrator) && current_company.cost_feature? %>
         <ul class="collapsible">
           <li>
             <button type="button" class="collapsible-header bg-gradient-to-r from-indigo-500 to-blue-500 text-white flex items-center p-4 rounded-t-lg w-full focus:outline-none">

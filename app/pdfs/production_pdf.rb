@@ -116,6 +116,8 @@ class ProductionPdf < Prawn::Document
       [I18n.t('activerecord.pdfs.production_pdf.machine'), production.machine&.name || '-'],
       [I18n.t('activerecord.pdfs.production_pdf.shift'), production.shift&.name || '-'],
       [I18n.t('activerecord.pdfs.production_pdf.operator'), production.user&.full_name || '-'],
+      [I18n.t('activerecord.pdfs.production_pdf.started_at'), I18n.l(production.started_at, format: :short) || '-'],
+      [I18n.t('activerecord.pdfs.production_pdf.end_date'), I18n.l(production.date, format: :short) || '-'],
       [I18n.t('activerecord.pdfs.production_pdf.duration'), production.human_readable_duration || '-'],
       [I18n.t('activerecord.pdfs.production_pdf.labor_time'), production.human_readable_labor_time || '-']
     ]
@@ -294,35 +296,60 @@ class ProductionPdf < Prawn::Document
     end
   end
 
+  def custom_properties_section(production)
+    return if production.custom_properties.blank?
+
+    text I18n.t('activerecord.pdfs.production_pdf.custom_properties'), size: @header_size, style: :bold
+    move_down 10
+    custom_properties_data = production.custom_properties.map do |key, value|
+      [key.humanize, value.to_s]
+    end
+
+    table([[
+      I18n.t('activerecord.pdfs.production_pdf.property'),
+      I18n.t('activerecord.pdfs.production_pdf.value')
+    ]] + custom_properties_data, width: bounds.width) do
+      row(0).font_style = :bold
+      row(0).background_color = 'DDDDDD'
+      row(0..-1).borders = [:bottom]
+      row(0..-1).border_width = 0.5
+      column(0).align = :left
+      columns(1..-1).align = :right
+    end
+    move_down 22
+  end
+
   def body(production)
-    move_down 20
+    move_down 22
     details_section(production)
-    move_down 20
-    production_costs_section(production)
-    move_down 20
+    move_down 22
+    production_costs_section(production) if @current_company.cost_feature?
+    move_down 22
     production_details_section(production)
-    move_down 20
+    move_down 22
+    custom_properties_section(production)
+    move_down 22
     machine_and_shift_section(production)
-    move_down 20
+    move_down 22
     last_operation_section(@previous_productions)
     if production.operator_allocations.any?
       operator_allocations_section(production)
-      move_down 20
+      move_down 22
     end
     if production.bom&.operations&.any?
-      move_down 20
+      move_down 22
     end
     if production.sub_productions.any?
       sub_productions_section(production)
-      move_down 20
+      move_down 22
     end
     if production.downtimes.any?
       downtimes_section(production)
-      move_down 20
+      move_down 22
     end
     if production.consumed_articles.any?
       consumed_articles_section(production)
-      move_down 20
+      move_down 22
     end
     production_wastes_section(production)
   end
@@ -359,7 +386,7 @@ class ProductionPdf < Prawn::Document
       column(0).align = :left
       columns(1..-1).align = :right
     end
-    move_down 20
+    move_down 22
   end
 
   def sub_table(production)
@@ -367,7 +394,7 @@ class ProductionPdf < Prawn::Document
       ["<font name='Helvetica'><color rgb='0000FF'><u><a href='#{@production_path}'>Production - #{production.number}</a></u></color></font>"],
       ["<a href='#{@product_path}'><font name='Helvetica'><color rgb='0000FF'><u>#{production.product ? I18n.t('activerecord.pdfs.production_pdf.product') : I18n.t('activerecord.pdfs.production_pdf.Current_operation')}: " \
       "#{production.product&.name || production.operation&.name}</u></color></font></a>"],
-      ["Date: #{production.date}"]
+      ["Date: #{I18n.l(production.date, format: :long)}"]
     ]
 
     make_table(data, column_widths: [bounds.width - 80], cell_style: { borders: [], inline_format: true }) do

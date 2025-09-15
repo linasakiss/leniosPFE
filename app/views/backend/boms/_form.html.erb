@@ -14,7 +14,7 @@
   <div class="row flex p-4">
     <div class="input-field col s4 m3">
       <%= form.label :name, class: 'active' %>
-      <%= form.text_field :name, value: "#{@product.name} - V#{@product.boms.count + 1}" %>
+      <%= form.text_field :name %>
     </div>
     <%= form.hidden_field :origin, value: params[:origin] %>
 

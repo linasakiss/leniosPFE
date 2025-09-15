@@ -805,6 +805,7 @@ en:
         batch_number: Batch number
         commande: Commande
         consumed_articles: Consumed articles
+        custom_properties: Custom fields
         details: Details
         downtime_machine_cost: Downtime machine cost
         downtimes: Downtimes
@@ -834,6 +835,7 @@ en:
         product_name: Product name
         production_costs: Production costs
         production_details: Production details
+        property: Attribute
         quantity: Quantity
         quantity_conforme: Quantity conforme
         quantity_pallets: Quantity pallets
@@ -860,6 +862,7 @@ en:
         translated_date: Translated date
         unit_weight: Unit weight
         validation_agent: Validation agent
+        value: Value
         wastes: Wastes
         workorder: Workorder
         workorder_number: Workorder number

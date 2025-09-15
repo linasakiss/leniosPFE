@@ -98,6 +98,7 @@ module Admin
                                       :manufacturing_operator_view_feature,
                                       :manufacturing_smart_planner_feature,
                                       :out_of_shift_feature,
+                                      :cost_feature,
                                       :connected_factory,
                                       :receive_weekly_mails,
                                       :default_currency,

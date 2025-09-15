@@ -805,6 +805,7 @@ pt:
         batch_number: Número de Lote
         commande: Pedido
         consumed_articles: Artigos consumidos
+        custom_properties: Propriedades personalizadas
         details: Detalhes
         downtime_machine_cost: Custo do tempo de paragem da máquina
         downtimes: Tempos de inatividade
@@ -834,6 +835,7 @@ pt:
         product_name: Nome do produto
         production_costs: Custos de produção
         production_details: Detalhes da produção
+        property: Atributo
         quantity: Quantidade
         quantity_conforme: Quantidade conforme
         quantity_pallets: Paletes de quantidade
@@ -860,6 +862,7 @@ pt:
         translated_date: Data da tradução
         unit_weight: Peso unitário
         validation_agent: Agente de validação
+        value: Valor
         wastes: Resíduos
         workorder: Ordem de serviço
         workorder_number: Número da ordem de serviço

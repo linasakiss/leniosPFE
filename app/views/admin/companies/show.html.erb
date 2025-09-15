@@ -1,246 +1,236 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', admin_dashboard_path %>
-    <%= bc_link 'Companies', admin_companies_path %>
-    <%= bc_link 'configuration ' + @company.name %>
+  <%= bc_link 'Dashboard', admin_dashboard_path %>
+  <%= bc_link 'Companies', admin_companies_path %>
+  <%= bc_link 'configuration ' + @company.name %>
 <% end %>
-
 <div class="panel">
-    <div class="panel-heading">
-        <h4><%= t('.company_info') %></h4>
-        <div class="action-box">
-          <%= link_to icon('edit'), edit_admin_company_path(@company), class: "btn-floating" %>
-
-          <button  class="btn red accent-2 modal-trigger " href="#delete_form"> <%= t('.delete_company')%><br><br>
-        </div>
+  <div class="panel-heading">
+    <h4><%= t('.company_info') %></h4>
+    <div class="action-box">
+      <%= link_to icon('edit'), edit_admin_company_path(@company), class: "btn-floating" %>
+      <button  class="btn red accent-2 modal-trigger " href="#delete_form"> <%= t('.delete_company')%><br>
+        <br>
+      </div>
     </div>
     <div class="panel-body">
-        <div class="row">
-            <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @company.name %></dt>
-                    <dd><%= t('activerecord.attributes.company.name')%></dd>
-                </dl>
-            </div>
-            <div class="col s6 hide-on-small-only">
-                <dl class="info-caption">
-                    <dt class="orange-indicator"><%= @company.description %></dt>
-                    <dd><%= t('activerecord.attributes.company.description')%></dd>
-                </dl>
-            </div>
-        </div>
-        <div class="row">
-          <div class="col m6 s12">
-            <dl class="info-caption">
-                <dt><%= "#{@company.subdomain}.#{Rails.configuration.x.host.name}" %></dt>
-                <dd>url</dd>
-            </dl>
-          </div>
-           <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @company.locale_lang.upcase %></dt>
-                    <dd><%= t('activerecord.attributes.company.locale_lang') %></dd>
-                </dl>
-            </div>
-            <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @company.address %></dt>
-                    <dd><%= t('activerecord.attributes.company.address') %></dd>
-                </dl>
-            </div>
-             <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @company.phone_number %></dt>
-                    <dd><%= t('activerecord.attributes.company.phone_number') %></dd>
-                </dl>
-            </div>
-            <div class="col m6 s12">
-              <dl class="info-caption">
-                <dt><%= @company.email %></dt>
-                <dd><%= t('activerecord.attributes.company.email') %></dd>
-              </dl>
-            </div>
-
-            <div class="col m6 s12">
-              <dl class="info-caption">
-                <dt><%= @company.default_currency || 'N/A' %></dt>
-                <dd><%= t('activerecord.attributes.company.default_currency') %></dd>
-              </dl>
-            </div>
-
+      <div class="row">
+        <div class="col m6 s12">
           <dl class="info-caption">
-              <dt><%= @company.company_type.try(:name) %></dt>
-              <dd>Company type</dd>
-          </dl>
-          <dl class="info-caption">
-            <dt><%= @company.locked %></dt>
-            <dd>Locked</dd>
+            <dt><%= @company.name %></dt>
+            <dd><%= t('activerecord.attributes.company.name')%></dd>
           </dl>
         </div>
-
-        <div class="row center-align">
-            Active Features :<br><br>
-            <div class="col s6">
-                <dl class="info-caption">
-                    <dt><%= bool_to_icon @company.manufacturing_operator_view_feature %></dt>
-                    <dd>manufacturing_operator_view_feature</dd>
-                </dl>
-            </div>
-            <div class="col s6">
-                <dl class="info-caption">
-                    <dt><%= bool_to_icon @company.manufacturing_smart_planner_feature %></dt>
-                    <dd>manufacturing_smart_planner_feature</dd>
-                </dl>
-            </div>
+        <div class="col s6 hide-on-small-only">
+          <dl class="info-caption">
+            <dt class="orange-indicator"><%= @company.description %></dt>
+            <dd><%= t('activerecord.attributes.company.description')%></dd>
+          </dl>
         </div>
-        <div class="row center-align">
-            <div class="col s6">
-              <dl class="info-caption">
-                <dt><%= bool_to_icon @company.tracaebility_feature %></dt>
-                <dd>tracaebility_feature</dd>
-              </dl>
-            </div>
-            <div class="col s6">
-                <dl class="info-caption">
-                    <dt><%= bool_to_icon @company.connected_factory %></dt>
-                    <dd>connected_factory</dd>
-                </dl>
-            </div>
-            <div class="col s6">
-                <dl class="info-caption">
-                    <dt><%= bool_to_icon @company.receive_weekly_mails %></dt>
-                    <dd> receive_weekly_mails </dd>
-                </dl>
-            </div>
-            <div class="col s6">
-                <dl class="info-caption">
-                    <dt><%= bool_to_icon @company.out_of_shift_feature %></dt>
-                    <dd> out_of_shift_feature </dd>
-                </dl>
-            </div>
+      </div>
+      <div class="row">
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= "#{@company.subdomain}.#{Rails.configuration.x.host.name}" %></dt>
+            <dd>url</dd>
+          </dl>
         </div>
-
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @company.locale_lang.upcase %></dt>
+            <dd><%= t('activerecord.attributes.company.locale_lang') %></dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @company.address %></dt>
+            <dd><%= t('activerecord.attributes.company.address') %></dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @company.phone_number %></dt>
+            <dd><%= t('activerecord.attributes.company.phone_number') %></dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @company.email %></dt>
+            <dd><%= t('activerecord.attributes.company.email') %></dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @company.default_currency || 'N/A' %></dt>
+            <dd><%= t('activerecord.attributes.company.default_currency') %></dd>
+          </dl>
+        </div>
+        <dl class="info-caption">
+          <dt><%= @company.company_type.try(:name) %></dt>
+          <dd>Company type</dd>
+        </dl>
+        <dl class="info-caption">
+          <dt><%= @company.locked %></dt>
+          <dd>Locked</dd>
+        </dl>
+      </div>
+      <div class="row center-align">
+        Active Features :<br>
+        <br>
+        <div class="col s6">
+          <dl class="info-caption">
+            <dt><%= bool_to_icon @company.manufacturing_operator_view_feature %></dt>
+            <dd>manufacturing_operator_view_feature</dd>
+          </dl>
+        </div>
+        <div class="col s6">
+          <dl class="info-caption">
+            <dt><%= bool_to_icon @company.manufacturing_smart_planner_feature %></dt>
+            <dd>manufacturing_smart_planner_feature</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="row center-align">
+        <div class="col s6">
+          <dl class="info-caption">
+            <dt><%= bool_to_icon @company.tracaebility_feature %></dt>
+            <dd>tracaebility_feature</dd>
+          </dl>
+        </div>
+        <div class="col s6">
+          <dl class="info-caption">
+            <dt><%= bool_to_icon @company.connected_factory %></dt>
+            <dd>connected_factory</dd>
+          </dl>
+        </div>
+        <div class="col s6">
+          <dl class="info-caption">
+            <dt><%= bool_to_icon @company.receive_weekly_mails %></dt>
+            <dd> receive_weekly_mails </dd>
+          </dl>
+        </div>
+        <div class="col s6">
+          <dl class="info-caption">
+            <dt><%= bool_to_icon @company.out_of_shift_feature %></dt>
+            <dd> out_of_shift_feature </dd>
+          </dl>
+        </div>
+        <div class="col s6">
+          <dl class="info-caption">
+            <dt><%= bool_to_icon @company.cost_feature %></dt>
+            <dd> cost_feature </dd>
+          </dl>
+        </div>
+      </div>
     </div>
-</div>
-
-<div class="panel">
+  </div>
+  <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Utilisateurs <span class="badge">total <%= @employees.count %></span></h4>
-        <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_admin_company_user_path(@company.id), class: "btn-floating #{ 'pulse' unless @employees.any? }" %>
-        </div>
+      <h4>Liste des Utilisateurs <span class="badge">total <%= @employees.count %></span></h4>
+      <div class="action-box">
+        <%= link_to icon('add_circle_outline'), new_admin_company_user_path(@company.id), class: "btn-floating #{ 'pulse' unless @employees.any? }" %>
+      </div>
     </div>
     <div class="panel-body">
-        <table class="highlight responsive-table">
-          <thead>
+      <table class="highlight responsive-table">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Créer le</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @employees.each do |user| %>
             <tr>
-              <th>Email</th>
-              <th>Prénom</th>
-              <th>Nom</th>
-              <th>Créer le</th>
+              <td><%= link_to user.email, admin_company_user_path(@company.id, user.id) %></td>
+              <td><%= user.firstname %></td>
+              <td><%= user.lastname %></td>
+              <td><%= user.created_at %></td>
             </tr>
-          </thead>
-          <tbody>
-            <% @employees.each do |user| %>
-                <tr>
-                  <td><%= link_to user.email, admin_company_user_path(@company.id, user.id) %></td>
-                  <td><%= user.firstname %></td>
-                  <td><%= user.lastname %></td>
-                  <td><%= user.created_at %></td>
-                </tr>
-              <% end %>
-          </tbody>
-        </table>
+          <% end %>
+        </tbody>
+      </table>
     </div>
-</div>
-
-
-<div class="panel">
+  </div>
+  <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Abonnements <span class="badge">total <%= @subscriptions.count %></span></h4>
-        <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_admin_subscription_path(@company), class: "btn-floating #{ 'pulse' unless @employees.any? }" %>
-        </div>
+      <h4>Liste des Abonnements <span class="badge">total <%= @subscriptions.count %></span></h4>
+      <div class="action-box">
+        <%= link_to icon('add_circle_outline'), new_admin_subscription_path(@company), class: "btn-floating #{ 'pulse' unless @employees.any? }" %>
+      </div>
     </div>
     <div class="panel-body">
-        <table class="highlight responsive-table">
-          <thead>
+      <table class="highlight responsive-table">
+        <thead>
+          <tr>
+            <th><%=t('activerecord.models.company') %></th>
+            <th><%=t('activerecord.models.subscription_type') %></th>
+            <th><%=t('activerecord.attributes.subscription.start_date') %></th>
+            <th><%=t('activerecord.attributes.subscription.end_date') %></th>
+            <th><%=t('activerecord.attributes.subscription.total_price') %></th>
+            <th><%=t('activerecord.attributes.subscription.state') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @subscriptions.each do |subscription| %>
             <tr>
-              <th><%=t('activerecord.models.company') %></th>
-               <th><%=t('activerecord.models.subscription_type') %></th>
-              <th><%=t('activerecord.attributes.subscription.start_date') %></th>
-              <th><%=t('activerecord.attributes.subscription.end_date') %></th>
-              <th><%=t('activerecord.attributes.subscription.total_price') %></th>
-              <th><%=t('activerecord.attributes.subscription.state') %></th>
+              <td><%=link_to subscription.company.try(:name), admin_subscription_path(subscription.id) %></td>
+              <td><%= subscription.subscription_type.try(:name) %></td>
+              <td><%= subscription.start_date %></td>
+              <td><%= subscription.end_date %></td>
+              <td><%= subscription.total_price %></td>
+              <td>
+                <%= subscription.state%>
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            <% @subscriptions.each do |subscription| %>
-                <tr>
-                  <td><%=link_to subscription.company.try(:name), admin_subscription_path(subscription.id) %></td>
-                  <td><%= subscription.subscription_type.try(:name) %></td>
-                  <td><%= subscription.start_date %></td>
-                  <td><%= subscription.end_date %></td>
-                  <td><%= subscription.total_price %></td>
-                  <td>
-                    <%= subscription.state%>
-                 </td>
-                </tr>
-              <% end %>
-          </tbody>
-        </table>
+          <% end %>
+        </tbody>
+      </table>
     </div>
-</div>
-
+  </div>
   <div class="modal fade" id="delete_form" role="dialog">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
           <div role="alert">
-          <div class="bg-red-500 text-white font-bold rounded-t px-4 py-2">
-            <%= t('.danger') %>
+            <div class="bg-red-500 text-white font-bold rounded-t px-4 py-2">
+              <%= t('.danger') %>
+            </div>
+            <div class="border border-t-0 border-red-400 rounded-b bg-red-100 px-4 py-3 text-red-700">
+              <p><%= t('.alert_delete_company') %></p>
+            </div>
           </div>
-          <div class="border border-t-0 border-red-400 rounded-b bg-red-100 px-4 py-3 text-red-700">
-            <p><%= t('.alert_delete_company') %></p>
-          </div>
-        </div>
         </div>
         <%= form_with model: @company, url: admin_company_path(@company), method: :delete , local: true do |form| %>
-        <div class="modal-body">
-          <p><%= t('.confirmation_delete_company') %></p>
-              <div class="input-field">
-                <i class="material-icons prefix">bookmark_border</i>
-                <%= form.label :company_name, class: 'active' %>
-                <%= form.text_field :company_name, required: true %>
-                <%= form.hidden_field :company_subdomain, value: @company.subdomain %>
-              </div>
-              <div class="input-field">
-                <i class="material-icons prefix">bookmark_border</i>
-                <%= form.label :company_subdomain, class: 'active' %>
-                <%= form.text_field :company_subdomain, required: true %>
-              </div>
-        </div>
-          <div class="center-align ">
-              <%= form.submit t('.delete'), class: 'btn red accent-2' %>
-              <a class="btn btn-warning modal-close"><%= t('.cancel') %></a>
+          <div class="modal-body">
+            <p><%= t('.confirmation_delete_company') %></p>
+            <div class="input-field">
+              <i class="material-icons prefix">bookmark_border</i>
+              <%= form.label :company_name, class: 'active' %>
+              <%= form.text_field :company_name, required: true %>
+              <%= form.hidden_field :company_subdomain, value: @company.subdomain %>
+            </div>
+            <div class="input-field">
+              <i class="material-icons prefix">bookmark_border</i>
+              <%= form.label :company_subdomain, class: 'active' %>
+              <%= form.text_field :company_subdomain, required: true %>
+            </div>
           </div>
-      <% end %>
+          <div class="center-align ">
+            <%= form.submit t('.delete'), class: 'btn red accent-2' %>
+            <a class="btn btn-warning modal-close"><%= t('.cancel') %></a>
+          </div>
+        <% end %>
       </div>
     </div>
   </div>
-
-<%= render 'admin/companies/usage_limits' %>
-
-<%= render 'admin/companies/formula' %>
-
-<br>
-
-
-<%= render 'multi_line' %>
-
-
-<script>
-$(document).ready(function(){
-  $('.modal').modal();
-})
-
-</script>
+  <%= render 'admin/companies/usage_limits' %>
+  <%= render 'admin/companies/formula' %>
+  <br>
+  <%= render 'multi_line' %>
+  <script>
+    $(document).ready(function(){
+      $('.modal').modal();
+    })
+  </script>
