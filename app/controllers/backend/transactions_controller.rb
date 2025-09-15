@@ -177,10 +177,19 @@ module Backend
       Transaction.transaction do
         if @transaction.save
           update_destination_warehouse if params[:destination_warehouse_id]
+
+          if params[:source] == 'quality_controle'
+            return redirect_to new_quality_control_warehouse_transactions_path(
+              warehouse_id: @warehouse,
+              product_id: @transaction.batch.product.id,
+              transaction_id: @transaction.batch.transactions.first&.id
+            )
+          end
+
           if @transaction.batch&.batch_group
             redirect_to @transaction.batch.batch_group, notice: t('.created')
           else
-            redirect_back fallback_location: @warehouse, notice: t('.created')
+            redirect_to warehouse_path(@warehouse), notice: t('.created')
           end
         else
           redirect_to @warehouse, alert: t('.alert_unknown')

@@ -28,10 +28,14 @@ module Bi
         # Total available machines are those in the area that are not in the unavailable list
         @total_available_machines = @total_machines_in_area - @machines.where(id: unavailable_machine_ids).count
         @daily_results = build_daily_results(@machines, params)
-        base_productions = Production.where(machine_id: @machines.map(&:id)).filtred_params(@filter_params)
+        since = params[:since].is_a?(Time) ? params[:since] : Time.zone.parse(params[:since]) rescue nil
+        base_productions = Production.where(machine_id: @machines.map(&:id)).filtred_params(params)
         base_productions = base_productions.where(product_id: params[:product_id]) if params[:product_id].present?
         base_productions = base_productions.joins(:product).where(products: { product_category_id: params[:product_category_id] }) if params[:product_category_id].present?
 
+        if since
+          base_productions = base_productions.where('EXTRACT(YEAR FROM productions.date) = ?', since.year)
+        end
         months = base_productions
                  .select("DATE_TRUNC('month', productions.date) AS month")
                  .group("DATE_TRUNC('month', productions.date)")
@@ -49,7 +53,6 @@ module Bi
             next if month_productions.empty?
 
             month_downtimes = Downtime.where(machine_id: machine.id)
-                                      .filtred_params(@filter_params)
                                       .where(created_at: month_start...month_end)
 
             metrics = calculate_oee_ooe_for(machine, month_downtimes, month_productions)

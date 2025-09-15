@@ -175,27 +175,24 @@
 <% end %>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const submitBtn = document.querySelector("#quality_submit_btn");
+document.addEventListener("click", function(e) {
+  const submitBtn = e.target.closest("#quality_submit_btn");
   const checkbox  = document.querySelector("#transfer_after_quality");
 
-  if (submitBtn && checkbox) {
-    submitBtn.addEventListener("click", (e) => {
-      if (checkbox.checked) {
-        e.preventDefault();
+  if (submitBtn && checkbox && checkbox.checked) {
+    e.preventDefault(); 
 
-        const batchId       = "<%= @batch&.id %>";
-        const transactionId = "<%= params[:transaction_id] %>";
-        const productId     = "<%= params[:product_id] %>";
+    const batchId       = "<%= @batch&.id %>";
+    const transactionId = "<%= params[:transaction_id] %>";
+    const productId     = "<%= params[:product_id] %>";
 
-        const url = new URL("<%= new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert') %>", window.location.origin);
-        url.searchParams.append("batch_id", batchId);
-        url.searchParams.append("transaction_id", transactionId);
-        url.searchParams.append("product_id", productId);
-
-        window.location.href = url.toString();
-      }
-    });
+    const url = new URL("<%= new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert') %>", window.location.origin);
+    url.searchParams.append("batch_id", batchId);
+    url.searchParams.append("transaction_id", transactionId);
+    url.searchParams.append("product_id", productId);
+    url.searchParams.append("source", "quality_controle");
+    window.location.href = url.toString();
   }
 });
 </script>
+
