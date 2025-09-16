@@ -175,8 +175,8 @@ module Bi
           target: machine.non_conformity_threshold.to_f
         }
         @machine_occupency[machine.name] = oee.occupency
-        @machine_quantities[machine.name] = productions.sum(&:quantity).round(2)
-        @machine_quantities_non_conform[machine.name] = productions.sum(&:defective_quantity).round(2)
+        @machine_quantities[machine.name] = productions.sum { |p| p.quantity.to_f }.round(2)
+        @machine_quantities_non_conform[machine.name] = productions.sum { |p| p.defective_quantity.to_f }.round(2)
       end
 
       def downtime_duration_by_machine_and_category(machines)
