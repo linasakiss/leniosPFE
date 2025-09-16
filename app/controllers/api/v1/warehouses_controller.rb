@@ -62,6 +62,7 @@ module Api
           return render_error('Product Reference not found') if product_ref.nil?
 
           quantity = batch_param[:quantity]
+          next if quantity.nil? || quantity.zero?
 
           return render_error('Quantity not found') if quantity.nil?
 
