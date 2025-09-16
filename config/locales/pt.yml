@@ -3769,9 +3769,9 @@ pt:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
+  mrp_for_pending_orders: MRP para pedidos pendentes
   mtbf: MTBF (em h)
   mttr: MTTR (em h)
-  mrp_for_pending_orders: MRP para pedidos pendentes
   notifications:
     stock_picking_created: 'A seleção de acções #%{id} foi criada para %{origin_doc_type} %{origin_doc_id}.'
   notify_company_info:
@@ -4269,6 +4269,7 @@ pt:
     batches:
       index:
         available_batches: Lotes disponíveis
+        rejected_batches: Lotes rejeitados
         unavailable_batches: Lotes não disponíveis
       print:
         an_error_has_been_occured: Ocorreu um erro

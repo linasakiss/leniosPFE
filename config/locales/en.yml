@@ -3769,9 +3769,9 @@ en:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
+  mrp_for_pending_orders: MRP for pending orders
   mtbf: MTBF (in H)
   mttr: MTTR (in H)
-  mrp_for_pending_orders: MRP for pending orders
   notifications:
     stock_picking_created: 'Stock picking #%{id} has been created for %{origin_doc_type} %{origin_doc_id}. '
   notify_company_info:
@@ -4269,6 +4269,7 @@ en:
     batches:
       index:
         available_batches: Available Batches
+        rejected_batches: Rejected batches
         unavailable_batches: Unavailable Batches
       print:
         an_error_has_been_occured: An error has been occured

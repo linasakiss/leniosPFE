@@ -19,10 +19,23 @@
 <div class="row panel">
   <div class="col s12">
     <ul class="tabs">
-      <li class="tab col s6"><a class="active" href="#avaialable_batches"><%= t('.available_batches') %> <span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800">total <%= @batches.count %></span></a> </li>
-      <li class="tab col s6"><a href="#unavaialable_batches"><%= t('.unavailable_batches') %> <span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800">total <%= @unavailable_batches.count %></span></a></li>
+      <li class="tab col s4"><a class="active" href="#avaialable_batches">
+        <%= t('.available_batches') %>
+        <span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">total <%= @batches.count %></span>
+      </a></li>
+
+      <li class="tab col s4"><a href="#unavaialable_batches">
+        <%= t('.unavailable_batches') %>
+        <span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">total <%= @unavailable_batches.count %></span>
+      </a></li>
+
+      <li class="tab col s4"><a href="#rejected_batches">
+        <%= t('.rejected_batches') %>
+        <span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">total <%= @rejected_batches.count %></span>
+      </a></li>
     </ul>
   </div>
+
   <div id="avaialable_batches" class="col s12">
     <div class="panel">
       <div class="panel-body">
@@ -32,7 +45,7 @@
               <% if @current_company.batch.blank? %>
                 <th><%= t('activerecord.attributes.batch.number') %></th>
               <% else %>
-                <th><%= @current_company.batch %><th>
+                <th><%= @current_company.batch %></th>
               <% end %>
               <th><%= t('activerecord.attributes.batch.product') %></th>
               <th><%= t('activerecord.attributes.batch.quantity') %></th>
@@ -42,17 +55,17 @@
           </thead>
           <tbody>
             <% @batches.each do |batch| %>
-                <tr>
-                  <td><%= link_to batch.number, batch %></td>
-                  <td><%= batch.product.name %></td>
-                  <td><%= formatted_number batch.quantity %></td>                  
-                  <td><%= formatted_number batch.unit_price %></td>
-                  <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %>
-                </tr>
-              <% end %>
+              <tr>
+                <td><%= link_to batch.number, batch %></td>
+                <td><%= batch.product.name %></td>
+                <td><%= formatted_number batch.quantity %></td>
+                <td><%= formatted_number batch.unit_price %></td>
+                <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
+              </tr>
+            <% end %>
           </tbody>
         </table>
-        <div class="row align center"><%= will_paginate @batches %> </div>
+        <div class="row align center"><%= will_paginate @batches %></div>
       </div>
     </div>
   </div>
@@ -65,25 +78,61 @@
               <% if @current_company.batch.blank? %>
                 <th><%= t('activerecord.attributes.batch.number') %></th>
               <% else %>
-                <th><%= @current_company.batch %><th>
+                <th><%= @current_company.batch %></th>
               <% end %>
               <th><%= t('activerecord.attributes.batch.product') %></th>
               <th><%= t('activerecord.attributes.batch.quantity') %></th>
               <th><%= t('activerecord.attributes.batch.unit_price') %></th>
+              <th><%= t('activerecord.attributes.batch.history') %></th>
             </tr>
           </thead>
           <tbody>
             <% @unavailable_batches.each do |batch| %>
-                <tr>
-                  <td><%= link_to batch.number, batch %></td>
-                  <td><%= batch.product.name %></td>
-                  <td><%= formatted_number batch.quantity %></td>
-                  <td><%= formatted_number batch.unit_price %></td>
-                </tr>
-              <% end %>
+              <tr>
+                <td><%= link_to batch.number, batch %></td>
+                <td><%= batch.product.name %></td>
+                <td><%= formatted_number batch.quantity %></td>
+                <td><%= formatted_number batch.unit_price %></td>
+                <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
+              </tr>
+            <% end %>
           </tbody>
         </table>
         <div class="row align center"><%= will_paginate @unavailable_batches %> </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rejected_batches" class="col s12">
+    <div class="panel">
+      <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <% if @current_company.batch.blank? %>
+                <th><%= t('activerecord.attributes.batch.number') %></th>
+              <% else %>
+                <th><%= @current_company.batch %></th>
+              <% end %>
+              <th><%= t('activerecord.attributes.batch.product') %></th>
+              <th><%= t('activerecord.attributes.batch.quantity') %></th>
+              <th><%= t('activerecord.attributes.batch.unit_price') %></th>
+              <th><%= t('activerecord.attributes.batch.history') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @rejected_batches.each do |batch| %>
+              <tr>
+                <td><%= link_to batch.number, batch %></td>
+                <td><%= batch.product.name %></td>
+                <td><%= formatted_number batch.quantity %></td>
+                <td><%= formatted_number batch.unit_price %></td>
+                <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+        <div class="row align center"><%= will_paginate @rejected_batches %></div>
       </div>
     </div>
   </div>

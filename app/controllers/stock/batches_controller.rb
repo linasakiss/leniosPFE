@@ -20,6 +20,7 @@ module Stock
         format.html do
           @batches = @batches.paginate(page: params[:page], per_page: 100)
           @unavailable_batches = Batch.unavailable.filtred_params(params).paginate(page: params[:page], per_page: 100)
+          @rejected_batches = Batch.rejected.filtred_params(params).paginate(page: params[:page], per_page: 100)
         end
       end
     end

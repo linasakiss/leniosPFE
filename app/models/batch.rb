@@ -16,8 +16,9 @@ class Batch < ApplicationRecord
   belongs_to :supplier, optional: true
   belongs_to :batch_group, optional: true
 
-  scope :available, -> { includes(:product, :supplier).where('batches.quantity > ?', 0).order(id: :desc) }
+  scope :available, -> { includes(:product, :supplier).where('batches.quantity > ?', 0).where(quality_check_validated: [true, nil]).order(id: :desc) }
   scope :unavailable, -> { includes(:product, :supplier).where('batches.quantity <= ?', 0).order(id: :desc) }
+  scope :rejected, -> { includes(:product, :supplier).where('batches.quantity > ?', 0).where(quality_check_validated: false).order(id: :desc) }
   store :details, coder: JSON
 
   has_one_attached :qr_code

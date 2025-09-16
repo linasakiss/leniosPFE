@@ -3769,9 +3769,9 @@ fr:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepôt
+  mrp_for_pending_orders: MRP pour les commandes en attente
   mtbf: MTBF (en H)
   mttr: MTTR (en H)
-  mrp_for_pending_orders: MRP pour les commandes en attente
   notifications:
     stock_picking_created: " Un prélèvement de stock  #%{id} a été crée pour %{origin_doc_type} %{origin_doc_id}."
   notify_company_info:
@@ -4269,6 +4269,7 @@ fr:
     batches:
       index:
         available_batches: Lots disponible
+        rejected_batches: Lots rejetés
         unavailable_batches: Lots indisponible
       print:
         an_error_has_been_occured: Une erreur s'est produite

@@ -3769,9 +3769,9 @@ de:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
+  mrp_for_pending_orders: MRP für ausstehende Bestellungen
   mtbf: MTBF (in H)
   mttr: MTTR (in H)
-  mrp_for_pending_orders: MRP für ausstehende Bestellungen
   notifications:
     stock_picking_created: 'Die Kommissionierung #%{id} wurde für %{origin_doc_type} %{origin_doc_id} erstellt'
   notify_company_info:
@@ -4269,6 +4269,7 @@ de:
     batches:
       index:
         available_batches: Verfügbare Chargen
+        rejected_batches: Abgelehnte Chargen
         unavailable_batches: nicht verfügbare Chargen
       print:
         an_error_has_been_occured: Es ist ein Fehler aufgetreten
