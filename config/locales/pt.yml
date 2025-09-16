@@ -1246,6 +1246,7 @@ pt:
         import_machines: Importar
         index: Estações
         new_panel: Novo painel
+      maintenance: manutenção
       new: Adicionar
       notification_list: Notification list
       notifications:
@@ -2572,6 +2573,7 @@ pt:
           export: Exportar
           machine_area: Zona
           machines: Maquinário / Linhas
+          maintenance: manutenção
           oee: TRS
           ooe: TRG
           operations: Operações
@@ -2723,6 +2725,7 @@ pt:
       select_supplier: Escolha o fornecedor
     labor_time_fields:
       duration: Duração
+  daily_evolution_mttr_mtbf: Evolução diária da manutenção MTTR & MTBF (em H)
   defaults:
     downtime_issues:
       changeovers: Configurações e mudança de série
@@ -3112,6 +3115,7 @@ pt:
       form:
         back: Voltar
         downtime_issues: Problemas de inatividade
+        is_maintenance: É manutenção ?
         name: Nome
         planned: Palnificação ?
       index:
@@ -3765,6 +3769,8 @@ pt:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
+  mtbf: MTBF (em h)
+  mttr: MTTR (em h)
   mrp_for_pending_orders: MRP para pedidos pendentes
   notifications:
     stock_picking_created: 'A seleção de acções #%{id} foi criada para %{origin_doc_type} %{origin_doc_id}.'

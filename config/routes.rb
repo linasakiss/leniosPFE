@@ -534,6 +534,9 @@ Rails.application.routes.draw do
             get :generate_xlsx
           end
         end
+        resources :wastes, only: [:index]
+        resources :maintenance, only: [:index]
+        resources :product_categories, only: [:index]
         resources :areas, path: 'area_charts', only: [:index], as: :area_chart
         resources :oee, only: [:index] do
           collection do

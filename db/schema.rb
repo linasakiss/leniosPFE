@@ -417,6 +417,7 @@ ActiveRecord::Schema.define(version: 2025_09_09_122049) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "planned", default: false
+    t.jsonb "data"
     t.index ["name"], name: "index_downtime_categories_on_name", unique: true
   end
 

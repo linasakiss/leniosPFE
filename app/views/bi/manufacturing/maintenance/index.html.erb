@@ -1,0 +1,53 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.maintenance') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_maintenance_index_path %>
+
+
+<div class="row mb-1 mt-1 filters <%= 'hide' %>">
+  <% permitted_filter_params = params.permit(:since, :till) %>
+
+  <%= link_to icon('close'), bi_manufacturing_maintenance_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
+<% @charts_by_area.each do |area_name, data| %>
+  <div class="panel mt-4">
+    <div class="panel-heading text-center">
+      <h4 class="text-2xl font-semibold"><%= area_name %></h4>
+    </div>
+
+    <div class="p-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <h5 class="text-center text-lg font-semibold mb-2"><%= t('mttr') %></h5>
+          <%= bar_chart data.find { |d| d[:name] == "MTTR" }[:data], height: "300px", colors: ["#e74c3c"], download: { filename: t('mttr') }  %>
+        </div>
+
+        <div>
+          <h5 class="text-center text-lg font-semibold"><%= t('mtbf') %></h5>
+          <%= bar_chart data.find { |d| d[:name] == "MTBF" }[:data], height: "300px", colors: ["#3498db"], download: { filename: t('mtbf') }  %>
+        </div>
+      </div>
+
+      <% if @line_charts_by_area[area_name].present? %>
+        <div class="mt-12">
+          <h5 class="text-center text-lg font-semibold mb-4">
+            <%= t('daily_evolution_mttr_mtbf') %>
+          </h5>
+          <%= line_chart @line_charts_by_area[area_name], height: "400px", colors: ["#e74c3c", "#3498db"], download: { filename: t('daily_evolution_mttr_mtbf') }  %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').css('width', '100%');
+    $('.container').css('max-width', '2000px');
+    $('.tabs').tabs('updateTabIndicator');
+  });
+</script>

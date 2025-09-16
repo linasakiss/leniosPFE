@@ -1246,6 +1246,7 @@ de:
         import_machines: Importieren
         index: Stationen
         new_panel: Neues Feld
+      maintenance: Wartung
       new: Hinzufügen
       notification_list: Liste der Benachrichtigungen
       notifications:
@@ -2572,6 +2573,7 @@ de:
           export: Exportieren
           machine_area: Bereich
           machines: Maschinen / Anlagen
+          maintenance: Wartung
           oee: OEE
           ooe: OOE
           operations: Vorgänge
@@ -2723,6 +2725,7 @@ de:
       select_supplier: Lieferant auswählen
     labor_time_fields:
       duration: Dauer
+  daily_evolution_mttr_mtbf: Tägliche Entwicklung der Instandhaltung MTTR & MTBF (in H)
   defaults:
     downtime_issues:
       changeovers: Einstellungen und Serienwechsel
@@ -3112,6 +3115,7 @@ de:
       form:
         back: Zurück
         downtime_issues: Probleme mit Ausfallzeiten
+        is_maintenance: Ist es eine Wartung ?
         name: Name
         planned: Palnifiziert?
       index:
@@ -3765,6 +3769,8 @@ de:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
+  mtbf: MTBF (in H)
+  mttr: MTTR (in H)
   mrp_for_pending_orders: MRP für ausstehende Bestellungen
   notifications:
     stock_picking_created: 'Die Kommissionierung #%{id} wurde für %{origin_doc_type} %{origin_doc_id} erstellt'

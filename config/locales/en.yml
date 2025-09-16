@@ -1246,6 +1246,7 @@ en:
         import_machines: Import
         index: Stations
         new_panel: New panel
+      maintenance: Maintenance
       new: To add
       notification_list: Notification list
       notifications:
@@ -2572,6 +2573,7 @@ en:
           export: Export
           machine_area: Areas
           machines: Machines / Lines / Workstation
+          maintenance: Maintenance
           oee: OEE
           ooe: OOE
           operations: Operations
@@ -2723,6 +2725,7 @@ en:
       select_supplier: Choose Supplier
     labor_time_fields:
       duration: Duration
+  daily_evolution_mttr_mtbf: Daily evolution MTTR & MTBF (in H)
   defaults:
     downtime_issues:
       changeovers: Setup time and changeover
@@ -3112,6 +3115,7 @@ en:
       form:
         back: Back
         downtime_issues: Downtime issues
+        is_maintenance: Is it maintenance ?
         name: Name
         planned: planned ?
       index:
@@ -3765,6 +3769,8 @@ en:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
+  mtbf: MTBF (in H)
+  mttr: MTTR (in H)
   mrp_for_pending_orders: MRP for pending orders
   notifications:
     stock_picking_created: 'Stock picking #%{id} has been created for %{origin_doc_type} %{origin_doc_id}. '

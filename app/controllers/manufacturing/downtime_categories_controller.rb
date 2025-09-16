@@ -50,7 +50,7 @@ module Manufacturing
     end
 
     def downtime_category_params
-      params.require(:downtime_category).permit(:name, :planned, area_ids: [], downtime_issue_ids: [], downtime_issues_attributes: %i[id name])
+      params.require(:downtime_category).permit(:name, :planned, :is_maintenance, area_ids: [], downtime_issue_ids: [], downtime_issues_attributes: %i[id name])
     end
   end
 end

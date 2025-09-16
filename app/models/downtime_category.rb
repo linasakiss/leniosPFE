@@ -1,4 +1,8 @@
 class DowntimeCategory < ApplicationRecord
+  include Storext.model
+
+  store :data, coder: JSON
+
   validates :name, presence: true, uniqueness: true
 
   has_many :downtimes, dependent: :nullify
@@ -8,6 +12,10 @@ class DowntimeCategory < ApplicationRecord
 
   has_many :area_downtime_categories, dependent: :nullify
   has_many :areas, through: :area_downtime_categories
+
+  store_attributes :data do
+    is_maintenance Boolean, default: false
+  end
 
   def self.filtred_params(params)
     result = current_scope || self

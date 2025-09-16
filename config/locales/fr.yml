@@ -1246,6 +1246,7 @@ fr:
         import_machines: Importer
         index: Stations
         new_panel: Ajouter panel
+      maintenance: Maintenance
       new: Ajouter
       notification_list: Liste des notifications
       notifications:
@@ -2572,6 +2573,7 @@ fr:
           export: Exporter
           machine_area: Zones
           machines: Machines / Lignes
+          maintenance: Maintenance
           oee: TRS
           ooe: TRG
           operations: Opérations
@@ -2723,6 +2725,7 @@ fr:
       select_supplier: Choisir Fournisseur
     labor_time_fields:
       duration: Durée
+  daily_evolution_mttr_mtbf: Évolution journalière de la maintenance MTTR & MTBF (en H)
   defaults:
     downtime_issues:
       changeovers: Réglages et changement de série
@@ -3112,6 +3115,7 @@ fr:
       form:
         back: Retour
         downtime_issues: Types d'arrêt
+        is_maintenance: Arrêt pour maintenance ?
         name: Nom
         planned: Planifiée ?
       index:
@@ -3765,6 +3769,8 @@ fr:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepôt
+  mtbf: MTBF (en H)
+  mttr: MTTR (en H)
   mrp_for_pending_orders: MRP pour les commandes en attente
   notifications:
     stock_picking_created: " Un prélèvement de stock  #%{id} a été crée pour %{origin_doc_type} %{origin_doc_id}."
