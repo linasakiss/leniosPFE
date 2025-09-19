@@ -124,9 +124,9 @@
 
         <!-- Visibility button -->
         <div class="justify-self-end pr-2">
-          <%= link_to icon('edit'),
-                  quality_report_batch_path(@batch),
-                  class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2"
+          <%= link_to icon('safety_check'),
+                  quality_report_batch_path(@batch, warehouse_id: @warehouse.id),
+                  class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.update_quality_recheck_date')
                 %>
         </div>
       </div>
@@ -134,39 +134,73 @@
         <%= @batch.number %> — <%= @batch.product.name %>
       </div>
     </div>
+<div class="panel-body -mt-10">
 
-    <div class="panel-body -mt-10">
-      <!-- Validated form -->
-      <%= form_with(model: @batch, url: update_quality_status_batch_path(@batch), method: :patch, local: true) do |f| %>
+  <% if @batch.quality_check_validated == true %>
+    <!-- Already validated: green check icon -->
+    <div class="flex justify-center mt-4">
+      <%= content_tag(:i, "", class: "material-icons text-green-500 text-4xl tooltipped" , 'data-position': 'centre', "data-tooltip": t('.this_batch_is_validated')) do %>
+        check
+      <% end %>
+    </div>
+
+  <% else %>
+    <!-- Validated form -->
+    <%= form_with(model: @batch, url: update_quality_status_batch_path(@batch), method: :patch, local: true) do |f| %>
       <%= f.hidden_field :quality_check_validated, value: true %>
       <div class="flex justify-center mt-4">
         <%= f.submit t('.validated'),
-                  class: "bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" %>
+              class: "bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" %>
       </div>
-      <% end %>
+    <% end %>
+  <% end %>
 
-      <!-- Rejected form -->
-      <%= form_with(model: @batch, url: update_quality_status_batch_path(@batch), method: :patch, local: true, class: "mt-2") do |f| %>
+
+  <% if @batch.quality_check_validated == false %>
+    <!-- Already rejected: red close icon -->
+    <div class="flex justify-center mt-4">
+      <%= content_tag(:i, "", class: "material-icons text-red-500 text-4xl tooltipped" , 'data-position': 'centre', "data-tooltip": t('.this_batch_is_rejected')) do %>
+        close
+      <% end %>
+    </div>
+
+  <% else %>
+    <!-- Rejected form -->
+    <%= form_with(model: @batch, url: update_quality_status_batch_path(@batch), method: :patch, local: true, class: "mt-2") do |f| %>
       <%= f.hidden_field :quality_check_validated, value: false %>
       <div class="flex justify-center">
         <%= f.submit t('.rejected'),
-                  class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
+              class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
       </div>
-      <% end %>
-    </div>
+    <% end %>
+  <% end %>
+
+</div>
+
+
   </div>
   <% end %>
 </div>
 <% if params[:transaction_id].present? %>
-  <div class="flex items-center space-x-2">
-    <label class="flex items-center space-x-2">
-      <%= check_box_tag :transfer_after_quality, "1", false, id: "transfer_after_quality", class: "form-checkbox h-5 w-5" %>
-      <span><%= t('.transfer_after_quality') %></span>
-    </label>
+  <%= form_with url: handle_quality_submit_warehouse_transactions_path, method: :post do %>
+    <%= hidden_field_tag :warehouse_id, @warehouse.id %>
+    <%= hidden_field_tag :transaction_id, @transaction.id %>
+    <%= hidden_field_tag :product_id, @product.id %>
+    <div class=" flex  justify-between">
+      <%= submit_tag t('.quality_submit'), name: "submit_type", value: "submit", class: "btn test_click" %>
+      <div class=" flex justify-end space-x-2">
+        <%= button_tag type: :submit,name: "submit_type",value: "submit_transfer",class: "waves-effect waves-light btn orange accent-2" do %>
+          <%= icon('swap_horiz', 'left') %>
+          <%= t('.submit_transfer') %>
+        <% end %>
 
-     <%= link_to t('.quality_submit'), new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id, checkable: @transactions.find(params[:transaction_id]), name: 'assigned_button'), class: 'btn test_click',id: "quality_submit_btn" %>
-
-  </div>
+        <%= button_tag type: :submit,name: "submit_type",value: "submit_out_of_stock",class: "waves-effect waves-light btn red accent-2" do %>
+          <%= icon('indeterminate_check_box', 'left') %>
+          <%= t('.submit_out_of_stock') %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
 <% end %>
 
 
@@ -174,25 +208,4 @@
   </div>
 <% end %>
 
-<script>
-document.addEventListener("click", function(e) {
-  const submitBtn = e.target.closest("#quality_submit_btn");
-  const checkbox  = document.querySelector("#transfer_after_quality");
-
-  if (submitBtn && checkbox && checkbox.checked) {
-    e.preventDefault(); 
-
-    const batchId       = "<%= @batch&.id %>";
-    const transactionId = "<%= params[:transaction_id] %>";
-    const productId     = "<%= params[:product_id] %>";
-
-    const url = new URL("<%= new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert') %>", window.location.origin);
-    url.searchParams.append("batch_id", batchId);
-    url.searchParams.append("transaction_id", transactionId);
-    url.searchParams.append("product_id", productId);
-    url.searchParams.append("source", "quality_controle");
-    window.location.href = url.toString();
-  }
-});
-</script>
 

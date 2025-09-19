@@ -2033,9 +2033,13 @@ de:
           rejected: Rejected
           select_product: Produkt auswählen
           select_transaction: Transaktion auswählen
+          submit_out_of_stock: Nicht vorrätig melden
+          submit_transfer: Übertragung melden
+          this_batch_is_rejected: Diese Charge wurde abgelehnt.
+          this_batch_is_validated: Diese Charge wurde validiert.
           total: Gesamt
           transaction: Transaktion
-          transfer_after_quality: Transfer after quality
+          update_quality_recheck_date: Datum für erneute Qualitätsprüfung aktualisieren
           validated: Validated
         transaction_form:
           add_supplier: Lieferant hinzufügen
@@ -2053,6 +2057,8 @@ de:
           transfer_to_another_stock: In eine andere Aktie übertragen
           transfert_note: Interner Warentransfer an
           unit_price: Unit price
+      handle_quality_submit:
+        quality_control_validated: Qualitätskontrolle validiert
       index:
         all_transactions: Alle Bewegungen
         close: Schließen

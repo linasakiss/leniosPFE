@@ -75,7 +75,7 @@ module Stock
       dlc_batches = dlc_batches.group_by(&:product_id).transform_values { |batches| batches.sort_by(&:expiration_date) }
       dlc_batches = dlc_batches.values.flatten
       @dlc_batches = dlc_batches.paginate(per_page: 100, page: params[:page])
-      @recheck_batches = @warehouse.recheck_batches.paginate(page: params[:page], per_page: 20) # ✅ add this
+      @recheck_batches = @warehouse.recheck_batches.paginate(page: params[:page], per_page: 20)
 
       render 'stock/warehouses/warehouses_alerts/alerts'
     end

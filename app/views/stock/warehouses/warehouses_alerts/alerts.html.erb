@@ -128,7 +128,7 @@
         <td>
           <% if batch.last_warehouse.present? %>
           <%= link_to new_quality_control_warehouse_transactions_path(
-                warehouse_id: batch.last_warehouse.id,
+                warehouse_id: @warehouse.id,
                 product_id: batch.product.id,
                 transaction_id: batch.transactions.first&.id
               ),

@@ -249,6 +249,7 @@ Rails.application.routes.draw do
         resources :transactions do
           member { get :history }
           collection do
+            post :handle_quality_submit
             get 'new_quality_and_transfer'
             get 'new_in_place'
             get 'new_quality_control', to: 'transactions#new_quality_control'

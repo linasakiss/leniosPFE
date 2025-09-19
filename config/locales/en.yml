@@ -2033,9 +2033,13 @@ en:
           rejected: Rejected
           select_product: Select product
           select_transaction: Select transaction
+          submit_out_of_stock: Submit & out of stock
+          submit_transfer: Submit & transfer
+          this_batch_is_rejected: This batch is rejected
+          this_batch_is_validated: This batch is validated
           total: Total
           transaction: Transaction
-          transfer_after_quality: Transfer after quality
+          update_quality_recheck_date: Update quality recheck date
           validated: Validated
         transaction_form:
           add_supplier: Add supplier
@@ -2053,6 +2057,8 @@ en:
           transfer_to_another_stock: Transfer to Another Stock
           transfert_note: Internal transfer to
           unit_price: Unit price
+      handle_quality_submit:
+        quality_control_validated: Quality control validated
       index:
         all_transactions: All movements
         close: close

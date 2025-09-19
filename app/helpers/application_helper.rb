@@ -123,11 +123,9 @@ module ApplicationHelper
     return 'N/A' if batch.next_quality_check_date.blank?
 
     days_diff = (Time.current.to_date - batch.next_quality_check_date.to_date).to_i
+    color_class = days_diff.negative? ? 'text-green-500' : 'text-red-500'
+    sign = days_diff.negative? ? '' : '+'
 
-    if days_diff.negative?
-      " #{days_diff} days"
-    else
-      " + #{days_diff} days  "
-    end
+    content_tag(:span, "#{sign}#{days_diff} days", class: color_class)
   end
 end

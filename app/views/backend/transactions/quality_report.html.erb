@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
   <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
   <%= bc_link t('backend.breadcrumb.warehouses.index'), stock_warehouses_overview_path %>
-  <%= bc_link @batch.transactions.first.warehouse.name, warehouse_path(@batch.transactions.first.warehouse) %>
+  <%= bc_link @warehouse.name, warehouse_path(@warehouse) %>
   <%= bc_link t('backend.breadcrumb.warehouses.quality_control'), new_quality_control_warehouse_transactions_path(warehouse_id: @batch.transactions.first.warehouse.id) %>
   <%= bc_link t('backend.breadcrumb.warehouses.quality_report'), quality_report_batch_path(@batch) %>
 
@@ -38,7 +38,7 @@
 </div>
         <%= link_to t('.back'),
           new_quality_control_warehouse_transactions_path(
-            warehouse_id: @batch.transactions.first.warehouse.id,
+            warehouse_id: @warehouse.id,
             product_id: @batch.product.id,
             transaction_id: @batch.transactions.first&.id 
           ),

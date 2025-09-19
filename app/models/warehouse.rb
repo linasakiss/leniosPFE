@@ -97,6 +97,7 @@ class Warehouse < ApplicationRecord
   end
 
   def recheck_batches
-    Batch.joins(:product, :transactions).where(transactions: { warehouse_id: id }).select(&:recheck_alert?)
+    Batch.joins(:product, :transactions).where(transactions: { warehouse_id: id }).distinct
+         .select(&:recheck_alert?)
   end
 end

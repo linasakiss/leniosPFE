@@ -2033,9 +2033,13 @@ pt:
           rejected: Rejected
           select_product: Selecionar produto
           select_transaction: Selecionar transação
+          submit_out_of_stock: Enviar fora de stock
+          submit_transfer: Enviar transferência
+          this_batch_is_rejected: Este lote foi rejeitado
+          this_batch_is_validated: Este lote foi validado
           total: Total
           transaction: Transação
-          transfer_after_quality: Transfer after quality
+          update_quality_recheck_date: Atualizar data de nova verificação de qualidade
           validated: Validated
         transaction_form:
           add_supplier: Adicionar fornecedor
@@ -2053,6 +2057,8 @@ pt:
           transfer_to_another_stock: Transferência para outro estoque
           transfert_note: Transferência interna para
           unit_price: Preço unitário
+      handle_quality_submit:
+        quality_control_validated: Controlo de qualidade validado
       index:
         all_transactions: Todos os movimentos
         close: perto

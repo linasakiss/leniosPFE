@@ -164,4 +164,8 @@ class Swiver < Integration
 
     Rails.logger.info 'Skipped SyncProductionToSwiver: both sync settings are disabled'
   end
+
+  def on_deliverynote_create_callbacks(delivery_note_id)
+    Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver.new(Apartment::Tenant.current).sync_deliverynote_to_swiver(delivery_note_id)
+  end
 end

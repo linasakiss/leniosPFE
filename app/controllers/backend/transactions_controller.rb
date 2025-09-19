@@ -1,7 +1,7 @@
 module Backend
   class TransactionsController < BackendController
     before_action :check_stock_permissions!
-    before_action :set_warehouse, only: %i[show index new create new_in_place edit new_quality_control update destroy history deleted_transaction deleted_transactions quality_check_warehouse edit_quality_check_report_warehouse]
+    before_action :set_warehouse, only: %i[show index new create new_in_place edit new_quality_control update destroy history deleted_transaction deleted_transactions quality_check_warehouse edit_quality_check_report_warehouse handle_quality_submit]
     before_action :set_transaction_by_product, only: [:show]
     before_action :set_transaction, only: %i[edit update destroy]
     before_action :set_transaction_data, only: %i[new_in_place new_quality_control edit]
@@ -46,6 +46,40 @@ module Backend
       @batches = Batch.available
     end
 
+    def handle_quality_submit
+      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse)
+      if params[:checkable].present?
+        @transaction = Transaction.find(params[:checkable])
+      elsif params[:transaction_id].present?
+        @transaction = Transaction.find(params[:transaction_id])
+      end
+      validate_transaction_quality_check(@transaction)
+      case params[:submit_type]
+      when 'submit_transfer'
+        redirect_to new_in_place_warehouse_transactions_path(
+          warehouse_id: @warehouse.id,
+          batch_id: @transaction.batch&.id,
+          transaction_id: @transaction.id,
+          product_id: @transaction.product.id,
+          source: 'quality_controle',
+          type: 'transfert',
+          allow_rejected_batch_transactions: true
+        )
+      when 'submit_out_of_stock'
+        redirect_to new_in_place_warehouse_transactions_path(
+          warehouse_id: @warehouse.id,
+          batch_id: @transaction.batch&.id,
+          transaction_id: @transaction.id,
+          product_id: @transaction.product.id,
+          source: 'quality_controle',
+          type: 'out',
+          allow_rejected_batch_transactions: true
+        )
+      else
+        redirect_to new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id, checkable: @transactions.find(params[:transaction_id])), notice: t('.quality_control_validated')
+      end
+    end
+
     def new_in_place
       @transaction = CustomPropertyDecorator.new(Transaction.new)
       @transaction_type = params[:type] || 'in'
@@ -60,7 +94,11 @@ module Backend
 
       @orders = Order.where(step: %w[stocked production pending delivered]).includes(:customer)
       @product = Product.find(params[:product_id]) if params[:product_id].present?
-      @warehouse_batches = Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+      @warehouse_batches = if params[:allow_rejected_batch_transactions] && params[:batch_id] && params[:transaction_id]
+                             Batch.where(id: params[:batch_id])
+                           else
+                             Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+                           end
       @warehouse_batches = @warehouse_batches.where(product_id: params[:product_id]) if params[:product_id].present?
 
       return if params[:batch_id].blank?
@@ -69,21 +107,6 @@ module Backend
       @selected_batch = @batch&.id
       @selected_batch_product = @batch&.product
       @warehouse_batches = @warehouse_batches.where(product_id: @batch&.product)
-    end
-
-    def new_quality_and_transfer
-      @warehouse   = Warehouse.find(params[:warehouse_id])
-      @batch       = Batch.find(params[:batch_id])
-
-      # Initialize transaction linked to batch + product
-      @transaction = Transaction.new(
-        warehouse: @warehouse,
-        product_id: @batch.product_id,
-        batch_id: @batch.id
-      )
-
-      @order_id = params[:order_id]
-      @products = Product.all
     end
 
     def new_quality_control
@@ -162,7 +185,7 @@ module Backend
         @transaction.batch_id = params[:transaction][:batch_id]
       end
 
-      if @transaction.batch&.quality_check_validated == false
+      if !params[:allow_rejected_batch_transactions] && @transaction.batch&.quality_check_validated == false
         return redirect_to @warehouse, alert: t('.batch_failed_quality_check')
       end
 
@@ -240,12 +263,16 @@ module Backend
       @transaction = CustomPropertyDecorator.new(@transaction)
     end
 
+    def validate_transaction_quality_check(_transaction)
+      QualityCheck.where(checkable: @transaction, assigned: false).update_all(assigned: true)
+    end
+
     def custom_properties
       CustomProperty.where(related_model: 'Transaction').pluck(:internal_name)
     end
 
     def transaction_params
-      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :batch_id, :transactorable_id, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id unit_price expiration_date production_date product_id batch_group_id next_quality_check_date])
+      params.require(:transaction).permit(:id, :product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :batch_id, :transactorable_id, :allow_rejected_batch_transactions, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id unit_price expiration_date production_date product_id batch_group_id next_quality_check_date])
     end
 
     def batch_params
