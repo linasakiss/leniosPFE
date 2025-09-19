@@ -78,7 +78,8 @@ module Api
               warehouse: warehouse,
               transaction_type: 'in',
               quantity: quantity,
-              transactorable: @current_app
+              transactorable: @current_app,
+              date: Time.zone.now
             )
           else
             batch = Batch.find_or_initialize_by(number: batch_number)
@@ -96,7 +97,8 @@ module Api
                 transaction_type: 'in',
                 quantity: quantity,
                 transactorable: @current_app,
-                batch_id: batch.id
+                batch_id: batch.id,
+                date: Time.zone.now
               )
             end
           end
