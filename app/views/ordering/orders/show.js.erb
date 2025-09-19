@@ -1,2 +1,12 @@
 $('#order-modal').html("<%= j render 'order_extended', order: @order if @order %>");
 
+const root = document.getElementById("order-modal");
+const elems = root.querySelectorAll('.dropdown-trigger');
+
+M.Dropdown.init(elems, { 
+  hover: false,
+  constrainWidth: false,
+  coverTrigger: false,
+  closeOnClick: false,
+  container: root,
+});

@@ -277,6 +277,40 @@
       <%= link_to icon('local_shipping', 'left') + "+ " + t('.add_delivery_note'), new_delivery_note_path(order_id: order.id), style: "background-color:##{ order.color }", class: 'btn' %>
     </div>
     <ul class="collapsible expandable">
+          <li class="active">
+        <div class="collapsible-header"> <%= icon 'local_offer' %> <%= t('.ordered_products') %></div>
+        <div class="collapsible-body">
+          <% if order.demand_line_items.any? %>
+          <table class="responsive-table centered">
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.workorder.product') %></th>
+                <th><%= t('activerecord.attributes.workorder.quantity') %></th>
+                <th><%= t('activerecord.attributes.workorder.delivered_qty') %></th>
+                <th><%= t('activerecord.attributes.workorder.remaining_qty') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% order.demand_line_items.each do |line_item| %>
+                <% delivered_qty = @delivered_quantities[line_item.product_id] || 0 %>
+                <% remaining_qty = line_item.quantity - delivered_qty %>
+
+                <tr>
+                  <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
+                  <td><%= line_item.quantity %></td>
+                  <td><%= delivered_qty %></td>
+                  <td><%= remaining_qty %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+          <% else %>
+          <div class="row">
+            <br><%= t('.no_item_order')%>
+          </div>
+          <% end %>
+        </div>
+      </li>
       <li class="active">
         <div class="collapsible-header"><%= icon('local_shipping') %> <%= t('.delivered_products') %></div>
         <div class="collapsible-body">
@@ -291,33 +325,6 @@
           <% else %>
           <div class="row">
             <br><%= t('.no_deliveries')%>
-          </div>
-          <% end %>
-        </div>
-      </li>
-      <li class="active">
-        <div class="collapsible-header"> <%= icon 'local_offer' %> <%= t('.ordered_products') %></div>
-        <div class="collapsible-body">
-          <% if order.demand_line_items.any? %>
-          <table class="responsive-table centered">
-            <thead>
-              <tr>
-                <th><%= t('activerecord.attributes.workorder.product') %></th>
-                <th><%= t('activerecord.attributes.workorder.quantity') %></th>
-              </tr>
-            </thead>
-            <tbody>
-              <% order.demand_line_items.each do |line_item| %>
-              <tr>
-                <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
-                <td><%= line_item.quantity %></td>
-              </tr>
-              <% end %>
-            </tbody>
-          </table>
-          <% else %>
-          <div class="row">
-            <br><%= t('.no_item_order')%>
           </div>
           <% end %>
         </div>

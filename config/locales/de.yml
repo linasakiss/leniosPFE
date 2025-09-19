@@ -580,6 +580,7 @@ de:
         actions: Actions
         client: Client
         cost: Kosten
+        delivered_qty: Gelieferte Menge
         due_date: Fälligkeitsdatum
         duedate: Lieferdatum
         estimated_finish_datetime: Geschätztes Enddatum
@@ -595,10 +596,11 @@ de:
         product: Artikel
         production:
           count: zählen
-        quantity: Menge
+        quantity: Bestellte Menge
         quantity_in_stock: Menge auf Lager
         quantity_produced_in_stock: Produzierte Menge auf Lager
         quantity_to_produce: Zu produzierende Menge
+        remaining_qty: Verbleibende Menge
         remaining_time: Verbleibende Zeit
         status: Status
         total:
@@ -3944,8 +3946,10 @@ de:
         orders_list: Liste der Bestellungen
         pending: Ausstehend
         production: In Produktion
+        since: Seit
         steps: Schritt
         stocked: Auf Lager
+        till: Bis
       line_items_form:
         add_item: Artikel Hinzufügen
         choose_product: Produkt auswählen

@@ -580,6 +580,7 @@ fr:
         actions: Actions
         client: Client
         cost: Coût
+        delivered_qty: Qté livrée
         due_date: date d'échéance
         duedate: date
         estimated_finish_datetime: Date fin. est.
@@ -595,10 +596,11 @@ fr:
         product: Article
         production:
           count: Somme
-        quantity: Qté.
+        quantity: Qté commandée
         quantity_in_stock: Qté. en stock
         quantity_produced_in_stock: Quantité produite en stock
         quantity_to_produce: Qté. à produire
+        remaining_qty: Qté restante
         remaining_time: Temps restant
         status: Status
         total:
@@ -3944,8 +3946,10 @@ fr:
         orders_list: Liste des Commandes
         pending: En attente
         production: En production
+        since: Depuis
         steps: Étape
         stocked: En stock
+        till: Jusqu'a
       line_items_form:
         add_item: Ajouter Article
         choose_product: Choisir produit

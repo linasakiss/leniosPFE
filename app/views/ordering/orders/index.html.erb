@@ -19,38 +19,70 @@
     <%= render 'partials/subnav_link', path: new_orders_import_path, text: t('.import_orders'), icon_key: 'download' %>
 <% end %>
 <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
-      <!-- Order Type Filter -->
-  <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
-    <% if params['step'].present? %>
-      <%= t(".#{params[:step]}")%>
-    <% else %>
-     <%=t('.steps')%> 
-    <% end %>
-  </a>
+  <div class="flex flex-wrap mt-4 items-center space-x-4 print:hidden mb-4">
+    <%= form_tag orders_path, method: :get , autocomplete: 'off', id: 'filters-form', class: 'mb-0' do %>
+      <div class="grid grid-cols-2 gap-2">
+    <div class="relative">
+      <%= text_field_tag :since, @since_val, id: 'since_date', class: "datepicker pl-8 pr-8 py-2 border rounded" %>
+      <label for="since_date" class="absolute -top-2 left-2 text-xs text-gray-500"><%= t('.since') %></label>
+      <% if params[:since].present? %>
+        <%= link_to icon('close', 'suffix'), orders_path(till: params[:till], customer: params[:customer], step: params[:step]), class: 'absolute right-2 top-2 text-gray-400' %>
+      <% end %>
+    </div>
+    <div class="relative">
+      <%= text_field_tag :till, @till_val, id: 'till_date', class: "datepicker pl-8 pr-8 py-2 border rounded" %>
+      <label for="till_date" class="absolute -top-2 left-2 text-xs text-gray-500"><%= t('.till') %></label>
+      <% if params[:till].present? %>
+        <%= link_to icon('close', 'suffix'), orders_path(since: params[:since], customer: params[:customer], step: params[:step]), class: 'absolute right-2 top-2 text-gray-400' %>
+      <% end %>
+    </div>
 
-  <ul id='dropdown1' class='dropdown-content'>
-    <li><a href="/orders?customer=<%= params['customer']%>"><%=t('.all')%></a></li>
-    <% Order.steps.keys.each do |step| %>
-      <li><a href="/orders?customer=<%= params['customer']%>&step=<%= step%>"><%= t(".#{step}") %></a></li>
+      </div>  
     <% end %>
-  </ul>
-
-  <a class='dropdown-trigger btn' href='#' data-target='dropdown2'>
-    <% if params['customer'].present? %>
-      <%= @customer.name %>
-    <% else %>
-      <%=t('.client')%> 
-    <% end %>
-  </a>
-
-  <ul id='dropdown2' class='dropdown-content'>
-    <li><a href="/orders?step=<%= params['step']%>"><%=t('.all')%></a></li>
-    <% @customers.each do |customer| %>
-      <li><a href="/orders?step=<%= params['step']%>&customer=<%= customer.id%>"><%= customer.name %></a></li>
-    <% end %>
-  </ul>
-
-   <a class="btn-floating waves-effect waves-light red accent-2" href="/orders"><i class="material-icons">close</i></a>
+  <div>
+    <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
+      <% if params['step'].present? %>
+        <%= t(".#{params[:step]}")%>
+      <% else %>
+        <%= t('.steps') %> 
+      <% end %>
+    </a>
+    <ul id='dropdown1' class='dropdown-content'>
+      <li><a href="<%= orders_path(customer: params[:customer], since: params[:since], till: params[:till]) %>"><%= t('.all') %></a></li>
+      <% Order.steps.keys.each do |step| %>
+        <li>
+          <a href="<%= orders_path(step: step, customer: params[:customer], since: params[:since], till: params[:till]) %>">
+            <%= t(".#{step}") %>
+          </a>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <div>
+    <a class='dropdown-trigger btn' href='#' data-target='dropdown2'>
+      <% if params['customer'].present? %>
+        <%= @customer.name %>
+      <% else %>
+        <%= t('.client') %> 
+      <% end %>
+    </a>
+    <ul id='dropdown2' class='dropdown-content'>
+      <li><a href="<%= orders_path(step: params[:step], since: params[:since], till: params[:till]) %>"><%= t('.all') %></a></li>
+      <% @customers.each do |customer| %>
+        <li>
+          <a href="<%= orders_path(step: params[:step], customer: customer.id, since: params[:since], till: params[:till]) %>">
+            <%= customer.name %>
+          </a>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <div>
+    <a class="btn-floating waves-effect waves-light red accent-2" href="<%= orders_path %>">
+      <i class="material-icons">close</i>
+    </a>
+  </div>
+</div>
 </div>
 
 
@@ -99,4 +131,5 @@
     $('#hide-search').click(function(){
         window.location.href = '/orders';
     });
+    
 </script>

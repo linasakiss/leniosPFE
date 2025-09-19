@@ -30,21 +30,23 @@
         <% end %>
         <% end %>
         <% if @pending_orders_total.present? %>
-          <div class="totals-summary p-4 mb-1">
-            <div>
-              <strong><%= t('.remaining_time') %> </strong>
-              <p id= "pending_orders_totals">
-                <% if @pending_orders_total[:remaining_min] == 0 && @pending_orders_total[:remaining_max] == 0 %>
-                N/A
-                <% elsif @pending_orders_total[:remaining_min] == @pending_orders_total[:remaining_max] %>
-                <%= format_hours_and_minutes (@pending_orders_total[:remaining_min]) %>
-                <% else %>
-                <%= format_hours_and_minutes (@pending_orders_total[:remaining_min]) %> (min),
-                <%= format_hours_and_minutes (@pending_orders_total[:remaining_max]) %> (max)
-                <% end %>
-              </p>
-            </div>
-          </div>
+         <div class="totals-summary p-4 mb-1">
+        <div>
+          <strong><%= t('.remaining_time') %> </strong>
+          <p id="pending_orders_totals">
+            <% min = format_hours_and_minutes(@pending_orders_total[:remaining_min]) %>
+            <% max = format_hours_and_minutes(@pending_orders_total[:remaining_max]) %>
+
+            <% if min == 0 && max == 0 %>
+              N/A
+            <% elsif min == max %>
+              <%= min %>
+            <% else %>
+              <%= min %> (min), <%= max %> (max)
+            <% end %>
+          </p>
+        </div>
+      </div>
         <% end %>
         <% if @current_company.company_type.portals %>
         <%= render 'orders_with_portal' %>
@@ -54,6 +56,26 @@
       </div>
       <div class="col m3 my-6 s12 center-align">
         <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %></h5>
+                <% if @production_orders_total.present? %>
+          <div class="totals-summary p-4 mb-1">
+          <div>
+            <strong><%= t('.remaining_time') %> </strong>
+            <p id="production_orders_totals">
+              <% min = format_hours_and_minutes(@production_orders_total[:remaining_min]) %>
+              <% max = format_hours_and_minutes(@production_orders_total[:remaining_max]) %>
+
+              <% if min == 0 && max == 0 %>
+                N/A
+              <% elsif min == max %>
+                <%= min %>
+              <% else %>
+                <%= min %> (min), <%= max %> (max)
+              <% end %>
+            </p>
+          </div>
+
+          </div>
+        <% end %>
         <div class="production-cards orders-cards ">
           <%= turbo_frame_tag "production_orders_frame", src: production_orders_orders_path, loading: :lazy do %>
           Loading...

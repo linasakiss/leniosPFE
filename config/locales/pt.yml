@@ -580,6 +580,7 @@ pt:
         actions: Actions
         client: Cliente
         cost: do custo
+        delivered_qty: Qtd. entregue
         due_date: data de vencimento
         duedate: Atraso de entrega
         estimated_finish_datetime: Data final. é.
@@ -595,10 +596,11 @@ pt:
         product: Artigo
         production:
           count: Contagem
-        quantity: Qtd.
+        quantity: Qtd. encomendada
         quantity_in_stock: Qtd. em estoque
         quantity_produced_in_stock: Quantidade produzida em stock
         quantity_to_produce: Qtd. para produzir
+        remaining_qty: Qtd restante
         remaining_time: Tempo restante
         status: Status
         total:
@@ -3944,8 +3946,10 @@ pt:
         orders_list: Lista de Comandos
         pending: Pendente
         production: Em produção
+        since: desde
         steps: Etapa
         stocked: Em estoque
+        till: até
       line_items_form:
         add_item: Adicionar Item
         choose_product: Escolha o produto

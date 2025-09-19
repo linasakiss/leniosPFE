@@ -580,6 +580,7 @@ en:
         actions: Actions
         client: Client
         cost: Cost
+        delivered_qty: Delivered qty
         due_date: Due date
         duedate: Duedate
         estimated_finish_datetime: End date is
@@ -595,10 +596,11 @@ en:
         product: Article
         production:
           count: Count
-        quantity: Qty
+        quantity: Ordered Qty
         quantity_in_stock: Qty in stock
         quantity_produced_in_stock: Quantity produced in stock
         quantity_to_produce: Qty to produce
+        remaining_qty: Remaining qty
         remaining_time: Remaining time
         status: Status
         total:
@@ -3944,8 +3946,10 @@ en:
         orders_list: List of Orders
         pending: Pending
         production: In Production
+        since: Since
         steps: Step
         stocked: In Stock
+        till: Till
       line_items_form:
         add_item: Add An Item
         choose_product: Choose product

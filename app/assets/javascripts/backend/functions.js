@@ -91,7 +91,16 @@ function initialize_drag_and_drop(){
                 success: function (response) {
                   $("#pending_orders_totals").text(response.pending_orders_total);
                 }
-              });              
+              }); 
+                 
+              $.ajax({
+                url: "/orders/refresh_production_orders_total",
+                type: "get",
+                dataType: "json",
+                success: function (response) {
+                  $("#production_orders_totals").text(response.production_orders_total);
+                }
+              });             
             },
             error: function(data) {
               alert('Error! please refresh the page and try again');

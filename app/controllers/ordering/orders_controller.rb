@@ -3,7 +3,7 @@ module Ordering
     extend AsyncView::Action
     include ApplicationHelper
 
-    before_action :set_order, except: %i[index deleted_orders deleted_order new create board new_internal pending_orders production_orders delivered_orders refresh_pending_orders_total]
+    before_action :set_order, except: %i[index deleted_orders deleted_order new create board new_internal pending_orders production_orders delivered_orders refresh_pending_orders_total refresh_production_orders_total]
     before_action :decorate_order, only: %i[show edit update]
     before_action :set_paper_trail_whodunnit
 
@@ -22,6 +22,7 @@ module Ordering
       @production_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'production')
       @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
       @order_totals = extract_orders_totals(@orders)
+      @production_orders_total = sum_cached_totals(@production_orders)
     end
 
     def delivered_orders
@@ -32,10 +33,31 @@ module Ordering
 
     def index
       @customers = Customer.all
-      @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
-      @customer = Customer.find(params['customer']) if params['customer'].present?
+      since, till = parse_date_filters(params)
 
+      @since_val = since.strftime('%Y-%m-%d')
+      @till_val  = till.strftime('%Y-%m-%d')
+      @orders = orders.includes(:customer).order(id: :desc).filtred_params(params.merge(since: since, till: till)).paginate(page: params[:page], per_page: 100)
+      @customer = Customer.find(params[:customer]) if params[:customer].present?
       @order_totals = extract_orders_totals(@orders)
+    end
+
+    def parse_date_filters(params)
+      since = if params[:since].present?
+                DateTime.parse(params[:since]).beginning_of_day rescue Time.zone.now.beginning_of_month
+              else
+                Time.zone.now.beginning_of_month
+              end
+
+      till = if params[:current].present?
+               Time.zone.today.end_of_day
+             elsif params[:till].present?
+               DateTime.parse(params[:till]).end_of_day rescue Time.zone.today.end_of_day
+             else
+               Time.zone.today.end_of_day
+             end
+
+      [since, till]
     end
 
     def board
@@ -44,6 +66,8 @@ module Ordering
       @order_totals = extract_orders_totals(@orders)
       @pending_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc, duedate: :asc).where(step: 'pending')
       @pending_orders_total = sum_cached_totals(@pending_orders)
+      @production_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'production')
+      @production_orders_total = sum_cached_totals(@production_orders)
     end
 
     def show
@@ -60,6 +84,7 @@ module Ordering
       @total_stocked = @order.total_stocked
       @materials, @total_materials = prepare_materials_data(@order)
       @line_item_times = @order.totals_cache&.except('order_totals')&.transform_values { |v| v.transform_keys(&:to_sym) }
+      @delivered_quantities = Transaction.where(transactionable_type: 'DeliveryNote', transactionable_id: @order.delivery_notes.ids).group(:product_id).sum(:quantity)
     end
 
     def sum_cached_totals(orders)
@@ -90,11 +115,8 @@ module Ordering
     end
 
     def refresh_pending_orders_total
-      @pending_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by)
-                              .where(step: 'pending')
-
+      @pending_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).where(step: 'pending')
       totals = sum_cached_totals(@pending_orders)
-
       pending_orders_total = if totals[:remaining_min].zero? && totals[:remaining_max].zero?
                                'N/A'
                              elsif totals[:remaining_min] == totals[:remaining_max]
@@ -104,6 +126,19 @@ module Ordering
                              end
 
       render json: { pending_orders_total: pending_orders_total }, status: :ok
+    end
+
+    def refresh_production_orders_total
+      @production_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).where(step: 'production')
+      production_orders_total = sum_cached_totals(@production_orders)
+      production_orders_total = if (production_orders_total[:remaining_min]).zero? && (production_orders_total[:remaining_max]).zero?
+                                  'N/A'
+                                elsif production_orders_total[:remaining_min] == production_orders_total[:remaining_max]
+                                  format_hours_and_minutes(production_orders_total[:remaining_min])
+                                else
+                                  "#{format_hours_and_minutes(production_orders_total[:remaining_min])} (min), #{format_hours_and_minutes(production_orders_total[:remaining_max])} (max)"
+                                end
+      render json: { production_orders_total: production_orders_total }, status: :ok
     end
 
     def prepare_materials_data(order)

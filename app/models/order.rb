@@ -90,6 +90,10 @@ class Order < ApplicationRecord
     result = result.where(customer_id: params[:customer]) if params[:customer].present?
     result = result.joins(:customer).where('customers.name ILIKE :search OR orders.note ILIKE :search OR CAST (number AS VARCHAR) ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
+    if params[:since].present? && params[:till].present?
+      result = result.where(duedate: params[:since]..params[:till])
+    end
+
     result
   end
 
