@@ -133,6 +133,7 @@ module Bi
         allocations = OperatorAllocation.includes(:operator).filtered_params(params)
         allocations_by_operator = allocations.group_by(&:operator_id)
 
+        @operator_status_by_day = operator_status_by_day
         @presence_data, @presence_pie_data, @absence_pie_data, @presence_rate_data, @daily_presence_chart_data = prepare_chart_data(allocations_by_operator, params)
       end
 
@@ -181,6 +182,35 @@ module Bi
         rate = total.zero? ? 0 : (present / total * 100).round(2)
 
         { present: present, absent: absent, rate: rate }
+      end
+
+      def operator_status_by_day
+        allocations_for_day = OperatorAllocation
+                              .where(absent: false)
+                              .filtered_params(params)
+
+        allocations_present_actif = allocations_for_day
+                                    .joins('INNER JOIN operator_allocations_machines oam ON oam.operator_allocation_id = operator_allocations.id')
+                                    .distinct
+
+        allocation_presents = allocations_for_day
+                              .where.not(id: allocations_present_actif.select(:id))
+
+        results = Hash.new { |h, k| h[k] = { allocation_present_actif: 0, allocation_presents: 0 } }
+
+        allocations_present_actif.find_each do |alloc|
+          (alloc.from.to_date..alloc.to.to_date).each do |day|
+            results[day][:allocation_present_actif] += 1
+          end
+        end
+
+        allocation_presents.find_each do |alloc|
+          (alloc.from.to_date..alloc.to.to_date).each do |day|
+            results[day][:allocation_presents] += 1
+          end
+        end
+
+        results
       end
     end
   end

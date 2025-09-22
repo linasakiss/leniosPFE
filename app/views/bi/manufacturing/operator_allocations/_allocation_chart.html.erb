@@ -1,0 +1,17 @@
+<%= column_chart [
+  { 
+    name: t('.workforce_assigned_oF'), 
+    data: @operator_status_by_day.transform_values { |v| v[:allocation_present_actif] }, 
+    color: '#ff7f0e' 
+  },
+  { 
+    name: t('.present_workforce'), 
+    data: @operator_status_by_day.transform_values { |v| v[:allocation_presents] }, 
+    color: '#1f77b4' 
+  }],
+  messages: { empty: t('.no_data').html_safe },
+  height: '40vh',
+  stacked: false,
+  legend: 'bottom',
+  download: { filename: t('.workforce_allocation_tracking_oF') } 
+%>

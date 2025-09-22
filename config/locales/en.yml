@@ -2473,6 +2473,11 @@ en:
       operator_allocations:
         absence_pie_chart:
           absence: Absent (in H)
+        allocation_chart:
+          no_data: No data
+          present_workforce: Present workforce
+          workforce_allocation_tracking_oF: Workforce allocation tracking of
+          workforce_assigned_oF: Workforce assigned to of
         charts:
           all_functions: All functions
           all_operators: All operators
@@ -2480,6 +2485,7 @@ en:
           daily_presence_chart: Daily Presence (in H)
           operator_presence_absence_chart: Operator Presence / Absent (in H)
           taux_de_presence_par_operateur: Presence rate by operator (%)
+          workforce_allocation_tracking_oF: Workforce allocation tracking of
         daily_presence_chart:
           no_data: No data
         index:

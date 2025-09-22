@@ -2473,6 +2473,11 @@ fr:
       operator_allocations:
         absence_pie_chart:
           absence: Absent (en H)
+        allocation_chart:
+          no_data: No data
+          present_workforce: MOD présents
+          workforce_allocation_tracking_oF: MOD actifs
+          workforce_assigned_oF: MOD affectées aux OF
         charts:
           all_functions: Toutes les fonctions
           all_operators: Tous les opérateurs
@@ -2480,6 +2485,7 @@ fr:
           daily_presence_chart: Présence quotidienne (en H)
           operator_presence_absence_chart: Opérateur Présent / Absent (en H)
           taux_de_presence_par_operateur: Taux de présence par opérateur (%)
+          workforce_allocation_tracking_oF: MOD actifs
         daily_presence_chart:
           no_data: Pas de données
         index:

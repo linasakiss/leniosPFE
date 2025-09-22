@@ -65,6 +65,15 @@
   <%= render 'partials/pages_toggle', paths: [bi_manufacturing_operator_allocations_path, charts_bi_manufacturing_operator_allocations_path], icons: ['table_view', 'analytics'] %>
 </div>
 
+<div class="panel mt-5">
+  <div class="panel-heading">
+    <h4><%= t('.workforce_allocation_tracking_oF') %></h4>
+  </div>
+  <div class="panel-body">
+    <%= render 'allocation_chart' %>
+  </div>
+</div>
+
 <div class="panel mt-3">
   <div class="panel-heading">
     <h4><%= t('.daily_presence_chart') %></h4>
