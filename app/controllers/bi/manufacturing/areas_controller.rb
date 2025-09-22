@@ -293,11 +293,9 @@ module Bi
       end
 
       def load_scrap_data
-        scrap_wastes = Waste.joins(:production)
-                            .where(productions: { machine_id: @machines.map(&:id) })
-                            .filtred_params(params)
+        scrap_wastes = Production.where(machine_id: @machines.map(&:id)).filtred_params(params)
 
-        scrap_quantities_by_product = scrap_wastes.group(:product_id).sum(:scrap_quantity)
+        scrap_quantities_by_product = scrap_wastes.group(:product_id).sum(:defective_quantity)
 
         raw_data = Product.where(id: scrap_quantities_by_product.keys).map do |product|
           { name: product.name, quantity: scrap_quantities_by_product[product.id] || 0 }

@@ -23,7 +23,6 @@
           library: { type: 'bar', yAxisID: 'y1' }
         }
       ],
-      suffix:'%',
       id: "downtime-chart" ,
       stacked: false,
       messages: { empty: t('.no_data').html_safe },
@@ -49,27 +48,31 @@
       const chart = Chartkick.charts['downtime-chart'];
       if (chart && chart.getChartObject) {
         const chartInstance = chart.getChartObject();
+        if (chartInstance && chartInstance.options) {
 
-        if (chartInstance && chartInstance.options && chartInstance.options.plugins) {
-          chartInstance.options.plugins.tooltip = {
-            callbacks: {
-              label: function(context) {
-                let label = context.dataset.label || '';
-                const pourcentageText = '<%= t('.percentage') %>';
-
-
-                  if (context.dataset.label === pourcentageText) {
-                    label += ' ' + context.parsed.y + '%';
-                  } else {
-                    label += ' ' + context.parsed.y + ' h';
-                  }
-
-
-                return label;
-              }
-            }
+          // --- axes ---
+          chartInstance.options.scales.y.ticks.callback = function(value) {
+            return value + ' %';
           };
-                  chartInstance.update();
+          chartInstance.options.scales.y1.ticks.callback = function(value) {
+            return value ;
+          };
+
+          // --- tooltip ---
+          chartInstance.options.plugins.tooltip.callbacks.label = function(context) {
+            let label = context.dataset.label || '';
+            const pourcentageText = '<%= t(".percentage") %>';
+
+            if (context.dataset.label === pourcentageText) {
+              label += ' ' + context.parsed.y + '%';
+            } else {
+              label += ' ' + context.parsed.y + ' h';
+            }
+
+            return label;
+          };
+
+          chartInstance.update();
         }
       }
     }, 100);
