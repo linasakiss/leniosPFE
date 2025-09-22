@@ -1382,7 +1382,7 @@ fr:
         company_not_connected: Entreprise Non Connectée
         confirm_reinitializing: Êtes vous sure?
         customized_titles: Titres Personnalisés
-        email_reception_for_stock_limits: Réception par email des alertes de stock (limites / DLC)
+        email_reception_for_stock_limits: Réception par email des alertes de stock (limites / DLC / Contrôle qualité)
         no_subscription: Aucun Abonnement n'est actif.
         operator_view_increment_feature: Fonction d'incrémentation de production de la part de vue de l'opérateur
         production_report_validation_feature: Fonction de validation des rapports de production
@@ -1532,6 +1532,7 @@ fr:
         notice: Intégration intialisée avec succés
       edit:
         back: Retour
+        deliverynote_flow: Synchronisation automatique du bon de livraison
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
         select_warehouse: Selectionner Entrepôt
@@ -1542,6 +1543,7 @@ fr:
         notice_print: Étiquette imprimée avec succès !
         notice_sync: Synchronisation réussie !
       form:
+        deliverynote_flow: Synchronisation automatique du bon de livraison
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
         stock_flow: Synchronisation automatique des stocks

@@ -185,7 +185,9 @@ module Backend
         @transaction.batch_id = params[:transaction][:batch_id]
       end
 
-      if !params[:allow_rejected_batch_transactions] && @transaction.batch&.quality_check_validated == false
+      allow_rejected = ActiveModel::Type::Boolean.new.cast(params[:allow_rejected_batch_transactions])
+
+      if !allow_rejected && @transaction.batch&.quality_check_validated == false
         return redirect_to @warehouse, alert: t('.batch_failed_quality_check')
       end
 

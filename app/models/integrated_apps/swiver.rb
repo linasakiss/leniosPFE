@@ -10,6 +10,7 @@ class Swiver < Integration
     row_material_warehouse_id Integer, default: nil
     finished_product_warehouse_id Integer, default: nil
     stock_flow Boolean, default: false
+    deliverynote_flow Boolean, default: false
   end
 
   store_attributes :hidden_fields do
@@ -166,6 +167,8 @@ class Swiver < Integration
   end
 
   def on_deliverynote_create_callbacks(delivery_note_id)
+    return unless connection_warehouse['deliverynote_flow'] == true
+
     Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver.new(Apartment::Tenant.current).sync_deliverynote_to_swiver(delivery_note_id)
   end
 end

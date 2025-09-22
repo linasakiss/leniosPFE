@@ -11,6 +11,7 @@
     </div>
   <% end %>
   <%= hidden_field_tag :source, params[:source] %>
+  <%= hidden_field_tag :allow_rejected_batch_transactions, true if params[:source] == 'quality_controle' %>
   <%# Batch Feature below %>
   <%= turbo_frame_tag 'product_batch_filter' , data: { controller: 'navigate' } do %>
     <%= component :interactive_jumbotron_panel, active: @transaction.batch_sync_link, css_class: 'batch-form bg-gray-100 dark:bg-darkelement rounded-xl pt-2 mx-2' do %>

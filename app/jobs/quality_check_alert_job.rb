@@ -32,7 +32,7 @@ class QualityCheckAlertJob
   end
 
   def queue_name
-    'SCHEDULED_QC'
+    'SCHEDULED_DLC'
   end
 
   def enqueue(job)

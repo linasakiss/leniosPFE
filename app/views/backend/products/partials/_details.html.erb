@@ -57,6 +57,9 @@
             <div class="col s6 m4">
                 <%= component :info_caption, format: 'small', attribute: t('.lead_time'), value: @product.lead_time || 'N/A' %>
             </div>
+            <div class="col s6 m4">
+                <%= component :info_caption, format: 'small', attribute: t('.recheck_alert_duration'), value: format_alert_duration(@product.alert_duration) %>
+            </div>
         </div>
 
         <% if @product.prices.any? %>
@@ -76,11 +79,6 @@
                         <%= component :info_caption, format: 'small', attribute: t('.min_sell_price') , value: "#{@product.min_sell_price(Time.zone.now) }", unit: @current_company.default_currency %>
                     </dl>
                 </div>
-                <div class="col s4">
-                    <dl>
-                        <%= component :info_caption, attribute: t('.recheck_alert_duration'), value: format_alert_duration(@product.alert_duration) %>
-                    </dl>
-            </div>
             </div>
             <div class="row center-align">
                 <dl>

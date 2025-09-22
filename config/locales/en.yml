@@ -1382,7 +1382,7 @@ en:
         company_not_connected: Company Not Connected
         confirm_reinitializing: Are you sure?
         customized_titles: Customized titles
-        email_reception_for_stock_limits: Email reception for stock alerts (limits / DLC)
+        email_reception_for_stock_limits: Email reception for stock alerts (limits / DLC / Quality Recheck)
         no_subscription: No Subscription is active.
         operator_view_increment_feature: Operator view increment feature
         production_report_validation_feature: Production report validation feature
@@ -1532,6 +1532,7 @@ en:
         notice: Integration initiated successfully
       edit:
         back: Return
+        deliverynote_flow: Auto sync Delivery Note
         finished_product_warehouse: Finished product warehouse
         row_material_warehouse: Row material warehouse
         select_warehouse: Select warehouse
@@ -1542,6 +1543,7 @@ en:
         notice_print: Label printed Successfully!
         notice_sync: Synchronization success!
       form:
+        deliverynote_flow: Auto sync Delivery Note
         finished_product_warehouse: Finished product warehouse
         row_material_warehouse: Row material warehouse
         stock_flow: Auto sync stock
