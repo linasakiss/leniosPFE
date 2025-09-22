@@ -47,62 +47,7 @@ module Api
 
       # Update WarehousesProduct Quantity without Transaction
       def update_warehouses_product_quantity
-        Transaction.inbound.destroy_all
-        WarehousesProduct.destroy_all
-        batch_params['_json'].each do |batch_param|
-          warehouse = Warehouse.undeleted_warehouse.find_or_create_by(reference: batch_param[:warehouse_ref])
-          warehouse.name = batch_param[:warehouse_name] if batch_param[:warehouse_name].present?
-          warehouse.save if warehouse.changed?
-
-          batch_number = batch_param[:batch_number]
-          product_details = batch_param[:product]
-          return render_error('Product details not found') if product_details.nil?
-
-          product_ref = product_details[:reference]
-          return render_error('Product Reference not found') if product_ref.nil?
-
-          quantity = batch_param[:quantity]
-          next if quantity.nil? || quantity.zero?
-
-          return render_error('Quantity not found') if quantity.nil?
-
-          product = Product.find_or_initialize_by(reference: product_ref)
-          product.assign_attributes(product_details.compact)
-          product.save if product.changed?
-
-          return render_error('Product not found') if product.nil?
-
-          if batch_number.nil?
-            Transaction.create!(
-              product: product,
-              warehouse: warehouse,
-              transaction_type: 'in',
-              quantity: quantity,
-              transactorable: @current_app,
-              date: Time.zone.now
-            )
-          else
-            batch = Batch.find_or_initialize_by(number: batch_number)
-            batch.assign_attributes(
-              quantity: quantity,
-              product: product,
-              image_stock_source: true,
-              image_stock_time: Time.zone.now,
-              number: batch_number
-            )
-            if batch.save!
-              Transaction.create!(
-                product: product,
-                warehouse: warehouse,
-                transaction_type: 'in',
-                quantity: quantity,
-                transactorable: @current_app,
-                batch_id: batch.id,
-                date: Time.zone.now
-              )
-            end
-          end
-        end
+        Delayed::Job.enqueue(ImageStockUpdateJob.new(@current_company.subdomain, batch_params, @current_app))
         render json: { message: 'Stock updated successfully' }, status: :ok
       end
 
