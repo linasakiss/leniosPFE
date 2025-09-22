@@ -2394,6 +2394,10 @@ en:
           no_quality_data: No quality data
           quality: Quality
           quality_machine: Quality per Machines / Area (in %)
+        rebut_article_chart:
+          cumulative_scrap_rate: Cumulative scrap rate
+          pareto_scrap_per_article: Pareto scrap per article
+          scrap_quantity: Scrap quantity
         total_downtime_chart:
           downtime: Downtime (h)
           no_data: no data

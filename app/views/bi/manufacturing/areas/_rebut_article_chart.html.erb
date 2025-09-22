@@ -1,0 +1,87 @@
+<div class="w-full mt-6">
+  <div class="panel mt-3">
+    <div class="panel-heading">
+      <h4><%= t(".pareto_scrap_per_article") %></h4>
+    </div>
+    <div class="panel-body">
+      <canvas id="paretoScrapChart" height="150"></canvas>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  document.addEventListener('DOMContentLoaded', function() {
+    const scrapData = <%= raw @scrap_data_by_product.to_json %>;
+    const sortedScrap = scrapData.sort((a, b) => b.quantity - a.quantity);
+    const labels = sortedScrap.map(item => item.name);
+    const quantities = sortedScrap.map(item => item.quantity);
+    const cumulative = [];
+    const total = quantities.reduce((acc, q) => acc + q, 0);
+    let runningTotal = 0;
+    quantities.forEach(q => {
+      runningTotal += q;
+      cumulative.push(total > 0 ? ((runningTotal / total) * 100).toFixed(2) : 0);
+    });
+    const ctx = document.getElementById('paretoScrapChart').getContext('2d');
+    new Chart(ctx, {
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            type: 'bar',
+            label: '<%= t(".scrap_quantity") %>',
+            data: quantities,
+            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1,
+            yAxisID: 'y',
+          },
+          {
+            type: 'line',
+            label: '<%= t(".cumulative_scrap_rate") %>',
+            data: cumulative,
+            borderColor: 'rgba(255, 99, 132, 1)',
+            borderWidth: 2,
+            pointBackgroundColor: 'red',
+            fill: false,
+            yAxisID: 'y1',
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            position: 'left',
+            title: { display: true, text: '<%= t(".scrap_quantity") %>' }
+          },
+          y1: {
+            beginAtZero: true,
+            max: 100,
+            position: 'right',
+            title: { display: true, text: '<%= t(".cumulative_scrap_rate") %>' },
+            grid: { drawOnChartArea: false },
+            ticks: {
+              callback: function(value) { return value + "%" }
+            }
+          },
+          x: {
+            ticks: { maxRotation: 0, minRotation: 0 }
+          }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                let label = context.dataset.label || '';
+                label += context.dataset.type === 'line' ? ' ' + context.parsed.y + '%' : ' ' + context.parsed.y;
+                return label;
+              }
+            }
+          }
+        }
+      }
+    });
+  });
+</script>

@@ -7,7 +7,7 @@ module Bi
         initialize_metrics
         load_products
         load_product_categories
-
+        load_scrap_data
         compute_machine_metrics
 
         @downtime_data = downtime_duration_by_machine_and_category(@machines)
@@ -276,7 +276,7 @@ module Bi
         percentages = {}
 
         categories.each do |category_name, dts|
-          total_category = dts.sum(&:duration).round(2)
+          total_category = (dts || []).sum(&:duration).to_f.round(2)
           percent_of_total = total_all_downtimes.positive? ? ((total_category / total_all_downtimes) * 100).round(2) : 0
 
           bars[category_name] = total_category
@@ -284,12 +284,33 @@ module Bi
         end
 
         bars['Total'] = total_all_downtimes
-        percentages['Total'] = 100
+        percentages['Total'] = total_all_downtimes.positive? ? 100 : 0
 
         {
           bars: bars,
           percentages: percentages
         }
+      end
+
+      def load_scrap_data
+        scrap_wastes = Waste.joins(:production)
+                            .where(productions: { machine_id: @machines.map(&:id) })
+                            .filtred_params(params)
+
+        scrap_quantities_by_product = scrap_wastes.group(:product_id).sum(:scrap_quantity)
+
+        raw_data = Product.where(id: scrap_quantities_by_product.keys).map do |product|
+          { name: product.name, quantity: scrap_quantities_by_product[product.id] || 0 }
+        end
+
+        sorted_data = raw_data.sort_by { |h| -h[:quantity] }
+
+        total = sorted_data.sum { |h| h[:quantity] }
+        running_total = 0.0
+        @scrap_data_by_product = sorted_data.map do |item|
+          running_total += item[:quantity]
+          item.merge(cumulative_percentage: total.positive? ? ((running_total / total) * 100).round(2) : 0)
+        end
       end
 
       def build_daily_results(machines, params)

@@ -2394,6 +2394,10 @@ pt:
           no_quality_data: Sem dados de qualidade
           quality: Qualidade
           quality_machine: Qualidade por máquina / área (em %)
+        rebut_article_chart:
+          cumulative_scrap_rate: Taxa de sucata acumulada
+          pareto_scrap_per_article: Pareto de sucata por artigo
+          scrap_quantity: Quantidade de sucata
         total_downtime_chart:
           downtime: Tempo de inatividade (h)
           no_data: Sem dados
