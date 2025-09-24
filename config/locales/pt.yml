@@ -1911,10 +1911,13 @@ pt:
         delete_confirmation: Tem a certeza que pretende eliminar esta imagem do produto?
         delete_product_picture: Apagar imagem do produto
       real_time_stock_check:
+        batch_no: Lote
         error_from_integration: Erro de integração
         no_active_integration: Nenhuma integração ativa
         no_stock_message: Não há stock disponível em nenhum armazém.
+        quantity: Quantidades
         real_time_stock_check_notice: As informações de stock foram atualizadas com sucesso.
+        warehouse: Armazém
       update:
         product_updated: O artigo foi atualizado com sucesso
       update_picture:

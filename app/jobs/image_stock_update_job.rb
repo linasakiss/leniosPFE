@@ -12,7 +12,11 @@ class ImageStockUpdateJob
     WarehousesProduct.destroy_all
     @batch_params['_json'].each do |batch_param|
       warehouse = Warehouse.undeleted_warehouse.find_or_create_by(reference: batch_param[:warehouse_ref])
-      warehouse.name = batch_param[:warehouse_name] if batch_param[:warehouse_name].present?
+      if batch_param[:warehouse_name].empty?
+        warehouse.name = batch_param[:warehouse_ref].gsub(/-nil|-None|-$/, '') if batch_param[:warehouse_ref].present?
+      elsif batch_param[:warehouse_name].present?
+        warehouse.name = batch_param[:warehouse_name]
+      end
       warehouse.save if warehouse.changed?
 
       batch_number = batch_param[:batch_number]

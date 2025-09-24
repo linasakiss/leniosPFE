@@ -218,6 +218,7 @@ module Backend
       when 200
         @success = true
         @product_quantity_per_warehouse = Oj.load(response.body)
+        sync_stock(@product_quantity_per_warehouse)
       when 400
         @success = false
         @alert = t('.error_from_integration')
@@ -244,6 +245,35 @@ module Backend
 
     def check_edit_default_warehouse_access(_object, _field)
       user_has_role_admin?
+    end
+
+    def sync_stock(data)
+      @product.transactions.destroy_all
+      @product.warehouses_products.destroy_all
+      data.each do |item|
+        warehouse = Warehouse.find_or_create_by(reference: item['warehouse_reference']) do |w|
+          w.name = (item['warehouse'].presence || item['warehouse_reference'].gsub(/-nil|-None|-$/, ''))
+        end
+        warehouse.save if warehouse.changed?
+        batch = Batch.find_or_initialize_by(number: item['lot'])
+        batch.assign_attributes(
+          quantity: item['quantity'],
+          product: @product,
+          image_stock_source: true,
+          image_stock_time: Time.zone.now,
+          number: item['lot']
+        )
+        batch.save if batch.changed?
+        Transaction.create!(
+          product: @product,
+          warehouse: warehouse,
+          transaction_type: 'in',
+          quantity: item['quantity'],
+          transactorable: current_user,
+          batch_id: batch.id,
+          date: Time.zone.now
+        )
+      end
     end
 
     def custom_properties

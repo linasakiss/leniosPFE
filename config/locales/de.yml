@@ -1911,10 +1911,13 @@ de:
         delete_confirmation: Möchten Sie dieses Produktbild wirklich löschen?
         delete_product_picture: Produktbild löschen
       real_time_stock_check:
+        batch_no: Charge
         error_from_integration: Fehler bei der Integration
         no_active_integration: Keine aktive Integration
         no_stock_message: In keinem Lager sind Artikel vorrätig.
+        quantity: Menge
         real_time_stock_check_notice: Die Lagerbestandsinformationen wurden erfolgreich aktualisiert.
+        warehouse: Lager
       update:
         product_updated: Der Artikel wurde erfolgreich aktualisiert
       update_picture:
