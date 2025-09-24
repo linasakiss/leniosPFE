@@ -1,6 +1,7 @@
 module CustomPropertiesHelper
   def custom_field_input(form, custom_property, value = nil)
     label_content = form.label custom_property.internal_name, custom_property.label, class: 'active'
+    value ||= form.object.try(custom_property.internal_name.to_sym)
     field_content = case custom_property.field_type
                     when /string/
                       form.text_field custom_property.internal_name, id: custom_property.internal_name, value: value, required: custom_property.required
