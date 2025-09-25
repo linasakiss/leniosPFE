@@ -1731,6 +1731,9 @@ de:
         add_printer: Drucker hinzufügen
         cancel: Stornieren
         name: Name
+        printer_type: Druckertyp
+        related_machines: Verwandte Maschinen
+        related_warehouses: Verwandte Lagerhäuser
       index:
         add_printer: Drucker hinzufügen
         confirm: Bestätigen Sie
@@ -1739,6 +1742,25 @@ de:
         printers: Drucker
         related_to: Verwandt mit
         uuid: Uuid
+      label_config:
+        barcode: Barcode
+        expiration_date: Ablaufdatum
+        'false': Falsch
+        height: Höhe (mm)
+        height_placeholder: Höhe in mm
+        label_config: Etikettenkonfiguration
+        lot: Charge
+        lot_quantity: Chargenmenge
+        product_code: Produktcode
+        product_name: Produktname
+        product_reference: Produktreferenz
+        production_date: Produktionsdatum
+        qr_code: QR-Code
+        supplier: Lieferant
+        'true': Wahr
+        true_with_name: Wahr mit Attributnamen
+        width: Breite (mm)
+        width_placeholder: Breite in mm
     product_categories:
       create:
         notice: Die Artikelkategorie wurde erfolgreich erstellt
@@ -4183,7 +4205,6 @@ de:
       quantity: Menge
       rejected: Bestellung abgelehnt
       your_order: Ihre Bestellung
-  printed_by_type: Verbunden mit
   quality_managment:
     machine_details:
       in_production: In der Produktion
@@ -4300,6 +4321,15 @@ de:
         an_error_has_been_occured: Es ist ein Fehler aufgetreten
         label_printed_successfully: Etikett erfolgreich gedruckt
         printer_not_found: Printer not found
+      print_label:
+        article: Artikel
+        expiration_date: MHD
+        lot: Charge
+        product_code: Produktcode
+        product_reference: Produktreferenz
+        production_date: Produktionsdatum
+        quantity: Menge
+        supplier: Lieferant
       show:
         batch_productions: Batch-Produktionen
         batch_transactions: Chargenrückverfolgung

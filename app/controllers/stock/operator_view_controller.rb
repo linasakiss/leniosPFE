@@ -12,10 +12,10 @@ module Stock
       @batches = Batch.available
       return unless params[:product_id]
 
-      product = Product.find(params[:product_id])
-      @transaction.product = product
+      @product = Product.find(params[:product_id])
+      @transaction.product = @product
 
-      @batches = product.batches.available
+      @batches = @product.batches.available
     end
 
     def smart_scan
@@ -37,7 +37,7 @@ module Stock
         @transaction.batch.product = @transaction.product if @transaction.batch
       end
 
-      @transaction.batch.printer_id = @transaction.warehouse.printers.first.id if @transaction.warehouse.printers&.any?
+      @transaction.batch.printer_id = @transaction.warehouse.printer_id if @transaction.warehouse&.printer&.present?
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
 
       Transaction.transaction do

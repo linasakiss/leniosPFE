@@ -89,7 +89,7 @@ module Stock
     end
 
     def print_with_api
-      @url = Printer.find(@batch.transactions.first.warehouse.printers.first.id)&.url if @batch.transactions.first&.warehouse
+      @url = Printer.find(@batch.transactions.first.warehouse.printer_id)&.url if @batch.transactions.first&.warehouse
       label_data = {
         "text": {
           "title": @batch.number.to_s,

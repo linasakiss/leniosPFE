@@ -172,6 +172,7 @@ module Manufacturing
     def new
       @production = CustomPropertyDecorator.new(Production.new)
       @production.order_id = params[:order_id] if params[:order_id]
+      @production.machine_id = params[:machine_id] if params[:machine_id]
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @boms = []
 

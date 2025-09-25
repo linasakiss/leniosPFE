@@ -688,7 +688,7 @@ class Production < ApplicationRecord
 
     return unless product
 
-    transaction_batch = Batch.create(quantity: quantity, product_id: product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_date: date || Time.zone.now)
+    transaction_batch = Batch.create(quantity: quantity, product_id: product_id, number: Batch.number_from_id, printer_id: machine.printer_id, production_date: date || Time.zone.now)
     update_column(:batch_id, transaction_batch.id) if transaction_batch
     target_warehouse_id = product&.default_warehouse_id || current_company.production_auto_sync_final_products_default_warehouse_id
     Transaction.create!(transaction_type: :in, product: product, quantity: quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id, batch: transaction_batch)
@@ -696,7 +696,7 @@ class Production < ApplicationRecord
 
   def create_sub_productions_transactions
     sub_productions.each do |sub_production|
-      transaction_batch = Batch.new(quantity: sub_production.quantity, product_id: sub_production.product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_date: date || Time.zone.now)
+      transaction_batch = Batch.new(quantity: sub_production.quantity, product_id: sub_production.product_id, number: Batch.number_from_id, printer_id: machine.printer_id, production_date: date || Time.zone.now)
       update_column(:batch_id, transaction_batch.id) if transaction_batch
 
       target_warehouse_id = sub_production.product&.default_warehouse_id || current_company.production_auto_sync_final_products_default_warehouse_id

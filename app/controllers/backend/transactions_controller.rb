@@ -178,7 +178,7 @@ module Backend
           CustomPropertyDecorator.new(@transaction.batch)
           @transaction.batch.assign_attributes(batch_params)
           @transaction.batch.product = @transaction.product
-          @transaction.batch.printer_id = @transaction.warehouse.printers.first.id if @transaction.warehouse.printers&.any?
+          @transaction.batch.printer_id = @transaction.warehouse.printer_id if @transaction.warehouse.printer.present?
         end
         @transaction.batch.product = @transaction.product if @transaction.batch
       else

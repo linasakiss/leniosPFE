@@ -63,6 +63,10 @@ class Batch < ApplicationRecord
     GenerateBarcodeBatch.new(self, Apartment::Tenant.current).call
   end
 
+  def beautifull_quantity
+    "#{quantity} #{product.unit}"
+  end
+
   def self.filtred_params(params)
     result = all
     result = result.where(product_id: params[:product_id]) if params[:product_id].present?

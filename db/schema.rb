@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_09_09_122049) do
+ActiveRecord::Schema.define(version: 2025_09_25_140303) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -604,9 +604,11 @@ ActiveRecord::Schema.define(version: 2025_09_09_122049) do
     t.float "opening_time"
     t.float "planned_time"
     t.float "non_conformity_threshold"
+    t.bigint "printer_id"
     t.index ["area_id"], name: "index_machines_on_area_id"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
+    t.index ["printer_id"], name: "index_machines_on_printer_id"
     t.index ["reference"], name: "index_machines_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
   end
@@ -1403,9 +1405,11 @@ ActiveRecord::Schema.define(version: 2025_09_09_122049) do
     t.string "code"
     t.string "reference"
     t.integer "warehouses_products_count", default: 0
+    t.bigint "printer_id"
     t.index ["code"], name: "index_warehouses_on_code"
     t.index ["company_id"], name: "index_warehouses_on_company_id"
     t.index ["parent_id"], name: "index_warehouses_on_parent_id"
+    t.index ["printer_id"], name: "index_warehouses_on_printer_id"
     t.index ["reference"], name: "index_warehouses_on_reference"
     t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
   end
@@ -1520,6 +1524,7 @@ ActiveRecord::Schema.define(version: 2025_09_09_122049) do
   add_foreign_key "inventory_items", "inventories"
   add_foreign_key "inventory_items", "products"
   add_foreign_key "iterations", "workorders"
+  add_foreign_key "machines", "printers"
   add_foreign_key "machines_operators", "machines"
   add_foreign_key "machines_operators", "operators"
   add_foreign_key "oauth_access_grants", "oauth_applications", column: "application_id"
@@ -1588,6 +1593,8 @@ ActiveRecord::Schema.define(version: 2025_09_09_122049) do
   add_foreign_key "transactions", "products"
   add_foreign_key "transactions", "stock_pickings"
   add_foreign_key "warehouses", "companies"
+  add_foreign_key "warehouses", "printers"
+  add_foreign_key "warehouss_batches", "warehouses"
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"
   add_foreign_key "wastes", "productions"

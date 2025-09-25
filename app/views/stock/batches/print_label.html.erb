@@ -1,8 +1,8 @@
 <div class="border border-purple-400 p-1" id="content-to-print" onload="window.print();">
-  
+
   <% if @printer.qr_code %>
-    <% if @batch.barcode.attached? %>
-      <%= image_tag url_for(@batch.qr_code), style: 'height: 60%', class: 'mx-auto' %>
+    <% if @batch.qr_code.attached? %>
+      <%= image_tag url_for(@batch.qr_code), style: 'height: 100%', class: 'mx-auto' %>
     <% end %>
   <% end %>
 
@@ -14,9 +14,9 @@
 
   <% unless @printer.product_name == "false" %>
     <div class="grid grid-cols-1 mt-1">
-      <%= @batch.product.name %>
+      <span class="text-xl font-bold"><%= @batch.product.name %></span>
       <% if @printer.product_name == "true_with_name" %>
-        <span class="text-xs font-bold -mt-1">Article</span>
+        <span class="text-xs font-bold -mt-1"><%= t('.article') %></span>
       <% end %>
     </div>
   <% end %>
@@ -25,7 +25,16 @@
     <div class="grid grid-cols-1 mt-1">
       <%= @batch.number %>
       <% if @printer.lot == "true_with_name" %>
-        <span class="text-xs font-bold -mt-1">Lot</span>
+        <span class="text-xs font-bold -mt-1"><%= t('.lot') %></span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% unless @printer.lot_quantity == "false" %>
+    <div class="grid grid-cols-1 mt-1">
+      <%= @batch.beautifull_quantity %>
+      <% if @printer.lot_quantity == "true_with_name" %>
+        <span class="text-xs font-bold -mt-1"><%= t('.quantity') %></span>
       <% end %>
     </div>
   <% end %>
@@ -34,7 +43,7 @@
     <div class="grid grid-cols-1 mt-1">
       <%= @batch.product.code %>
       <% if @printer.product_code == "true_with_name" %>
-        <span class="text-xs font-bold -mt-1">Code Article</span>
+        <span class="text-xs font-bold -mt-1"><%= t('.product_code') %></span>
       <% end %>
     </div>
   <% end %>
@@ -43,7 +52,7 @@
     <div class="grid grid-cols-1 mt-1">
       <%= @batch.product.reference %>
       <% if @printer.product_reference == "true_with_name" %>
-        <span class="text-xs font-bold -mt-1">Ref. Article</span>
+        <span class="text-xs font-bold -mt-1"><%= t('.product_reference') %></span>
       <% end %>
     </div>
   <% end %>
@@ -52,7 +61,7 @@
     <div class="grid grid-cols-1 mt-1">
       <%= @batch.expiration_date %>
       <% if @printer.expiration_date == "true_with_name" %>
-        <span class="text-xs font-bold -mt-1">DLC</span>
+        <span class="text-xs font-bold -mt-1"><%= t('.expiration_date') %></span>
       <% end %>
     </div>
   <% end %>
@@ -61,7 +70,7 @@
     <div class="grid grid-cols-1 mt-1">
       <%= @batch.production_date %>
       <% if @printer.production_date == "true_with_name" %>
-        <span class="text-xs font-bold -mt-1">DP</span>
+        <span class="text-xs font-bold -mt-1"><%= t('.production_date') %></span>
       <% end %>
     </div>
   <% end %>
@@ -70,15 +79,13 @@
     <div class="grid grid-cols-1 mt-1">
       <%= @batch.supplier&.name %>
       <% if @printer.supplier == "true_with_name" %>
-        <span class="text-xs font-bold -mt-1">Fournisseur</span>
+        <span class="text-xs font-bold -mt-1"><%= t('.supplier') %></span>
       <% end %>
     </div>
   <% end %>
-  
-  
-
 
 </div>
+
 
 
 <style>

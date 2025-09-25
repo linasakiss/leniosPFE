@@ -82,7 +82,7 @@
           <% end %>
           <div class="input-field my-0" >
             <p> <%= f.label :warehouse %></p>
-            <%= f.collection_select :warehouse_id, @warehouses, :id, :name, {prompt: t('.select_warehouse') }, class: 'select2 browser-default', id: 'warehouse-select8', required: true  %>
+            <%= f.collection_select :warehouse_id, @warehouses, :id, :name, {prompt: t('.select_warehouse'), selected: @product&.default_warehouse_id }, class: 'select2 browser-default', id: 'warehouse-select8', required: true  %>
           </div>
         <% end %>
         <div class="input-field mt-6" >

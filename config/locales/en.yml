@@ -1731,6 +1731,9 @@ en:
         add_printer: Add printer
         cancel: Cancel
         name: Name
+        printer_type: Printer type
+        related_machines: Related machines
+        related_warehouses: Related warehouses
       index:
         add_printer: Add printer
         confirm: Confirm
@@ -1739,6 +1742,25 @@ en:
         printers: Printers
         related_to: Related to
         uuid: Uuid
+      label_config:
+        barcode: Barcode
+        expiration_date: Expiration Date
+        'false': false
+        height: Height (mm)
+        height_placeholder: height in mm
+        label_config: Label Config
+        lot: Lot
+        lot_quantity: Lot Quantity
+        product_code: Product Code
+        product_name: Product Name
+        product_reference: Product Reference
+        production_date: Production Date
+        qr_code: QR Code
+        supplier: Supplier
+        'true': true
+        true_with_name: True with attribute name
+        width: Width (mm)
+        width_placeholder: width in mm
     product_categories:
       create:
         notice: Item Category has been created successfully
@@ -4183,7 +4205,6 @@ en:
       quantity: Quantity
       rejected: Rejected order
       your_order: Your order
-  printed_by_type: Associated to
   quality_managment:
     machine_details:
       in_production: In production
@@ -4300,6 +4321,15 @@ en:
         an_error_has_been_occured: An error has been occured
         label_printed_successfully: Label printed successfully
         printer_not_found: Printer not found
+      print_label:
+        article: Article
+        expiration_date: Expiration Date
+        lot: Lot
+        product_code: Product Code
+        product_reference: Product Ref.
+        production_date: Production Date
+        quantity: Quantity
+        supplier: Supplier
       show:
         batch_productions: Batch productions
         batch_transactions: Batch Traceability and Movements

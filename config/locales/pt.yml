@@ -1731,6 +1731,9 @@ pt:
         add_printer: Adicionar impressora
         cancel: Cancelar
         name: Nome
+        printer_type: Tipo de impressora
+        related_machines: Máquinas relacionadas
+        related_warehouses: Armazéns relacionados
       index:
         add_printer: Adicionar impressora
         confirm: Confirmar
@@ -1739,6 +1742,25 @@ pt:
         printers: Impressoras
         related_to: Relacionado a
         uuid: Uuid
+      label_config:
+        barcode: Código de Barras
+        expiration_date: Data de Validade
+        'false': Falso
+        height: Altura (mm)
+        height_placeholder: altura em mm
+        label_config: Configuração da Etiqueta
+        lot: Lote
+        lot_quantity: Quantidade do Lote
+        product_code: Código do Produto
+        product_name: Nome do Produto
+        product_reference: Referência do Produto
+        production_date: Data de Produção
+        qr_code: QR Code
+        supplier: Fornecedor
+        'true': Verdadeiro
+        true_with_name: Verdadeiro com nome do atributo
+        width: Largura (mm)
+        width_placeholder: largura em mm
     product_categories:
       create:
         notice: A categoria do item foi criada com sucesso
@@ -4183,7 +4205,6 @@ pt:
       quantity: Quantidade
       rejected: Pedido rejeitado
       your_order: Seu pedido
-  printed_by_type: Associado a
   quality_managment:
     machine_details:
       in_production: Em produção
@@ -4300,6 +4321,15 @@ pt:
         an_error_has_been_occured: Ocorreu um erro
         label_printed_successfully: Etiqueta impressa com sucesso
         printer_not_found: Printer not found
+      print_label:
+        article: Artigo
+        expiration_date: Data de Validade
+        lot: Lote
+        product_code: Código do Produto
+        product_reference: Ref. Produto
+        production_date: Data de Produção
+        quantity: Quantidade
+        supplier: Fornecedor
       show:
         batch_productions: Produções em lote
         batch_transactions: Rastreabilidade e Movimentos do Lote

@@ -3,100 +3,77 @@
   <%= bc_link t('backend.breadcrumb.list_printer'), printers_path %>
   <%= bc_link t('backend.breadcrumb.add_printer'), new_printer_path %>
 <% end %>
+
 <%= form_with model: @printer do |f| %>
   <% if @printer.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@printer.errors.count, "error") %> prohibited this app from being saved:</h2>
+      <h2><%= pluralize(@printer.errors.count, "error") %> prohibited this printer from being saved:</h2>
       <ul>
         <% @printer.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
+          <li><%= message %></li>
         <% end %>
       </ul>
     </div>
   <% end %>
+
   <div class="flex justify-center">
     <div class="panel text-center">
       <div class="panel-heading">
         <h4><%= t('.add_printer') %></h4>
       </div>
+
       <div class="panel-body text-center">
         <div class="center-align">
-          <div class=" h-30 w-96">
-            <div class="input-field" >
+          <div class="h-30 w-96">
+
+            <!-- Name -->
+            <div class="input-field">
               <i class="material-icons prefix">print</i>
-              <%= f.label t('.name') %>
-              <%= f.text_field :name%>
+              <%= f.label :name, t('.name') %>
+              <%= f.text_field :name %>
             </div>
-             <div class="input-field" id="printer-type-input-field">
-              <%= f.label :printer_type, class: 'active' %>
-              <%= f.select :printer_type, options_for_select([ "local", "api"], @printer.printer_type),{}, id: "printer_type_select" %>
+
+            <!-- Printer Type -->
+            <div class="input-field" id="printer-type-input-field">
+              <%= f.label :printer_type, t('.printer_type'), class: 'active' %>
+              <%= f.select :printer_type, options_for_select(["local", "api"], @printer.printer_type), {}, id: "printer_type_select" %>
             </div>
+
+            <!-- URL (for API printers only) -->
             <div class="input-field" id="url_field">
               <i class="material-icons prefix">link</i>
               <%= f.label :url, 'URL' %>
-              <%= f.text_field :url%>
+              <%= f.text_field :url %>
             </div>
-    
-            <div class="input mt-4" id="printed_by_type">
-              <%= f.label t('printed_by_type'), class: 'active' %>
-              <%= f.select :printed_by_type, options_for_select([ "Machine", "Warehouse"], @printer.printed_by_type), {prompt: true}, class: 'select2 browser-default', id: "choice-select" %>
+
+            <!-- Machines -->
+            <div class="input mt-4">
+              <%= f.label :machines, t('.related_machines'), class: 'active' %>
+              <%= f.collection_select :machine_ids, Machine.undeleted_machine, :id, :name,{ prompt: true }, { multiple: true, class: 'select2 browser-default' } %>
             </div>
-  
-            <div>
-              <div id="machine_id" class='hide'>
-                <%= f.label :machine_id %>
-                <%= f.collection_select :printed_by_id, Machine.undeleted_machine, :id, :name,{ prompt: true }, class: 'select2 browser-default', id:'machine_select' %>
-              </div>
-              <div id="warehouse_id" class='hide'>
-                <%= f.label :warehouse_id %>
-                <%= f.collection_select :printed_by_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: true, disabled: true }, class: 'select2 browser-default', id:'warehouse_select' %>
-              </div>
+
+            <!-- Warehouses -->
+            <div class="input mt-4">
+              <%= f.label :warehouses, t('.related_warehouses'), class: 'active' %>
+              <%= f.collection_select :warehouse_ids, Warehouse.undeleted_warehouse, :id, :name,{ prompt: true }, { multiple: true, class: 'select2 browser-default' } %>
             </div>
           </div>
+
           <%= render 'label_config', f: f %>
+
           <div class="actions mt-4">
             <%= f.submit class: 'btn submit-transction-form' %>
           </div>
-            <%= link_to t('.cancel'), printers_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
+
+          <%= link_to t('.cancel'), printers_path, 
+                class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
         </div>
       </div>
     </div>
+  </div>
 <% end %>
-<script>
-  $(document).ready(function() {
-      var selectedValue = $("#choice-select").val();
-    if (selectedValue == "Machine") {
-      $("#machine_id").removeClass('hide');
-      $("#warehouse_id").addClass('hide');
-      // Enable the machine collection_select and disable the warehouse collection_select
-      $("#machine_id select").prop("disabled", false);
-      $("#warehouse_id select").prop("disabled", true);
-    } else if (selectedValue == "Warehouse") {
-      $("#machine_id").addClass('hide');
-      $("#warehouse_id").removeClass('hide');
-      // Enable the warehouse collection_select and disable the machine collection_select
-      $("#machine_id select").prop("disabled", true);
-      $("#warehouse_id select").prop("disabled", false);
-    }
-    $("#choice-select").change(function() {
-      var selectedValue = $(this).val();
-      if (selectedValue == "Machine") {
-        $("#machine_id").removeClass('hide');
-        $("#warehouse_id").addClass('hide');
-        // Enable the machine collection_select and disable the warehouse collection_select
-        $("#machine_id select").prop("disabled", false);
-        $("#warehouse_id select").prop("disabled", true);
-      } else if (selectedValue == "Warehouse") {
-        $("#machine_id").addClass('hide');
-        $("#warehouse_id").removeClass('hide');
-        // Enable the warehouse collection_select and disable the machine collection_select
-        $("#machine_id select").prop("disabled", true);
-        $("#warehouse_id select").prop("disabled", false);
-      }
-      $('.select2').select2();
-    });
-  });
 
+<script>
   document.addEventListener("DOMContentLoaded", function() {
     var printerTypeSelect = document.getElementById("printer_type_select");
     var urlField = document.getElementById("url_field");
@@ -116,11 +93,8 @@
       }
     }
 
-    // Run the toggle function on page load
     toggleUrlField();
-
-    // Listen for changes in the printer type selection
     printerTypeSelect.addEventListener("change", toggleUrlField);
+    $('.select2').select2();
   });
-  
 </script>

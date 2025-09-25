@@ -18,6 +18,7 @@ module Api
 
       def create
         @machine = Machine.new(machine_params)
+        @machine.name = @machine.reference if @machine.name.blank?
         if @machine.save
           @machine.reload
           render json: @machine, status: :ok

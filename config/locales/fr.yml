@@ -1731,6 +1731,9 @@ fr:
         add_printer: Ajouter une imprimante
         cancel: Annuler
         name: Nom
+        printer_type: Type d'imprimante
+        related_machines: Machines associées
+        related_warehouses: Entrepôts associés
       index:
         add_printer: Ajouter une imprimante
         confirm: Confirmer
@@ -1739,6 +1742,25 @@ fr:
         printers: Imprimantes
         related_to: Liée à
         uuid: Uuid
+      label_config:
+        barcode: Code à barres
+        expiration_date: Date d'expiration
+        'false': Faux
+        height: Hauteur (mm)
+        height_placeholder: Hauteur en mm
+        label_config: Configuration de l'étiquette
+        lot: Lot
+        lot_quantity: Quantité du lot
+        product_code: Code produit
+        product_name: Nom du produit
+        product_reference: Référence produit
+        production_date: Date de production
+        qr_code: QR Code
+        supplier: Fournisseur
+        'true': Oui
+        true_with_name: Oui avec nom d'attribut
+        width: Largeur (mm)
+        width_placeholder: largeur en mm
     product_categories:
       create:
         notice: La Catégorie d'article a été créé avec succès
@@ -4183,7 +4205,6 @@ fr:
       quantity: quantité
       rejected: Commande Rejeter
       your_order: Votre commande
-  printed_by_type: Associé à
   quality_managment:
     machine_details:
       in_production: En production
@@ -4300,6 +4321,15 @@ fr:
         an_error_has_been_occured: Une erreur s'est produite
         label_printed_successfully: L'étiquette a été imprimée avec succès
         printer_not_found: Printer not found
+      print_label:
+        article: Article
+        expiration_date: DLC
+        lot: Lot
+        product_code: Code Article
+        product_reference: Ref. Article
+        production_date: DP
+        quantity: Quantité
+        supplier: Fournisseur
       show:
         batch_productions: lot des productions
         batch_transactions: Tracabilité et Mouvements du Lot

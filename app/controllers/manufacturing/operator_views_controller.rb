@@ -51,7 +51,7 @@ module Manufacturing
     def add_packaging
       packaging = Packaging.find(params[:packaging_id]) if params[:packaging_id]
       machine = Machine.find(params[:machine_id])
-      printer = machine&.printers&.first
+      printer = machine&.printer
       production_ids = params[:production_ids]
       productions = Production.where(id: production_ids)
       quantity = productions&.sum(:quantity) || packaging&.quantity

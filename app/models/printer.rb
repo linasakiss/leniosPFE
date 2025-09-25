@@ -13,10 +13,15 @@ class Printer < ApplicationRecord
     expiration_date String, default: ''
     production_date String, default: ''
     lot String, default: ''
+    lot_quantity String, default: ''
     supplier String, default: ''
   end
 
-  belongs_to :printed_by, polymorphic: true
+  belongs_to :printed_by, polymorphic: true # unused
+
+  has_many :warehouses, dependent: :nullify
+  has_many :machines, dependent: :nullify
+
   validates :name, presence: true
   validates :url, presence: true, if: -> { api? }
 

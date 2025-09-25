@@ -98,7 +98,7 @@ class Product < ApplicationRecord
   end
 
   def display_name
-    "#{name} (#{code})"
+    "#{name}#{" (#{code})" unless code.to_s.empty?}"
   end
 
   def reserved_quantities_for_orders
