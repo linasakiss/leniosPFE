@@ -197,9 +197,9 @@ ActiveRecord::Schema.define(version: 2025_09_25_140303) do
     t.datetime "created_at", precision: 6
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
-    t.string "foreign_id"
     t.datetime "next_quality_check_date"
     t.boolean "quality_check_validated"
+    t.string "foreign_id"
     t.boolean "image_stock_source", default: false
     t.datetime "image_stock_time"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
@@ -1060,8 +1060,8 @@ ActiveRecord::Schema.define(version: 2025_09_25_140303) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
-    t.integer "foreign_id"
     t.integer "alert_duration", default: 0, null: false
+    t.integer "foreign_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
@@ -1594,7 +1594,6 @@ ActiveRecord::Schema.define(version: 2025_09_25_140303) do
   add_foreign_key "transactions", "stock_pickings"
   add_foreign_key "warehouses", "companies"
   add_foreign_key "warehouses", "printers"
-  add_foreign_key "warehouss_batches", "warehouses"
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"
   add_foreign_key "wastes", "productions"

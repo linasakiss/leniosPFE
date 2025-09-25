@@ -20,6 +20,7 @@
 <%= turbo_frame_tag "new_in_place" do %>
 <div class="row">
   <div class="w-full pl-0">
+    <%= render "shared/flash" %>
     <div class="panel">
       <div class="panel-heading">
         <h4><%= t('.panel_heading') %></h4>
@@ -32,33 +33,33 @@
           </div>
       </div>
       <div class="panel-body">
-      <div class="row qr-barcode-section hide" id="qrBarcodeSection">
-      <div class="col m6 s12">
-        <div class="flex flex-col items-center">
-          <dl class="info-caption">
-            <dt>
-              <% if @warehouse.qr_code.attached? %>
-                <%= image_tag url_for(@warehouse.qr_code), width: '160' %>
-              <% end %>
-            </dt>
-            <dd><%= t('activerecord.attributes.warehouse.QR_code') %></dd>
-          </dl>
-        </div>
-      </div>
-      <div class="col m6 s12">
-        <div class="flex flex-col items-center">
-          <dl class="info-caption">
-            <dt>
-              <% if @warehouse.barcode.attached? %>
+        <div class="row qr-barcode-section hide" id="qrBarcodeSection">
+          <div class="col m6 s12">
+            <div class="flex flex-col items-center">
+              <dl class="info-caption">
+                <dt>
+                  <% if @warehouse.qr_code.attached? %>
+                  <%= image_tag url_for(@warehouse.qr_code), width: '160' %>
+                  <% end %>
+                </dt>
+                <dd><%= t('activerecord.attributes.warehouse.QR_code') %></dd>
+              </dl>
+            </div>
+          </div>
+          <div class="col m6 s12">
+            <div class="flex flex-col items-center">
+              <dl class="info-caption">
+                <dt>
+                  <% if @warehouse.barcode.attached? %>
                   <%= image_tag url_for(@warehouse.barcode), width: '120' %>
-              <% end %>
-            </dt>
-            <dd><%= t('activerecord.attributes.warehouse.bar_code') %></dd>
-          </dl>
+                  <% end %>
+                </dt>
+                <dd><%= t('activerecord.attributes.warehouse.bar_code') %></dd>
+              </dl>
+            </div>
+          </div>
+          <% end %>
         </div>
-      </div>
-    <% end %>
-    </div>
         <div class="row">
           <div class="col m3 s12">
             <dl class="info-caption">
@@ -66,7 +67,7 @@
               <dd><%= t('activerecord.attributes.warehouse.name') %></dd>
             </dl>
           </div>
-            <div class="col m3 s12">
+          <div class="col m3 s12">
             <dl class="info-caption">
               <dt><%= @warehouse.reference %></dt>
               <dd><%= t('activerecord.attributes.warehouse.reference') %></dd>
@@ -135,22 +136,22 @@
   <% end %>
 </div>
 
-  <% if  @warehouse_data.any? %>
-    <div class="row">
-      <div class="panel">
-        <div class="panel-heading">
-           <div class="input-field w-80">
-            <i class="material-icons prefix">search</i>
-            <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'warehouse-areas', 'warehouse-product')", autocomplete: "off" } %>
-            <%= label_tag :search, t('.search') %>
-          </div>
-        </div>
-        <div class="panel-body row is-flex" id="warehouse-areas">
-          <%= render partial: 'stock/warehouses/warehouse', collection: @warehouse_data %>
+<% if  @warehouse_data.any? %>
+  <div class="row">
+    <div class="panel">
+      <div class="panel-heading">
+        <div class="input-field w-80">
+          <i class="material-icons prefix">search</i>
+          <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'warehouse-areas', 'warehouse-product')", autocomplete: "off" } %>
+          <%= label_tag :search, t('.search') %>
         </div>
       </div>
+      <div class="panel-body row is-flex" id="warehouse-areas">
+        <%= render partial: 'stock/warehouses/warehouse', collection: @warehouse_data %>
+      </div>
     </div>
-  <% end %>
+  </div>
+<% end %>
 
 <% unless  @warehouse_data.any? %>
   <%= render 'backend/warehouses/products', warehouse: @warehouse %>

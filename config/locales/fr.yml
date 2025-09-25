@@ -4271,8 +4271,11 @@ fr:
       back: Retour
       panel_heading: Rapport de contrôle de qualité
     tabs_header:
+      next_quality_check: Prochain contrôle qualité
       quality_production: Qualité de la production
       quality_stock: Qualité des stocks
+      report: Rapport
+      stock_report: Rapport sur les stocks
     transaction_quality_check_report_product:
       choose_article: Choisir un article
       liste_transaction: Liste des transactions liées à
@@ -4337,8 +4340,8 @@ fr:
         failure: Échec imprimante non mise à jour
         success: l'imprimante a été mise à jour avec succès
       update_quality_status:
-        update_failed: Update failed
-        updated_successfully: Updated successfully
+        update_failed: Échec de la mise à jour
+        updated_successfully: Mise à jour réussie
     breadcrumb:
       Home: Accueil
       NewStockPicking: Nouvelle prélèvement de stock

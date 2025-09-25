@@ -4271,8 +4271,11 @@ pt:
       back: Voltar
       panel_heading: Relatório de controlo de qualidade
     tabs_header:
+      next_quality_check: Próxima verificação de qualidade
       quality_production: Produção de qualidade
       quality_stock: Stock de qualidade
+      report: Relatório
+      stock_report: Relatório de stock
     transaction_quality_check_report_product:
       choose_article: Escolher um item
       liste_transaction: Lista de transações relacionadas a
@@ -4337,8 +4340,8 @@ pt:
         failure: Falha impressora não actualizada
         success: a impressora foi actualizada com êxito
       update_quality_status:
-        update_failed: Update failed
-        updated_successfully: Updated successfully
+        update_failed: Falha na atualização
+        updated_successfully: Atualizado com sucesso
     breadcrumb:
       Home: Página inicial
       NewStockPicking: Retirada de stock novo

@@ -2033,7 +2033,7 @@ en:
         alert: The selected item was not found. Please add it to the system first
         alert_unknown: An error has occurred
         batch_failed_quality_check: Batch failed quality check
-        created: Goods movement has been successfully created
+        created: Stock movement has been successfully created
         intern_transaction_from: internal transfer of
         intern_transaction_to: internal transfer to
       destroy:
@@ -4271,8 +4271,11 @@ en:
       back: Back
       panel_heading: Quality Check Report
     tabs_header:
+      next_quality_check: Next quality check
       quality_production: Production Quality
       quality_stock: Stock Quality
+      report: Report
+      stock_report: Stock report
     transaction_quality_check_report_product:
       choose_article: Choose An Item
       liste_transaction: Liste of transactions Related to

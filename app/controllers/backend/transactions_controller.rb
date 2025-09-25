@@ -61,6 +61,7 @@ module Backend
           batch_id: @transaction.batch&.id,
           transaction_id: @transaction.id,
           product_id: @transaction.product.id,
+          quantity: @transaction.batch.quantity,
           source: 'quality_controle',
           type: 'transfert',
           allow_rejected_batch_transactions: true
@@ -71,6 +72,7 @@ module Backend
           batch_id: @transaction.batch&.id,
           transaction_id: @transaction.id,
           product_id: @transaction.product.id,
+          quantity: @transaction.batch.quantity,
           source: 'quality_controle',
           type: 'out',
           allow_rejected_batch_transactions: true
@@ -208,7 +210,7 @@ module Backend
               warehouse_id: @warehouse,
               product_id: @transaction.batch.product.id,
               transaction_id: @transaction.batch.transactions.first&.id
-            )
+            ), notice: t('.created')
           end
 
           if @transaction.batch&.batch_group

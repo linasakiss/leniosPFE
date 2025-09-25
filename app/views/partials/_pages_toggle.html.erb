@@ -5,8 +5,7 @@
       <% active = request.path == current_path %>
 
       <%= link_to icon(icons[index]), path,
-        class: "btn-floating waves-effect waves-light #{ active ? 'disabled' : 'orange accent-2' }",
-        title: icons[index].humanize %>
+        class: "btn-floating waves-effect waves-light #{ active ? 'disabled' : 'orange accent-2' }"%>
     <% end %>
   </div>
 </div>

@@ -26,6 +26,7 @@ class Batch < ApplicationRecord
   after_commit :save_qr_details_and_generate_codes, on: :create
   after_update :handle_expiration_date_update, if: :saved_change_to_expiration_date?
   after_save :schedule_quality_check_alert, if: :saved_change_to_next_quality_check_date?
+  after_save :schedule_quality_check_reset, if: :saved_change_to_next_quality_check_date?
 
   def save_qr_details_and_generate_codes
     details = {}
@@ -135,7 +136,13 @@ class Batch < ApplicationRecord
   def recheck_alert?
     return false if next_quality_check_date.blank? || product.alert_duration.blank?
 
-    Time.current >= (next_quality_check_date - product.alert_duration.days)
+    start_date = next_quality_check_date - product.alert_duration.days
+
+    if quality_check_validated.nil?
+      Time.current >= start_date
+    else
+      Time.current >= start_date && Time.current < next_quality_check_date
+    end
   end
 
   def current_company
@@ -158,5 +165,15 @@ class Batch < ApplicationRecord
         )
       end
     end
+  end
+
+  def schedule_quality_check_reset
+    Delayed::Job.where('handler LIKE ?', "%ResetQualityCheckJob%batch_id: #{id}%").where(locked_at: nil, failed_at: nil, tenant: Apartment::Tenant.current).delete_all
+
+    return if next_quality_check_date.blank?
+
+    Delayed::Job.enqueue(ResetQualityCheckJob.new(id),
+                         queue: 'SCHEDULED_QC',
+                         run_at: next_quality_check_date)
   end
 end

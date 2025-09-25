@@ -1,0 +1,22 @@
+    <% if flash.any? %>
+    <div id="flash-messages" class="m-2 space-y-2">
+      <% flash.each do |key, value| %>
+      <div class="card-panel flash flex items-center justify-between">
+        <div class="flash-icon <%= flash_class(key) %>">
+          <i class="material-icons small">
+          </i>
+        </div>
+        <div class="flash-message ml-2">
+          <%= value %>
+        </div>
+      </div>
+      <% end %>
+    </div>
+
+    <script>
+      setTimeout(() => {
+        const el = document.getElementById("flash-messages");
+        if (el) el.remove();
+      }, 5000);
+    </script>
+    <% end %>

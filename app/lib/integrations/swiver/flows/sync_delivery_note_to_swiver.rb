@@ -47,7 +47,15 @@ module Integrations
 
         def build_payload_for_delivery_note(leanios_delivery_note, out_transactions)
           leanios_customer = ::Customer.find_by(id: swiver_integration.leanios_customer)
+
+          if leanios_customer.nil?
+            swiver_integration.create_and_sync_customer_and_supplier
+            leanios_customer = ::Customer.find_by(id: swiver_integration.reload.leanios_customer)
+            return {} if leanios_customer.nil?
+          end
+
           contact = Integrations::Swiver::Customer.find(api_key, leanios_customer.foreign_id.to_i)
+          return {} if contact.nil?
 
           document_lines = out_transactions.map do |transaction|
             product = transaction.product

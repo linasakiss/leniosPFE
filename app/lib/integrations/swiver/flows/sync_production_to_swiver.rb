@@ -90,7 +90,15 @@ module Integrations
 
           leanios_product = in_tx.product
           leanios_supplier = ::Supplier.find_by(id: swiver_integration.leanios_supplier)
+          if leanios_supplier.nil?
+            swiver_integration.create_and_sync_customer_and_supplier
+            swiver_integration.reload
+            leanios_supplier = ::Supplier.find_by(id: swiver_integration.leanios_supplier)
+            return {} if leanios_supplier.nil?
+          end
+
           contact = Integrations::Swiver::Supplier.find(api_key, leanios_supplier.foreign_id.to_i)
+          return {} if contact.nil?
 
           {
             type: 2,
@@ -114,7 +122,7 @@ module Integrations
                 qty: in_tx.quantity,
                 qty1: 1,
                 qty2: 1,
-                unit: swiver_integration.units[leanios_product.unit],
+                unit: swiver_integration.units[leanios_product.unit] || swiver_integration.units['pcs'],
                 taxes: [],
                 inventory: 1,
                 product_inventory_extras: []
@@ -142,7 +150,15 @@ module Integrations
           return {} if out_transactions.blank?
 
           leanios_customer = ::Customer.find_by(id: swiver_integration.leanios_customer)
+          if leanios_customer.nil?
+            swiver_integration.create_and_sync_customer_and_supplier
+            swiver_integration.reload
+            leanios_customer = ::Customer.find_by(id: swiver_integration.leanios_customer)
+            return {} if leanios_customer.nil?
+          end
+
           contact = Integrations::Swiver::Customer.find(api_key, leanios_customer.foreign_id.to_i)
+          return {} if contact.nil?
 
           document_lines = out_transactions.map do |transaction|
             leanios_product = transaction.product
@@ -163,7 +179,7 @@ module Integrations
               qty: transaction.quantity,
               qty1: 1,
               qty2: 1,
-              unit: swiver_integration.units[leanios_product.unit],
+              unit: swiver_integration.units[leanios_product.unit] || swiver_integration.units['pcs'],
               taxes: [],
               inventory: 1,
               product_inventory_extras: []

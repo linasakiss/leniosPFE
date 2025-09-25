@@ -95,7 +95,7 @@
   <div class="input-field" >
     <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
     <%= f.label :quantity, t('.quantity') %>
-    <%= f.number_field :quantity, required: true, step: 'any' %>
+    <%= f.number_field :quantity, required: true, step: 'any',value: params[:quantity] || @transaction.quantity %>
   </div>
   <div class="input-field" >
     <i class="material-icons prefix">timer</i>
@@ -118,7 +118,7 @@
             <%= f.text_field :note , placeholder: t('.transfert_note') %>
       </div>
       <div class="col s6">
-        <%= select_tag :destination_warehouse_id,options_from_collection_for_select(Warehouse.undeleted_warehouse.where.not(id: @warehouse.id), "id", "name"),include_blank: t('.select_warehouse'),class: 'browser-default select2' %>
+        <%= select_tag :destination_warehouse_id,options_from_collection_for_select(Warehouse.undeleted_warehouse.where.not(id: @warehouse.id), "id", "name"),include_blank: t('.select_warehouse'),class: 'browser-default select2', required: true %>
       </div>
     <% else %>
       <%= f.label :note %>

@@ -57,45 +57,30 @@ module Integrations
               next
             end
 
-            batch_params = {
+            new_batch = ::Batch.create!(
               quantity: quantity,
               product_id: product.id,
               number: ::Batch.number_from_id,
               supplier_id: leanios_supplier.id,
               foreign_id: swiver_supplierdeliverynote.reference
-            }
+            )
+            Rails.logger.info "Batch created in Leanios: #{new_batch.name} for product #{product.name}"
 
-            begin
-              new_batch = ::Batch.create(batch_params)
-              if new_batch.persisted?
-                Rails.logger.info "Batch created in Leanios: #{new_batch.name} for product #{product.name}"
+            transaction = ::Transaction.create!(
+              transaction_type: :in,
+              product: product,
+              quantity: quantity,
+              warehouse_id: warehouse_id,
+              user_id: @user_id,
+              date: swiver_supplierdeliverynote.date,
+              transactorable_type: 'User',
+              transactorable_id: @user_id,
+              batch: new_batch,
+              foreign_id: swiver_supplierdeliverynote.id
+            )
+            Rails.logger.info "Transaction created for batch #{new_batch.name} and product #{product.name}"
 
-                transaction_params = {
-                  transaction_type: :in,
-                  product: product,
-                  quantity: quantity,
-                  warehouse_id: warehouse_id,
-                  user_id: @user_id,
-                  date: swiver_supplierdeliverynote.date,
-                  transactorable_type: 'User',
-                  transactorable_id: @user_id,
-                  batch: new_batch,
-                  foreign_id: swiver_supplierdeliverynote.id
-                }
-
-                transaction = ::Transaction.create(transaction_params)
-                if transaction.persisted?
-                  Rails.logger.info "Transaction created for batch #{new_batch.name} and product #{product.name}"
-                  transactions << transaction
-                else
-                  Rails.logger.error "Failed to create transaction: #{transaction.errors.full_messages.join(', ')}"
-                end
-              else
-                Rails.logger.error "Failed to create batch in Leanios: #{new_batch.errors.full_messages.join(', ')}"
-              end
-            rescue StandardError => e
-              Rails.logger.error "Error creating batch/transaction: #{e.message}"
-            end
+            transactions << transaction
           end
 
           transactions
@@ -109,27 +94,20 @@ module Integrations
             updates = {}
             updates[:reference]  = swiver_supplierdeliverynote.contact['reference'] if leanios_supplier.reference.blank?
             updates[:foreign_id] = swiver_supplierdeliverynote.contact['id'] if leanios_supplier.foreign_id.blank?
-            leanios_supplier.update(updates) if updates.any?
+            leanios_supplier.update!(updates) if updates.any?
             Rails.logger.info "Supplier already exists in Leanios: #{leanios_supplier.name}"
             leanios_supplier
           else
-            supplier_params = {
+            new_supplier = ::Supplier.create!(
               foreign_id: swiver_supplierdeliverynote.contact['id'],
               reference: swiver_supplierdeliverynote.contact['reference'],
               name: swiver_supplierdeliverynote.contact['company_name'],
               email: swiver_supplierdeliverynote.contact['email'],
               telephone: swiver_supplierdeliverynote.contact['phone1'],
               contact_name: swiver_supplierdeliverynote.contact['name']
-            }
-
-            new_supplier = ::Supplier.create(supplier_params)
-            if new_supplier.persisted?
-              Rails.logger.info "Supplier created in Leanios: #{new_supplier.name}"
-              new_supplier
-            else
-              Rails.logger.error "Failed to create supplier in Leanios: #{new_supplier.errors.full_messages.join(', ')}"
-              nil
-            end
+            )
+            Rails.logger.info "Supplier created in Leanios: #{new_supplier.name}"
+            new_supplier
           end
         end
 
@@ -144,40 +122,22 @@ module Integrations
 
           if leanios_product
             updates = {}
-            if leanios_product.reference.blank? && (internal_ref.present? || swiver_ref.present?)
-              updates[:reference] = internal_ref.presence || swiver_ref
-            end
+            updates[:reference]  = internal_ref.presence || swiver_ref if leanios_product.reference.blank?
             updates[:foreign_id] = product_data['id'] if leanios_product.foreign_id.blank?
-
-            if updates.any?
-              leanios_product.update(updates)
-              Rails.logger.info "Updated Product #{leanios_product.name} with #{updates.inspect}"
-            else
-              Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
-            end
-
+            leanios_product.update!(updates) if updates.any?
+            Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
             leanios_product
           else
-            product_params = {
+            new_product = ::Product.create!(
               foreign_id: product_data['id'],
               reference: internal_ref.presence || swiver_ref,
               name: product_data['name'],
               unit: product_data.dig('unit', 'code'),
               is_component: true
-            }
-
-            new_product = ::Product.create(product_params)
-            if new_product.persisted?
-              Rails.logger.info "Product created in Leanios: #{new_product.name}"
-              new_product
-            else
-              Rails.logger.error "Failed to create product in Leanios: #{new_product.errors.full_messages.join(', ')}"
-              nil
-            end
+            )
+            Rails.logger.info "Product created in Leanios: #{new_product.name}"
+            new_product
           end
-        rescue StandardError => e
-          Rails.logger.error "Error creating product: #{e.message}"
-          nil
         end
 
         private

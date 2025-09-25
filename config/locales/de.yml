@@ -4271,8 +4271,11 @@ de:
       back: zurück
       panel_heading: Bericht über die Qualitätskontrolle
     tabs_header:
+      next_quality_check: Nächste Qualitätsprüfung
       quality_production: Qualität der Produktion
       quality_stock: Qualitätsbestand
+      report: Bericht
+      stock_report: Lagerbericht
     transaction_quality_check_report_product:
       choose_article: Einen Artikel auswählen
       liste_transaction: Liste der zugehörigen Transaktionen
@@ -4337,8 +4340,8 @@ de:
         failure: Fehlerhafter Drucker nicht aktualisiert
         success: Der Drucker wurde erfolgreich aktualisiert.
       update_quality_status:
-        update_failed: Update failed
-        updated_successfully: Updated successfully
+        update_failed: Aktualisierung fehlgeschlagen
+        updated_successfully: Erfolgreich aktualisiert
     breadcrumb:
       Home: Startseite
       NewStockPicking: Neue Auswahl von Aktien

@@ -2,90 +2,100 @@ module Integrations
   module Swiver
     module Flows
       class SyncOrder < Base
-        def send_to_swiver(leanios_order)
-          # STEP 1: Check if the order is already synced by reference
-          if leanios_order.reference.present?
-            existing_document = Integrations::Swiver::Document.find_by(api_key, reference: leanios_order.reference)
-            if existing_document
-              Rails.logger.info "Order already exists in Swiver with reference: #{leanios_order.reference}"
-              return
-            end
+        def send_to_swiver(order)
+          if order.foreign_id.present?
+            update_swiver_document(order)
+          else
+            create_swiver_document(order)
           end
-
-          # STEP 2: Create a draft with only type: 4
-          draft = Integrations::Swiver::Document.create_draft(api_key, { type: '4' })
-          unless draft.is_a?(Hash) && draft['id']
-            Rails.logger.error 'Failed to create empty draft in Swiver.'
-            return
-          end
-
-          document_id = draft['id']
-          leanios_order.update(foreign_id: document_id)
-          Rails.logger.info "Draft created in Swiver with ID: #{document_id}"
-
-          # STEP 3: Update the document with full payload
-          payload = build_swiver_payload(leanios_order)
-          updated_document = Integrations::Swiver::Document.update(api_key, document_id, payload)
-
-          if updated_document.is_a?(Hash) && updated_document['errors']
-            Rails.logger.error "Failed to update document in Swiver. Errors: #{updated_document['errors']}"
-            return
-          end
-
-          # STEP 4: Change state to created
-          transitioned_document = Integrations::Swiver::Document.change_state(api_key, document_id, { transition: 'to_created' })
-
-          if transitioned_document.is_a?(Hash) && transitioned_document['errors']
-            Rails.logger.error "Failed to change document state in Swiver. Errors: #{transitioned_document['errors']}"
-            return
-          end
-
-          # STEP 5: Save reference after state transition
-          reference = transitioned_document['reference']
-          leanios_order.update(reference: reference)
-          Rails.logger.info "Swiver document finalized. Reference saved to Leanios order: #{reference}"
         end
 
         private
 
-        def build_swiver_payload(leanios_order)
-          leanios_customer = leanios_order.customer
-          swiver_customer = if leanios_customer&.foreign_id.present?
-                              Integrations::Swiver::Customer.find(swiver_integration.api_key, leanios_customer.foreign_id)
-                            end
+        def update_swiver_document(order)
+          document_id = order.foreign_id
+          swiver_doc = Integrations::Swiver::Document.find(api_key, document_id)
+          payload = build_swiver_payload(order, swiver_doc)
+
+          Rails.logger.info "[Swiver] Updating document #{document_id} with payload: #{payload.to_json}"
+
+          updated_document = Integrations::Swiver::Document.update(api_key, document_id, payload)
+
+          if updated_document.is_a?(Hash) && updated_document['errors'].present?
+            Rails.logger.error "[Swiver] ❌ Failed to update document #{document_id}: #{updated_document['errors']}"
+            return
+          end
+
+          Rails.logger.info "[Swiver] ✅ Document #{document_id} updated successfully"
+        end
+
+        def create_swiver_document(order)
+          if order.reference.present?
+            existing_document = Integrations::Swiver::Document.find_by(api_key, reference: order.reference)
+            if existing_document
+              Rails.logger.info "[Swiver SyncOrder] Order already exists in Swiver with reference: #{order.reference}"
+              return
+            end
+          end
+
+          draft = Integrations::Swiver::Document.create_draft(api_key, { type: '4' })
+          unless draft.is_a?(Hash) && draft['id']
+            Rails.logger.error '[Swiver SyncOrder] ❌ Failed to create draft in Swiver.'
+            return
+          end
+
+          document_id = draft['id']
+          order.update(foreign_id: document_id)
+          Rails.logger.info "[Swiver SyncOrder] Draft created with ID: #{document_id}"
+
+          swiver_doc = Integrations::Swiver::Document.find(api_key, document_id)
+          payload = build_swiver_payload(order, swiver_doc)
+
+          updated_document = Integrations::Swiver::Document.update(api_key, document_id, payload)
+          if updated_document.is_a?(Hash) && updated_document['errors'].present?
+            Rails.logger.error "[Swiver SyncOrder] ❌ Failed to update draft #{document_id}: #{updated_document['errors']}"
+            return
+          end
+
+          transitioned_document = Integrations::Swiver::Document.change_state(api_key, document_id, { transition: 'to_created' })
+          if transitioned_document.is_a?(Hash) && transitioned_document['errors'].present?
+            Rails.logger.error "[Swiver SyncOrder] ❌ Failed to change state for #{document_id}: #{transitioned_document['errors']}"
+            return
+          end
+
+          reference = transitioned_document['reference']
+          order.update(reference: reference)
+          Rails.logger.info "[Swiver SyncOrder] ✅ Document finalized. Reference saved: #{reference}"
+        end
+
+        def build_swiver_payload(order, swiver_doc)
+          existing_lines = swiver_doc.document_lines.index_by { |l| l['product'] }
+
+          merged_lines = order.demand_line_items.map do |d|
+            product_id = d.product.foreign_id
+            existing_line = existing_lines[product_id]
+
+            {
+              type: '0',
+              product: product_id,
+              product_label: d.product.name,
+              qty: d.quantity,
+              qty1: 1,
+              qty2: 1,
+              unit: existing_line&.dig('unit') || 21,
+              vat: 19,
+              discount: 0,
+              label: existing_line&.dig('label') || ''
+            }
+          end
 
           {
             type: '4',
-            state: 'draft',
-            date: leanios_order.duedate&.strftime('%Y-%m-%d') || Time.zone.today.to_s,
-            total_amount: leanios_order.demand_line_items.sum(&:total_sell_price).round(3),
+            date: order.duedate&.strftime('%Y-%m-%d') || Time.zone.today.to_s,
+            total_amount: order.demand_line_items.sum(&:total_sell_price).round(3),
             currency: @company.settings['default_currency'] || 'TND',
-            contact: swiver_customer&.id || 'Unknown Customer',
-            document_lines: leanios_order.demand_line_items.map do |demand_line|
-              product = demand_line.product
-              next unless product&.foreign_id
-
-              swiver_product = Integrations::Swiver::Product.find(swiver_integration.api_key, product.foreign_id)
-              next if swiver_product.blank?
-
-              {
-                product: swiver_product.id,
-                product_label: swiver_product.name,
-                qty: demand_line.quantity,
-                unit_price: demand_line.data['unit_sell_price'],
-                total: demand_line.total_sell_price,
-                vat: 19.0
-              }
-            end.compact,
-            integrationData: [
-              {
-                id: leanios_order.id,
-                sku: leanios_order.uuid,
-                idIntegration: swiver_integration.integration_id,
-                url: Rails.application.routes.url_helpers.order_path(leanios_order),
-                dateSync: Time.zone.now.strftime('%d/%m/%Y %H:%M')
-              }
-            ]
+            contact: order.customer&.foreign_id || 16,
+            document_lines: merged_lines
           }
         end
       end
