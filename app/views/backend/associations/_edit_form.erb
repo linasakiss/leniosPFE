@@ -34,7 +34,7 @@
       <% if CustomProperty.where(related_model: 'Association').any? %>
         <% CustomProperty.where(related_model: 'Association').each do |field| %>
           <div class="input-field col s3">
-            <%= custom_field_input(f, field, @association.try(field.internal_name) %>
+            <%= custom_field_input(f, field, @association.try(field.internal_name)) %>
           </div>
         <% end %>
       <% end %>
