@@ -87,15 +87,17 @@ module Integrations
 
           internal_ref = product_data['internal_ref']
           swiver_ref   = product_data['reference']
+          swiver_id    = product_data['id']
 
-          leanios_product = ::Product.find_by(reference: internal_ref.presence || swiver_ref) ||
-                            ::Product.find_by(foreign_id: product_data['id'])
+          leanios_product = ::Product.find_by(reference: internal_ref.presence || swiver_ref)
+          leanios_product ||= ::Product.find_by(foreign_id: swiver_id)
+          leanios_product ||= ::Product.find_by(name: product_data['name'])
 
           if leanios_product
             updates = {}
-            updates[:foreign_id] = product_data['id'] if leanios_product.foreign_id.blank?
-            updates[:reference]  = internal_ref if internal_ref.present? && leanios_product.reference != internal_ref
-            updates[:name]       = product_data['name'] if product_data['name'].present? && leanios_product.name != product_data['name']
+            updates[:foreign_id] = swiver_id if leanios_product.foreign_id.blank? || leanios_product.foreign_id != swiver_id
+            updates[:reference] = internal_ref.presence || swiver_ref if leanios_product.reference.blank? || leanios_product.reference != (internal_ref.presence || swiver_ref)
+            # updates[:name] = product_data['name'] if product_data['name'].present? && leanios_product.name != product_data['name']
 
             leanios_product.update!(updates) if updates.any?
             Rails.logger.info "🔄 Updated Product #{leanios_product.name} with #{updates.inspect}" if updates.any?
@@ -103,7 +105,7 @@ module Integrations
             leanios_product
           else
             ::Product.create!(
-              foreign_id: product_data['id'],
+              foreign_id: swiver_id,
               name: product_data['name'],
               reference: internal_ref.presence || swiver_ref,
               unit: product_data.dig('unit', 'code'),
