@@ -3767,6 +3767,7 @@ en:
           total_required_quantity: Qty total required
       workorder_extended:
         close: Close
+        cloturer_of: Close W.O
         confirm: Are you sure to delete the production order?
         confirm_close_workorder: Are you sure to Close this Workorder?
         conform: Conform

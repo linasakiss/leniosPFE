@@ -97,9 +97,9 @@ module Backend
       @orders = Order.where(step: %w[stocked production pending delivered]).includes(:customer)
       @product = Product.find(params[:product_id]) if params[:product_id].present?
       @warehouse_batches = if params[:allow_rejected_batch_transactions] && params[:batch_id] && params[:transaction_id]
-                             Batch.where(id: params[:batch_id])
+                             Batch.includes(:product, :supplier, transactions: :warehouse).where(id: params[:batch_id])
                            else
-                             Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+                             Batch.includes(:product, :supplier, transactions: :warehouse).joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
                            end
       @warehouse_batches = @warehouse_batches.where(product_id: params[:product_id]) if params[:product_id].present?
 
@@ -227,7 +227,7 @@ module Backend
     def edit
       @products = Product.all
       @batches = Batch.available
-      @warehouse_batches = Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+      @warehouse_batches = Batch.includes(:product, :supplier, transactions: :warehouse).joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
     end
 
     def update
@@ -246,7 +246,7 @@ module Backend
 
       else
         @products = Product.all
-        @batches = Batch.available
+        @batches = Batch.available.includes(:product, :supplier, transactions: :warehouse)
         render 'edit', alert: t('.alert')
       end
     end

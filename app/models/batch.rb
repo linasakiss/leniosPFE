@@ -106,7 +106,8 @@ class Batch < ApplicationRecord
   end
 
   def name
-    warehouse_name = transactions.inbound&.first&.warehouse&.name
+    inbound_tx = transactions.detect { |t| t.transaction_type == 'in' }
+    warehouse_name = inbound_tx&.warehouse&.name
     "#{number} - #{warehouse_name} - #{product.name} - #{supplier&.name} - A.Q: #{unallocated_quantity} - #{humane_date}"
   end
 

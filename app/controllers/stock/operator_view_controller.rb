@@ -9,13 +9,14 @@ module Stock
       @products = Product.select(:id, :code, :name)
       @warehouses = Warehouse.undeleted_warehouse.without_parent
       @orders = Order.where(step: %w[pending production stocked])
-      @batches = Batch.available
+      @batches = Batch.available.includes(:product, :supplier, transactions: :warehouse)
+
       return unless params[:product_id]
 
       @product = Product.find(params[:product_id])
       @transaction.product = @product
 
-      @batches = @product.batches.available
+      @batches = @product.batches.available.includes(:product, :supplier, transactions: :warehouse)
     end
 
     def smart_scan

@@ -3767,6 +3767,7 @@ de:
           total_required_quantity: Insgesamt benötigte Anzahl
       workorder_extended:
         close: Schließen
+        cloturer_of: Auftrag schließen
         confirm: Sind Sie sicher, dass Sie den Produktionsauftrag löschen wollen?
         confirm_close_workorder: Möchten Sie diesen Arbeitsauftrag wirklich schließen?
         conform: Konform

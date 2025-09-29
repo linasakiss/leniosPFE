@@ -3767,6 +3767,7 @@ fr:
           total_required_quantity: Qté. requise totale
       workorder_extended:
         close: Fermer
+        cloturer_of: Cloturer OF
         confirm: Ete vous sur de supprimer L'ordre de fabrication ?
         confirm_close_workorder: Êtes-vous sûr de Fermer L'ordre de Fabrication ?
         conform: Conforme
@@ -4597,7 +4598,7 @@ fr:
         add_warehouse: ajouter un entrepôt
         export: Exporter
         open: Ouvert
-        operator_view: Terminal Responsable Production
+        operator_view: Terminal Opérateur
         pending_stock_pickings: Prélèvements des stocks en attente
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Cliquez pour ajouter une note ...

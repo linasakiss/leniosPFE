@@ -3767,6 +3767,7 @@ pt:
           total_required_quantity: Qtd. requisito total
       workorder_extended:
         close: Perto
+        cloturer_of: Fechar ordem de serviço
         confirm: Tem certeza de excluir a ordem de produção?
         confirm_close_workorder: Tem certeza de que deseja fechar esta ordem de serviço?
         conform: Conforme
