@@ -2784,6 +2784,8 @@ en:
       select_supplier: Choose Supplier
     labor_time_fields:
       duration: Duration
+    setup_time_fields:
+      setup_duration: Setup duration
   daily_evolution_mttr_mtbf: Daily evolution MTTR & MTBF (in H)
   defaults:
     downtime_issues:
