@@ -1,5 +1,5 @@
 class ProductionSerializer < ActiveModel::Serializer
-  attributes :id, :uuid, :number, :workorder_id, :workorder_ref, :consumed_articles_without_waste, :order_id, :order_ref, :produced_quantity, :user_id, :username, :end_date, :product_id, :product_name, :product_ref, :machine_id, :machine_ref, :quantity, :duration, :total_weight, :unit_weight, :defective_quantity, :performance, :quality, :labor_time, :custom_properties, :reference, :warehouse_name, :warehouse_ref
+  attributes :id, :uuid, :number, :workorder_id, :workorder_ref, :consumed_articles_without_waste, :order_id, :order_ref, :produced_quantity, :user_id, :username, :end_date, :product_id, :product_name, :product_ref, :machine_id, :machine_ref, :quantity, :duration, :total_weight, :unit_weight, :defective_quantity, :performance, :quality, :labor_time, :custom_properties, :reference, :warehouse_name, :warehouse_ref, :operator_number, :setup_time
 
   has_many :consumed_articles
 
@@ -50,5 +50,9 @@ class ProductionSerializer < ActiveModel::Serializer
   def warehouse
     company = Company.find_by(subdomain: Apartment::Tenant.current)
     Warehouse.undeleted_warehouse.find_by(id: object.product&.default_warehouse_id || company.production_auto_sync_final_products_default_warehouse_id)
+  end
+
+  def operator_number
+    object.operator_allocations.first.operator.number if object.operator_allocations.any?
   end
 end

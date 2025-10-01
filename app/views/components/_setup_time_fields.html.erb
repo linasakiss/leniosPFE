@@ -1,0 +1,29 @@
+<% setup_time =  local_assigns[:object]&.setup_time %>
+<% setup_time_hh = setup_time&.floor %>
+<% setup_time_mm = ("0.#{setup_time.to_s.split(/[.,]/).last}"&.to_f * 60).round %>
+
+<br>
+
+<div class="row">
+  <div class="col s5">
+    <br>
+    <i class="material-icons vertical-mid-align">access_time</i>
+    <%= t('.setup_duration') %> : 
+  </div>
+  <div class="col s2">
+    <div class="input-field" style="margin-bottom: 0px;">
+      <%= number_field_tag :setup_time_hours, setup_time_hh, required: false, min: 0 %>
+      <%= label_tag :hh, nil, class: 'active' %>
+    </div>
+  </div>
+  <div class="col s1">
+  <br>
+  :
+  </div>
+  <div class="col s2">
+    <div class="input-field" style="margin-bottom: 0px;">
+      <%= number_field_tag :setup_time_minutes, setup_time.present? ? setup_time_mm : nil, max: 59, min: 0 %>
+      <%= label_tag :mm, nil, class: 'active'  %>
+    </div>
+  </div>
+</div>

@@ -565,6 +565,7 @@ module Manufacturing
       )
       params_hash[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]
       params_hash[:labor_time] = Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f) if params[:labor_time_hours] || params[:labor_time_minutes]
+      params_hash[:setup_time] = Production.parse_duration_to_float(params[:setup_time_hours].to_f, params[:setup_time_minutes].to_f) if params[:setup_time_hours] || params[:setup_time_minutes]
       params_hash
     end
 

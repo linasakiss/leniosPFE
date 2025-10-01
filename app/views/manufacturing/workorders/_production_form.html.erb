@@ -110,6 +110,7 @@
         <div class="collapsible-header"><i class="material-icons">group</i><%= t('activerecord.attributes.production.labor_time')  %></div>
         <div class="collapsible-body">
           <%= component :labor_time_fields, object: @production %>
+          <%= component :setup_time_fields, object: @production %>
         </div>
       </li>
       <% end %>
