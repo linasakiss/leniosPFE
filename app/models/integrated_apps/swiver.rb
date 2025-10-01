@@ -172,7 +172,7 @@ class Swiver < Integration
     Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver.new(Apartment::Tenant.current).sync_deliverynote_to_swiver(delivery_note_id)
   end
 
-  def on_order_update_callbacks(order_id)
-    Integrations::Swiver::Flows::SyncOrder.new(Apartment::Tenant.current).send_to_swiver(order_id)
-  end
+  # def on_order_update_callbacks(order_id)
+  #   Integrations::Swiver::Flows::SyncOrder.new(Apartment::Tenant.current).send_to_swiver(order_id)
+  # end
 end

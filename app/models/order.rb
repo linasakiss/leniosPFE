@@ -64,13 +64,13 @@ class Order < ApplicationRecord
   end
 
   def on_update_integrations_callbacks
-    return unless Make.active.exists? || Serverless.active.exists? || Swiver.active.exists?
+    return unless Make.active.exists? || Serverless.active.exists?
 
     Integration.on_update_callbacks(self)
   end
 
   def on_create_integrations_callbacks
-    return unless Make.active.exists? || Serverless.active.exists? || Swiver.active.exists?
+    return unless Make.active.exists? || Serverless.active.exists?
 
     Integration.on_create_callbacks(self)
   end
