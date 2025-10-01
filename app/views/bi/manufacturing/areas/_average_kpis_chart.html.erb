@@ -8,7 +8,7 @@
       { 
         name: t('.quality'), 
         data: @daily_results.map { |day, values| [day, values[:quality]] },
-        color: "#0000FF",
+        color: "#9dd4ce",
         library: { yAxisID: 'y1' } 
       },
       { 
@@ -26,7 +26,7 @@
       { 
         name: t('.oee'), 
         data: @daily_results.map { |day, values| [day, values[:oee]] },
-        color: "#F5B027", library: { type: 'line', borderWidth: 4, yAxisID: 'y' } 
+        color: "#1f77b4", library: { type: 'line', borderWidth: 4, yAxisID: 'y' } 
       }
     ], suffix:"%",
       stacked: false,

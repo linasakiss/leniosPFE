@@ -2433,13 +2433,13 @@ en:
           percentage: Percentage per category
           total_downtime: downtime per category
         trg_shift_machine:
-          no_oee_data: No TRS data
-          oee_machine: TRS Target
-          oee_per_machine_per_shift: OEE rate per Machine & Shift
+          no_ooe_data: No OOE data
+          ooe_machine: OOE Target
+          ooe_per_machine_per_shift: OOE rate per Machine & Shift
         trs_shift_machine:
-          no_ooe_data: No TRG data
-          ooe_machine: TRG Target
-          ooe_per_machine_per_shift: OOE  rate per Machine & Shift
+          no_oee_data: No OEE data
+          oee_machine: OEE Target
+          oee_per_machine_per_shift: OEE rate per Machine & Shift
         trs_trg_chart:
           no_data: No data
           oee: OEE

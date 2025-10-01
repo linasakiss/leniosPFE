@@ -2433,13 +2433,13 @@ de:
           percentage: Prozentsatz pro Kategorie
           total_downtime: Stillstandszeit pro Kategorie
         trg_shift_machine:
-          no_oee_data: Keine TRS-Daten
-          oee_machine: TRS-Ziel
-          oee_per_machine_per_shift: TRS-Injektionsteam
-        trs_shift_machine:
           no_ooe_data: Keine TRG-Daten
           ooe_machine: TRG-Ziel
           ooe_per_machine_per_shift: TRG-Injektionsteam
+        trs_shift_machine:
+          no_oee_data: Keine TRS-Daten
+          oee_machine: TRS-Ziel
+          oee_per_machine_per_shift: TRS-Injektionsteam
         trs_trg_chart:
           no_data: Keine Daten
           oee: Oee

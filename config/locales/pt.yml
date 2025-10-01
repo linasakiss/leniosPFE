@@ -2433,13 +2433,13 @@ pt:
           percentage: Percentagem por categoria
           total_downtime: Tempo de inatividade por categoria
         trg_shift_machine:
-          no_oee_data: Sem dados TRS
-          oee_machine: Meta TRS
-          oee_per_machine_per_shift: Equipe de Injeção TRS
-        trs_shift_machine:
           no_ooe_data: Sem dados TRG
           ooe_machine: Meta TRG
           ooe_per_machine_per_shift: Equipe de Injeção TRG
+        trs_shift_machine:
+          no_oee_data: Sem dados TRS
+          oee_machine: Meta TRS
+          oee_per_machine_per_shift: Equipe de Injeção TRS
         trs_trg_chart:
           no_data: Sem dados
           oee: Oee

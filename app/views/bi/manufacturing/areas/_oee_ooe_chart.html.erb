@@ -8,13 +8,13 @@
       {
         name: t('.oee'),
         data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE]] },
-        color: "#1f77b4",
-        library: { hidden: true }
+        color: "#1f77b4"
       },
       {
         name: t('.ooe'),
         data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OOE]] },
-        color: "#2ca02c"
+        color: "#2ca02c",
+        library: { hidden: true }
       },
       (
         oee_target_data = @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE_target]] }

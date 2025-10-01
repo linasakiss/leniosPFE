@@ -190,9 +190,10 @@ module Bi
         @machine_performances[machine.name] = oee.performance
         @machine_availabilities[machine.name] = oee.availability
         @machine_non_conform_qualities_rate[machine.name] = {
-          value: (100 - oee.quality.round(2)).round(2),
+          value: (productions.sum { |p| p.defective_quantity.to_f } * 100.0 / (productions.sum { |p| p.quantity.to_f } + productions.sum { |p| p.defective_quantity.to_f })).round(2),
           target: machine.non_conformity_threshold.to_f
         }
+
         @machine_occupency[machine.name] = oee.occupency
         @machine_quantities[machine.name] = productions.sum { |p| p.quantity.to_f }.round(2)
         @machine_quantities_non_conform[machine.name] = productions.sum { |p| p.defective_quantity.to_f }.round(2)
@@ -206,7 +207,7 @@ module Bi
       def fetch_downtimes(machines)
         Downtime
           .includes(:machine, :downtime_issue, :downtime_category)
-          .where(machine_id: machines.map(&:id))
+          .where(machine_id: machines.map(&:id)).filtred_params(params)
           .normal_downtime
       end
 

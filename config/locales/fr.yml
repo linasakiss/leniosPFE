@@ -2398,7 +2398,7 @@ fr:
           total_machines_in_area: Machines dans la zone
           total_machines_in_downtime: Machines en arrêt
         non_conform_qualities_chart:
-          conform_quantity: Quantité Produite
+          conform_quantity: Quantité Produite conforme
           no_data: Pas de données
           non_conform_qualities: Taux de Non-conformité
           non_conform_qualities_machine: Taux de Conformité Qualité par Machine (%)
@@ -2410,11 +2410,11 @@ fr:
           occupency_machine: Occupation par Machine
         oee_ooe_chart:
           no_data: Pas de données
-          oee: TRG (Taux de Rendement Global)
+          oee: TRS (Taux de Rendement Synthétique)
           oee_ooe_machine: TRG & TRS par Machine
-          oee_target: Objectif TRG
-          ooe: TRS (Taux de Rendement Synthétique)
-          ooe_target: Objectif TRE
+          oee_target: Objectif TRS
+          ooe: TRG (Taux de Rendement Global)
+          ooe_target: Objectif TRG
         performance_chart:
           no_performance_data: Pas de données
           performance: Performance
@@ -2433,19 +2433,19 @@ fr:
           percentage: Pourcentage par catégorie
           total_downtime: Temps d’arrêt par catégorie
         trg_shift_machine:
-          no_oee_data: Aucune donnéeTRS
-          oee_machine: Objectif TRS
-          oee_per_machine_per_shift: TRS rate par Machine & Shift
-        trs_shift_machine:
           no_ooe_data: Aucune donnée TRG
           ooe_machine: Objectif TRG
           ooe_per_machine_per_shift: TRG rate par Machine & Shift
+        trs_shift_machine:
+          no_oee_data: Aucune donnéeTRS
+          oee_machine: Objectif TRS
+          oee_per_machine_per_shift: TRS rate par Machine & Shift
         trs_trg_chart:
           no_data: Aucune donnée disponible.
           oee: TRS
-          oee_target: TRS target
+          oee_target: Objectif TRS
           ooe: TRG
-          ooe_target: TRG target
+          ooe_target: Objectif TRG
           trs_trg_monthly: TRS & TRG par Mois
       energy:
         daily_energy_sensor:
