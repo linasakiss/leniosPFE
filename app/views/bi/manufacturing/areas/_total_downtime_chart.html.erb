@@ -43,38 +43,40 @@
   </div>
 </div>
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    setTimeout(function() {
-      const chart = Chartkick.charts['downtime-chart'];
-      if (chart && chart.getChartObject) {
-        const chartInstance = chart.getChartObject();
-        if (chartInstance && chartInstance.options) {
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    const chart = Chartkick.charts['downtime-chart'];
+    if (chart && chart.getChartObject) {
+      const chartInstance = chart.getChartObject();
 
-          // --- axes ---
-          chartInstance.options.scales.y.ticks.callback = function(value) {
-            return value + ' %';
-          };
-          chartInstance.options.scales.y1.ticks.callback = function(value) {
-            return value ;
-          };
+      if (chartInstance && chartInstance.options) {
+        // Tooltip
+        chartInstance.options.plugins.tooltip = {
+          callbacks: {
+            label: function(context) {
+              let label = context.dataset.label || '';
+              const pourcentageText = '<%= t('.percentage') %>';
 
-          // --- tooltip ---
-          chartInstance.options.plugins.tooltip.callbacks.label = function(context) {
-            let label = context.dataset.label || '';
-            const pourcentageText = '<%= t(".percentage") %>';
-
-            if (context.dataset.label === pourcentageText) {
-              label += ' ' + context.parsed.y + '%';
-            } else {
-              label += ' ' + context.parsed.y + ' h';
+              if (context.dataset.label === pourcentageText) {
+                label += ' ' + context.parsed.y + '%';
+              } else {
+                label += ' ' + context.parsed.y + ' h';
+              }
+              return label;
             }
+          }
+        };
 
-            return label;
+        // Axe y1
+        if (chartInstance.options.scales && chartInstance.options.scales.y1) {
+          chartInstance.options.scales.y1.ticks.callback = function(value) {
+            return value + ' ';
           };
-
-          chartInstance.update();
         }
+
+        chartInstance.update();
       }
-    }, 100);
-  });
+    }
+  }, 100);
+});
 </script>

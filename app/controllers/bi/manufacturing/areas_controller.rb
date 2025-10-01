@@ -9,7 +9,7 @@ module Bi
         load_product_categories
         load_scrap_data
         compute_machine_metrics
-
+        compute_machine_metrics_by_shift
         @downtime_data = downtime_duration_by_machine_and_category(@machines)
         @category_downtime_chart_data = flatten_to_category_duration(@downtime_data)
         @pareto_data = downtime_percentages_by_category(@machines)
@@ -28,20 +28,39 @@ module Bi
         # Total available machines are those in the area that are not in the unavailable list
         @total_available_machines = @total_machines_in_area - @machines.where(id: unavailable_machine_ids).count
         @daily_results = build_daily_results(@machines, params)
-        since = params[:since].is_a?(Time) ? params[:since] : Time.zone.parse(params[:since]) rescue nil
-        base_productions = Production.where(machine_id: @machines.map(&:id)).filtred_params(params)
+        default_since = Time.zone.today.beginning_of_month
+        default_till  = Time.zone.today.end_of_day
+
+        since = params[:since].is_a?(Time) ? params[:since] : (Time.zone.parse(params[:since]) rescue default_since)
+        till  = params[:till].is_a?(Time)  ? params[:till]  : (Time.zone.parse(params[:till])  rescue default_till)
+
+        is_default_filter = (since.to_date == default_since.to_date && till.to_date == default_till.to_date)
+
+        base_productions = Production.where(machine_id: @machines.map(&:id))
         base_productions = base_productions.where(product_id: params[:product_id]) if params[:product_id].present?
         base_productions = base_productions.joins(:product).where(products: { product_category_id: params[:product_category_id] }) if params[:product_category_id].present?
+        unless is_default_filter
+          base_productions = base_productions.filtred_params(params)
 
-        if since
-          base_productions = base_productions.where('EXTRACT(YEAR FROM productions.date) = ?', since.year)
         end
-        months = base_productions
-                 .select("DATE_TRUNC('month', productions.date) AS month")
-                 .group("DATE_TRUNC('month', productions.date)")
-                 .order('month ASC')
-                 .map(&:month)
+        if is_default_filter
+          year_start = Time.zone.local(since.year, 1, 1)
+          year_end   = Time.zone.local(since.year, 12, 31).end_of_day
 
+          months = base_productions
+                   .where(date: year_start..year_end)
+                   .select("DATE_TRUNC('month', productions.date) AS month")
+                   .group("DATE_TRUNC('month', productions.date)")
+                   .order('month ASC')
+                   .map(&:month)
+        else
+          months = []
+          current_month = since.beginning_of_month
+          while current_month <= till.beginning_of_month
+            months << current_month
+            current_month = current_month.next_month
+          end
+        end
         @machine_trs_trg_data = months.map do |month_start|
           month_end = month_start.next_month
 
@@ -60,12 +79,12 @@ module Bi
             trg_values << [metrics[:ooe], 100].min
           end
 
-          next if trs_values.empty? || trg_values.empty?
+          next if trs_values.empty? && trg_values.empty?
 
           {
             month: month_start.strftime('%b %Y'),
-            TRS: (trs_values.sum / trs_values.size).round(2),
-            TRG: (trg_values.sum / trg_values.size).round(2),
+            TRS: trs_values.empty? ? nil : (trs_values.sum / trs_values.size).round(2),
+            TRG: trg_values.empty? ? nil : (trg_values.sum / trg_values.size).round(2),
             TRS_target: (@machines.map(&:oee).compact.sum.to_f / @machines.size),
             TRG_target: (@machines.map(&:ooe).compact.sum.to_f / @machines.size)
           }
@@ -367,6 +386,77 @@ module Bi
             quality: values.sum { |v| v[:quality] } / values.size.to_f,
             availability: values.sum { |v| v[:availability] } / values.size.to_f,
             oee: values.sum { |v| v[:oee] } / values.size.to_f
+          }
+        end
+      end
+
+      def compute_machine_metrics_by_shift
+        machine_ids = @machines.map(&:id)
+        all_downtimes = Downtime.includes(:downtime_issue)
+                                .where(machine_id: machine_ids, micro: false)
+                                .filtred_params(params)
+        all_productions = Production.where(machine_id: machine_ids)
+                                    .filtred_params(params)
+        all_productions = all_productions.where(product_id: params[:product_id]) if params[:product_id].present?
+        if params[:product_category_id].present?
+          all_productions = all_productions.joins(:product)
+                                           .where(products: { product_category_id: params[:product_category_id] })
+        end
+
+        shift_map = Shift.where(id: (all_downtimes.pluck(:shift_id) + all_productions.pluck(:shift_id)).uniq.compact)
+                         .index_by(&:id)
+
+        @machines_data = @machines.map do |machine|
+          shift_ids = (
+            all_downtimes.select { |d| d.machine_id == machine.id }.map(&:shift_id) +
+            all_productions.select { |p| p.machine_id == machine.id }.map(&:shift_id)
+          ).uniq.compact
+
+          {
+            machine: machine.name,
+            oee_machine: machine.oee || 0,
+            ooe_machine: machine.ooe || 0,
+            shifts: shift_ids.map do |shift_id|
+                      shift_name = shift_map[shift_id]&.name || "Shift #{shift_id}"
+                      downtimes = all_downtimes.select { |d| d.machine_id == machine.id && d.shift_id == shift_id }
+                      productions = all_productions.select { |p| p.machine_id == machine.id && p.shift_id == shift_id }
+
+                      oee_calc = Oee::Calculation.new(@current_company, machine, area_params.merge(shift_id: shift_id),
+                                                      downtimes: downtimes, productions: productions)
+                      ooe_calc = Ooe::Calculation.new(@current_company, machine, area_params.merge(shift_id: shift_id),
+                                                      downtimes: downtimes, productions: productions)
+
+                      {
+                        shift_id: shift_id,
+                        shift_name: shift_name,
+                        oee: [oee_calc.oee.to_f, 100].min,
+                        ooe: [ooe_calc.ooe.to_f, 100].min
+                      }
+                    end
+          }
+        end
+
+        shift_ids = @machines_data.flat_map { |m| m[:shifts].map { |s| s[:shift_id] } }.uniq.sort
+
+        @oee_by_shift = shift_ids.map do |shift_id|
+          shift_name = @machines_data.flat_map { |m| m[:shifts] }.find { |s| s[:shift_id] == shift_id }&.dig(:shift_name) || "#{t('.shift')} #{shift_id}"
+          {
+            shift: shift_name,
+            data: @machines_data.map do |machine|
+              shift = machine[:shifts].find { |s| s[:shift_id] == shift_id }
+              [machine[:machine], shift ? shift[:oee] : 0]
+            end.to_h
+          }
+        end
+
+        @ooe_by_shift = shift_ids.map do |shift_id|
+          shift_name = @machines_data.flat_map { |m| m[:shifts] }.find { |s| s[:shift_id] == shift_id }&.dig(:shift_name) || "#{t('.shift')} #{shift_id}"
+          {
+            shift: shift_name,
+            data: @machines_data.map do |machine|
+              shift = machine[:shifts].find { |s| s[:shift_id] == shift_id }
+              [machine[:machine], shift ? shift[:ooe] : 0]
+            end.to_h
           }
         end
       end

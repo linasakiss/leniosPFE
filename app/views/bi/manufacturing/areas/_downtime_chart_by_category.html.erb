@@ -13,6 +13,20 @@
           series[machine_name] = cat_data[category_name] || 0
         end
       }
-    }, suffix: "h", stacked: false, download: { filename: "Downtime by Category" }, height: "400px" %>
+    },id:"downtime_by_category", suffix: "h", stacked: false, download: { filename: "Downtime by Category" }, height: "400px" %>
   </div>
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const chart = Chartkick.charts["downtime_by_category"];
+
+    if (chart && chart.getChartObject) {
+      const chartInstance = chart.getChartObject();
+      chartInstance.options.scales.y.ticks.callback = function(value) {
+        return value;
+      };
+      chartInstance.update();
+    }
+  });
+</script>

@@ -68,7 +68,7 @@ module Oee
                           end
 
       time_diff_in_hours = time_diff_in_days * @current_company.opening_hours_per_day
-      if @filter_params[:user_id].present?
+      if @filter_params[:shift_id].present?
         shift_duration = (@current_company.opening_hours_per_day / @current_company.number_of_shifts_per_day).to_i
         add_shift = (time_diff_in_days % 1).zero? ? 0 : shift_duration
         (time_diff_in_days.to_i * shift_duration) + add_shift

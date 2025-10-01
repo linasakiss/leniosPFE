@@ -4,7 +4,7 @@
       <h4><%= t(".pareto_scrap_per_article") %></h4>
     </div>
     <div class="panel-body">
-      <canvas id="paretoScrapChart" height="150"></canvas>
+      <canvas id="paretoScrapChart" height="120"></canvas>
     </div>
   </div>
 </div>
@@ -44,7 +44,7 @@
             borderWidth: 2,
             pointBackgroundColor: 'red',
             fill: false,
-            yAxisID: 'y1',
+            yAxisID: 'y1'
           }
         ]
       },
@@ -67,7 +67,7 @@
             }
           },
           x: {
-            ticks: { maxRotation: 0, minRotation: 0 }
+            ticks: { maxRotation: 50, minRotation: 50 }
           }
         },
         plugins: {

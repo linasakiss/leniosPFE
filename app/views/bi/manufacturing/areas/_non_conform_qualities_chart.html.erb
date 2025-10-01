@@ -77,6 +77,12 @@
               }
             }
           };
+
+           if (chartInstance.options.scales && chartInstance.options.scales.y1) {
+          chartInstance.options.scales.y1.ticks.callback = function(value) {
+            return value + ' ';
+          };
+        }
                   chartInstance.update();
         }
       }

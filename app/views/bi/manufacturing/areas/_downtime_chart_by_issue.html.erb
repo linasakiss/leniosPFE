@@ -21,9 +21,24 @@
 
   <div class="panel-body">
     <%= column_chart chart_data,
+    id: "downtime-chart-total",
     stacked: false,
     suffix: "h",
     download: { filename: t('.downtime_by_issue') },
     messages: { empty: t('.no_downtime_data') } %>
   </div>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const chart = Chartkick.charts["downtime-chart-total"];
+
+  if (chart && chart.getChartObject) {
+    const chartInstance = chart.getChartObject();
+    chartInstance.options.scales.y.ticks.callback = function(value) {
+      return value + " ";
+    };
+    chartInstance.update();
+  }
+});
+</script>

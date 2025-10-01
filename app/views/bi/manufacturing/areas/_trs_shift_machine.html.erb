@@ -1,0 +1,27 @@
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4><%= t('.ooe_per_machine_per_shift') %></h4>
+  </div>
+  <div class="panel-body">
+   <%= column_chart(
+  @ooe_by_shift.map { |s| { name: s[:shift], data: s[:data] } } + [
+    {
+  name: t('.ooe_machine'),
+  data: @machines_data.map { |m| [m[:machine], m[:ooe_machine]] },
+  library: { type: "line", borderWidth: 3 },
+  color: "#e67e22"
+}
+
+  ],
+  stacked: false,
+  suffix: "%",
+      colors: ["#e74c3c", "#f39c12", "#27ae60", "#2980b9"],
+  messages: { empty: t('.no_ooe_data').html_safe },
+  download: { filename: t('.ooe_per_machine_per_shift')}
+) %>
+
+  </div>
+</div>
+
+   

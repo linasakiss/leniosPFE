@@ -2376,6 +2376,8 @@ pt:
           oee-availability-quality-performance: TRS - Disponibilidade - Qualidade - Desempenho
           performance: Desempenho
           quality: Qualidade
+        compute_machine_metrics_by_shift:
+          shift: Shift
         downtime_chart_by_category:
           downtime_by_category: Tempo de inatividade por categoria
         downtime_chart_by_issue:
@@ -2430,8 +2432,20 @@ pt:
           no_data: Sem dados
           percentage: Percentagem por categoria
           total_downtime: Tempo de inatividade por categoria
+        trg_shift_machine:
+          no_oee_data: Sem dados TRS
+          oee_machine: Meta TRS
+          oee_per_machine_per_shift: Equipe de Injeção TRS
+        trs_shift_machine:
+          no_ooe_data: Sem dados TRG
+          ooe_machine: Meta TRG
+          ooe_per_machine_per_shift: Equipe de Injeção TRG
         trs_trg_chart:
           no_data: Sem dados
+          oee: Oee
+          oee_target: Oee target
+          ooe: Ooe
+          ooe_target: Ooe target
           trs_trg_monthly: OEE & OOE por mês
       energy:
         daily_energy_sensor:

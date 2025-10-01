@@ -6,13 +6,13 @@
   <div class="panel-body">
     <%= column_chart [
       {
-        name: 'TRS',
+        name: t('.oee'),
         data: @machine_trs_trg_data.map { |d| [d[:month], d[:TRS]] },
         color: "#1f77b4",
         library: { dataLabels: { enabled: true, format: '{y}%' } }
       },
       {
-        name: 'TRG',
+        name: t('.ooe'),
         data: @machine_trs_trg_data.map { |d| [d[:month], d[:TRG]] },
         color: "#2ca02c",
         library: { dataLabels: { enabled: true, format: '{y}%' } }
@@ -20,7 +20,7 @@
       (
         trs_target_data = @machine_trs_trg_data.map { |d| [d[:month], d[:TRS_target]] }
         trs_target_data.any? { |_, v| v.to_f > 0 } ? {
-          name: 'TRS Target',
+          name: t('.oee_target'),
           data: trs_target_data,
           color: "#ff7f0e",
           library: {
@@ -33,7 +33,7 @@
       (
         trg_target_data = @machine_trs_trg_data.map { |d| [d[:month], d[:TRG_target]] }
         trg_target_data.any? { |_, v| v.to_f > 0 } ? {
-          name: 'TRG Target',
+          name: t('.ooe_target'),
           data: trg_target_data,
           color: "#d62728",
           library: {

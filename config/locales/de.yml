@@ -2376,6 +2376,8 @@ de:
           oee-availability-quality-performance: TRS - Verfügbarkeit - Qualität - Leistung
           performance: Leistung
           quality: Qualität
+        compute_machine_metrics_by_shift:
+          shift: Shift
         downtime_chart_by_category:
           downtime_by_category: Ausfallzeiten nach Kategorie
         downtime_chart_by_issue:
@@ -2430,8 +2432,20 @@ de:
           no_data: keine Daten
           percentage: Prozentsatz pro Kategorie
           total_downtime: Stillstandszeit pro Kategorie
+        trg_shift_machine:
+          no_oee_data: Keine TRS-Daten
+          oee_machine: TRS-Ziel
+          oee_per_machine_per_shift: TRS-Injektionsteam
+        trs_shift_machine:
+          no_ooe_data: Keine TRG-Daten
+          ooe_machine: TRG-Ziel
+          ooe_per_machine_per_shift: TRG-Injektionsteam
         trs_trg_chart:
           no_data: Keine Daten
+          oee: Oee
+          oee_target: Oee target
+          ooe: Ooe
+          ooe_target: Ooe target
           trs_trg_monthly: Trs trg monatlich
       energy:
         daily_energy_sensor:

@@ -2367,17 +2367,19 @@ en:
       areas:
         availability_chart:
           availability: Availability
-          availability_machine: Availability per Machines / Area (in %)
+          availability_machine: Availability rate per Machines
           no_availability_data: No availability data
         average_kpis_chart:
           availability: Availability
           no_data: No data
-          oee: Oee
-          oee-availability-quality-performance: Oee-availability-quality-performance
+          oee: OEE
+          oee-availability-quality-performance: OEE - Availabilityy & Performance & Quality rate
           performance: Performance
           quality: Quality
+        compute_machine_metrics_by_shift:
+          shift: Shift
         downtime_chart_by_category:
-          downtime_by_category: Downtime by category
+          downtime_by_category: Downtime by category / Machine
         downtime_chart_by_issue:
           downtime_by_issue: Downtime by issue / Machine
           no_downtime_data: No downtime data
@@ -2399,40 +2401,52 @@ en:
           conform_quantity: Produced Quantity
           no_data: No data
           non_conform_qualities: Non-conformity Rate
-          non_conform_qualities_machine: Quality Compliance by Machine (%)
+          non_conform_qualities_machine: Quality Compliance rate per Machine (%)
           non_conform_quantity: Non-conforming Quantity
           non_conform_target: Non-quality Objective
         occupency_chart:
           no_occupency_data: No occupency data
           occupency: Occupency
-          occupency_machine: Occupency per Machines / Area (in %)
+          occupency_machine: Occupency rate per Machine
         oee_ooe_chart:
           no_data: No data
           oee: OEE
-          oee_ooe_machine: OEE & OOE per Machines / Area (in %)
+          oee_ooe_machine: OEE & OOE rate per Machine
           oee_target: OEE target
           ooe: OOE
           ooe_target: OOE target
         performance_chart:
           no_performance_data: No performance data
           performance: Performance
-          performance_machine: Performance per Machines / Area (in %)
+          performance_machine: Performance rate per Machine
         quality_chart:
           no_quality_data: No quality data
           quality: Quality
-          quality_machine: Quality per Machines / Area (in %)
+          quality_machine: Quality rate per Machine
         rebut_article_chart:
           cumulative_scrap_rate: Cumulative scrap rate
-          pareto_scrap_per_article: Pareto scrap per article
+          pareto_scrap_per_article: Pareto product scrap
           scrap_quantity: Scrap quantity
         total_downtime_chart:
-          downtime: Downtime (h)
+          downtime: Downtime (H)
           no_data: no data
           percentage: Percentage per category
           total_downtime: downtime per category
+        trg_shift_machine:
+          no_oee_data: No TRS data
+          oee_machine: TRS Target
+          oee_per_machine_per_shift: OEE rate per Machine & Shift
+        trs_shift_machine:
+          no_ooe_data: No TRG data
+          ooe_machine: TRG Target
+          ooe_per_machine_per_shift: OOE  rate per Machine & Shift
         trs_trg_chart:
           no_data: No data
-          trs_trg_monthly: OEE & OOE per Month
+          oee: OEE
+          oee_target: OEE target
+          ooe: OOE
+          ooe_target: OOE target
+          trs_trg_monthly: OEE & OOE rate per Month
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energy Consumption of
