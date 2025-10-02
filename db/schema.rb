@@ -1415,16 +1415,6 @@ ActiveRecord::Schema.define(version: 2025_10_01_174506) do
     t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
   end
 
-  create_table "warehouses_batches", force: :cascade do |t|
-    t.bigint "warehouse_id"
-    t.bigint "batch_id"
-    t.float "quantity", default: 0.0
-    t.float "locked_quantity", default: 0.0
-    t.float "available_quantity", default: 0.0
-    t.index ["batch_id"], name: "index_warehouses_batches_on_batch_id"
-    t.index ["warehouse_id"], name: "index_warehouses_batches_on_warehouse_id"
-  end
-
   create_table "warehouses_products", force: :cascade do |t|
     t.bigint "warehouse_id"
     t.bigint "product_id"
@@ -1484,7 +1474,6 @@ ActiveRecord::Schema.define(version: 2025_10_01_174506) do
     t.bigint "bom_id"
     t.integer "current_iteration_id"
     t.float "cost"
-    t.boolean "is_operation", default: false, null: false
     t.index ["bom_id"], name: "index_workorders_on_bom_id"
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["demand_line_item_id"], name: "index_workorders_on_demand_line_item_id"
@@ -1531,7 +1520,6 @@ ActiveRecord::Schema.define(version: 2025_10_01_174506) do
   add_foreign_key "downtimes", "users"
   add_foreign_key "downtimes_workorders", "downtimes"
   add_foreign_key "downtimes_workorders", "workorders"
-  add_foreign_key "internal_integrations", "adminusers"
   add_foreign_key "inventories", "users"
   add_foreign_key "inventories", "warehouses"
   add_foreign_key "inventory_items", "inventories"
@@ -1607,8 +1595,6 @@ ActiveRecord::Schema.define(version: 2025_10_01_174506) do
   add_foreign_key "transactions", "stock_pickings"
   add_foreign_key "warehouses", "companies"
   add_foreign_key "warehouses", "printers"
-  add_foreign_key "warehouses_batches", "batches"
-  add_foreign_key "warehouses_batches", "warehouses"
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"
   add_foreign_key "wastes", "productions"
