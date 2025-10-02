@@ -2,6 +2,7 @@ module Bi
   module Manufacturing
     class AreasController < BiController
       def index
+        params
         load_areas_and_selected_area
         load_machines
         initialize_metrics

@@ -107,7 +107,7 @@
                   </div>
 
                   <% area.machines.order(:sort).each do |machine| %>
-                    <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine) %>
+                    <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine)  %>
                   <% end %>
                 </div>
               </div>

@@ -29,6 +29,15 @@ module Stock
 
     def create_transaction
       batch = Batch.find_by(number: transaction_params.dig('batch_attributes', 'number'))
+      @transaction = current_user.transactions.new(transaction_params)
+      if batch && batch.product != @transaction.product
+        @products = Product.select(:id, :code, :name)
+        @warehouses = Warehouse.undeleted_warehouse.select(:id, :name)
+        @orders = Order.where(step: %w[pending production stocked])
+        params[:transaction_type] = transaction_params[:transaction_type]
+        flash[:alert] = t('.used_batch')
+        render :new_transaction and return
+      end
       if batch
         transaction_params.delete('batch_attributes')
         @transaction = current_user.transactions.new(transaction_params)

@@ -45,7 +45,7 @@
                   </div>
                   <div class="col s6">
                     <div class="input-field" >
-                      <%= batch_fields.collection_select :supplier_id, Supplier.all, :id, :name, {prompt: t('.select_supplier'), selected: batch_fields.object&.supplier_id }, class: 'select2 browser-default w-full' %>
+                      <%= batch_fields.collection_select :supplier_id, Supplier.all, :id, :name, {prompt: t('.select_supplier'), selected: batch_fields.object&.supplier_id || @transaction.batch&.supplier_id }, class: 'select2 browser-default w-full' %>
                     </div>
                   </div>
                 </div>
@@ -82,7 +82,7 @@
           <% end %>
           <div class="input-field my-0" >
             <p> <%= f.label :warehouse %></p>
-            <%= f.collection_select :warehouse_id, @warehouses, :id, :name, {prompt: t('.select_warehouse'), selected: @product&.default_warehouse_id }, class: 'select2 browser-default', id: 'warehouse-select8', required: true  %>
+            <%= f.collection_select :warehouse_id, @warehouses, :id, :name, {prompt: t('.select_warehouse'), selected: @transaction.warehouse_id || @product&.default_warehouse_id }, class: 'select2 browser-default', id: 'warehouse-select8', required: true  %>
           </div>
         <% end %>
         <div class="input-field mt-6" >

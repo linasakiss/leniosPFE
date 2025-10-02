@@ -229,6 +229,7 @@ module Manufacturing
       @show_sticky_bar = @open_productions.exists? || @open_downtimes.exists? || @recent_productions.exists?
       @show_production_dropdown = @open_productions.size > 4 || @active_productions.size > 4
       @show_downtime_dropdown = @open_downtimes.size > 4
+      @area_machine_count = @machine.area&.machines&.undeleted_machine&.count
 
       @downtime_categories = @machine.area&.downtime_categories || DowntimeCategory.all
 

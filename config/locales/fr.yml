@@ -2797,6 +2797,7 @@ fr:
   edit: modifier
   errors:
     messages:
+      invalid_batch_for_product: Le lot sélectionné est déjà utilisé et ne peut pas être réaffecté.
       operation_association_unique: Ce produit est déjà associé à cette opération
   frontend:
     pages:
@@ -4424,6 +4425,7 @@ fr:
     operator_view:
       create_transaction:
         success: Le Mouvement a été ajouté avec succés.
+        used_batch: Le lot sélectionné est déjà utilisé et ne peut pas être réaffecté.
       index:
         actions: Actions
         completed: Terminé

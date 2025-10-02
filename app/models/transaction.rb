@@ -43,6 +43,8 @@ class Transaction < ApplicationRecord
 
   has_paper_trail
 
+  validate :batch_product_matches_transaction
+
   store_attributes :meta_params do
     batch_sync_link Boolean, default: false
   end
@@ -321,5 +323,15 @@ class Transaction < ApplicationRecord
 
   def product_created_at
     product&.created_at
+  end
+
+  private
+
+  def batch_product_matches_transaction
+    return if batch.nil?
+
+    return unless batch.product != product
+
+    errors.add(:batch, I18n.t('errors.messages.invalid_batch_for_product'))
   end
 end

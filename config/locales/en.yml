@@ -2797,6 +2797,7 @@ en:
   edit: edit
   errors:
     messages:
+      invalid_batch_for_product: The selected batch is already in use and cannot be reassigned.
       operation_association_unique: This operation is already associated with the selected product
   frontend:
     pages:
@@ -4424,6 +4425,7 @@ en:
     operator_view:
       create_transaction:
         success: Movement was successfully added.
+        used_batch: The selected batch is already in use and cannot be reassigned.
       index:
         actions: Actions
         completed: Completed

@@ -2797,6 +2797,7 @@ pt:
   edit: editar
   errors:
     messages:
+      invalid_batch_for_product: O lote selecionado já está em uso e não pode ser reatribuído.
       operation_association_unique: Este produto já está associado a esta operação
   frontend:
     pages:
@@ -4424,6 +4425,7 @@ pt:
     operator_view:
       create_transaction:
         success: O movimento foi adicionado com sucesso.
+        used_batch: O lote selecionado já está em uso e não pode ser reatribuído.
       index:
         actions: Acções
         completed: Concluídas

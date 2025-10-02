@@ -1,6 +1,7 @@
 <% content_for :subnav do %>
   <div class="hidden sm:block">
     <%= form_tag local_assigns[:search_path], method: :get , autocomplete: 'off', id: 'filters-form', class: 'mb-0' do %>
+    <%params.merge(area_id: params[:area_id])%>
       <div class="grid grid-cols-2">
         <div class="subnav-search input-field pl-0">
           <i class="material-icons prefix">date_range</i>

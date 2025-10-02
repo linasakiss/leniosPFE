@@ -3,7 +3,7 @@
   <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
   <%= bc_link t('backend.breadcrumb.area') %>
 <% end %>
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_area_chart_index_path, compare_feature: true %>
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_area_chart_index_path(area_id: params[:area_id]), compare_feature: true %>
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:product_id].present? || params[:product_category_id].present? %>">
   <% permitted_filter_params = params.permit(:since, :till, :product_id, :product_category_id, :area_id) %>
   <a class='dropdown-trigger btn' href='#' data-target='products-dropdown'>

@@ -2797,6 +2797,7 @@ de:
   edit: Bearbeiten
   errors:
     messages:
+      invalid_batch_for_product: Die ausgewählte Charge wird bereits verwendet und kann nicht neu zugewiesen werden.
       operation_association_unique: Dieses Produkt ist bereits mit dieser Operation verknüpft
   frontend:
     pages:
@@ -4424,6 +4425,7 @@ de:
     operator_view:
       create_transaction:
         success: Bewegung wurde erfolgreich hinzugefügt.
+        used_batch: Die ausgewählte Charge wird bereits verwendet und kann nicht neu zugewiesen werden.
       index:
         actions: Acções
         completed: Concluídas
