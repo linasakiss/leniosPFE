@@ -8,14 +8,24 @@ module Api
           @current_app = App.find_by(api_key: api_key)
           @current_app && @current_app.encrypted_password == password
         end
-
+        swiver_integration = Swiver.active.first
         case params[:type]
         when 'document.order.status.valid'
           sync_order_to_leanios
         when 'document.supplierdeliverynote.status.received'
-          sync_supplierdeliverynote_to_leanios
+          if swiver_integration&.connection_warehouse&.[]('supplier_delivery_note')
+            sync_supplierdeliverynote_to_leanios
+          else
+            Rails.logger.info 'Skipped supplier delivery note sync: supplier_delivery_note disabled'
+          end
         when 'document.deliverynote.status.delivered'
-          sync_deliverynote_to_leanios
+          if swiver_integration&.connection_warehouse&.[]('swiver_delivery_note')
+            sync_deliverynote_to_leanios
+          else
+            Rails.logger.info 'Skipped delivery note sync: swiver_delivery_note disabled'
+          end
+        when 'document.supplierorder.status.valid'
+          sync_supplierorder_to_leanios
         else
           return render json: { error: "Unsupported event type: #{params[:type]}" }, status: :unprocessable_entity
         end
@@ -46,6 +56,14 @@ module Api
         Integrations::Swiver::Flows::SyncDeliverynoteToLeanios
           .new(company_subdomain, user_id)
           .sync_deliverynote_from_swiver(params[:objectId])
+      end
+
+      def sync_supplierorder_to_leanios
+        company_subdomain = Apartment::Tenant.current
+        user_id = @current_app.user_id
+        Integrations::Swiver::Flows::SyncSupplierOrderToLeanios
+          .new(company_subdomain, user_id)
+          .sync_supplier_order_from_swiver(params[:objectId])
       end
 
       def swiver_integration

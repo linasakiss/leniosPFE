@@ -1,0 +1,100 @@
+module Integrations
+  module Swiver
+    module Flows
+      class SyncSupplierOrderToLeanios < Base
+        def sync_supplier_order_from_swiver(swiver_supplier_order_id)
+          Apartment::Tenant.switch!(@company.subdomain)
+          swiver_supplier_order = Integrations::Swiver::Document.find(api_key, swiver_supplier_order_id)
+          return unless swiver_supplier_order
+
+          find_or_create_supplier(swiver_supplier_order)
+
+          swiver_supplier_order.document_lines.each do |line|
+            product = find_or_create_product(line)
+            next unless product
+
+            unit_price = line['unit_price'].to_f
+            next if unit_price.zero?
+
+            create_buy_price(product, unit_price, swiver_supplier_order.id)
+          end
+
+          Rails.logger.info "Finished syncing Supplier Order #{swiver_supplier_order.id}"
+        end
+
+        private
+
+        def find_or_create_supplier(swiver_supplier_order)
+          contact = swiver_supplier_order.contact
+          leanios_supplier = ::Supplier.find_by(reference: contact['reference']) ||
+                             ::Supplier.find_by(foreign_id: contact['id'])
+
+          if leanios_supplier
+            updates = {}
+            updates[:reference]  = contact['reference'] if leanios_supplier.reference.blank?
+            updates[:foreign_id] = contact['id'] if leanios_supplier.foreign_id.blank?
+            leanios_supplier.update!(updates) if updates.any?
+            Rails.logger.info "Supplier already exists in Leanios: #{leanios_supplier.name}"
+            leanios_supplier
+          else
+            new_supplier = ::Supplier.create!(
+              foreign_id: contact['id'],
+              reference: contact['reference'],
+              name: contact['company_name'],
+              email: contact['email'],
+              telephone: contact['phone1'],
+              contact_name: contact['name']
+            )
+            Rails.logger.info "Supplier created in Leanios: #{new_supplier.name}"
+            new_supplier
+          end
+        end
+
+        def find_or_create_product(line)
+          product_data = line['product']
+          return nil unless product_data
+
+          internal_ref = product_data['internal_ref']
+          swiver_ref   = product_data['reference']
+          swiver_id    = product_data['id']
+
+          leanios_product = ::Product.find_by(reference: internal_ref.presence || swiver_ref)
+          leanios_product ||= ::Product.find_by(foreign_id: swiver_id)
+          leanios_product ||= ::Product.find_by(name: product_data['name'])
+
+          if leanios_product
+            updates = {}
+            updates[:reference]  = internal_ref.presence || swiver_ref if leanios_product.reference.blank?
+            updates[:foreign_id] = product_data['id'] if leanios_product.foreign_id.blank?
+            leanios_product.update!(updates) if updates.any?
+            Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
+            leanios_product
+          else
+            new_product = ::Product.create!(
+              foreign_id: product_data['id'],
+              reference: internal_ref.presence || swiver_ref,
+              name: product_data['name'],
+              unit: product_data.dig('unit', 'code'),
+              is_component: true
+            )
+            Rails.logger.info "Product created in Leanios: #{new_product.name}"
+            new_product
+          end
+        end
+
+        def create_buy_price(product, unit_price, source_id)
+          ::Price.create!(
+            product: product,
+            amount: unit_price,
+            price_type: '0', # Buy price
+            source_type: 'SupplierOrder',
+            source_id: source_id,
+            data: { 'min_sell_price' => 0.0 }
+          ).tap do |_price|
+            Rails.logger.info "Buy price created for product #{product.name}: #{unit_price}"
+          end
+        end
+      end
+    end
+  end
+end

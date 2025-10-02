@@ -37,9 +37,19 @@
               <span class="text-black"><%= t('.stock_flow', default: 'Enable Stock Flow') %></span>
             </label>
             <br>
-                        <label>
+            <label>
                 <%= f.check_box :connection_warehouse_deliverynote_flow, { checked: @integration.connection_warehouse["deliverynote_flow"] == true }, "true", "false" %>
               <span class="text-black"><%= t('.deliverynote_flow', default: 'Enable deliverynote Flow') %></span>
+            </label>
+            <br>
+            <label>
+                <%= f.check_box :connection_warehouse_swiver_delivery_note, { checked: @integration.connection_warehouse["swiver_delivery_note"] == true }, "true", "false" %>
+              <span class="text-black"><%= t('.swiver_delivery_note', default: 'Enable Swiver deliverynote Flow') %></span>
+            </label>
+            <br>
+            <label>
+                <%= f.check_box :connection_warehouse_supplier_delivery_note, { checked: @integration.connection_warehouse["supplier_delivery_note"] == true }, "true", "false" %>
+              <span class="text-black"><%= t('.supplier_delivery_note', default: 'Enable supplier delivery note Flow') %></span>
             </label>
               <div class="input-field">
                 <p><%= label_tag :connection_warehouse_row_material_warehouse_id, t('.row_material_warehouse') %></p>

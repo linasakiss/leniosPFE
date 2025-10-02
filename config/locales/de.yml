@@ -1537,6 +1537,8 @@ de:
         row_material_warehouse: Zeilenmateriallager
         select_warehouse: Lager auswählen
         stock_flow: Aktien automatisch synchronisieren
+        supplier_delivery_note: Automatische Synchronisierung des Lieferantenlieferscheins
+        swiver_delivery_note: Automatische Synchronisierung des Swiver-Lieferscheins
       execute_action:
         alert: Fehler oder Aktion nicht gefunden
         notice: Erfolg!
@@ -1547,6 +1549,8 @@ de:
         finished_product_warehouse: Lager für fertige Produkte
         row_material_warehouse: Zeilenmateriallager
         stock_flow: Aktien automatisch synchronisieren
+        supplier_delivery_note: Automatische Synchronisierung des Lieferantenlieferscheins
+        swiver_delivery_note: Automatische Synchronisierung des Swiver-Lieferscheins
       integration:
         active: Aktivieren ?
         configure: Konfigurieren

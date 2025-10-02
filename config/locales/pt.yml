@@ -1537,6 +1537,8 @@ pt:
         row_material_warehouse: Armazém de material em linha
         select_warehouse: Depósito de seleção
         stock_flow: Sincronização automática do stock
+        supplier_delivery_note: Nota de entrega do fornecedor
+        swiver_delivery_note: Nota de entrega da Swiver
       execute_action:
         alert: Erro ou ação não encontrada
         notice: Sucesso!
@@ -1547,6 +1549,8 @@ pt:
         finished_product_warehouse: Armazém de produto acabado
         row_material_warehouse: Armazém de material em linha
         stock_flow: Sincronização automática do stock
+        supplier_delivery_note: Nota de entrega do fornecedor
+        swiver_delivery_note: Nota de entrega da Swiver
       integration:
         active: Permitir ?
         configure: Configurar

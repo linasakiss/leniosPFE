@@ -11,6 +11,8 @@ class Swiver < Integration
     finished_product_warehouse_id Integer, default: nil
     stock_flow Boolean, default: false
     deliverynote_flow Boolean, default: false
+    swiver_delivery_note Boolean, default: false
+    supplier_delivery_note Boolean, default: false
   end
 
   store_attributes :hidden_fields do

@@ -25,7 +25,7 @@ module Integrations
               foreign_id: swiver_order.id,
               duedate: swiver_order.date,
               step: 'pending',
-              note: swiver_order.notes || '',
+              note: ActionView::Base.full_sanitizer.sanitize(swiver_order.notes.to_s) || '',
               priority: nil
             )
 

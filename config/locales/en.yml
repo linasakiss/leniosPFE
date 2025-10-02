@@ -1537,6 +1537,8 @@ en:
         row_material_warehouse: Row material warehouse
         select_warehouse: Select warehouse
         stock_flow: Auto sync stock
+        supplier_delivery_note: Auto sync Supplier delivery note
+        swiver_delivery_note: Auto sync Swiver delivery note
       execute_action:
         alert: Error or action not found
         notice: Success!
@@ -1547,6 +1549,8 @@ en:
         finished_product_warehouse: Finished product warehouse
         row_material_warehouse: Row material warehouse
         stock_flow: Auto sync stock
+        supplier_delivery_note: Auto sync Supplier delivery note
+        swiver_delivery_note: Auto sync Swiver delivery note
       integration:
         active: Enable ?
         configure: Configure

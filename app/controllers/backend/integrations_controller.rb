@@ -84,14 +84,18 @@ module Backend
       finished_id  = params.dig(@integration.type.downcase, :connection_warehouse_finished_product_warehouse_id)
       stock_flow   = params.dig(@integration.type.downcase, :connection_warehouse_stock_flow)
       deliverynote_flow = params.dig(@integration.type.downcase, :connection_warehouse_deliverynote_flow)
+      swiver_delivery_note = params.dig(@integration.type.downcase, :connection_warehouse_swiver_delivery_note)
+      supplier_delivery_note = params.dig(@integration.type.downcase, :connection_warehouse_supplier_delivery_note)
 
       connection_warehouse = @integration.connection_warehouse || {}
 
-      if row_id.present? || finished_id.present? || stock_flow.present?
+      if row_id.present? || finished_id.present? || stock_flow.present? || swiver_delivery_note.present? || supplier_delivery_note.present?
         connection_warehouse['row_material_warehouse_id']      = row_id
         connection_warehouse['finished_product_warehouse_id']  = finished_id
         connection_warehouse['stock_flow']                     = ActiveModel::Type::Boolean.new.cast(stock_flow)
         connection_warehouse['deliverynote_flow']              = ActiveModel::Type::Boolean.new.cast(deliverynote_flow)
+        connection_warehouse['swiver_delivery_note']           = ActiveModel::Type::Boolean.new.cast(swiver_delivery_note)
+        connection_warehouse['supplier_delivery_note']         = ActiveModel::Type::Boolean.new.cast(supplier_delivery_note)
       end
 
       base_params[:connection_warehouse] = connection_warehouse
