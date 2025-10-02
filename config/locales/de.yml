@@ -1440,7 +1440,9 @@ de:
         panel_heading: Liste der Lieferscheine
       nested_form:
         add_product: Artikel hinzufügen
+        batch: Charge
         choose_product: Wählen Sie einen Artikel
+        select_batch: Wählen Sie eine Charge
       new:
         add_delivery_note: Lieferschein hinzufügen
         back_link: Zurück
@@ -3836,6 +3838,7 @@ de:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
+  mrp_for_pending_internal_orders: Mindestbestellmenge für ausstehende interne Bestellungen
   mrp_for_pending_orders: MRP für ausstehende Bestellungen
   mtbf: MTBF (in H)
   mttr: MTTR (in H)

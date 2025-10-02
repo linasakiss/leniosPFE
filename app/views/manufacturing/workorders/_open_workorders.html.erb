@@ -23,14 +23,18 @@
       <% end %>
     </div>
 
-  <div class="panel drop-column-internal internal-workorders-cards">
-    <div class="panel-heading workorders-header">
+    <div class="panel drop-column-internal internal-workorders-cards">
+
+      <div class="panel-heading workorders-header">
       <h4><%= t('.internal_workorders') %></h4>
       <small class="ml-3"><%= t('.pending') %></small>
-      <div class="action-box">
-        <%= link_to icon('add_circle_outline'), new_internal_manufacturing_workorders_path, class: "btn-floating" %>
+            <div class="action-box">
+          <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @open_internal_workorders.pluck(:id), page_param: 'orders_path'), class: 'btn-floating bg-amber-400 tooltipped', data: { tooltip: t('mrp_for_pending_orders'), position: "top" } %>
       </div>
     </div>
+  <div class="flex justify-end mx-4">
+    <%= link_to icon('add_circle_outline'), new_internal_manufacturing_workorders_path, class: "btn-floating" %>
+  </div>
     <% if @open_internal_workorders.any? %>
       <%= render @open_internal_workorders %>
     <% else %>

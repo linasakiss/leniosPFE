@@ -1440,7 +1440,9 @@ en:
         panel_heading: List of Delivery Notes
       nested_form:
         add_product: Add An Item
+        batch: Batch
         choose_product: Choose an Item
+        select_batch: Select a Batch
       new:
         add_delivery_note: Add a delivery note
         back_link: Return
@@ -3836,6 +3838,7 @@ en:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
+  mrp_for_pending_internal_orders: Mrp for pending internal orders
   mrp_for_pending_orders: MRP for pending orders
   mtbf: MTBF (in H)
   mttr: MTTR (in H)

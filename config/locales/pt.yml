@@ -1440,7 +1440,9 @@ pt:
         panel_heading: Lista de Notas de Entrega
       nested_form:
         add_product: Adicionar Item
+        batch: Lote
         choose_product: Escolha um item
+        select_batch: Selecione um lote
       new:
         add_delivery_note: Adicionar uma nota de entrega
         back_link: Retornar
@@ -3836,6 +3838,7 @@ pt:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
+  mrp_for_pending_internal_orders: MRP para encomendas internas pendentes
   mrp_for_pending_orders: MRP para pedidos pendentes
   mtbf: MTBF (em h)
   mttr: MTTR (em h)

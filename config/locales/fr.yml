@@ -1440,7 +1440,9 @@ fr:
         panel_heading: Liste des Bons de Livraison
       nested_form:
         add_product: Ajouter Article
+        batch: Lot
         choose_product: Choisissez un Article
+        select_batch: Sélectionnez un lot
       new:
         add_delivery_note: Ajouter un bon de livraison
         back_link: Retour
@@ -3836,6 +3838,7 @@ fr:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepôt
+  mrp_for_pending_internal_orders: MRP pour les commandes internes en attente
   mrp_for_pending_orders: MRP pour les commandes en attente
   mtbf: MTBF (en H)
   mttr: MTTR (en H)
