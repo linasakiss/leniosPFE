@@ -22,6 +22,10 @@ class StockPicking < ApplicationRecord
     result
   end
 
+  def origin_document_name
+    origin_document&.reference.presence || origin_document&.beautiful_name
+  end
+
   private
 
   def notify_users

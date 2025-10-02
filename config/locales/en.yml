@@ -4431,6 +4431,7 @@ en:
         no_stock_picking_available: No stock picking available
         no_transactions_created: No movement created
         open: Open
+        origin_document: Origin document
         partial: Partial
         product: Product
         quantity: Quantity
@@ -4531,6 +4532,7 @@ en:
         completed: Completed
         delete: Delete
         delete_confirmation: Are you sure you want to delete this stock picking ?
+        document: Document
         list_of_stock_pickings: List of stock pickings
         no_stock_picking_available: No stock picking available
         open: Open

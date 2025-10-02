@@ -4431,6 +4431,7 @@ pt:
         no_stock_picking_available: Não há picking de ações disponível
         no_transactions_created: Nenhum movimento criado
         open: Aberto
+        origin_document: Origem do Documento
         partial: Parcial
         product: Produto
         quantity: Quantidade
@@ -4531,6 +4532,7 @@ pt:
         completed: Concluído
         delete: Excluir
         delete_confirmation: Tem certeza de que deseja excluir essa seleção de ações?
+        document: Documento
         list_of_stock_pickings: Lista de pickings de estoque
         no_stock_picking_available: Não há picking de ações disponível
         open: Aberto

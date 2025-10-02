@@ -45,7 +45,8 @@
                     <h3 class="text-xl font-semibold mb-4 center"><%= t('.stock_picking') %> ##<%= stock_picking.id %></h3>
                     <p>
                       <%= t('.product') %> : <%= stock_picking.product.name %> <br>
-                      <%= t('.origin_document') %> : <%= stock_picking.origin_document_type || 'N/A' %> <%= stock_picking.origin_document_id %> <br> 
+                      <%= t('.document') %> : <%= stock_picking.origin_document_type || 'N/A' %> <%= stock_picking.origin_document_id %> <br> 
+                      <%= t('.origin_document') %> : <%= stock_picking.origin_document_name %> <br> 
                       <%= t('.status') %> :  
                                   <% if stock_picking.status == 'open' %>
                                   <span class="text-gray-400 text-center"><%= t('.open') %></span>

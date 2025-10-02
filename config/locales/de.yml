@@ -4431,6 +4431,7 @@ de:
         no_stock_picking_available: Não há picking de ações disponível
         no_transactions_created: Keine Bewegung erstellt
         open: Aberto
+        origin_document: Dokumentursprung
         partial: Parcial
         product: Produto
         quantity: Quantidade
@@ -4531,6 +4532,7 @@ de:
         completed: Abgeschlossen
         delete: Löschen
         delete_confirmation: Sind Sie sicher, dass Sie diese Kommissionierung löschen wollen?
+        document: Dokument
         list_of_stock_pickings: Liste der Auslagerungen
         no_stock_picking_available: Keine Kommissionierung verfügbar
         open: Offen

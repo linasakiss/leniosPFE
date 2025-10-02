@@ -4431,6 +4431,7 @@ fr:
         no_stock_picking_available: Pas de prélèvements de stocks disponible
         no_transactions_created: Aucun mouvement créé
         open: Ouvert
+        origin_document: Document d'origine
         partial: Partiel
         product: Produit
         quantity: Quantité
@@ -4531,6 +4532,7 @@ fr:
         completed: Terminé
         delete: Supprimer
         delete_confirmation: Etes vous Sure de supprimer cette prélèvement de stock ?
+        document: Document
         list_of_stock_pickings: Liste des prélèvements de stocks
         no_stock_picking_available: Aucun prélèvement de stock disponible
         open: Ouvert

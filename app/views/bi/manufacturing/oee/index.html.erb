@@ -82,7 +82,11 @@
           <%= t('.average_oee') %>:
         </span>
         <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 font-semibold rounded-full shadow-sm">
-          <%= number_with_precision(@machine_oees.values.sum.to_f / (@machine_oees.values.size.nonzero? || 1), precision: 2) %>%
+        
+        <% area_machines = area.machines.map(&:name) %>
+        <% area_oees = @machine_oees.select { |machine_name| area_machines.include?(machine_name) }.values %>
+
+        <%= number_with_precision(area_oees.sum.to_f / (area_oees.size.nonzero? || 1), precision: 2) %>%
         </span>
       </div>
 

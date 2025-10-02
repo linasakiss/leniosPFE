@@ -43,6 +43,7 @@
                 <tr>
                   <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.product') %> </th>
                   <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.document') %> </th>
+                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.origin_document') %> </th>
                   <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.quantity') %> </th>
                   <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.status') %> </th>
                   <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.actions') %> </th>
@@ -53,6 +54,7 @@
                   <tr>
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.product.name %></td>
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.origin_document_type || 'N/A' %> <%= stock_picking.origin_document_id %></td>
+                    <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.origin_document_name %></td>
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.quantity.round(3) %></td>
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg">
                       <% if stock_picking.status == 'open' %>
