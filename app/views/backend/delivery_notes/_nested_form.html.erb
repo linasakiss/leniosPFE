@@ -2,11 +2,15 @@
   <%= transaction_form.fields_for :transactions, @transactions, :child_index => 'replace_this' do |transaction_field| %>
     <div class="input-field">
       <div class="row">
-        <div class="col s7">
+        <div class="col s4">
           <%= transaction_field.label :article %>
           <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
         </div>
         <div class="col s4">
+          <%= transaction_field.label :batch_id, t('.batch') %>
+          <%= transaction_field.collection_select :batch_id, @batches, :id, :name, {prompt: t('.select_batch') }, class: 'select2 browser-default select-transaction-product' %>
+        </div>
+        <div class="col s3">
           <%= transaction_field.label :quantity %>
           <%= transaction_field.number_field :quantity %>
         </div>
@@ -24,17 +28,17 @@
   <%= transaction_form.fields_for :transactions, @transactions, :child_index => 'replace_this' do |transaction_field| %>
 
     <div class="input-field">
-            <div class="col s7">
-      <%= transaction_field.label :batch_id, t('.batch') %>
-      <%= transaction_field.collection_select :batch_id, Batch.all, :id, :name, {prompt: t('.select_batch') }, class: 'select2 browser-default select-transaction-product' %>
-        </div>
       <div class="row" >
-        <div class="col s7">
+        <div class="col s4">
           <%= transaction_field.label :article %>
           <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'select2 browser-default select-transaction-product' %>
         </div>
-
         <div class="col s4">
+          <%= transaction_field.label :batch_id, t('.batch') %>
+          <%= transaction_field.collection_select :batch_id, @batches, :id, :name, {prompt: t('.select_batch') }, class: 'select2 browser-default select-transaction-product' %>
+        </div>
+
+        <div class="col s3">
           <%= transaction_field.label :quantity %>
           <%= transaction_field.number_field :quantity %>
           <%= transaction_field.hidden_field :transaction_type, value: "out" %>

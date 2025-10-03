@@ -23,7 +23,7 @@ class Batch < ApplicationRecord
 
   has_one_attached :qr_code
   has_one_attached :barcode
-  after_commit :save_qr_details_and_generate_codes, on: :create
+  after_commit :save_qr_details_and_generate_codes, :assign_unit_price, on: :create
   after_update :handle_expiration_date_update, if: :saved_change_to_expiration_date?
   after_save :schedule_quality_check_alert, if: :saved_change_to_next_quality_check_date?
   after_save :schedule_quality_check_reset, if: :saved_change_to_next_quality_check_date?
@@ -46,6 +46,13 @@ class Batch < ApplicationRecord
     return unless production_date
 
     I18n.l(production_date, format: :short)
+  end
+
+  def assign_unit_price
+    return unless product.is_component?
+
+    new_price = product.prices.where(price_type: 0).max_by(&:created_at).amount
+    update_column(:unit_price, new_price)
   end
 
   def details_to_print
