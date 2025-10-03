@@ -51,8 +51,8 @@ class Batch < ApplicationRecord
   def assign_unit_price
     return unless product.is_component?
 
-    new_price = product.prices.where(price_type: 0).max_by(&:created_at).amount
-    update_column(:unit_price, new_price)
+    new_price = product.prices.where(price_type: 0)&.max_by(&:created_at)&.amount
+    update_column(:unit_price, new_price) if new_price
   end
 
   def details_to_print
