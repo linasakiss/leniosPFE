@@ -90,7 +90,8 @@ class Batch < ApplicationRecord
 
   def unallocated_quantity
     if image_stock_source
-      quantity.to_f - allocated_products.where('created_at > ?', image_stock_time).sum(:quantity).to_f
+      allocated = respond_to?(:allocated_sum) ? allocated_sum : allocated_products.where('created_at > ?', image_stock_time).sum(:quantity)
+      quantity.to_f - allocated.to_f
     else
       quantity.to_f - locked_quantity.to_f
     end

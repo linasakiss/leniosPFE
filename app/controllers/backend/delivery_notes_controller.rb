@@ -11,8 +11,8 @@ module Backend
 
     def new
       @delivery_note = DeliveryNote.new
-      @transactions = @delivery_note.transactions.new
-      @batches = Batch.includes(:product, :supplier, transactions: :warehouse).left_joins(:allocated_products).where('allocated_products.created_at > ?', 1.month.ago)
+      @transactions  = @delivery_note.transactions.new
+      preload_batches_data
     end
 
     def create
@@ -33,7 +33,7 @@ module Backend
           format.html { redirect_to @delivery_note, notice: t('.created') }
           format.json { render :show, status: :created, location: @delivery_note }
         else
-          @batches = Batch.includes(:product, :supplier, transactions: :warehouse).left_joins(:allocated_products).where('allocated_products.created_at > ?', 1.month.ago)
+          preload_batches_data
           format.html { render :new }
           format.json { render json: @delivery_note.errors, status: :unprocessable_entity }
         end
@@ -57,7 +57,7 @@ module Backend
     end
 
     def edit
-      @batches = Batch.includes(:product, :supplier, transactions: :warehouse).left_joins(:allocated_products).where('allocated_products.created_at > ?', 1.month.ago)
+      preload_batches_data
     end
 
     def update
@@ -66,6 +66,7 @@ module Backend
           format.html { redirect_to @delivery_note, notice: t('.updated') }
           format.json { render :show, status: :ok, location: @product }
         else
+          preload_batches_data
           format.html { render :edit }
           format.json { render json: @delivery_note.errors, status: :unprocessable_entity }
         end
@@ -96,6 +97,17 @@ module Backend
 
     def set_delivery_note
       @delivery_note = DeliveryNote.find(params[:id])
+    end
+
+    def preload_batches_data
+      @batches = Batch.includes(:product, :supplier, transactions: :warehouse)
+      allocated_sums = AllocatedProduct.where(batch_id: @batches.pluck(:id)).where('created_at > ?', 4.months.ago).group(:batch_id).sum(:quantity)
+
+      @batches.each do |batch|
+        batch.define_singleton_method(:allocated_sum) do
+          allocated_sums[batch.id] || 0
+        end
+      end
     end
   end
 end
