@@ -7,7 +7,8 @@ module Integrations
 
           if leanios_product.reference.present?
             begin
-              existing_product = Integrations::Swiver::Product.find_by(api_key, reference: leanios_product.reference)
+              existing_product = Integrations::Swiver::Product.find_by(api_key, internal_ref: leanios_product.reference)
+              existing_product ||= Integrations::Swiver::Product.find_by(api_key, reference: leanios_product.reference)
             rescue StandardError
               existing_product = nil
             end
