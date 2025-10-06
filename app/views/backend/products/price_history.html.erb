@@ -54,6 +54,7 @@
                     <thead>
                         <tr>
                             <th><%= t('.buy_price') %></th>
+                            <th><%= t('.supplier') %></th>
                             <th><%= t('.create_date') %></th>
                         </tr>
                     </thead>
@@ -62,6 +63,7 @@
                         <% @product.prices.where(price_type: 0).each do |price| %>
                             <tr>
                                 <td><%= price.amount %> <%= @current_company.default_currency %></td>
+                                <td><%= price.supplier&.name || "No supplier" %></td>
                                 <td><%= price.created_at %></td>
                             </tr>
                         <% end %>

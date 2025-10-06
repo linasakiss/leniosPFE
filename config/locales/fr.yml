@@ -175,6 +175,7 @@ fr:
         note: Notice
         number: Numéro
         order: Commande
+        reference: Référence
         warehouse: Entrepôts / Magasin
       demand_line_item:
         product: Produit
@@ -1459,6 +1460,7 @@ fr:
         download: 'Télécharger '
         edit_delivery_note: Modifier Bon de Livraison
         notice: Avis
+        reference: Référence
         warehouse_shop: " Entrepôt / Magazin"
       update:
         updated: Le bon de livraison a été mis à jour avec succès.
@@ -1539,25 +1541,27 @@ fr:
         notice: Intégration intialisée avec succés
       edit:
         back: Retour
-        deliverynote_flow: Synchronisation automatique du bon de livraison
+        default_vat: TVA par défaut
+        deliverynote_flow: Synchronisation automatique du bon de livraison  depuis Leanios
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
+        select_vat: Sélectionner la TVA
         select_warehouse: Selectionner Entrepôt
-        stock_flow: Synchronisation automatique des stocks
-        supplier_delivery_note: Synchronisation automatique du bon de réception
-        swiver_delivery_note: Synchronisation automatique du bon de livraison Swiver
+        stock_flow: Synchronisation automatique des stocks depuis la production
+        supplier_delivery_note: Synchronisation automatique du bon de réception depuis Swiver
+        swiver_delivery_note: Synchronisation automatique du bon de livraison depuis Swiver
       execute_action:
         alert: Erreur ou action introuvable
         notice: Succés!
         notice_print: Étiquette imprimée avec succès !
         notice_sync: Synchronisation réussie !
       form:
-        deliverynote_flow: Synchronisation automatique du bon de livraison
+        deliverynote_flow: Synchronisation automatique du bon de livraison  depuis Leanios
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
-        stock_flow: Synchronisation automatique des stocks
-        supplier_delivery_note: Synchronisation automatique du bon de réception
-        swiver_delivery_note: Synchronisation automatique du bon de livraison Swiver
+        stock_flow: Synchronisation automatique des stocks depuis la production
+        supplier_delivery_note: Synchronisation automatique du bon de réception depuis Swiver
+        swiver_delivery_note: Synchronisation automatique du bon de livraison Swiver depuis Swiver
       integration:
         active: Activer ?
         configure: Configurer
@@ -1730,6 +1734,8 @@ fr:
       form:
         price_submit: Ajouter Prix
         price_text: Montant
+        select_supplier: Sélectionner le fournisseur
+        supplier: Fournisseur
       new:
         add_prices: Ajouter un Prix de Vente et un Prix d'achat à
         back: Retour
@@ -1903,6 +1909,7 @@ fr:
         min_sell_price: Prix minimal de vente
         price_history: Historique des prix
         selling_price: Prix de vente
+        supplier: Fournisseur
       product:
         confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
         final_product: Produit fini

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_10_01_174506) do
+ActiveRecord::Schema.define(version: 2025_10_05_220337) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -197,9 +197,9 @@ ActiveRecord::Schema.define(version: 2025_10_01_174506) do
     t.datetime "created_at", precision: 6
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
-    t.string "foreign_id"
     t.datetime "next_quality_check_date"
     t.boolean "quality_check_validated"
+    t.string "foreign_id"
     t.boolean "image_stock_source", default: false
     t.datetime "image_stock_time"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
@@ -360,9 +360,11 @@ ActiveRecord::Schema.define(version: 2025_10_01_174506) do
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.integer "foreign_id"
+    t.string "reference"
     t.index ["company_id"], name: "index_delivery_notes_on_company_id"
     t.index ["foreign_id"], name: "index_delivery_notes_on_foreign_id", unique: true, where: "(foreign_id IS NOT NULL)"
     t.index ["order_id"], name: "index_delivery_notes_on_order_id"
+    t.index ["reference"], name: "index_delivery_notes_on_reference", unique: true
     t.index ["uuid"], name: "index_delivery_notes_on_uuid", unique: true
     t.index ["warehouse_id"], name: "index_delivery_notes_on_warehouse_id"
   end
@@ -944,8 +946,10 @@ ActiveRecord::Schema.define(version: 2025_10_01_174506) do
     t.string "source_type"
     t.bigint "source_id"
     t.jsonb "data", default: "{}", null: false
+    t.bigint "supplier_id"
     t.index ["product_id"], name: "index_prices_on_product_id"
     t.index ["source_type", "source_id"], name: "index_prices_on_source_type_and_source_id"
+    t.index ["supplier_id"], name: "index_prices_on_supplier_id"
   end
 
   create_table "printers", force: :cascade do |t|
@@ -1061,8 +1065,8 @@ ActiveRecord::Schema.define(version: 2025_10_01_174506) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
-    t.integer "foreign_id"
     t.integer "alert_duration", default: 0, null: false
+    t.integer "foreign_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
@@ -1557,6 +1561,7 @@ ActiveRecord::Schema.define(version: 2025_10_01_174506) do
   add_foreign_key "portal_products", "portals"
   add_foreign_key "portal_users", "portals"
   add_foreign_key "prices", "products"
+  add_foreign_key "prices", "suppliers"
   add_foreign_key "productions", "batches"
   add_foreign_key "productions", "boms"
   add_foreign_key "productions", "companies"

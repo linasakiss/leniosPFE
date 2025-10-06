@@ -76,6 +76,19 @@
                       prompt: t('.select_warehouse'),
                       class: 'select2 browser-default' %>
               </div>
+              <div class="input-field">
+                <p><%= label_tag :connection_warehouse_default_vat, t('.default_vat', default: 'Default VAT') %></p>
+                <%= select_tag "#{@integration.model_name.param_key}[connection_warehouse_default_vat]",
+                      options_from_collection_for_select(
+                        Integrations::Swiver::Vat.all(@integration.api_key),
+                        :id,
+                        :vat,
+                        @integration.connection_warehouse["default_vat"]
+                      ),
+                      prompt: t('.select_vat', default: 'Select VAT'),
+                      class: 'select2 browser-default' %>
+              </div>
+
             <% end %>
             <%= f.submit class: 'btn' %>
           <% end %>

@@ -40,13 +40,19 @@
       </div>
     </div>
     <div class="row center-align">
-      <div class="col s12 m6">
+      <div class="col s12 m4">
         <dl class="info-caption">
           <dt style="font-size:20px"><%= @delivery_note.duedate == '' ? '--' : l(Date.parse(@delivery_note&.duedate), format: :long) %></dt>
           <dd><%= t('.date') %></dd>
         </dl>
       </div>
-      <div class="col s12 m6">
+      <div class="col s12 m4">
+        <dl class="info-caption">
+          <dt style="font-size:20px"><%= @delivery_note.reference || '--' %></dt>
+          <dd><%= t('.reference') %></dd>
+        </dl>
+      </div>
+      <div class="col s12 m4">
         <dl class="info-caption">
           <dt style="font-size:20px"><%= @delivery_note.note || '--' %></dt>
           <dd><%= t('.notice') %></dd>

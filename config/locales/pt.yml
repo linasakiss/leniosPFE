@@ -175,6 +175,7 @@ pt:
         note: Perceber
         number: Número
         order: Encomendado
+        reference: Referência
         warehouse: Armazém / Loja
       demand_line_item:
         product: produtos
@@ -1151,8 +1152,8 @@ pt:
           new_clone: Clone de outro Bom
           new_clone_select: Clonar para outro produto
       synchronize:
-          bom_not_synchronized: A lista de materiais não foi sincronizada com o ERP
-          bom_synchronized: A lista de materiais foi sincronizada com sucesso com o ERP
+        bom_not_synchronized: A lista de materiais não foi sincronizada com o ERP
+        bom_synchronized: A lista de materiais foi sincronizada com sucesso com o ERP
       update:
         bom_updated: a lista de materiais foi actualizada com êxito
     breadcrumb:
@@ -1459,6 +1460,7 @@ pt:
         download: Baixar
         edit_delivery_note: Modificar nota de entrega
         notice: Perceber
+        reference: Referência
         warehouse_shop: " Armazém / Loja"
       update:
         updated: A guia de remessa foi atualizada com sucesso.
@@ -1539,9 +1541,11 @@ pt:
         notice: Integração iniciada com sucesso
       edit:
         back: Retornar
+        default_vat: IVA padrão
         deliverynote_flow: Sincronização automática da nota de entrega
         finished_product_warehouse: Armazém de produto acabado
         row_material_warehouse: Armazém de material em linha
+        select_vat: Selecionar IVA
         select_warehouse: Depósito de seleção
         stock_flow: Sincronização automática do stock
         supplier_delivery_note: Nota de entrega do fornecedor
@@ -1730,6 +1734,8 @@ pt:
       form:
         price_submit: Adicionar preço
         price_text: Ascendente
+        select_supplier: Selecionar fornecedor
+        supplier: Fornecedor
       new:
         add_prices: Adicione um preço de venda e um preço de compra a
         back: Retornar
@@ -1903,6 +1909,7 @@ pt:
         min_sell_price: Preço mínimo de venda
         price_history: Histórico de preços
         selling_price: Preço de venda
+        supplier: Fornecedor
       product:
         confirmation_message: Tem certeza de que deseja excluir este artigo? todos os relatórios de produção, transações de estoque e entregas serão excluídos!
         final_product: Produto final

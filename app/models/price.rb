@@ -5,7 +5,7 @@ class Price < ApplicationRecord
 
   belongs_to :product
   belongs_to :source, polymorphic: true, optional: true
-
+  belongs_to :supplier, optional: true
   before_create :update_min_sell_price
 
   # enum price_type: { buy: 0, sell: 1 }

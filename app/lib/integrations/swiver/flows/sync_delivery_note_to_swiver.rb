@@ -36,8 +36,11 @@ module Integrations
 
           if transitioned_document&.reference.present?
             out_transactions.each { |transaction| transaction.update_columns(foreign_id: draft_document['id']) }
-            leanios_delivery_note.update_columns(foreign_id: draft_document['id'])
-            Rails.logger.info "DeliveryNote sync successful: #{draft_document['id']}"
+            leanios_delivery_note.update(
+              foreign_id: draft_document['id'],
+              reference: transitioned_document&.reference
+            )
+            Rails.logger.info "DeliveryNote sync successful: #{transitioned_document&.reference}"
           else
             Rails.logger.error "DeliveryNote sync failed for id #{delivery_note_id}"
           end
@@ -61,6 +64,10 @@ module Integrations
             product = transaction.product
             next unless product&.foreign_id
 
+            swiver_product = Integrations::Swiver::Product.find(api_key, product.foreign_id.to_i)
+            vat_value = swiver_product&.vat&.dig('vat')&.to_i || 0
+            vat_value = swiver_integration.connection_warehouse['default_vat'] || 0 if vat_value.zero?
+
             {
               type: 0,
               id: nil,
@@ -69,9 +76,9 @@ module Integrations
               is_description_show: false,
               label: '',
               product_label: product.name,
-              product: product.foreign_id,
+              product: swiver_product.id,
               weight: 0,
-              vat: 19,
+              vat: vat_value,
               discount: 0,
               qty: transaction.quantity,
               qty1: 1,

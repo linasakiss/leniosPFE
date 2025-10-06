@@ -175,6 +175,7 @@ de:
         note: Notiz
         number: Anzahl
         order: Bestellung
+        reference: Referenz
         warehouse: Lager / Geschäft
       demand_line_item:
         product: Produkt
@@ -1459,6 +1460,7 @@ de:
         download: Herunterladen
         edit_delivery_note: Lieferschein ändern
         notice: Notiz
+        reference: Referenz
         warehouse_shop: " Lager / Geschäft"
       update:
         updated: Der Lieferschein wurde erfolgreich aktualisiert.
@@ -1539,9 +1541,11 @@ de:
         notice: Integration erfolgreich initialisiert
       edit:
         back: Zurück
+        default_vat: Standard-Mehrwertsteuer
         deliverynote_flow: Automatische Synchronisierung des Lieferscheins
         finished_product_warehouse: Lager für fertige Produkte
         row_material_warehouse: Zeilenmateriallager
+        select_vat: Mehrwertsteuer auswählen
         select_warehouse: Lager auswählen
         stock_flow: Aktien automatisch synchronisieren
         supplier_delivery_note: Automatische Synchronisierung des Lieferantenlieferscheins
@@ -1730,6 +1734,8 @@ de:
       form:
         price_submit: Preis hinzufügen
         price_text: Betrag
+        select_supplier: Lieferanten auswählen
+        supplier: Lieferant
       new:
         add_prices: Einkaufs und Verkaufspreis hinzufügen
         back: Zurück
@@ -1903,6 +1909,7 @@ de:
         min_sell_price: Minimale Verkaufspreis
         price_history: Preisentwicklung
         selling_price: Verkaufspreis
+        supplier: Lieferant
       product:
         confirmation_message: Möchten Sie diesen Artikel wirklich löschen? Alle Produktionsberichte, Lagertransaktionen und Lieferungen werden gelöscht!
         final_product: Fertiges Produkt

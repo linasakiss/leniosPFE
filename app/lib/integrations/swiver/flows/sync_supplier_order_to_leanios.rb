@@ -7,7 +7,7 @@ module Integrations
           swiver_supplier_order = Integrations::Swiver::Document.find(api_key, swiver_supplier_order_id)
           return unless swiver_supplier_order
 
-          find_or_create_supplier(swiver_supplier_order)
+          leanios_supplier = find_or_create_supplier(swiver_supplier_order)
 
           swiver_supplier_order.document_lines.each do |line|
             product = find_or_create_product(line)
@@ -16,7 +16,7 @@ module Integrations
             unit_price = line['unit_price'].to_f
             next if unit_price.zero?
 
-            create_buy_price(product, unit_price, swiver_supplier_order.id)
+            create_buy_price(product, unit_price, swiver_supplier_order.id, leanios_supplier)
           end
 
           Rails.logger.info "Finished syncing Supplier Order #{swiver_supplier_order.id}"
@@ -82,16 +82,17 @@ module Integrations
           end
         end
 
-        def create_buy_price(product, unit_price, source_id)
+        def create_buy_price(product, unit_price, source_id, supplier)
           ::Price.create!(
             product: product,
             amount: unit_price,
             price_type: '0', # Buy price
+            supplier_id: supplier&.id,
             source_type: 'SupplierOrder',
             source_id: source_id,
             data: { 'min_sell_price' => 0.0 }
           ).tap do |_price|
-            Rails.logger.info "Buy price created for product #{product.name}: #{unit_price}"
+            Rails.logger.info "Buy price created for product #{product.name} with supplier #{supplier&.name}: #{unit_price}"
           end
         end
       end

@@ -11,9 +11,7 @@ module Integrations
             rescue StandardError
               existing_product = nil
             end
-          end
-
-          if !existing_product && leanios_product.foreign_id.present?
+          elsif leanios_product.foreign_id.present?
             begin
               existing_product = Integrations::Swiver::Product.find(api_key, leanios_product.foreign_id)
             rescue StandardError
@@ -51,6 +49,8 @@ module Integrations
         private
 
         def build_swiver_payload(leanios_product)
+          vats = Integrations::Swiver::Vat.all(api_key)
+          vat_id = swiver_integration.connection_warehouse['default_vat'].presence || vats.first&.id
           {
             name: leanios_product.name,
             enabled: true,
@@ -59,7 +59,7 @@ module Integrations
             allow_empty_stock: true,
             has_serial_number: false,
             model: 'materiel',
-            vat: 225508,
+            vat: vat_id,
             logistics_infos: [
               {
                 warehouse: swiver_integration.default_warehouse_id,

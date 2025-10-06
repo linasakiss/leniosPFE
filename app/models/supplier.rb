@@ -1,6 +1,7 @@
 class Supplier < ApplicationRecord
   include WithUUID
 
+  has_many :buy_prices, class_name: 'Price', dependent: :destroy
   belongs_to :company, optional: true
   validates :name, presence: true
   validates :foreign_id, uniqueness: { allow_nil: true }

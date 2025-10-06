@@ -175,6 +175,7 @@ en:
         note: Notice
         number: Number
         order: Ordered
+        reference: Reference
         warehouse: Warehouse / Store
       demand_line_item:
         product: Product
@@ -1459,6 +1460,7 @@ en:
         download: Download
         edit_delivery_note: Edit Delivery Note
         notice: Notice
+        reference: Reference
         warehouse_shop: " Warehouse / Store"
       update:
         updated: The packing slip has been updated successfully.
@@ -1539,25 +1541,27 @@ en:
         notice: Integration initiated successfully
       edit:
         back: Return
-        deliverynote_flow: Auto sync Delivery Note
+        default_vat: Default vat
+        deliverynote_flow: Auto sync Delivery Note from Leanios
         finished_product_warehouse: Finished product warehouse
         row_material_warehouse: Row material warehouse
+        select_vat: Select vat
         select_warehouse: Select warehouse
-        stock_flow: Auto sync stock
-        supplier_delivery_note: Auto sync Supplier delivery note
-        swiver_delivery_note: Auto sync Swiver delivery note
+        stock_flow: Auto sync stock from production
+        supplier_delivery_note: Auto sync Supplier delivery notev from Swiver
+        swiver_delivery_note: Auto sync delivery note from Swiver
       execute_action:
         alert: Error or action not found
         notice: Success!
         notice_print: Label printed Successfully!
         notice_sync: Synchronization success!
       form:
-        deliverynote_flow: Auto sync Delivery Note
+        deliverynote_flow: Auto sync Delivery Note from Leanios
         finished_product_warehouse: Finished product warehouse
         row_material_warehouse: Row material warehouse
-        stock_flow: Auto sync stock
-        supplier_delivery_note: Auto sync Supplier delivery note
-        swiver_delivery_note: Auto sync Swiver delivery note
+        stock_flow: Auto sync stock from production
+        supplier_delivery_note: Auto sync Supplier delivery note from Swiver
+        swiver_delivery_note: Auto sync delivery note from Swiver
       integration:
         active: Enable ?
         configure: Configure
@@ -1730,6 +1734,8 @@ en:
       form:
         price_submit: Add Price
         price_text: Price
+        select_supplier: Select supplier
+        supplier: Supplier
       new:
         add_prices: Add a Sell Price and a Buy Price to
         back: Return
@@ -1903,6 +1909,7 @@ en:
         min_sell_price: Minimal selling price
         price_history: Price history
         selling_price: Selling price
+        supplier: Supplier
       product:
         confirmation_message: Are you sure to delete this article? all production reports, stock movements and deliveries will be deleted!
         final_product: Finished Product

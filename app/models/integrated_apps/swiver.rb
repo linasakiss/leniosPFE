@@ -13,6 +13,7 @@ class Swiver < Integration
     deliverynote_flow Boolean, default: false
     swiver_delivery_note Boolean, default: false
     supplier_delivery_note Boolean, default: false
+    default_vat Integer, default: nil
   end
 
   store_attributes :hidden_fields do
@@ -122,6 +123,10 @@ class Swiver < Integration
     end
 
     nil
+  end
+
+  def vats
+    @vats ||= Integrations::Swiver::Vat.all(api_key)
   end
 
   def on_update_callbacks(object)
