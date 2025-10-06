@@ -1907,6 +1907,7 @@ de:
         buy_price: Kaufpreis
         create_date: Erstellungsdatum
         min_sell_price: Minimale Verkaufspreis
+        no_supplier: Kein Lieferant
         price_history: Preisentwicklung
         selling_price: Verkaufspreis
         supplier: Lieferant

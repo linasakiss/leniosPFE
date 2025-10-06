@@ -1907,6 +1907,7 @@ fr:
         buy_price: Prix d'achat
         create_date: Date de creation
         min_sell_price: Prix minimal de vente
+        no_supplier: Aucun fournisseur
         price_history: Historique des prix
         selling_price: Prix de vente
         supplier: Fournisseur

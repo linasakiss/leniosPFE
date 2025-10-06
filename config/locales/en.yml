@@ -1548,7 +1548,7 @@ en:
         select_vat: Select vat
         select_warehouse: Select warehouse
         stock_flow: Auto sync stock from production
-        supplier_delivery_note: Auto sync Supplier delivery notev from Swiver
+        supplier_delivery_note: Auto sync Supplier delivery note from Swiver
         swiver_delivery_note: Auto sync delivery note from Swiver
       execute_action:
         alert: Error or action not found
@@ -1907,6 +1907,7 @@ en:
         buy_price: Purchase price
         create_date: Creation date
         min_sell_price: Minimal selling price
+        no_supplier: No supplier
         price_history: Price history
         selling_price: Selling price
         supplier: Supplier

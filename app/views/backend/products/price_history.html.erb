@@ -63,7 +63,7 @@
                         <% @product.prices.where(price_type: 0).each do |price| %>
                             <tr>
                                 <td><%= price.amount %> <%= @current_company.default_currency %></td>
-                                <td><%= price.supplier&.name || "No supplier" %></td>
+                                <td><%= price.supplier&.name || t('.no_supplier') %></td>
                                 <td><%= price.created_at %></td>
                             </tr>
                         <% end %>
