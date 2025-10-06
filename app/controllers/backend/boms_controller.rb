@@ -107,7 +107,7 @@ module Backend
 
     def synchronize
       @bom = Bom.find(params[:id])
-      if @bom.on_create_integrations_callbacks
+      if @bom.on_update_integrations_callbacks
         redirect_to "#{products_navigator_path(params[:product_id], bom_id: params[:bom_id])}#product-structure", notice: t('.bom_synchronized')
       else
         redirect_to "#{products_navigator_path(params[:product_id], bom_id: params[:bom_id])}#product-structure", alert: t('.bom_not_synchronized')

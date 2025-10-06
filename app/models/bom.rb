@@ -5,7 +5,7 @@ class Bom < ApplicationRecord
   has_many :operations, -> { order 'step asc' }, dependent: :destroy, inverse_of: :bom
 
   after_commit :on_create_integrations_callbacks, on: [:create]
-  after_commit :on_update_integrations_callbacks, on: [:update]
+  # after_commit :on_update_integrations_callbacks, on: [:update]
 
   validates :name, presence: true
   scope :undeleted_bom, -> { where(deleted: false) }
