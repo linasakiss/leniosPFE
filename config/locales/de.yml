@@ -1125,10 +1125,12 @@ de:
     boms:
       bom:
         activate: aktiv
+        are_you_sure_to_sync_entire_bom_to_the_erp: Are you sure to sync entire bom to the erp
         clone: Klon
         product_fix_cost: Produktkosten
         set_default: Standardstückliste
         set_to_draft: Zum Entwurf wechseln
+        sync_bom: Synchronisieren
         tooltip:
           define_component_prices: 'Legen Sie die Kaufpreise für Komponenten fest, indem Sie auf Folgendes drücken: $'
         zoom_in: Hineinzoomen
@@ -1148,6 +1150,9 @@ de:
         tabs:
           new_clone: Von anderen Bom klonen
           new_clone_select: Auf anderes Produkt klonen
+      synchronize:
+        bom_not_synchronized: Die Stückliste wurde nicht mit dem ERP synchronisiert
+        bom_synchronized: Die Stückliste wurde erfolgreich mit dem ERP synchronisiert
       update:
         bom_updated: Die Stückliste wurde erfolgreich aktualisiert
     breadcrumb:

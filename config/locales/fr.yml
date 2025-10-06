@@ -1125,10 +1125,12 @@ fr:
     boms:
       bom:
         activate: Activer Process
+        are_you_sure_to_sync_entire_bom_to_the_erp: Êtes-vous sûr de vouloir synchroniser l'intégralité de la nomenclature vers l'ERP ? (À utiliser uniquement après avoir créé la nomenclature.)
         clone: Cloner
         product_fix_cost: Coût MP produit
         set_default: Mettre Process par Défault
         set_to_draft: Passer au Brouillon
+        sync_bom: Synchroniser
         tooltip:
           define_component_prices: Définissez les prix d'achat des composants en appuyant sur : $
         zoom_in: Agrandir
@@ -1148,6 +1150,9 @@ fr:
         tabs:
           new_clone: Cloner d'un autre Process
           new_clone_select: Cloner vers un autre produit
+      synchronize:
+        bom_not_synchronized: La nomenclature n’a pas été synchronisée avec l’ERP
+        bom_synchronized: La nomenclature a été synchronisée avec succès avec l’ERP
       update:
         bom_updated: Le Process a été modifiée avec succès
     breadcrumb:

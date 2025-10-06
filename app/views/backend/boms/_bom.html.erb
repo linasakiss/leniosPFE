@@ -2,6 +2,7 @@
 
 <div class="panel-body align-center relative">
     <div class="absolute top-2 right-2">
+        <%= link_to icon('sync'), synchronize_product_bom_path(bom.product, bom), method: :patch, data: { confirm: t('.are_you_sure_to_sync_entire_bom_to_the_erp') }, class: 'btn-floating tooltipped waves-effect waves-light deep-purple darken-2', 'data-position': 'centre', "data-tooltip": t('.sync_bom') if Serverless.active.any? && bom.associations.any? %>
         <%= link_to icon('content_copy'), new_clone_product_bom_path(bom.product, bom), data: { turbo: false }, class: 'btn-floating tooltipped waves-effect waves-light deep-purple darken-2', 'data-position': 'centre', "data-tooltip": t('.clone') %>
         <%= link_to icon('zoom_in'), 'javascript:void(0)', class: 'zoom btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_in') %>
         <%= link_to icon('zoom_out'), 'javascript:void(0)', class: 'zoom-out btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_out') %>
@@ -16,7 +17,7 @@
         <%= hidden_field_tag :origin, :association %>
         <div class="row center-align">
             <%if @bom.status == "draft" %>
-                <%= link_to t('.activate'), activate_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-teal-500 hover:bg-teal-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}"}, id: "activate_bom" %>
+                <%= link_to t('.activate'), activate_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-teal-500 hover:bg-teal-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" }, id: "activate_bom" %>
             <% else %>
             <div >
 

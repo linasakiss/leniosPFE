@@ -1125,10 +1125,12 @@ en:
     boms:
       bom:
         activate: Activate BoM
+        are_you_sure_to_sync_entire_bom_to_the_erp: Are you sure you want to synchronize the entire BOM to the ERP? (Use it only after creating the BOM.)
         clone: Clone
         product_fix_cost: Product Fix Cost
         set_default: Set Default BoM
         set_to_draft: Set to Draft
+        sync_bom: Synchronize
         tooltip:
           define_component_prices: 'Set Component Purchase Prices by pressing: $'
         zoom_in: Zoom in
@@ -1148,6 +1150,9 @@ en:
         tabs:
           new_clone: Clone from other Bom
           new_clone_select: Clone to other Product
+      synchronize:
+        bom_not_synchronized: Bom not synchronized
+        bom_synchronized: Bom synchronized
       update:
         bom_updated: the Bill Of Material has been updated successfully
     breadcrumb:

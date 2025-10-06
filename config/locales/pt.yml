@@ -1125,10 +1125,12 @@ pt:
     boms:
       bom:
         activate: ativa
+        are_you_sure_to_sync_entire_bom_to_the_erp: Sind Sie sicher, dass Sie die gesamte Stückliste zum ERP synchronisieren möchten? (Nur verwenden, nachdem die Stückliste erstellt wurde.)
         clone: Clone
         product_fix_cost: Custo fixo do produto (matéria-prima)
         set_default: Bom padrão
         set_to_draft: mudar para rascunho
+        sync_bom: Sincronizar
         tooltip:
           define_component_prices: 'Defina os preços de compra dos componentes pressionando: $'
         zoom_in: Mais Zoom
@@ -1148,6 +1150,9 @@ pt:
         tabs:
           new_clone: Clone de outro Bom
           new_clone_select: Clonar para outro produto
+      synchronize:
+          bom_not_synchronized: A lista de materiais não foi sincronizada com o ERP
+          bom_synchronized: A lista de materiais foi sincronizada com sucesso com o ERP
       update:
         bom_updated: a lista de materiais foi actualizada com êxito
     breadcrumb:

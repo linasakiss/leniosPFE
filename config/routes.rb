@@ -328,6 +328,7 @@ Rails.application.routes.draw do
             get 'activate'
             get 'set_default'
             get 'set_to_draft'
+            patch :synchronize
           end
           resources :operations, except: %i[index show] do
             collection do
