@@ -23,7 +23,7 @@ class StockPicking < ApplicationRecord
   end
 
   def origin_document_name
-    origin_document&.reference.presence || origin_document&.beautiful_name
+    origin_document&.reference.presence || origin_document&.try(:beautiful_name) || origin_document&.try(:beautiful_number) || "#{origin_document_type} #{origin_document_id}"
   end
 
   private
