@@ -1,5 +1,5 @@
 <div id="fields-for-workorders" class="numerous">
-  <%= transaction_form.fields_for :transactions, @transactions, :child_index => 'replace_this' do |transaction_field| %>
+  <%= transaction_form.fields_for :transactions, Transaction.new, :child_index => 'replace_this' do |transaction_field| %>
     <div class="input-field">
       <div class="row">
         <div class="col s4">
@@ -8,7 +8,7 @@
         </div>
         <div class="col s4">
           <%= transaction_field.label :batch_id, t('.batch') %>
-          <%= transaction_field.collection_select :batch_id, @batches, :id, :name, {prompt: t('.select_batch') }, class: 'select2 browser-default select-transaction-product' %>
+          <%= transaction_field.collection_select :batch_id, @batches, :id, :name, {prompt: t('.select_batch') }, class: 'head-select browser-default select-transaction-product' %>
         </div>
         <div class="col s3">
           <%= transaction_field.label :quantity %>
@@ -17,64 +17,91 @@
         <%= transaction_field.hidden_field :transaction_type, value: "out" %>
         <%= transaction_field.hidden_field :user_id, value: current_user.id %>
         <%= transaction_field.hidden_field :warehouse_id, value: transaction_field.object.warehouse_id, class: "tran_warehouse" %>
-        <br><br>
+        <br>
+        <br>
         <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
       </div>
     </div>
   <% end %>
 </div>
-
 <div id="workorders">
-  <%= transaction_form.fields_for :transactions, @transactions, :child_index => 'replace_this' do |transaction_field| %>
-
-    <div class="input-field">
-      <div class="row" >
-        <div class="col s4">
-          <%= transaction_field.label :article %>
-          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'select2 browser-default select-transaction-product' %>
+  <% @delivery_note.transactions.each_with_index do |transaction, index| %>
+    <%= transaction_form.fields_for :transactions, transaction do |transaction_field| %>
+      <div class="input-field transaction-line" id="transaction_<%= index %>">
+        <div class="row" >
+          <div class="col s4">
+            <%= transaction_field.label :article %>
+            <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'select2 browser-default select-transaction-product' %>
+          </div>
+          <div class="col s4">
+            <%= transaction_field.label :batch_id, t('.batch') %>
+            <%= transaction_field.collection_select :batch_id, transaction_field.object.product_id ? @batches.where(product_id: transaction_field.object.product_id) : @batches, :id, :name, {prompt: t('.select_batch') }, class: 'select2 browser-default select-transaction-product' %>
+          </div>
+          <div class="col s3">
+            <%= transaction_field.label :quantity %>
+            <%= transaction_field.number_field :quantity %>
+            <%= transaction_field.hidden_field :transaction_type, value: "out" %>
+            <%= transaction_field.hidden_field :user_id, value: current_user.id%>
+            <%= transaction_field.hidden_field :warehouse_id, value: transaction_field.object.warehouse_id, class: "tran_warehouse"%>
+          </div>
+          <div >
+          </div>
+          <br>
+          <br>
+          <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
         </div>
-        <div class="col s4">
-          <%= transaction_field.label :batch_id, t('.batch') %>
-          <%= transaction_field.collection_select :batch_id, @batches, :id, :name, {prompt: t('.select_batch') }, class: 'select2 browser-default select-transaction-product' %>
-        </div>
-
-        <div class="col s3">
-          <%= transaction_field.label :quantity %>
-          <%= transaction_field.number_field :quantity %>
-          <%= transaction_field.hidden_field :transaction_type, value: "out" %>
-          <%= transaction_field.hidden_field :user_id, value: current_user.id%>
-          <%= transaction_field.hidden_field :warehouse_id, value: transaction_field.object.warehouse_id, class: "tran_warehouse"%>
-        </div>
-        
-                <div >
-
-        </div>
-        <br><br>
-        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
       </div>
-    </div>
+    <% end %>
   <% end %>
 </div>
-
- <%= link_to icon('add', 'left') + t('.add_product'), '#', class: 'btn-flat', :id => 'add-to-workorders' %>
-
- <br><br>
+<%= link_to icon('add', 'left') + t('.add_product'), '#', class: 'btn-flat', :id => 'add-to-workorders' %>
 
 <script type="text/javascript">
-  $(document).ready(function(){
-    Numerous.init({
+  function initDeliveryNoteForm() {
+
+
+  Numerous.init({
       'workorders' : {
         'add' : function(form){
           $('.head-select').select2();
           // $(form).find('input').first().css('display', 'contents');
           var warehouse_id = $("#delivery_note_warehouse_id :selected").val();
           $(".tran_warehouse").val(warehouse_id);
+          console.log("Warehouse ID set to:", warehouse_id);
         },
         'remove' : function(form){
             $(form).find('input').remove();
             $('.numerous-remove-field').remove();
         }
       }
+
     });
-  });
+  }
+
+    function RemoveEmptyTransaction() {
+  const transaction = $('#transaction_0');
+  if (transaction.length === 0) return;
+
+  const totalTransactions = $('.transaction-line').length;
+  if (totalTransactions <= 1) {
+    console.log("Skip removal — only one transaction present.");
+    return;
+  }
+
+  const productVal  = transaction.find('[name*="[product_id]"]').val();
+  const batchVal    = transaction.find('[name*="[batch_id]"]').val();
+  const quantityVal = transaction.find('[name*="[quantity]"]').val();
+
+  const allEmpty = (!productVal || productVal === '') &&
+                   (!batchVal || batchVal === '') &&
+                   (!quantityVal || quantityVal === '');
+  if (allEmpty) {
+    console.log("Removing transaction_0 — all fields empty and multiple transactions exist.");
+    transaction.remove();
+  } else {
+    console.log("transaction_0 not removed — some fields filled.");
+  }
+    }
+   document.addEventListener("turbo:load", initDeliveryNoteForm);
+   document.addEventListener("turbo:frame-render", RemoveEmptyTransaction);
 </script>

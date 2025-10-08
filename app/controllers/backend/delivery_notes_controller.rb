@@ -13,6 +13,23 @@ module Backend
       @delivery_note = DeliveryNote.new
       @transactions  = @delivery_note.transactions.new
       preload_batches_data
+      return if params[:order_id].blank?
+
+      if params[:order_id].present?
+        @delivery_note.order_id = params[:order_id]
+        demand_line_items = @delivery_note.order.demand_line_items
+        @products = Product.where(id: demand_line_items.pluck(:product_id))
+        preload_batches_data(@products.pluck(:id))
+        demand_line_items.each do |dli|
+          @delivery_note.transactions.build(product_id: dli.product_id, quantity: dli.quantity)
+        end
+      else
+        preload_batches_data
+      end
+
+      @delivery_note_transaction = @delivery_note.transactions.build if @delivery_note.transactions.empty?
+
+      @transactions = @delivery_note.transactions
     end
 
     def create
@@ -99,8 +116,8 @@ module Backend
       @delivery_note = DeliveryNote.find(params[:id])
     end
 
-    def preload_batches_data
-      @batches = Batch.includes(:product, :supplier, transactions: :warehouse)
+    def preload_batches_data(product_ids = nil)
+      @batches = Batch.includes(:product, :supplier, transactions: :warehouse).where(product_id: product_ids || @products.pluck(:id))
       allocated_sums = AllocatedProduct.where(batch_id: @batches.pluck(:id)).where('created_at > ?', 4.months.ago).group(:batch_id).sum(:quantity)
 
       @batches.each do |batch|

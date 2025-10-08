@@ -51,7 +51,11 @@ class Batch < ApplicationRecord
   def assign_unit_price
     return unless product.is_component?
 
-    new_price = product.prices.where(price_type: 0)&.max_by(&:created_at)&.amount
+    new_price = if supplier
+                  product.prices.where(price_type: 0, supplier: supplier)&.max_by(&:created_at)&.amount
+                else
+                  product.prices.where(price_type: 0, supplier: nil)&.max_by(&:created_at)&.amount
+                end
     update_column(:unit_price, new_price) if new_price
   end
 

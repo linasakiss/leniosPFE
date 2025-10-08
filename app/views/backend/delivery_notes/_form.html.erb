@@ -1,64 +1,55 @@
 <%= form_for(@delivery_note) do |f| %>
-    <% if @delivery_note.errors.any? %>
-        <div id="error_explanation">
-            <h2><%= pluralize(@delivery_note.errors.count, "error") %> prohibited this warehouse from being saved:</h2>
-            <ul>
-              <% @delivery_note.errors.full_messages.each do |message| %>
-                  <li><%= message %></li>
-              <% end %>
-            </ul>
-        </div>
-    <% end %>
-
+  <% if @delivery_note.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@delivery_note.errors.count, "error") %> prohibited this warehouse from being saved:</h2>
+      <ul>
+        <% @delivery_note.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div>
+    <div class="row">
+      <div class=" input-field col s3">
+        <%= f.label :numero, t('.number') %>
+        <%= f.number_field :number, value: @delivery_note.number || DeliveryNote.find_number %>
+      </div>
+    </div>
+  </div>
+  <%= turbo_frame_tag 'new_delivery_note_fields', data: { controller: 'navigate' } do %>
     <div>
-        <div class="row">
-            <div class=" input-field col s3">
-                <%= f.label :numero, t('.number') %>
-                <%= f.number_field :number, value: @delivery_note.number || DeliveryNote.find_number %>
-            </div>
+      <div class="row">
+        <div class="input-field col s5" id="order_select">
+          <%= f.label :commande %>
+          <%= f.collection_select(:order_id, Order.includes(:customer).where.not(step: 'archived'), :id, :customized_number, { prompt: t('.choose_order'), selected: params[:order_id] || @delivery_note.order_id }, class: 'select2 browser-default', data: { action: 'change->navigate#to', url: new_delivery_note_path, param_key: 'order_id' }) %>
         </div>
-    </div>
-
-    <div>
-        <div class="row">
-            <div class="input-field col s7">
-                <%= f.label :warehouse, t('.Warehouse') %>
-                <%= f.collection_select(:warehouse_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: t('.choose_warehouse'), selected: params[:warehouse_id] || @delivery_note.warehouse_id },class: 'select2 browser-default') %>
-            </div>
-            <div class="input-field col s4" id="order_select">
-                <%= f.label :commande %>
-                <%= f.collection_select(:order_id, Order.includes(:customer).where.not(step: 'archived'), :id, :customized_number, { prompt: t('.choose_order'), selected: params[:order_id] || @delivery_note.order_id }, class: 'select2 browser-default') %>
-            </div>
+ 
+        <div class="input-field col s7">
+          <%= f.label :warehouse, t('.Warehouse') %>
+          <%= f.collection_select(:warehouse_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: t('.choose_warehouse'), selected: params[:warehouse_id] || @delivery_note.warehouse_id },class: 'select2 browser-default') %>
         </div>
+      </div>
     </div>
-
     <div class="input-field">
-        <i class="material-icons prefix">note</i>
-
-        <%= f.label :note, t('.Notice') %>
-        <%= f.text_field :note %>
+      <i class="material-icons prefix">note</i>
+      <%= f.label :note, t('.Notice') %>
+      <%= f.text_field :note %>
     </div>
-
     <div class="input-field">
-        <i class="material-icons prefix">timer</i>
-
-        <%= f.label :delivery_date, t('.delivery_date')  %>
-        <%= f.text_field :duedate, class: 'datepicker' %>
+      <i class="material-icons prefix">timer</i>
+      <%= f.label :delivery_date, t('.delivery_date')  %>
+      <%= f.text_field :duedate, class: 'datepicker' %>
     </div>
-
-    <% if @delivery_note.transactions.count.zero? %>
-        <div class="workorders-form">
-        <%= render 'nested_form', transaction_form: f %>
-        </div>
-    <% end %>
-
+    <div class="workorders-form">
+      <%= render 'nested_form', transaction_form: f %>
+    </div>
     <div class="actions">
-        <%= f.submit  t('.delivery_note_submit'), class: 'btn' %>
+      <%= f.submit  t('.delivery_note_submit'), class: 'btn' %>
     </div>
     <br>
+  <% end %>
 <% end %>
-
-
 <script type="text/javascript">
   $(document).ready(function(){
     $('select').formSelect();
