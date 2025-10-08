@@ -164,8 +164,12 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
   } else {
     const jsonObject = JSON.parse(decodedText);
     $.get("/stock/find_batch_by_number.json?number=" + jsonObject.lot, function(batch) {
-      if (batch) {            
+      if (batch) {   
+        // set Batch         
         $('#scanned_batch_id').val(batch.id);
+        $('#transaction_batch_attributes_number').val(batch.number); // Set the batch number for transaction IN
+        $('#transaction_batch_attributes_number').addClass('valid');
+
         $('#scanned_product_id').val(JSON.parse(decodedText).product_id);
         $('#scanner-product-select').val(JSON.parse(decodedText).product_id); // Select the product from options
         $('#production-date').val(batch.production_date ); // Select the product from options
