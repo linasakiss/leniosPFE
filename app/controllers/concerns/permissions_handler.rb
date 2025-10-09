@@ -76,6 +76,10 @@ module PermissionsHandler
     user_roles.include?(ROLES[0]) || user_roles.include?('stock') || user_roles.include?('stock_admin')
   end
 
+  def user_has_role_stock_admin?
+    user_roles.include?(ROLES[0]) || user_roles.include?('stock_admin')
+  end
+
   def user_has_role_production?
     user_roles.include?(ROLES[0]) || user_roles.include?('production') || user_roles.include?('production_admin')
   end

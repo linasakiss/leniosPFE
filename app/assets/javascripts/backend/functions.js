@@ -352,37 +352,19 @@ function onSearchBatchByScan(decodedText, decodedResult) {
 
     // Parse the QR scan data (assuming the data is in JSON format)
     const scanData = JSON.parse(decodedText);
-
     // Ensure that we have a lot number (or use product_id if available)
-    const lotNumber = scanData.lot || scanData.qty || '';
-    const productId = scanData.product_id || '';
+    const lotNumber = scanData.lot;
+    
 
-    // Ensure there is a valid lot number to search for
-    if (lotNumber) {
-      // Find the form element and prepare the hidden inputs
-      const form = document.getElementById('smart-scan-form');
-      const productIdInput = document.createElement('input');
-      const searchInput = document.createElement('input');
+    
+    // Find the form element and prepare the hidden inputs
+    const searchInput = document.getElementById('search_input');
+    const form = document.getElementById('search-form');
 
-      // Set the type and names for the hidden inputs
-      productIdInput.type = 'hidden';
-      productIdInput.name = 'product_id';
-      productIdInput.value = productId;
+    searchInput.value = lotNumber;
 
-      searchInput.type = 'hidden';
-      searchInput.name = 'search';
-      searchInput.value = lotNumber;
-
-      // Append the hidden inputs to the form
-      form.appendChild(productIdInput);
-      form.appendChild(searchInput);
-
-      // Submit the form
-      form.submit();
-    } else {
-      // Handle the case where no valid lot number is found
-      alert("Lot number not found in the scanned QR code.");
-    }
+    // Submit the form
+    form.submit();
 
   } catch (e) {
     // Log any errors and alert the user

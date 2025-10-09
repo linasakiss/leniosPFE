@@ -252,11 +252,15 @@ module Backend
     end
 
     def destroy
-      return redirect_to warehouse_transactions_path(@warehouse), alert: t('.not_admin') unless user_has_role_admin?
+      return redirect_to warehouse_transactions_path(@warehouse), alert: t('.not_admin') unless user_has_role_stock_admin?
 
       if @transaction.destroy
+        return redirect_to params[:back_url], notice: t('.notice') if params[:back_url]
+
         redirect_back(fallback_location: warehouse_transactions_path(@warehouse), notice: t('.notice'))
       else
+        return redirect_to params[:back_url], alert: @transaction.errors.full_messages.join(', ') if params[:back_url]
+
         redirect_back(fallback_location: warehouse_transactions_path(@warehouse), alert: @transaction.errors.full_messages.join(', '))
       end
     end

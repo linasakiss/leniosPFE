@@ -34,7 +34,7 @@
               <% end %>
             </li>
             <li>
-              <%= link_to warehouse_transaction_path(transaction.warehouse, transaction), method: :delete, data: { confirm: t('.confirm') }, id: "delete_transaction", class: "flex items-center" do %>
+              <%= link_to warehouse_transaction_path(transaction.warehouse, transaction, back_url: local_assigns[:back_url]), method: :delete, data: { confirm: t('.confirm') }, id: "delete_transaction", class: "flex items-center" do %>
                 <i class="material-icons text-red-500">delete</i>
                 <span><%= t('.delete') %></span>
               <% end %>
