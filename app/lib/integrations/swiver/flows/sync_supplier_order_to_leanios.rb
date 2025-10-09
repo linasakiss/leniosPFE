@@ -54,25 +54,28 @@ module Integrations
           product_data = line['product']
           return nil unless product_data
 
-          internal_ref = product_data['internal_ref']
-          swiver_ref   = product_data['reference']
-          swiver_id    = product_data['id']
+          manufacturer_ref = product_data['manufacturer_ref']
+          internal_ref     = product_data['internal_ref']
+          swiver_ref       = product_data['reference']
+          swiver_id        = product_data['id']
 
-          leanios_product = ::Product.find_by(reference: internal_ref.presence || swiver_ref)
+          prioritized_reference = manufacturer_ref.presence || internal_ref.presence || swiver_ref.presence
+
+          leanios_product = ::Product.find_by(reference: prioritized_reference)
           leanios_product ||= ::Product.find_by(foreign_id: swiver_id)
           leanios_product ||= ::Product.find_by(name: product_data['name'])
 
           if leanios_product
             updates = {}
-            updates[:reference]  = internal_ref.presence || swiver_ref if leanios_product.reference.blank?
-            updates[:foreign_id] = product_data['id'] if leanios_product.foreign_id.blank?
+            updates[:reference]  = prioritized_reference if leanios_product.reference.blank? || leanios_product.reference != prioritized_reference
+            updates[:foreign_id] = swiver_id if leanios_product.foreign_id.blank? || leanios_product.foreign_id != swiver_id
             leanios_product.update!(updates) if updates.any?
             Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
             leanios_product
           else
             new_product = ::Product.create!(
               foreign_id: product_data['id'],
-              reference: internal_ref.presence || swiver_ref,
+              reference: prioritized_reference,
               name: product_data['name'],
               unit: product_data.dig('unit', 'code'),
               is_component: true

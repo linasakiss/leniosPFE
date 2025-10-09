@@ -1461,6 +1461,7 @@ fr:
         edit_delivery_note: Modifier Bon de Livraison
         notice: Avis
         reference: Référence
+        swiver_id: Swiver ID
         warehouse_shop: " Entrepôt / Magazin"
       update:
         updated: Le bon de livraison a été mis à jour avec succès.

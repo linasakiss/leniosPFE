@@ -4,6 +4,7 @@ class DeliveryNote < ApplicationRecord
   belongs_to :company, optional: true
   belongs_to :warehouse
   belongs_to :order, optional: true
+  has_one :customer, through: :order
   belongs_to :batch, optional: true
   has_many :transactions, as: :transactionable
   has_many :origin_documents, as: :origin_document, class_name: 'StockPicking', dependent: :destroy, inverse_of: :origin_document

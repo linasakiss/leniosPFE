@@ -24,6 +24,14 @@ module Api
           else
             Rails.logger.info 'Skipped delivery note sync: swiver_delivery_note disabled'
           end
+        when 'document.deliverynote.status.created'
+          if swiver_integration&.connection_warehouse&.[]('deliverynote_flow')
+            Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver
+              .new(Apartment::Tenant.current)
+              .update_deliverynote_reference(params[:objectId])
+          else
+            Rails.logger.info 'Skipped delivery note sync: deliverynote_flow disabled'
+          end
         when 'document.supplierorder.status.valid'
           sync_supplierorder_to_leanios
         else
@@ -40,6 +48,13 @@ module Api
         Integrations::Swiver::Flows::SyncOrderToLeanios
           .new(company_subdomain, user_id)
           .sync_from_swiver(params[:objectId])
+      end
+
+      def update_deliverynote_reference
+        company_subdomain = Apartment::Tenant.current
+        Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver
+          .new(company_subdomain)
+          .update_deliverynote_reference(params[:objectId])
       end
 
       def sync_supplierdeliverynote_to_leanios

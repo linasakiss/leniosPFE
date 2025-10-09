@@ -22,7 +22,7 @@ module Integrations
             synced_products << synced_product if synced_product&.id
           end
 
-          return if synced_products.empty?
+          return if synced_products.empty? || leanios_delivery_note.foreign_id.present?
 
           draft_document = Integrations::Swiver::Document.create_draft(api_key, { type: '5' })
           return unless draft_document.is_a?(Hash) && draft_document['id']
@@ -32,31 +32,40 @@ module Integrations
 
           Integrations::Swiver::Document.update(api_key, draft_document['id'], payload)
 
-          transitioned_document = Integrations::Swiver::Document.change_state(api_key, draft_document['id'], { transition: 'to_created' })
+          leanios_delivery_note.update(
+            foreign_id: draft_document['id']
+          )
+          Rails.logger.info "DeliveryNote draft created in Swiver: foreign_id #{draft_document['id']}"
+        end
 
+        def update_deliverynote_reference(swiver_document_id)
+          leanios_delivery_note = DeliveryNote.find_by(foreign_id: swiver_document_id)
+          return unless leanios_delivery_note
+          return if leanios_delivery_note.reference.present?
+
+          transitioned_document = Integrations::Swiver::Document.find(api_key, swiver_document_id)
           if transitioned_document&.reference.present?
-            out_transactions.each { |transaction| transaction.update_columns(foreign_id: draft_document['id']) }
-            leanios_delivery_note.update(
-              foreign_id: draft_document['id'],
-              reference: transitioned_document&.reference
-            )
-            Rails.logger.info "DeliveryNote sync successful: #{transitioned_document&.reference}"
+            leanios_delivery_note.update(reference: transitioned_document.reference)
+            Rails.logger.info "DeliveryNote reference updated: #{transitioned_document.reference}"
           else
-            Rails.logger.error "DeliveryNote sync failed for id #{delivery_note_id}"
+            Rails.logger.error "No reference found in Swiver for DeliveryNote foreign_id #{swiver_document_id}"
           end
         end
 
         private
 
         def build_payload_for_delivery_note(leanios_delivery_note, out_transactions)
-          leanios_customer = ::Customer.find_by(id: swiver_integration.leanios_customer)
-
+          leanios_customer = leanios_delivery_note.customer
           if leanios_customer.nil?
-            swiver_integration.create_and_sync_customer_and_supplier
-            leanios_customer = ::Customer.find_by(id: swiver_integration.reload.leanios_customer)
-            return {} if leanios_customer.nil?
+            leanios_customer = ::Customer.find_by(id: swiver_integration.leanios_customer)
+            if leanios_customer.nil?
+              swiver_integration.create_and_sync_customer_and_supplier
+              leanios_customer = ::Customer.find_by(id: swiver_integration.reload.leanios_customer)
+              return {} if leanios_customer.nil?
+            end
           end
 
+          Integrations::Swiver::Flows::SyncCustomer.new(Apartment::Tenant.current).send_to_swiver(leanios_customer)
           contact = Integrations::Swiver::Customer.find(api_key, leanios_customer.foreign_id.to_i)
           return {} if contact.nil?
 

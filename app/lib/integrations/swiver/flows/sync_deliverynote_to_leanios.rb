@@ -46,12 +46,7 @@ module Integrations
           transactions = []
 
           swiver_deliverynote.document_lines.each do |line|
-            internal_ref = line.dig('product', 'internal_ref')
-            swiver_ref   = line.dig('product', 'reference')
-
-            product = ::Product.find_by(reference: internal_ref.presence || swiver_ref) ||
-                      ::Product.find_by(foreign_id: line.dig('product', 'id'))
-            product ||= sync_product(line)
+            product = sync_product(line)
             next unless product
 
             quantity = line['qty'].to_f
@@ -102,19 +97,22 @@ module Integrations
           product_data = line['product']
           return unless product_data
 
-          internal_ref = product_data['internal_ref']
-          swiver_ref   = product_data['reference']
+          manufacturer_ref = product_data['manufacturer_ref'].presence
+          internal_ref     = product_data['internal_ref'].presence
+          swiver_ref       = product_data['reference'].presence
+          swiver_id        = product_data['id']
+          prioritized_reference = manufacturer_ref || internal_ref || swiver_ref
 
-          leanios_product = ::Product.find_by(reference: internal_ref.presence || swiver_ref) ||
-                            ::Product.find_by(foreign_id: product_data['id'])
+          leanios_product = ::Product.find_by(reference: prioritized_reference) ||
+                            ::Product.find_by(foreign_id: swiver_id)
 
           if leanios_product
             updates = {}
-            updates[:reference]  = internal_ref.presence || swiver_ref if leanios_product.reference.blank?
-            updates[:foreign_id] = product_data['id'] if leanios_product.foreign_id.blank?
+            updates[:reference]  = prioritized_reference if leanios_product.reference.blank? || leanios_product.reference != prioritized_reference
+            updates[:foreign_id] = swiver_id if leanios_product.foreign_id.blank? || leanios_product.foreign_id != swiver_id
 
             if updates.any?
-              leanios_product.update(updates)
+              leanios_product.update!(updates)
               Rails.logger.info "Updated Product #{leanios_product.name} with #{updates.inspect}"
             else
               Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
@@ -124,26 +122,16 @@ module Integrations
           end
 
           product_params = {
-            foreign_id: product_data['id'],
-            reference: internal_ref.presence || swiver_ref,
+            foreign_id: swiver_id,
+            reference: prioritized_reference,
             name: product_data['name'],
             unit: product_data.dig('unit', 'code'),
             is_final_product: true
           }
 
-          begin
-            new_product = ::Product.create(product_params)
-            if new_product.persisted?
-              Rails.logger.info "Product created in Leanios: #{new_product.name}"
-              new_product
-            else
-              Rails.logger.error "Failed to create product in Leanios: #{new_product.errors.full_messages.join(', ')}"
-              nil
-            end
-          rescue StandardError => e
-            Rails.logger.error "Error while creating product in Leanios: #{e.message}"
-            nil
-          end
+          new_product = ::Product.create!(product_params)
+          Rails.logger.info "Product created in Leanios: #{new_product.name}"
+          new_product
         end
       end
     end
