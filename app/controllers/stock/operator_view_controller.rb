@@ -47,13 +47,13 @@ module Stock
         @transaction.batch.product = @transaction.product if @transaction.batch
       end
 
-      @transaction.batch.printer_id = @transaction.warehouse.printer_id if @transaction.warehouse&.printer&.present?
+      @transaction.batch&.printer_id = @transaction.warehouse.printer_id if @transaction.warehouse&.printer&.present?
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
 
       Transaction.transaction do
         if @transaction.save
           update_destination_warehouse if params[:destination_warehouse_id]
-          if @current_company.tracaebility_feature
+          if @current_company.tracaebility_feature && @transaction.batch.present?
             redirect_to batch_path(@transaction.batch), notice: t('.success')
           else
             redirect_to stock_operator_view_path, notice: t('.success')
@@ -63,6 +63,12 @@ module Stock
           @warehouses = Warehouse.undeleted_warehouse.select(:id, :name)
           @orders = Order.where(step: %w[pending production stocked])
           params[:transaction_type] = @transaction.transaction_type
+          @batches = Batch.available.includes(:product, :supplier, transactions: :warehouse)
+          if params[:product_id]
+            @product = Product.find(params[:product_id])
+            @transaction.product = @product
+            @batches = @product.batches.available.includes(:product, :supplier, transactions: :warehouse)
+          end
           render :new_transaction
         end
       end

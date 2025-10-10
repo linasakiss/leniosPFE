@@ -630,7 +630,7 @@ class Production < ApplicationRecord
     if WEIGHT_UNITS.include?(association.unit) && total_weight.present? && proportion.present?
       total_weight * association.proportion / (proportion / 1000)
     else
-      quantity * association.proportion
+      quantity.to_f * association.proportion
     end
   end
 
