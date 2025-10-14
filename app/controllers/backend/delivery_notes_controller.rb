@@ -11,11 +11,9 @@ module Backend
 
     def new
       @delivery_note = DeliveryNote.new
-      @transactions  = @delivery_note.transactions.new
       preload_batches_data
-      return if params[:order_id].blank?
 
-      if params[:order_id].present?
+      if params[:order_id].present? && params[:preselect_items].present?
         @delivery_note.order_id = params[:order_id]
         demand_line_items = @delivery_note.order.demand_line_items
         @products = Product.where(id: demand_line_items.pluck(:product_id))

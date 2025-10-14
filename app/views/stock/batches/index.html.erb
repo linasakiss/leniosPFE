@@ -9,7 +9,7 @@
 
 <% content_for :subnav do %> 
   <div>
-    <%= render 'partials/subnav_search', path: batches_path %>
+    <%= render 'partials/subnav_search', path: batches_path, oninput: 'handleSmartScan(event)' %>
   </div>
   <div class="btn-floating" onclick="toggleScanner()" >
     <i class="material-icons ">qr_code_scanner</i>  

@@ -5,7 +5,7 @@
 <% end %>
 
 <% content_for :subnav do %>
-  <%= render 'partials/subnav_search', onkeyup: "searchList('icon_prefix')" %>
+  <%= render 'partials/subnav_search', onkeyup: "searchList('search_input')" %>
   <%= render 'partials/pages_toggle', paths: [overview_products_navigator_index_path, products_path], icons: ['featured_video', 'format_list_bulleted'] %>
   <%= render 'partials/subnav_link', path: new_product_path, text: t('.add_product'), icon_key: 'add' %>
 <% end %>

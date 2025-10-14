@@ -41,14 +41,15 @@
             <%= transaction_field.label :quantity %>
             <%= transaction_field.number_field :quantity %>
             <%= transaction_field.hidden_field :transaction_type, value: "out" %>
-            <%= transaction_field.hidden_field :user_id, value: current_user.id%>
+            <%= transaction_field.hidden_field :user_id, value: current_user.id %>
             <%= transaction_field.hidden_field :warehouse_id, value: transaction_field.object.warehouse_id, class: "tran_warehouse"%>
+            <%= transaction_field.check_box :_destroy, checked: false, class: 'destroy_line' %>
           </div>
           <div >
           </div>
           <br>
           <br>
-          <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
+          <%= link_to icon('clear'), '#', :class => 'num-remove grey-text' %>
         </div>
       </div>
     <% end %>
@@ -60,7 +61,7 @@
   function initDeliveryNoteForm() {
 
 
-  Numerous.init({
+    Numerous.init({
       'workorders' : {
         'add' : function(form){
           $('.head-select').select2();
@@ -77,30 +78,36 @@
 
     });
   }
+  $( ".num-remove" ).on( "click", function(e) {
+      // console.log($(this).closest(".input-field").find('input:checkbox:first').val('1'));
+    $(this).parent().find('.destroy_line').prop('checked', true);
+    $(this).closest(".input-field").remove();
+    e.preventDefault();
+  });
 
-    function RemoveEmptyTransaction() {
-  const transaction = $('#transaction_0');
-  if (transaction.length === 0) return;
+  function RemoveEmptyTransaction() {
+    const transaction = $('#transaction_0');
+    if (transaction.length === 0) return;
 
-  const totalTransactions = $('.transaction-line').length;
-  if (totalTransactions <= 1) {
-    console.log("Skip removal — only one transaction present.");
-    return;
-  }
+    const totalTransactions = $('.transaction-line').length;
+    if (totalTransactions <= 1) {
+      console.log("Skip removal — only one transaction present.");
+      return;
+    }
 
-  const productVal  = transaction.find('[name*="[product_id]"]').val();
-  const batchVal    = transaction.find('[name*="[batch_id]"]').val();
-  const quantityVal = transaction.find('[name*="[quantity]"]').val();
+    const productVal  = transaction.find('[name*="[product_id]"]').val();
+    const batchVal    = transaction.find('[name*="[batch_id]"]').val();
+    const quantityVal = transaction.find('[name*="[quantity]"]').val();
 
-  const allEmpty = (!productVal || productVal === '') &&
-                   (!batchVal || batchVal === '') &&
-                   (!quantityVal || quantityVal === '');
-  if (allEmpty) {
-    console.log("Removing transaction_0 — all fields empty and multiple transactions exist.");
-    transaction.remove();
-  } else {
-    console.log("transaction_0 not removed — some fields filled.");
-  }
+    const allEmpty = (!productVal || productVal === '') &&
+                    (!batchVal || batchVal === '') &&
+                    (!quantityVal || quantityVal === '');
+    if (allEmpty) {
+      console.log("Removing transaction_0 — all fields empty and multiple transactions exist.");
+      transaction.remove();
+    } else {
+      console.log("transaction_0 not removed — some fields filled.");
+    }
     }
    document.addEventListener("turbo:load", initDeliveryNoteForm);
    document.addEventListener("turbo:frame-render", RemoveEmptyTransaction);

@@ -8,12 +8,20 @@
 <% if local_assigns[:preload] %>
   <script>
 
-    const html5QrCode = new Html5Qrcode("reader", { formatsToSupport: [ Html5QrcodeSupportedFormats.EAN_13,  Html5QrcodeSupportedFormats.QR_CODE] });
+    const html5QrCode = new Html5Qrcode("reader", { verbose: false, yformatsToSupport: [ Html5QrcodeSupportedFormats.EAN_13,  Html5QrcodeSupportedFormats.QR_CODE] });
     const config =  { 
-      fps: 5, 
-      qrbox: { width: "<%= local_assigns[:qr_box_width] || 320 %>", height: 220 },
+      fps: 12, 
+      qrbox: { width: "<%= local_assigns[:qr_box_width] || 320 %>", height: 260 },
       rememberLastUsedCamera: true,
-      };
+      videoConstraints: {
+        facingMode: "environment",
+        focusMode: "continuous",      // ✅ continuous autofocus
+        advanced: [
+          { focusMode: "continuous" }, // ✅ redundancy for compatibility
+          { autoFocus: true }          // ✅ enable camera autofocus
+        ]
+      }
+    };
 
     html5QrCode.start({ facingMode: "environment" }, config, eval("<%= local_assigns[:callback] %>"));
 

@@ -1,5 +1,4 @@
 <%= turbo_frame_tag "quality_control_warehouse", data: { controller: 'navigate' } do %>
-<%= render "shared/flash" %>
 <%= form_with url: new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id), method: :get, local: true, id: 'product_transaction_form' do |f| %>
 <div class="grid grid-cols-2 gap-2">
   <div class="input-field">
