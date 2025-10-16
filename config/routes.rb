@@ -352,6 +352,7 @@ Rails.application.routes.draw do
         collection do
           get 'new_inplace'
           post 'inplace_create'
+          get 'export_products_with_boms_excel', defaults: { format: :xlsx }
         end
         resources :prices
         resources :packagings do

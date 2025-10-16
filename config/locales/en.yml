@@ -137,6 +137,9 @@ en:
         quality: Quality
         stock: Stock
         supply: Supply
+      component:
+        name: Component Name
+        reference: Component Reference
       consumed_article:
         batch: Batch
         cost: Total Cost
@@ -1824,6 +1827,8 @@ en:
       estimation:
         Total_estimated_time: Total estimated time
         estimation: Estimate
+      export_products_with_boms_excel:
+        export_with_bom_title: Products with Bills of Materials (BOMs)
       form:
         alert_duration: Alert duration
         article_references: Article references? (Optional)
@@ -4477,6 +4482,7 @@ en:
         choose_a_product: Please Select Item
         close: Close
         deleted_products: Deleted products
+        export_to_excel: Export to excel
         import_articles: Import products by xls or csv file
         new_product_link: Add An Item
         no_products: You have no articles.

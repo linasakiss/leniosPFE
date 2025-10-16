@@ -193,3 +193,7 @@ gem 'chunky_png', '~> 1.4'
 gem 'barby', '~> 0.6.8'
 
 gem 'doorkeeper', '~> 5.8'
+
+gem 'axlsx'
+
+gem 'axlsx_rails'

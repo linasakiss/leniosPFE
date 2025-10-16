@@ -225,6 +225,17 @@ module Backend
       end
     end
 
+    def export_products_with_boms_excel
+      @products = Product.includes(boms: { associations: :component }).to_a.sort_by { |p| [p.reference.blank? ? 1 : 0, p.reference.to_s] }
+
+      respond_to do |format|
+        format.xlsx do
+          render xlsx: 'export_products_with_boms_excel',
+                 filename: "products_with_boms_#{Time.zone.today}.xlsx"
+        end
+      end
+    end
+
     private
 
     def set_product
@@ -273,6 +284,27 @@ module Backend
           batch_id: batch.id,
           date: Time.zone.now
         )
+      end
+    end
+
+    def generate_products_with_boms_csv
+      CSV.generate(headers: true) do |csv|
+        csv << ['Product Reference', 'Product Name', 'Component Reference', 'Component Name', 'Proportion']
+
+        Product.includes(boms: { associations: :component }).find_each do |product|
+          next unless product.default_bom
+
+          product.default_bom.associations.each do |assoc|
+            component = assoc.component
+            csv << [
+              product.reference,
+              product.name,
+              component&.reference,
+              component&.name,
+              assoc.proportion
+            ]
+          end
+        end
       end
     end
 

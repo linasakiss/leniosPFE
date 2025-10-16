@@ -137,6 +137,9 @@ de:
         quality: Qualität
         stock: Lagerbestand
         supply: Einkauf
+      component:
+        name: Komponentenname
+        reference: Komponentenreferenz
       consumed_article:
         batch: Batch
         cost: Gesamtkosten
@@ -1824,6 +1827,8 @@ de:
       estimation:
         Total_estimated_time: Geschätzte Gesamtzeit
         estimation: Schätzung
+      export_products_with_boms_excel:
+        export_with_bom_title: Produkte mit Stücklisten (BOMs)
       form:
         alert_duration: Dauer der Warnmeldung
         article_references: Artikelreferenzen? (Optional)
@@ -4477,6 +4482,7 @@ de:
         choose_a_product: Bitte wählen Sie einen Artikel aus
         close: Nah dran
         deleted_products: gelöschte Produkte
+        export_to_excel: Export nach Excel
         import_articles: Produkte durch xls oder csv Datein importieren
         new_product_link: Bitte fügen Sie einen Artikel hinzu
         no_products: Es sind keine Artikel vorhanden.

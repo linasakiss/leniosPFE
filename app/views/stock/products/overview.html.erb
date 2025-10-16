@@ -10,7 +10,10 @@
   <div class="grid grid-cols-3">
     <%= render 'partials/subnav_link', path: new_product_path, text: t('.add_product'), icon_key: 'add' %>
     <%= render  'partials/subnav_link', path: deleted_products_product_path(@products) , text: t('.deleted_products'), icon_key: 'delete' %>
-    <%= link_to icon('upload'), new_products_import_path, class: "btn-floating waves-effect waves-light btn ml-2 tooltipped", "data-position": "bottom", "data-tooltip": t('.import_articles') %>
+    <div class="flex items-center space-x-3">
+      <%= link_to icon('upload'), new_products_import_path, class: "btn-floating waves-effect waves-light btn ml-2 tooltipped", "data-position": "bottom", "data-tooltip": t('.import_articles') %>
+      <%= link_to t('.export_to_excel'), export_products_with_boms_excel_products_path, class: "btn" %>
+    </div>
   </div>
 <% end %>
 

@@ -137,6 +137,9 @@ fr:
         quality: Qualité
         stock: Stock
         supply: Approvisonnement
+      component:
+        name: Nom du composant
+        reference: Référence du composant
       consumed_article:
         batch: lot
         cost: Couts total
@@ -1824,6 +1827,8 @@ fr:
       estimation:
         Total_estimated_time: Temps total estimé
         estimation: Estimation
+      export_products_with_boms_excel:
+        export_with_bom_title: Produits avec nomenclatures (BOM)
       form:
         alert_duration: Durée de l'alerte
         article_references: Références de l'article ? (Optionelle)
@@ -4477,6 +4482,7 @@ fr:
         choose_a_product: Veuillez Choisir Un Article
         close: Fermer
         deleted_products: Produits supprimés
+        export_to_excel: Exporter Excel
         import_articles: Importer des produits par fichier xls ou csv
         new_product_link: Ajouter un Article
         no_products: Vous n'avez pas d'articles.

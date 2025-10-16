@@ -1,0 +1,126 @@
+require 'axlsx'
+
+wb = xlsx_package.workbook
+
+# --------------------------
+# Styles
+# --------------------------
+styles = wb.styles
+
+title_style = styles.add_style(
+  b: true,
+  sz: 16,
+  alignment: { horizontal: :center, vertical: :center }
+)
+
+header_style = styles.add_style(
+  bg_color: '4F81BD',
+  fg_color: 'FFFFFF',
+  b: true,
+  sz: 12,
+  alignment: { horizontal: :center, vertical: :center },
+  border: { style: :thin, color: 'FFFFFF' }
+)
+
+centered_style = styles.add_style(
+  alignment: { horizontal: :center, vertical: :center },
+  border: { style: :thin, color: 'DDDDDD' }
+)
+
+left_style = styles.add_style(
+  alignment: { horizontal: :left, vertical: :center },
+  border: { style: :thin, color: 'DDDDDD' }
+)
+
+centered_alt_style = styles.add_style(
+  bg_color: 'E0E0E0',
+  alignment: { horizontal: :center, vertical: :center },
+  border: { style: :thin, color: 'DDDDDD' }
+)
+
+left_alt_style = styles.add_style(
+  bg_color: 'E0E0E0',
+  alignment: { horizontal: :left, vertical: :center },
+  border: { style: :thin, color: 'DDDDDD' }
+)
+
+# --------------------------
+# Worksheet
+# --------------------------
+wb.add_worksheet(name: 'Products with BOMs') do |sheet|
+  # Logo
+  logo_path = Rails.root.join('app/assets/images/leanios-logo.png')
+  if File.exist?(logo_path)
+    sheet.add_image(image_src: logo_path.to_s, noSelect: true, noMove: true) do |image|
+      image.width = 180
+      image.height = 50
+      image.start_at 0, 0
+    end
+  end
+
+  # Row height for logo
+  sheet.add_row [], height: 60
+
+  # Title
+  sheet.add_row [t('.export_with_bom_title')], style: title_style, height: 25
+  sheet.merge_cells('A2:E2')
+
+  # Spacer
+  sheet.add_row []
+
+  # Header
+  sheet.add_row [
+    t('activerecord.attributes.product.reference'),
+    t('activerecord.attributes.product.name'),
+    t('activerecord.attributes.component.reference'),
+    t('activerecord.attributes.component.name'),
+    t('activerecord.attributes.association.proportion'),
+    t('activerecord.attributes.association.unit')
+  ], style: header_style
+
+  # --------------------------
+  # Data rows: alternating product color
+  # --------------------------
+  # Keep a row counter
+  use_alt_color = false
+
+  @products.each do |product|
+    # Determine row style for this product (6 columns)
+    row_style_for_product = if use_alt_color
+                              [centered_alt_style, left_alt_style, centered_alt_style, left_alt_style, centered_alt_style, centered_alt_style]
+                            else
+                              [centered_style, left_style, centered_style, left_style, centered_style, centered_style]
+                            end
+
+    if product.default_bom&.associations&.any?
+      # Add all component rows for this product
+      product.default_bom.associations.each do |assoc|
+        component = assoc.component
+        sheet.add_row [
+          product.reference,
+          product.name,
+          component&.reference,
+          component&.name,
+          assoc.proportion,
+          assoc.unit
+        ], style: row_style_for_product
+      end
+    else
+      # Product without BOM: just display the product with empty BOM columns
+      sheet.add_row [
+        product.reference,
+        product.name,
+        nil,
+        nil,
+        nil,
+        nil
+      ], style: row_style_for_product
+    end
+
+    # Toggle color for the next product
+    use_alt_color = !use_alt_color
+  end
+
+  # Column widths
+  sheet.column_widths 22, 35, 25, 35, 15
+end
