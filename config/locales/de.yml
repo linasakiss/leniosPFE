@@ -1736,6 +1736,7 @@ de:
       destroy:
         destroyed: Der Preis wurde entfernt
       form:
+        currency: Währung
         price_submit: Preis hinzufügen
         price_text: Betrag
         select_supplier: Lieferanten auswählen
@@ -1911,11 +1912,15 @@ de:
       price_history:
         bc_link: Preisentwicklung
         buy_price: Kaufpreis
+        buy_prices_chart: Kaufpreis-Diagramm
+        buy_prices_tab: Kaufpreise
         create_date: Erstellungsdatum
         min_sell_price: Minimale Verkaufspreis
         no_supplier: Kein Lieferant
         price_history: Preisentwicklung
         selling_price: Verkaufspreis
+        selling_prices_chart: Verkaufspreis-Diagramm
+        selling_prices_tab: Verkaufspreise
         supplier: Lieferant
       product:
         confirmation_message: Möchten Sie diesen Artikel wirklich löschen? Alle Produktionsberichte, Lagertransaktionen und Lieferungen werden gelöscht!

@@ -1736,6 +1736,7 @@ en:
       destroy:
         destroyed: The price has been Remove
       form:
+        currency: Currency
         price_submit: Add Price
         price_text: Price
         select_supplier: Select supplier
@@ -1911,11 +1912,15 @@ en:
       price_history:
         bc_link: Price history
         buy_price: Purchase price
+        buy_prices_chart: Buy prices chart
+        buy_prices_tab: Buy prices chart
         create_date: Creation date
         min_sell_price: Minimal selling price
         no_supplier: No supplier
         price_history: Price history
         selling_price: Selling price
+        selling_prices_chart: Selling prices chart
+        selling_prices_tab: Selling prices chart
         supplier: Supplier
       product:
         confirmation_message: Are you sure to delete this article? all production reports, stock movements and deliveries will be deleted!

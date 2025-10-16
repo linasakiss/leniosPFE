@@ -130,12 +130,28 @@ class Product < ApplicationRecord
     "#{name} (min: #{min_sell_price(order_time)})"
   end
 
+  def latest_buy_price
+    prices.where(price_type: 0).where.not(amount: nil).order(created_at: :desc).first
+  end
+
+  def latest_sell_price
+    prices.where(price_type: 1).where.not(amount: nil).order(created_at: :desc).first
+  end
+
   def buy_price
-    prices.where(price_type: 0).where.not(amount: nil).first&.amount
+    latest_buy_price&.amount
+  end
+
+  def buy_price_currency
+    latest_buy_price&.currency
   end
 
   def sell_price
-    prices.where(price_type: 1).where.not(amount: nil).first&.amount
+    latest_sell_price&.amount
+  end
+
+  def sell_price_currency
+    latest_sell_price&.currency
   end
 
   def add_buy_price(amount)

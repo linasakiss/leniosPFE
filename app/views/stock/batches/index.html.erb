@@ -59,7 +59,7 @@
                 <td><%= link_to batch.number, batch %></td>
                 <td><%= batch.product.name %></td>
                 <td><%= formatted_number batch.quantity %></td>
-                <td><%= formatted_number batch.unit_price %></td>
+                <td><%= formatted_number batch.unit_price %><%= batch.currency %></td>
                 <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
               </tr>
             <% end %>
@@ -92,7 +92,7 @@
                 <td><%= link_to batch.number, batch %></td>
                 <td><%= batch.product.name %></td>
                 <td><%= formatted_number batch.quantity %></td>
-                <td><%= formatted_number batch.unit_price %></td>
+                <td><%= formatted_number batch.unit_price %><%= batch.currency %></td>
                 <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
               </tr>
             <% end %>
@@ -126,7 +126,7 @@
                 <td><%= link_to batch.number, batch %></td>
                 <td><%= batch.product.name %></td>
                 <td><%= formatted_number batch.quantity %></td>
-                <td><%= formatted_number batch.unit_price %></td>
+                <td><%= formatted_number batch.unit_price %><%= batch.currency %></td>
                 <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
               </tr>
             <% end %>

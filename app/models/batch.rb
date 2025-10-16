@@ -52,11 +52,14 @@ class Batch < ApplicationRecord
     return unless product.is_component?
 
     new_price = if supplier
-                  product.prices.where(price_type: 0, supplier: supplier)&.max_by(&:created_at)&.amount
+                  product.prices.where(price_type: 0, supplier: supplier).max_by(&:created_at)
                 else
-                  product.prices.where(price_type: 0, supplier: nil)&.max_by(&:created_at)&.amount
+                  product.prices.where(price_type: 0, supplier: nil).max_by(&:created_at)
                 end
-    update_column(:unit_price, new_price) if new_price
+
+    return unless new_price
+
+    update_columns(unit_price: new_price.amount, currency: new_price.currency)
   end
 
   def details_to_print

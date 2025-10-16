@@ -32,10 +32,15 @@
             </div>
         <% end %>
 
+        <div class="input-field">
+        <%= f.label :currency, t('.currency'), class: 'active' %>
+        <%= f.select :currency, options_for_select(DEFAULT_CURRENCIES, @price.currency || "TND"), {}, class: "browser-default !select2" %>
+        </div>
+
         <% if price_type == 0 %>
             <div class="input-field">
-                <%= f.label :supplier_id, t('.supplier') %>
-                <%= f.collection_select :supplier_id, Supplier.all, :id, :name, prompt: t('.select_supplier'), class: 'browser-default select2' %>
+            <%= f.label :supplier_id, t('.supplier'), class: 'active' %>
+            <%= f.select :supplier_id, options_for_select(Supplier.pluck(:name, :id), @price.supplier_id), { prompt: t('.select_supplier') },class: 'browser-default !select2' %>
             </div>
         <% end %>
 

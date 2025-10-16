@@ -46,7 +46,7 @@ module Backend
     end
 
     def price_params
-      params.require(:price).permit(:amount, :price_type, :product_id, :min_sell_price, :supplier_id)
+      params.require(:price).permit(:amount, :price_type, :product_id, :min_sell_price, :supplier_id, :currency)
     end
   end
 end

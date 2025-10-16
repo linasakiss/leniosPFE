@@ -14,9 +14,10 @@ module Integrations
             next unless product
 
             unit_price = line['unit_price'].to_f
+            currency   = swiver_supplier_order.currency
             next if unit_price.zero?
 
-            create_buy_price(product, unit_price, swiver_supplier_order.id, leanios_supplier)
+            create_buy_price(product, unit_price, currency, swiver_supplier_order.id, leanios_supplier)
           end
 
           Rails.logger.info "Finished syncing Supplier Order #{swiver_supplier_order.id}"
@@ -85,7 +86,7 @@ module Integrations
           end
         end
 
-        def create_buy_price(product, unit_price, source_id, supplier)
+        def create_buy_price(product, unit_price, currency, source_id, supplier)
           ::Price.create!(
             product: product,
             amount: unit_price,
@@ -93,9 +94,9 @@ module Integrations
             supplier_id: supplier&.id,
             source_type: 'SupplierOrder',
             source_id: source_id,
-            data: { 'min_sell_price' => 0.0 }
+            currency: currency
           ).tap do |_price|
-            Rails.logger.info "Buy price created for product #{product.name} with supplier #{supplier&.name}: #{unit_price}"
+            Rails.logger.info "Buy price created for product #{product.name} with supplier #{supplier&.name}: #{unit_price} #{currency}"
           end
         end
       end

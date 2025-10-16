@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_10_05_220337) do
+ActiveRecord::Schema.define(version: 2025_10_13_194835) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -202,6 +202,7 @@ ActiveRecord::Schema.define(version: 2025_10_05_220337) do
     t.string "foreign_id"
     t.boolean "image_stock_source", default: false
     t.datetime "image_stock_time"
+    t.string "currency"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
@@ -947,6 +948,7 @@ ActiveRecord::Schema.define(version: 2025_10_05_220337) do
     t.bigint "source_id"
     t.jsonb "data", default: "{}", null: false
     t.bigint "supplier_id"
+    t.string "currency"
     t.index ["product_id"], name: "index_prices_on_product_id"
     t.index ["source_type", "source_id"], name: "index_prices_on_source_type_and_source_id"
     t.index ["supplier_id"], name: "index_prices_on_supplier_id"

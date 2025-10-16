@@ -1736,6 +1736,7 @@ pt:
       destroy:
         destroyed: O preço foi Remover
       form:
+        currency: Moeda
         price_submit: Adicionar preço
         price_text: Ascendente
         select_supplier: Selecionar fornecedor
@@ -1911,11 +1912,15 @@ pt:
       price_history:
         bc_link: Histórico de preços
         buy_price: Preço de compra
+        buy_prices_chart: Gráfico de preços de compra
+        buy_prices_tab: Gráfico de preços de compra
         create_date: Data de criação
         min_sell_price: Preço mínimo de venda
         no_supplier: Sem fornecedor
         price_history: Histórico de preços
         selling_price: Preço de venda
+        selling_prices_chart: Gráfico de preços de venda
+        selling_prices_tab: Gráfico de preços de venda
         supplier: Fornecedor
       product:
         confirmation_message: Tem certeza de que deseja excluir este artigo? todos os relatórios de produção, transações de estoque e entregas serão excluídos!

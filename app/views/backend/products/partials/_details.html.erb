@@ -66,17 +66,17 @@
             <div class="row">
                 <div class="col s4">
                     <dl>
-                          <%= component :info_caption, format: 'small', attribute: t('.material_cost'), value:  "#{@product.material_cost }  (#{ @product.buy_price || 0 })", unit: @current_company.default_currency%>
+                        <%= component :info_caption, format: 'small',attribute: t('.material_cost'),value: "#{@product.material_cost} (#{@product.buy_price || 0})",unit: @product.buy_price_currency || @current_company.default_currency %>
                     </dl>
                 </div>
                 <div class="col s4">
                     <dl>
-                        <%= component :info_caption, format: 'small', attribute: t('.selling_price'), value: "#{@product.sell_price }", unit: @current_company.default_currency %>
+                        <%= component :info_caption, format: 'small',attribute: t('.selling_price'),value: "#{@product.sell_price}",unit: @product.sell_price_currency || @current_company.default_currency %>
                     </dl>
                 </div>
                 <div class="col s4">
                     <dl>
-                        <%= component :info_caption, format: 'small', attribute: t('.min_sell_price') , value: "#{@product.min_sell_price(Time.zone.now) }", unit: @current_company.default_currency %>
+                        <%= component :info_caption, format: 'small', attribute: t('.min_sell_price'),value: "#{@product.min_sell_price(Time.zone.now)}",unit: @product.sell_price_currency || @current_company.default_currency %>
                     </dl>
                 </div>
             </div>

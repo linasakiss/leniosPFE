@@ -10,15 +10,35 @@
         <h4><%= t('.price_history') %></h4>
     </div>
     <div class="panel-body">
-       <div class="row">
-            <div class="col s12">  
-                <%= area_chart [
-                    { name: t('.selling_price'), data: @product.prices.where(price_type: 1).pluck(:created_at, :amount).map { |e| [ e[0], e[1] ] } },
-                    { name: t('.buy_price'), data: @product.prices.where(price_type: 0).pluck(:created_at, :amount).map { |e| [ e[0], e[1] ] } },
-                    { name: t('.min_sell_price'), data: @product.prices.where(price_type: 1).pluck(:created_at, :data).map { |e| [ e[0], e[1][:min_sell_price] ] } }
-                ] %>
-            </div>
-        </div>
+<div class="row panel">
+  <div class="col s12">
+    <ul class="tabs">
+      <li class="tab col s6">
+        <a class="active" href="#selling_prices">
+          <%= t('.selling_prices_tab') %>
+        </a>
+      </li>
+      <li class="tab col s6">
+        <a href="#buy_prices">
+          <%= t('.buy_prices_tab') %>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div id="selling_prices" class="col s12">
+    <%= area_chart [
+      { name: t('.selling_price'), data: @product.prices.where(price_type: 1).pluck(:created_at, :amount).map { |e| [e[0], e[1]] } },
+      { name: t('.min_sell_price'), data: @product.prices.where(price_type: 1).pluck(:created_at, :data).map { |e| [e[0], e[1][:min_sell_price]] } }
+    ], library: { title: { text: t('.selling_prices_chart') } } %>
+  </div>
+
+  <div id="buy_prices" class="col s12">
+    <%= area_chart [
+      { name: t('.buy_price'), data: @product.prices.where(price_type: 0).pluck(:created_at, :amount).map { |e| [e[0], e[1]] } }
+    ], library: { title: { text: t('.buy_prices_chart') } } %>
+  </div>
+</div>
     </div>
 </div>
 
@@ -41,9 +61,9 @@
                     <tbody>
                         <% @product.prices.where(price_type: 1) .each do |price| %>
                             <tr>
-                                <td><%= price.amount.to_s + ' ' + @current_company.default_currency %></td>
-                                <td><%= price.min_sell_price.to_s + ' ' + @current_company.default_currency %></td>
-                                <td><%= price.created_at %></td>
+                                <td><%= "#{price.amount} #{price.currency || @current_company.default_currency}" %></td>
+                                <td><%= "#{price.min_sell_price} #{price.currency || @current_company.default_currency}" %></td>
+                                <td><%= l(price.created_at, format: :short) %></td>
                             </tr>
                         <% end %>
                     </tbody>
@@ -62,9 +82,9 @@
                     <tbody>
                         <% @product.prices.where(price_type: 0).each do |price| %>
                             <tr>
-                                <td><%= price.amount %> <%= @current_company.default_currency %></td>
-                                <td><%= price.supplier&.name || t('.no_supplier') %></td>
-                                <td><%= price.created_at %></td>
+                            <td><%= "#{price.amount} #{price.currency || @current_company.default_currency}" %></td>
+                            <td><%= price.supplier&.name || t('.no_supplier') %></td>
+                            <td><%= l(price.created_at, format: :short) %></td>
                             </tr>
                         <% end %>
                     </tbody>

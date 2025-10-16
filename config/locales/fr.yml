@@ -1736,6 +1736,7 @@ fr:
       destroy:
         destroyed: Le prix a été Supprimer
       form:
+        currency: Devise
         price_submit: Ajouter Prix
         price_text: Montant
         select_supplier: Sélectionner le fournisseur
@@ -1911,11 +1912,15 @@ fr:
       price_history:
         bc_link: Historique des prix
         buy_price: Prix d'achat
+        buy_prices_chart: Graph prix d'achat
+        buy_prices_tab: Graph prix d'achat
         create_date: Date de creation
         min_sell_price: Prix minimal de vente
         no_supplier: Aucun fournisseur
         price_history: Historique des prix
         selling_price: Prix de vente
+        selling_prices_chart: Graph prix de vente
+        selling_prices_tab: Graph prix de vente
         supplier: Fournisseur
       product:
         confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
