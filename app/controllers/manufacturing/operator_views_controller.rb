@@ -436,7 +436,7 @@ module Manufacturing
       @show_operations_progress_bar[work.id] = operations_count > 1 && !work.completed?
       quality_control_ops = default_bom&.operations&.select { |op| op.operation_type == 'quality_control' && op.step == '0' } || []
       @current_operation[work.id] = default_bom && operations_count <= 1 && quality_control_ops.empty?
-      @image_url[work.id] = work.product.picture.attached? ? url_for(work.product.picture) : view_context.image_path('portal_core/not-found.png')
+      @image_url[work.id] = url_for(work.product.picture) if work.product.picture.attached?
       @bom[work.id] = work.bom || default_bom
       return unless @show_operations_progress_bar[work.id]
 

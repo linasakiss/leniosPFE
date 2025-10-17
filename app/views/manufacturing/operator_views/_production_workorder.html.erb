@@ -50,16 +50,35 @@
         <%= render 'performance_kpis', workorder:  workorder %>
     </div>
   <% end %>
-  <div class="grid grid-cols-2 mx-auto gap-2">
-    <% if @image_url[workorder.id] %>
-      <div class="product-card-image h-32" style="background-image:url('<%= @image_url[workorder.id] %>')"></div>
-    <% else %>
-      <div class="product-card-image h-32" style="background-image:url('<%= image_path('portal_core/not-found.png') %>')"></div>
-    <% end %>
-    <div class="flex-none mt-4">
-      <h2 class="mt-2 font-semibold "><%= workorder.product.name %></h2>
-      <p class="m-0 font-normal"> <%= workorder.order.note %></p>
-      <h2 class="text-5xl my-1"><%= formatted_number @planned_quantity[workorder.id] %></h2>
+  <div class="bg-white rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300 p-5 w-full max-w-md mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+      <% if @image_url[workorder.id] %>
+        <div class="relative overflow-hidden rounded-xl h-40 sm:h-32 bg-gray-100">
+          <img src="<%= @image_url[workorder.id] %>" alt="Product Image" class="object-cover w-full h-full transition-transform duration-300 hover:scale-105">
+        </div>
+      <% else %>
+        <div class="product-card-image h-32" style="background-image:url('<%= image_path('portal_core/not-found.png') %>')"></div>
+      <% end %>
+
+      <div class="flex flex-col justify-center space-y-1 sm:space-y-2">
+        <h2 class="text-lg font-semibold text-gray-800 leading-tight">
+          <%= workorder.product.name %>
+        </h2>
+
+        <h3 class="text-sm text-gray-500 font-medium">
+          <%= workorder.product.reference %>
+        </h3>
+
+        <p class="text-sm text-gray-700">
+          <%= workorder.beautiful_name %>
+        </p>
+
+        <div class="pt-3">
+          <h2 class="text-4xl sm:text-5xl font-bold text-indigo-600 tracking-tight">
+            <%= formatted_number @planned_quantity[workorder.id] %>
+          </h2>
+        </div>
+      </div>
     </div>
   </div>
   <% if @remaining_quantity_alert[workorder.id] %>
