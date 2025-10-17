@@ -483,6 +483,7 @@ class Production < ApplicationRecord
           global_waste_formula = Formula.find_by(formula_type: 'GlobalWasteQuantity')
           if global_waste_formula&.formula
             global_waste_quantity = instance_eval(global_waste_formula.formula)
+            update_column(:global_waste, global_waste_quantity) if global_waste_quantity
           elsif association.variable_consumption == false && global_waste.to_f > 0 && (unit_weight.present? || total_weight.present?)
             global_waste_quantity = calculate_consumed_quantity(association, unit_weight, global_waste)
             total_global_waste_quantity += global_waste_quantity
