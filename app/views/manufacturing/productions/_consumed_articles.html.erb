@@ -4,6 +4,8 @@
   </div>
   <div class="panel-body center-align">
     <% if @production.consumed_articles.any? %>
+      <% show_loss_rate = @production.consumed_articles.where("loss_rate > ?", 0).any? %>
+      <% show_scrap_rate = @production.consumed_articles.where("scrap_rate > ?", 0).any? %>
       <table class="highlight responsive-table">
         <thead>
           <tr>
@@ -11,7 +13,13 @@
             <th><%= t('activerecord.attributes.consumed_article.quantity') %></th>
             <th><%= t('activerecord.attributes.consumed_article.cost') %></th>
             <th><%= t('activerecord.attributes.consumed_article.unit') %></th>
-            <th><%= t('activerecord.attributes.consumed_article.scrap_rate') %></th>
+            <% if show_scrap_rate %>
+              <th><%= t('activerecord.attributes.consumed_article.scrap_rate') %></th>
+            
+            <% end %>
+            <% if show_loss_rate %>
+              <th><%= t('activerecord.attributes.consumed_article.loss_rate') %></th>
+            <% end %>
             <th><%= t('activerecord.attributes.consumed_article.report') %></th>
           </tr>
         </thead>
@@ -38,7 +46,15 @@
               <td><%= formatted_number(consumed_article.quantity&.round(5)) %></td>
               <td><%= formatted_number(consumed_article&.cost&.round(3) || 0) %></td>
               <td><%= consumed_article.unit %></td>
-              <td><%= consumed_article.scrap_rate %> %</td>
+              
+              <% if show_scrap_rate %>
+                <td><%= consumed_article.scrap_rate %> %</td>
+              <% end %>
+              <% if show_loss_rate %>
+                <td><%= consumed_article.loss_rate %> %</td>
+              <% end %>
+              
+              
               <% if consumed_article.product.productions.size < 2 %>
                 <% consumed_article.product.productions.each do |cons_pro| %>
                   <td><%= link_to icon('visibility'), production_path(cons_pro), class: "btn-floating" %></td>

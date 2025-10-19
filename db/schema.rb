@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_10_13_194835) do
+ActiveRecord::Schema.define(version: 2025_10_19_192442) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -278,6 +278,7 @@ ActiveRecord::Schema.define(version: 2025_10_13_194835) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "reference"
+    t.float "loss_rate"
     t.index ["product_id", "production_id"], name: "index_consumed_articles_on_product_id_and_production_id", unique: true
     t.index ["product_id"], name: "index_consumed_articles_on_product_id"
     t.index ["production_id"], name: "index_consumed_articles_on_production_id"
@@ -1067,8 +1068,8 @@ ActiveRecord::Schema.define(version: 2025_10_13_194835) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
-    t.integer "alert_duration", default: 0, null: false
     t.integer "foreign_id"
+    t.integer "alert_duration", default: 0, null: false
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"

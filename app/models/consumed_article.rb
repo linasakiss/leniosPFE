@@ -112,6 +112,13 @@ class ConsumedArticle < ApplicationRecord
     (super * 100).round(2)
   end
 
+
+  def loss_rate
+    return unless super
+
+    (super * 100).round(2)
+  end
+
   def batches
     hash = {}
     production.warehouse_transactions.where(product: product).find_each do |transaction|

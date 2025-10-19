@@ -551,7 +551,14 @@ class Production < ApplicationRecord
         end
         # save consumed_article(production needs + sum all component wastes quantity)
         total_consumed_quantity = consumed_quantity.to_f + total_waste_quantity.to_f + scrap_quantity.to_f
-        consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (total_waste_quantity / total_consumed_quantity), unit: association.unit }
+        if association.variable_consumption
+          total_consumed_quantity = consumed_article.quantity
+          over_consumption = total_consumed_quantity - (association.proportion * quantity)
+          loss_rate = over_consumption / (association.proportion * quantity)
+        else
+          loss_rate = nil
+        end
+        consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (total_waste_quantity / total_consumed_quantity), unit: association.unit, loss_rate: loss_rate }
         consumed_article.save!
         if price > 0 || warehouse_transactions.any?
           allocated_batches_cost = consumed_article.costs

@@ -102,20 +102,37 @@
           size: <%= @printer.width %>mm <%= @printer.height %>mm landscape; /* Width 50mm, Height 30mm */
         }
 
-  @media print {
-
- 
-
-    #content-to-print, #content-to-print * {
+  <% if @printer.rotate %>
+    @media print {
+      #content-to-print, #content-to-print * {
         visibility: visible;
+      }
+      #content-to-print {
+        position: absolute;
+        -webkit-transform: rotate(90deg);
+        -moz-transform: rotate(90deg);
+        -o-transform: rotate(90deg);
+        -ms-transform: rotate(90deg);
+        transform: rotate(90deg);
+        top: 0;
+        left: 0;
+      }
     }
-    #content-to-print {
+  <% else %>
+    @media print {
+      #content-to-print, #content-to-print * {
+        visibility: visible;
+      }
+      #content-to-print {
         position: absolute;
         transform: rotate(0deg); /* Rotate content to fit correctly */
         top: 0;
         left: 0;
+      }
     }
-  }
+  <% end %>
+    
+
 </style>
 
 <script>

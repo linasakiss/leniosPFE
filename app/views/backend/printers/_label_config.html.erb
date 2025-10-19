@@ -11,6 +11,11 @@
     <%= f.number_field :height, placeholder: t('.height_placeholder'), required: true %>
   </div>
 
+  <div class="input-field">
+    <%= f.label :rotate, 'Rotate 90 Deg', class: 'active' %>
+    <%= f.select :rotate, options_for_select([[t('.false'), false], [t('.true'), true]], @printer.rotate) %>
+  </div>
+
   <% yes_no_with_name = [
        [t('.false'), false],
        [t('.true'), true],

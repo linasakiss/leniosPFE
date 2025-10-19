@@ -15,9 +15,10 @@ class Printer < ApplicationRecord
     lot String, default: ''
     lot_quantity String, default: ''
     supplier String, default: ''
+    rotate Boolean, default: false
   end
 
-  belongs_to :printed_by, polymorphic: true # unused
+  belongs_to :printed_by, polymorphic: true, optional: true
 
   has_many :warehouses, dependent: :nullify
   has_many :machines, dependent: :nullify

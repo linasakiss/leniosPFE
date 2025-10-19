@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leanios - Label Print</title>
+<!-- Include Print.js -->
+<script src="https://printjs-4de6.kxcdn.com/print.min.js"></script>
+<link rel="stylesheet" href="https://printjs-4de6.kxcdn.com/print.min.css">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f3f3f3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  .label {
+    width: 60mm;     /* label width */
+    height: 90mm;    /* label height */
+    background: white;
+    border: 1px dashed #aaa;
+    border-radius: 2mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: 9pt;
+    text-align: center;
+    box-sizing: border-box;
+  }
+   .title{
+      font-size: 7pt;
+      font-weight: bold;
+    }
+
+  button {
+    margin-top: 20px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <div id="label-content" class="label">
+    <% if @printer.qr_code %>
+      <div class="qr">
+        <% if @batch.qr_code.attached? %>
+          <%= image_tag url_for(@batch.qr_code) %>
+        <% end %>
+      </div>
+    <% end %>
+    <% unless @printer.product_name == "false" %>
+      <span class="name font-bold"><%= @batch.product.name %></span>
+      <% if @printer.product_name == "true_with_name" %>
+        <span class="title"><%= t('.article') %></span>
+      <% end %>
+    <% end %>
+
+    <% unless @printer.product_reference == "false" %>
+      <%= @batch.product.reference %>
+      <% if @printer.product_reference == "true_with_name" %>
+        <span class="title"><%= t('.product_reference') %></span>
+      <% end %>
+    <% end %>
+
+    <% unless @printer.lot == "false" %>
+      <%= @batch.number %>
+      <% if @printer.lot == "true_with_name" %>
+        <span class="title"><%= t('.lot') %></span>
+      <% end %>
+    <% end %>
+
+    <% unless @printer.lot_quantity == "false" %>
+      <%= @batch.beautifull_quantity %>
+      <% if @printer.lot_quantity == "true_with_name" %>
+        <span class="title"><%= t('.quantity') %></span>
+      <% end %>
+    <% end %>
+
+    <% unless @printer.product_code == "false" %>
+      <%= @batch.product.code %>
+      <% if @printer.product_code == "true_with_name" %>
+        <span class="title"><%= t('.product_code') %></span>
+      <% end %>
+    <% end %>
+
+    <% unless @printer.expiration_date == "false" %>
+      <%= @batch.expiration_date %>
+      <% if @printer.expiration_date == "true_with_name" %>
+        <span class="title"><%= t('.expiration_date') %></span>
+      <% end %>
+    <% end %>
+
+    <% unless @printer.production_date == "false" %>
+      <%= @batch.production_date %>
+      <% if @printer.production_date == "true_with_name" %>
+        <span class="title"><%= t('.production_date') %></span>
+      <% end %>
+    <% end %>
+
+    <% unless @printer.supplier == "false" %>
+      <%= @batch.supplier&.name %>
+      <% if @printer.supplier == "true_with_name" %>
+        <span class="title"><%= t('.supplier') %></span>
+      <% end %>
+    <% end %>
+
+
+  </div>
+
+  <button onclick="printLabel()">Print Label</button>
+  <script>
+    function printLabel() {
+      printJS({
+        printable: 'label-content',
+        type: 'html',
+        scanStyles: false,
+        style: `
+          @page { size: 60mm 90mm landscape ; margin: 0;}
+          .name{
+          font-size: 12pt;
+          }
+          .label {
+            width: 60mm;     /* label width */
+            height: 90mm;    /* label height */
+            background: white;
+            border: 1px dashed #aaa;
+            border-radius: 2mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            font-size: 10pt;
+            text-align: center;
+            margin-left: 0;
+            margin: 0;
+            box-sizing: border-box;
+                  -webkit-transform: rotate(90deg);
+                    -moz-transform: rotate(90deg);
+                    -o-transform: rotate(90deg);
+                    -ms-transform: rotate(90deg);
+                    transform: rotate(90deg);
+          }
+          .title{
+            font-size: 8pt;
+            font-weight: bold;
+          }
+          `
+      });
+    }
+  </script>
+</body>
+</html>
