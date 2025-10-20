@@ -48,7 +48,7 @@ module Stock
 
     def print_qr
       @printer = @batch.printer || @batch.transactions&.first&.warehouse&.printer
-      return render 'print_label' if @printer.local?
+      return render 'print_label_mobile', layout: false if @printer.local?
 
       print_with_api
     end

@@ -1,3 +1,6 @@
+
+<% title_font_size = @printer.font_size - 2 %>
+<% name_font_size = @printer.font_size + 2 %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,9 +19,12 @@
     justify-content: center;
     height: 100vh;
   }
+  .name{
+    font-size: <%= name_font_size %>pt;
+    }
   .label {
-    width: 60mm;     /* label width */
-    height: 90mm;    /* label height */
+    width: <%= @printer.width %>mm;     /* label width */
+    height: <%= @printer.height %>mm;    /* label height */
     background: white;
     border: 1px dashed #aaa;
     border-radius: 2mm;
@@ -26,19 +32,21 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    font-size: 9pt;
+    font-size: <%= @printer.font_size %>pt;
     text-align: center;
     box-sizing: border-box;
   }
    .title{
-      font-size: 7pt;
+      font-size:  <%= title_font_size %>pt;
       font-weight: bold;
     }
 
-  button {
+  .back-btn {
     margin-top: 20px;
     padding: 8px 16px;
     font-size: 14px;
+    border: solid 1px gray;
+    border-radius: 4px;
   }
 </style>
 </head>
@@ -110,7 +118,12 @@
 
   </div>
 
-  <button onclick="printLabel()">Print Label</button>
+  <% if params[:back_url] %>
+    <%= link_to 'Retour', params[:back_url], class: 'back-btn' %>
+  <% else %>
+    <%= link_to 'Retour', batch_path(@batch), class: 'back-btn' %>
+  <% end %>
+
   <script>
     function printLabel() {
       printJS({
@@ -118,13 +131,13 @@
         type: 'html',
         scanStyles: false,
         style: `
-          @page { size: 60mm 90mm landscape ; margin: 0;}
+          @page { size: <%= @printer.width %>mm <%= @printer.height %>mm landscape ; margin: 0;}
           .name{
-          font-size: 12pt;
+          font-size: <%= name_font_size %>pt;
           }
           .label {
-            width: 60mm;     /* label width */
-            height: 90mm;    /* label height */
+            width:<%= @printer.width %>mm;     /* label width */
+            height: <%= @printer.height %>mm;    /* label height */
             background: white;
             border: 1px dashed #aaa;
             border-radius: 2mm;
@@ -132,24 +145,31 @@
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
-            font-size: 10pt;
+            font-size: <%= @printer.font_size %>pt;
             text-align: center;
             margin-left: 0;
             margin: 0;
             box-sizing: border-box;
-                  -webkit-transform: rotate(90deg);
-                    -moz-transform: rotate(90deg);
-                    -o-transform: rotate(90deg);
-                    -ms-transform: rotate(90deg);
-                    transform: rotate(90deg);
+            <% if @printer.rotate %>
+            -webkit-transform: rotate(90deg);
+              -moz-transform: rotate(90deg);
+              -o-transform: rotate(90deg);
+              -ms-transform: rotate(90deg);
+              transform: rotate(90deg);
+            <% end %>
           }
           .title{
-            font-size: 8pt;
+            font-size: font-size: <%= title_font_size %>pt;
             font-weight: bold;
           }
           `
       });
     }
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        printLabel();
+    });
   </script>
 </body>
 </html>

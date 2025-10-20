@@ -16,6 +16,7 @@ class Printer < ApplicationRecord
     lot_quantity String, default: ''
     supplier String, default: ''
     rotate Boolean, default: false
+    font_size Integer, default: 10
   end
 
   belongs_to :printed_by, polymorphic: true, optional: true

@@ -70,6 +70,12 @@
                 </div>
               </div>
             <% end %>
+            
+
+            <% if @recent_productions&.last&.batch&.printer %>
+              <%= link_to icon('print'), print_qr_batch_path(@recent_productions&.last&.batch, back_url: operator_view_path(@machine)) , class: 'btn-floating' %>
+            <% end %>
+            
             <% if @can_add_global_production %>
               <%= link_to icon('add', 'vertical-mid-align')+ ' ' + t('.add_production'), new_global_production_operator_view_path(@machine), class: 'btn btn-small green accent-4 w-72  sm:w-80 waves-effect waves-light', id:'add_global_production' %>
             <% end %>
