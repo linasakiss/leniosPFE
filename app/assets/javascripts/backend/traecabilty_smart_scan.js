@@ -5,53 +5,55 @@ document.addEventListener("DOMContentLoaded", function() {
   // Get a reference to the input field by its ID
   var smartScanField = document.getElementById("smart-scan-field");
 
+  if(smartScanField) {
   // Add an onchange event listener
-  smartScanField.addEventListener("change", function() {
-    // Your onchange event handler code goes here
-    var newValue = smartScanField.value;
+    smartScanField.addEventListener("change", function() {
+      // Your onchange event handler code goes here
+      var newValue = smartScanField.value;
 
-    fetch("/stock/smart_scan.json?value=" + newValue)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      // Parse the response based on its content type
-      const contentType = response.headers.get("content-type");
-      if (contentType && contentType.includes("application/json")) {
-        return response.json(); // Parse JSON response
-      } else {
-        return response.text(); // Parse other response types as text
-      }
-    })
-    .then(data => {
+      fetch("/stock/smart_scan.json?value=" + newValue)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        // Parse the response based on its content type
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.includes("application/json")) {
+          return response.json(); // Parse JSON response
+        } else {
+          return response.text(); // Parse other response types as text
+        }
+      })
+      .then(data => {
 
-      // insert data into fields
-      if (data.product_code){
-        select_field_value('scanner-product-select', data.product_code);
-      }
-      if (data.expiration_date){
-        set_field_value('expiration-date', data.expiration_date);
-      }
-      if (data.production_date){
-        set_field_value('production-date', data.production_date);
-      }
-      if (data.foreign_number){
-        set_field_value('foreign-number', data.foreign_number);
-      }
-      if (data.lot){
-        select_field_value('batches-select2', data.lot);
-      }
-      if (data.quantity){
-        set_field_value('transaction-qty', data.quantity);
-      }
-      document.getElementById('scanner-warehouse-select').scrollIntoView({ behavior: 'smooth' });
+        // insert data into fields
+        if (data.product_code){
+          select_field_value('scanner-product-select', data.product_code);
+        }
+        if (data.expiration_date){
+          set_field_value('expiration-date', data.expiration_date);
+        }
+        if (data.production_date){
+          set_field_value('production-date', data.production_date);
+        }
+        if (data.foreign_number){
+          set_field_value('foreign-number', data.foreign_number);
+        }
+        if (data.lot){
+          select_field_value('batches-select2', data.lot);
+        }
+        if (data.quantity){
+          set_field_value('transaction-qty', data.quantity);
+        }
+        document.getElementById('scanner-warehouse-select').scrollIntoView({ behavior: 'smooth' });
 
-    })
-    .catch(error => {
-      // Handle any errors that occurred during processing data
-      alert("decoding error in JS:", error);
+      })
+      .catch(error => {
+        // Handle any errors that occurred during processing data
+        alert("decoding error in JS:", error);
+      });
     });
-  });
+  }
 });
 
 // use this for select inputs

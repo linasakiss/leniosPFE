@@ -112,7 +112,6 @@ class ConsumedArticle < ApplicationRecord
     (super * 100).round(2)
   end
 
-
   def loss_rate
     return unless super
 

@@ -1,6 +1,10 @@
-<div style="width: 100%;" id="reader" class="mx-auto <%= local_assigns[:class] %>">
+<div class="max-h-[45vh] overflow-hidden w-full">
+  <div style="width: 100%;" id="reader" class="mx-auto mt-[-50%]<%= local_assigns[:class] %>">
   
 </div>
+</div>
+
+
 <div class="btn-floating btn-small !bg-none bg-gray-500 fixed left-3 top-[4px] absolute hidden" role="button" id="toggle-flash-light"><%= icon('flash_on') %></div>
 <div class="btn-floating btn-small !bg-none bg-gray-500 fixed right-3 top-[4px] absolute hidden" role="button" id="refresh-page" onclick="reload_document()"><%= icon('refresh') %></div>
 
@@ -10,12 +14,20 @@
 
     const html5QrCode = new Html5Qrcode("reader", { verbose: false, yformatsToSupport: [ Html5QrcodeSupportedFormats.EAN_13,  Html5QrcodeSupportedFormats.QR_CODE] });
     const config =  { 
-      fps: 12, 
-      qrbox: { width: "<%= local_assigns[:qr_box_width] || 320 %>", height: 260 },
+      fps: 10, 
+      aspectRation: 2.0,    // ✅ continuous autofocus
+      qrbox: { width: "<%= local_assigns[:qr_box_width] || 320 %>", height: 280 },
       rememberLastUsedCamera: true,
+      experimentalFeatures: {
+        useBarCodeDetectorIfSupported: true, // uses native API if available
+      },
+      disableFlip: true,
       videoConstraints: {
         facingMode: "environment",
-        focusMode: "continuous",      // ✅ continuous autofocus
+        focusMode: "continuous",  
+        width: { ideal: 4096 },
+        height: { ideal: 2160 },
+
         advanced: [
           { focusMode: "continuous" }, // ✅ redundancy for compatibility
           { autoFocus: true }          // ✅ enable camera autofocus
@@ -26,7 +38,6 @@
     html5QrCode.start({ facingMode: "environment" }, config, eval("<%= local_assigns[:callback] %>"));
 
 
-    // Toggle Flash Light for scanning 
     document.addEventListener("DOMContentLoaded", () => {
       // field for PDAs with laser scanners
       var smart_scan_field = document.getElementById("smart-scanner");
@@ -45,8 +56,11 @@
           const cameras = devices.filter((device) => device.kind === 'videoinput');
 
           if (cameras.length === 0) {
-            smart_scan_field.classList.remove("hidden");
-            smart_scan_field.querySelector('input').focus();
+              if(smart_scan_field) {
+                smart_scan_field.classList.remove("hidden");
+                smart_scan_field.querySelector('input').focus();
+              }
+           
             throw 'No camera found on this device.';
           }
           const camera = cameras[cameras.length - 1];
@@ -81,13 +95,17 @@
               });
             });
           }).catch(function (error) {
-            smart_scan_field.classList.remove("hidden");
-            smart_scan_field.querySelector('input').focus();
+            if(smart_scan_field) {
+              smart_scan_field.classList.remove("hidden");
+              smart_scan_field.querySelector('input').focus();
+            }
           });;
         });
       } else {
-        smart_scan_field.classList.remove("hidden");
-        smart_scan_field.querySelector('input').focus();
+        if(smart_scan_field) {
+          smart_scan_field.classList.remove("hidden");
+          smart_scan_field.querySelector('input').focus();
+        }
       }
     });
   </script>

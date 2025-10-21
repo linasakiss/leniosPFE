@@ -37,7 +37,7 @@
 
     <!-- Start Froged -->
     <% if ENV.fetch('TRACKING_ENABLED', 'false') == 'true' %>
-      <% if user_signed_in? && user_has_role_admin? %>
+      <% if user_signed_in? && user_has_role_admin? && controller_name != 'operator_view' %>
         <script>
           window.frogedSettings = {
             appId: "y9v5bp"
