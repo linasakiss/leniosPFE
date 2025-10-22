@@ -143,6 +143,7 @@ fr:
       consumed_article:
         batch: lot
         cost: Couts total
+        loss_rate: Taux de perte
         product: Article
         quantity: Quantitée total
         report: Rapport de production
@@ -1765,6 +1766,7 @@ fr:
         related_to: Liée à
         uuid: Uuid
       label_config:
+        article: Article
         barcode: Code à barres
         expiration_date: Date d'expiration
         'false': Faux
@@ -1778,6 +1780,7 @@ fr:
         product_reference: Référence produit
         production_date: Date de production
         qr_code: QR Code
+        quantity: Quantity
         supplier: Fournisseur
         'true': Oui
         true_with_name: Oui avec nom d'attribut

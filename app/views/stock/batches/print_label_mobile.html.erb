@@ -62,56 +62,56 @@
     <% unless @printer.product_name == "false" %>
       <span class="name font-bold"><%= @batch.product.name %></span>
       <% if @printer.product_name == "true_with_name" %>
-        <span class="title"><%= t('.article') %></span>
+        <span class="title"><%= t('backend.printers.label_config.article') %></span>
       <% end %>
     <% end %>
 
     <% unless @printer.product_reference == "false" %>
       <%= @batch.product.reference %>
       <% if @printer.product_reference == "true_with_name" %>
-        <span class="title"><%= t('.product_reference') %></span>
+        <span class="title"><%= t('backend.printers.label_config.product_reference') %></span>
       <% end %>
     <% end %>
 
     <% unless @printer.lot == "false" %>
       <%= @batch.number %>
       <% if @printer.lot == "true_with_name" %>
-        <span class="title"><%= t('.lot') %></span>
+        <span class="title"><%= t('backend.printers.label_config.lot') %></span>
       <% end %>
     <% end %>
 
     <% unless @printer.lot_quantity == "false" %>
       <%= @batch.beautifull_quantity %>
       <% if @printer.lot_quantity == "true_with_name" %>
-        <span class="title"><%= t('.quantity') %></span>
+        <span class="title"><%= t('backend.printers.label_config.quantity') %></span>
       <% end %>
     <% end %>
 
     <% unless @printer.product_code == "false" %>
       <%= @batch.product.code %>
       <% if @printer.product_code == "true_with_name" %>
-        <span class="title"><%= t('.product_code') %></span>
+        <span class="title"><%= t('backend.printers.label_config.product_code') %></span>
       <% end %>
     <% end %>
 
     <% unless @printer.expiration_date == "false" %>
       <%= @batch.expiration_date %>
       <% if @printer.expiration_date == "true_with_name" %>
-        <span class="title"><%= t('.expiration_date') %></span>
+        <span class="title"><%= t('backend.printers.label_config.expiration_date') %></span>
       <% end %>
     <% end %>
 
     <% unless @printer.production_date == "false" %>
       <%= @batch.production_date %>
       <% if @printer.production_date == "true_with_name" %>
-        <span class="title"><%= t('.production_date') %></span>
+        <span class="title"><%= t('backend.printers.label_config.production_date') %></span>
       <% end %>
     <% end %>
 
     <% unless @printer.supplier == "false" %>
       <%= @batch.supplier&.name %>
       <% if @printer.supplier == "true_with_name" %>
-        <span class="title"><%= t('.supplier') %></span>
+        <span class="title"><%= t('backend.printers.label_config.supplier') %></span>
       <% end %>
     <% end %>
 

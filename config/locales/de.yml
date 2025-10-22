@@ -143,6 +143,7 @@ de:
       consumed_article:
         batch: Batch
         cost: Gesamtkosten
+        loss_rate: Verlustquote
         product: Artikel
         quantity: Gesamtkosten
         report: Produktionsbericht
@@ -1765,6 +1766,7 @@ de:
         related_to: Verwandt mit
         uuid: Uuid
       label_config:
+        article: Artikel
         barcode: Barcode
         expiration_date: Ablaufdatum
         'false': Falsch
@@ -1778,6 +1780,7 @@ de:
         product_reference: Produktreferenz
         production_date: Produktionsdatum
         qr_code: QR-Code
+        quantity: Menge
         supplier: Lieferant
         'true': Wahr
         true_with_name: Wahr mit Attributnamen

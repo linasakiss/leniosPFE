@@ -5,6 +5,7 @@
 
 <div class="flex items-center justify-center bg-gray-100" id="qrScanner" >
   <%= component :qr_code_barcode_scanner, callback: 'onSearchBatchByScan', preload: true %>
+
 </div>
 
 <% content_for :subnav do %> 
@@ -14,8 +15,34 @@
   <div class="btn-floating" onclick="toggleScanner()" >
     <i class="material-icons ">qr_code_scanner</i>  
   </div>
+    <div class="row center-align">
+      <%= link_to icon('filter_list', 'left') + t('backend.products.index.filters'), '#', class: 'btn waves-effect waves-light filter-icon' %>
+    </div>
 <% end %>
+<div class="row filters <%= 'hide' if params.keys.count < 3 %>">
+  <!-- Product Type Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
+    <% if params['component'] =='true' %>
+      <%= t('backend.products.index.raw_material') %>
+    <% elsif params['final'] == 'true' %>
+      <%= t('backend.products.index.final_product') %>
+    <% elsif params['semi_finished'] == 'true' %>
+      <%= t('activerecord.attributes.product.is_semi_finished') %>
+    <% else %>
+      <%= t('backend.products.index.type_of_article') %>
+    <% end %>
+  </a>
 
+  <!-- Dropdown Structure for Product Type -->
+  <ul id='dropdown1' class='dropdown-content'>
+    <li> <%= link_to t('backend.products.index.all'), batches_path(search: params[:search])%> </li>
+    <li> <%= link_to t('backend.products.index.raw_material'), batches_path(component: true, search: params[:search])%> </a></li>
+    <li> <%= link_to t('activerecord.attributes.product.is_semi_finished'), batches_path(semi_finished: true, search: params[:search])%> </a></li>
+    <li> <%= link_to t('backend.products.index.final_product'), batches_path(final: true, search: params[:search])%> <a href="/batches?=true"> </a></li>
+  </ul>
+
+  <a class="btn-floating waves-effect waves-light red accent-2" href="/batches"><i class="material-icons">close</i></a>
+</div>
 <div class="row panel">
   <div class="col s12">
     <ul class="tabs">

@@ -83,8 +83,11 @@ class Batch < ApplicationRecord
   end
 
   def self.filtred_params(params)
-    result = all
+    result = all.joins(:product)
     result = result.where(product_id: params[:product_id]) if params[:product_id].present?
+    result = result.where(products: { is_component: true }) if params[:component].present?
+    result = result.where(products: { is_final_product: true }) if params[:final].present?
+    result = result.where(products: { is_semi_finished: true }) if params[:semi_finished].present?
 
     if params[:search].present?
       search_term = "%#{params[:search].strip}%"

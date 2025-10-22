@@ -143,6 +143,7 @@ en:
       consumed_article:
         batch: Batch
         cost: Total Cost
+        loss_rate: Loss rate
         product: Article
         quantity: Total Quantity
         report: Production Report
@@ -1765,6 +1766,7 @@ en:
         related_to: Related to
         uuid: Uuid
       label_config:
+        article: Article
         barcode: Barcode
         expiration_date: Expiration Date
         'false': false
@@ -1778,6 +1780,7 @@ en:
         product_reference: Product Reference
         production_date: Production Date
         qr_code: QR Code
+        quantity: Product
         supplier: Supplier
         'true': true
         true_with_name: True with attribute name

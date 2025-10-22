@@ -143,6 +143,7 @@ pt:
       consumed_article:
         batch: lote
         cost: Custos total
+        loss_rate: Taxa de perda
         product: Artigo
         quantity: Quantidade total
         report: relatório de produção
@@ -1765,6 +1766,7 @@ pt:
         related_to: Relacionado a
         uuid: Uuid
       label_config:
+        article: Artigo
         barcode: Código de Barras
         expiration_date: Data de Validade
         'false': Falso
@@ -1778,6 +1780,7 @@ pt:
         product_reference: Referência do Produto
         production_date: Data de Produção
         qr_code: QR Code
+        quantity: Quantidade
         supplier: Fornecedor
         'true': Verdadeiro
         true_with_name: Verdadeiro com nome do atributo
