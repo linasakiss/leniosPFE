@@ -76,7 +76,7 @@ class Production < ApplicationRecord
              :caluclate_defective_quantity,
              :enqueue_consumption_calculations,
              :change_wo_estimated_finish_datetime,
-             :calculate_quality_and_performance
+             :calculate_quality_and_performance_and_global_waste
 
   after_commit :recalculate_workorder_totals, on: %i[create update destroy]
 
@@ -480,11 +480,7 @@ class Production < ApplicationRecord
 
         # When product/machine global waste
         if association.global_waste_consumable == true
-          global_waste_formula = Formula.find_by(formula_type: 'GlobalWasteQuantity')
-          if global_waste_formula&.formula
-            global_waste_quantity = instance_eval(global_waste_formula.formula)
-            update_column(:global_waste, global_waste_quantity) if global_waste_quantity
-          elsif association.variable_consumption == false && global_waste.to_f > 0 && (unit_weight.present? || total_weight.present?)
+          if association.variable_consumption == false && global_waste.to_f > 0 && (unit_weight.present? || total_weight.present?)
             global_waste_quantity = calculate_consumed_quantity(association, unit_weight, global_waste)
             total_global_waste_quantity += global_waste_quantity
           elsif association.variable_consumption == true
@@ -747,12 +743,13 @@ class Production < ApplicationRecord
     end
   end
 
-  def calculate_quality_and_performance
+  def calculate_quality_and_performance_and_global_waste
     return unless complete? || progress?
 
     calculate_quality
     calculate_performance
     calculate_productivity
+    calculate_global_waste
   end
 
   def update_total_cost
@@ -825,6 +822,12 @@ class Production < ApplicationRecord
     new_quantity = quantity_formula.present? ? instance_eval(quantity_formula) : quantity
     new_quantity ||= sub_productions.sum(:quantity) if quantity.nil? && sub_productions.any?
     update_column(:quantity, new_quantity) if new_quantity
+  end
+
+  def calculate_global_waste
+    global_waste_formula = Formula.find_by(formula_type: 'GlobalWasteQuantity')&.formula
+    global_waste_quantity = instance_eval(global_waste_formula) if global_waste_formula.present?
+    update_column(:global_waste, global_waste_quantity) if global_waste_quantity
   end
 
   def find_operation_machine
