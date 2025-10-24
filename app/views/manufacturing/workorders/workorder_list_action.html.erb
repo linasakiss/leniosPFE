@@ -13,16 +13,22 @@
 
       <!-- Formulaire collaborateur + bouton -->
       <%= form_for(@workorder, url: manufacturing_workorder_path(@workorder, status: params[:status], area_id: params[:area_id]), html: { method: :put, class: 'flex flex-row items-center gap-4', data: { turbo: false } }) do |f| %>
+
         <% @users ||= users %>
 
         <div class="input-field w-100">
           <i class="material-icons prefix">person</i>
           <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: @workorder.user_id }, class: 'border rounded p-1' %>
         </div>
-
+        <% if @workorder.product&.default_bom&.operations&.count > 1 %>
+          <div class="input-field">
+            <i class="material-icons prefix">assignment</i>
+            <%= f.collection_select :operation_id, @workorder.product&.default_bom&.operations&.production_operations, :id, :name, { prompt: t('.choose_operation'), selected: params[:operation_id].presence || @operation&.id || @workorder.current_operation_id }, required: true %>
+          </div>
+          <% end %>
         <div class="input-field">
           <i class="material-icons prefix">settings_applications</i>
-          <%= f.collection_select :machine_id,  @machines , :id, :name, prompt: t('.choose_machine'), selected: @workorder.machine_id %>
+          <%= f.collection_select :machine_id, @workorder.current_operation&.machines&.undeleted_machine.presence || @machines , :id, :name, prompt: t('.choose_machine'), selected: @workorder.machine_id %>
         </div>
 
         <!-- Bouton -->
