@@ -185,16 +185,13 @@ module Bi
       end
 
       def operator_status_by_day
-        allocations_for_day = OperatorAllocation
+        allocation_presents = OperatorAllocation
                               .where(absent: false)
                               .filtered_params(params)
 
-        allocations_present_actif = allocations_for_day
+        allocations_present_actif = allocation_presents
                                     .joins('INNER JOIN operator_allocations_machines oam ON oam.operator_allocation_id = operator_allocations.id')
                                     .distinct
-
-        allocation_presents = allocations_for_day
-                              .where.not(id: allocations_present_actif.select(:id))
 
         results = Hash.new { |h, k| h[k] = { allocation_present_actif: 0, allocation_presents: 0 } }
 

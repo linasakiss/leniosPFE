@@ -321,7 +321,7 @@ module Bi
         raw_data = Product.where(id: scrap_quantities_by_product.keys).map do |product|
           { name: product.name, quantity: scrap_quantities_by_product[product.id] || 0 }
         end
-
+        raw_data = raw_data.reject { |h| h[:quantity].zero? }
         sorted_data = raw_data.sort_by { |h| -h[:quantity] }
 
         total = sorted_data.sum { |h| h[:quantity] }

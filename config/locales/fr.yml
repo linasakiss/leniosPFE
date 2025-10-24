@@ -111,6 +111,7 @@ fr:
         locked: verrouillé
         mail_settings: Mail settings
         name: Nom
+        operator_view_production_performances: Vue Opérateur des Performances de Production
         orders_module: Orders module
         phone_number: Numero de Telephone
         production_customization: Personnalisation Du Formulaire De Production
@@ -1090,7 +1091,7 @@ fr:
         add_default_warehouse_batch_transaction_warehouse_id: Choisir L'entrepôt par default ou les articles produits seront ajouter
         default_warehouse_reusable_waste: Entrepôt par défaut de déchets réutilisables
         default_warehouse_reusable_waste_warehouse: Choisissez l'entrepôt par défaut où les <b>matière première / composants</b> réutilisables seront ajoutés automatiquement.
-        order_step_sync_based_on_workorder_status: Automatic synchronization of order status based on the production order status
+        order_step_sync_based_on_workorder_status: Synchronisation automatique du statut de la commande en fonction du statut de l’ordre de production
         production_auto_sync_final_products_default_warehouse_id: Choisir L'entrepôt par default ou les articles produits seront ajouter
         production_auto_sync_final_products_stock: Ajouter automatiquement les <b>articles finis</b> au stock lors de l'ajout d'un rapport de production
         production_auto_sync_raw_material_default_warehouse_id: Choisir L'entrepôt par default ou les composantes / matière première seront déduites
@@ -1179,6 +1180,7 @@ fr:
       areas: Opérations de fabrication / Zones
       association:
         history: Historique
+      automation: Automatisation
       batch_groups:
         add_batch_group: Ajouter Groupe des Lots
         deleted_items: Groupe de lots supprimé
@@ -2187,7 +2189,7 @@ fr:
         edit_user: Modifier l'utilisateur
       index:
         active: Utilisateurs Actifs
-        deleted_users: Deleted users
+        deleted_users: Utilisateurs supprimés
         import_users: importer des utilisateurs
         no_users_found: aucun utilisateur trouvé
         pending: Invitations en Attente
@@ -4007,7 +4009,7 @@ fr:
       board:
         add_order: Ajouter une nouvelle commande
         delivered: Livrée
-        destroyed_order: Destroyed order
+        destroyed_order: Commande supprimée
         display_in_production_board: Afficher à la production?
         in_production: En Production
         in_warehouses: En Stock
@@ -4028,7 +4030,7 @@ fr:
         archived: Archivé
         client: Client
         delivered: Livré
-        destroyed_order: Ordre supprimer
+        destroyed_order: Commande supprimée
         filter: Filtres
         import_orders: Importer des commandes
         no_orders: Aucune commande trouvée. Ajouter les commandes en premier.

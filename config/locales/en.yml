@@ -111,6 +111,7 @@ en:
         locked: Locked
         mail_settings: Mail settings
         name: Name
+        operator_view_production_performances: Vue Opérateur des Performances de Production
         orders_module: Orders module
         phone_number: Phone number
         production_customization: Production Form Customization
@@ -1179,6 +1180,7 @@ en:
       areas: Manufacturing operations / Areas
       association:
         history: History
+      automation: Automation
       batch_groups:
         add_batch_group: Add Batch Group
         deleted_items: Deleted items

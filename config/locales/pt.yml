@@ -111,6 +111,7 @@ pt:
         locked: bloqueado
         mail_settings: Mail settings
         name: Sobrenome
+        operator_view_production_performances: Desempenho de produção do operador
         orders_module: Orders module
         phone_number: Número de telefone
         production_customization: Customização do formulário de produção
@@ -1179,6 +1180,7 @@ pt:
       areas: Operações de fabrico / Áreas
       association:
         history: Histórico
+      automation: Automação
       batch_groups:
         add_batch_group: Adicionar grupo de lotes
         deleted_items: Grupo de lotes eliminado

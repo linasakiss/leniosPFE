@@ -50,6 +50,58 @@ document.addEventListener('DOMContentLoaded', function() {
       const chartInstance = chart.getChartObject();
 
       if (chartInstance && chartInstance.options) {
+        chartInstance.options.animation = {
+          onComplete: function() {
+            const ctx = this.ctx;
+
+            this.data.datasets.forEach(function(dataset, datasetIndex) {
+              const type = dataset.type || chartInstance.config.type;
+              const meta = chartInstance.getDatasetMeta(datasetIndex);
+
+              meta.data.forEach(function(element, index) {
+                let value;
+                if (type === 'scatter') {
+                  value = dataset.data[index];
+                } else {
+                  value = dataset.data[index];
+                }
+
+                if (value !== null && value !== undefined) {
+                  ctx.save();
+
+                  const isScatter = dataset.type === 'scatter';
+                  const text = isScatter ? value + '%' : value + ' h';
+
+                  ctx.font = 'bold 18px Arial';
+                  ctx.textAlign = 'center';
+                  ctx.textBaseline = 'middle';
+                  ctx.fillStyle = isScatter ? '#F58027' : '#1185F2';
+
+                  let yOffset = 0;
+
+                  if (isScatter) {
+                    yOffset = -10;
+                  } else {
+                    if (value < 3) {
+                      ctx.textAlign = 'left';
+                      ctx.textBaseline = 'bottom';
+                      ctx.font = 'bold 16px Arial';
+                      yOffset = 15;
+                    } else {
+                      ctx.textBaseline = 'middle';
+                      ctx.font = 'bold 18px Arial';
+                      yOffset = 20;
+                    }
+                  }
+
+                  ctx.fillText(text, element.x, element.y + yOffset);
+                  ctx.restore();
+                }
+              });
+            });
+          }
+        };
+
         // Tooltip
         chartInstance.options.plugins.tooltip = {
           callbacks: {
