@@ -82,6 +82,24 @@ module Stock
       render template: 'backend/transactions/quality_report'
     end
 
+    def export_excel
+      @batches = Batch.includes(:product).order('products.reference ASC, batches.created_at ASC').filtred_params(params)
+      state = params[:state].to_sym
+      case state
+      when :available
+        @batches = @batches.available.paginate(page: params[:page], per_page: 100)
+      when :unavailable
+        @batches = @batches.unavailable.paginate(page: params[:page], per_page: 100)
+      when :rejected
+        @batches = @batches.rejected.paginate(page: params[:page], per_page: 100)
+      end
+
+      package = BatchesExportService.new(state, @batches).call
+
+      filename = "Batches #{Time.zone.now.strftime('%Y%m%d_%H%M%S')}(#{state.capitalize}).xlsx"
+      send_data package.to_stream.read, filename: filename, type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    end
+
     private
 
     def set_batch

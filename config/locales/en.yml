@@ -1128,6 +1128,16 @@ en:
         add_batch_group: Add Batch Group
       show:
         no_batch: No batch
+    batches:
+      export:
+        excel_export: Excel export
+        headers:
+          available_qty: Available qty
+          batch: Batch
+          batch_total_value: Total value
+          batch_unit_price: Unit price
+          product_name: Product name
+          product_ref: Product reference
     boms:
       bom:
         activate: Activate BoM

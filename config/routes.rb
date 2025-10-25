@@ -184,6 +184,7 @@ Rails.application.routes.draw do
         end
         collection do
           get :find_batch_by_number
+          get :export_excel
         end
       end
       resources :allocated_products, only: %i[create update destroy]

@@ -219,7 +219,33 @@ module Backend
             redirect_to warehouse_path(@warehouse), notice: t('.created')
           end
         else
-          redirect_to @warehouse, alert: t('.alert_unknown')
+          @products = if params[:product_id].present?
+                        Product.where(id: params[:product_id])
+                      elsif params[:type] == 'in'
+                        Product.all
+                      else
+                        @warehouse.products
+                      end
+
+          @orders = Order.where(step: %w[stocked production pending delivered]).includes(:customer)
+          @product = Product.find(params[:product_id]) if params[:product_id].present?
+          @warehouse_batches = if params[:allow_rejected_batch_transactions] && params[:batch_id] && params[:transaction_id]
+                                 Batch.includes(:product, :supplier, transactions: :warehouse).where(id: params[:batch_id])
+                               else
+                                 Batch.includes(:product, :supplier, transactions: :warehouse).joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+                               end
+          @warehouse_batches = @warehouse_batches.where(product_id: params[:product_id]) if params[:product_id].present?
+          params[:product_id] = @transaction.product_id
+          @transaction_type = @transaction.transaction_type
+          if params[:batch_id]
+
+            @batch = Batch.find_by(id: params[:batch_id])
+            @selected_batch = @batch&.id
+            @selected_batch_product = @batch&.product
+            @warehouse_batches = @warehouse_batches.where(product_id: @batch&.product)
+          end
+
+          render :new_in_place
         end
       end
     end

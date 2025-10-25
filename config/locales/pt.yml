@@ -1128,6 +1128,16 @@ pt:
         add_batch_group: Adicionar grupo de lotes
       show:
         no_batch: No batch
+    batches:
+      export:
+        excel_export: Exportar Excel
+        headers:
+          available_qty: Quantidade disponível
+          batch: Lote
+          batch_total_value: Valor total
+          batch_unit_price: Preço unitário
+          product_name: Nome do produto
+          product_ref: Referência do produto
     boms:
       bom:
         activate: ativa

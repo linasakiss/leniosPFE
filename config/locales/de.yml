@@ -1128,6 +1128,16 @@ de:
         add_batch_group: Chargengruppe hinzufügen
       show:
         no_batch: Keine Charge
+    batches:
+      export:
+        excel_export: Excel-Export
+        headers:
+          available_qty: Verfügbare Menge
+          batch: Charge
+          batch_total_value: Gesamtwert
+          batch_unit_price: Stückpreis
+          product_name: Produktname
+          product_ref: Produktreferenz
     boms:
       bom:
         activate: aktiv

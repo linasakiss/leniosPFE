@@ -20,9 +20,9 @@ module Manufacturing
       workorders = Workorder.includes(:product, :machine, order: :customer)
       filters = params
 
-      @open_internal_workorders = workorders.internal.filtred_params(filters).order(status: :asc, duedate: :desc).paginate(page: params[:page], per_page: 25)
+      @open_internal_workorders = workorders.internal.filtred_params(filters).order(status: :asc, duedate: :desc).paginate(page: params[:page], per_page: 50)
 
-      @open_external_workorders = workorders.external.filtred_params(filters).order(status: :asc, duedate: :desc).paginate(page: params[:page], per_page: 25)
+      @open_external_workorders = workorders.external.filtred_params(filters).order(status: :asc, duedate: :desc).paginate(page: params[:page], per_page: 50)
     end
 
     def export_pdf

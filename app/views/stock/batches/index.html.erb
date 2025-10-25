@@ -10,14 +10,28 @@
 
 <% content_for :subnav do %> 
   <div>
-    <%= render 'partials/subnav_search', path: batches_path, oninput: 'handleSmartScan(event)' %>
+    <%= render 'partials/subnav_search', path: batches_path, oninput: 'handleSmartScan(event)', class: "w-48" %>
   </div>
   <div class="btn-floating" onclick="toggleScanner()" >
     <i class="material-icons ">qr_code_scanner</i>  
   </div>
-    <div class="row center-align">
-      <%= link_to icon('filter_list', 'left') + t('backend.products.index.filters'), '#', class: 'btn waves-effect waves-light filter-icon' %>
-    </div>
+  <div class="row center-align">
+    <%= link_to '#',
+        class: 'btn waves-effect waves-light filter-icon flex items-center gap-2' do %>
+      <i class="material-icons">filter_list</i>
+      <span class="hide-on-small-only"><%= t('backend.products.index.filters') %></span>
+    <% end %>
+  </div>
+
+  <div class="flex justify-end mb-4">
+    <%= link_to '#',
+        class: 'btn waves-effect waves-light flex items-center gap-2',
+        title: t('backend.batches.export.excel_export'),
+        id: 'export-batches-btn' do %>
+      <i class="material-icons text-base">download</i>
+      <span class="hide-on-small-only"><%= t('backend.batches.export.excel_export') %></span>
+    <% end %>
+  </div>
 <% end %>
 <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
   <!-- Product Type Filter -->
@@ -178,4 +192,27 @@
     const scanner = document.getElementById('qrScanner');
     scanner.classList.toggle('hidden');
   }
+  const exportBtn = document.getElementById('export-batches-btn');
+  exportBtn.addEventListener('click', () => {
+    const activeTab = document.querySelector('.tabs li a.active').getAttribute('href');
+    let state;
+    console.log("activeTab")
+    console.log(activeTab)
+    switch(activeTab) {
+      case '#avaialable_batches':
+        state = 'available';
+        break;
+      case '#unavaialable_batches':
+        state = 'unavailable';
+        break;
+      case '#rejected_batches':
+        state = 'rejected';
+        break;
+      default:
+        state = 'available';
+    }
+
+    // Redirect to export URL with state
+    window.location.href = `<%= export_excel_batches_path(format: :xlsx, component: params[:component], semi_finished: params[:semi_finished], final: params[:final]) %>&state=${state}`;
+  });
 </script>

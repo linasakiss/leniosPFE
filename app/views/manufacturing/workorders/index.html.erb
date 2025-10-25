@@ -73,6 +73,9 @@
           <%= render 'workorder_list_element', workorder: workorder %>  <!-- each returns a <tr> -->
         <% end %>
       </div>
+      <div class="row align center">
+        <%= will_paginate workorders %>
+      </div>
     </div>
   </div>
   <!-- ADD this for (remote) modal Workorder extended -->
