@@ -123,7 +123,7 @@ class Transaction < ApplicationRecord
     return true unless current_company.system_lock_stock_postive_quantity
 
     warehouse_product = WarehousesProduct.find_by(warehouse: warehouse, product: product)
-    current_quantity = warehouse_product&.quantity || 0
+    current_quantity = batch&.unallocated_quantity || warehouse_product&.quantity || 0
     new_quantity = current_quantity + quantity if transaction_type == 'in'
     new_quantity = current_quantity - quantity if transaction_type == 'out'
     if new_quantity.negative?
