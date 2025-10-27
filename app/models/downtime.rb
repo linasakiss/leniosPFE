@@ -73,7 +73,13 @@ class Downtime < ApplicationRecord
 
   def update_planned
     current_company = Company.find_by(subdomain: Apartment::Tenant.current)
-    update_column(:planned, false) if current_company.allow_planned_downtime == false && downtime_category&.present? && @downtime_category&.planned == true
+    return if downtime_category.blank?
+
+    if current_company.allow_planned_downtime == false
+      update_column(:planned, false)
+    else
+      update_column(:planned, downtime_category.planned)
+    end
   end
 
   def associate_workorders
