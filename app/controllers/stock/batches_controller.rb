@@ -87,11 +87,11 @@ module Stock
       state = params[:state].to_sym
       case state
       when :available
-        @batches = @batches.available.paginate(page: params[:page], per_page: 100)
+        @batches = @batches.available
       when :unavailable
-        @batches = @batches.unavailable.paginate(page: params[:page], per_page: 100)
+        @batches = @batches.unavailable
       when :rejected
-        @batches = @batches.rejected.paginate(page: params[:page], per_page: 100)
+        @batches = @batches.rejected
       end
 
       package = BatchesExportService.new(state, @batches).call

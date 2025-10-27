@@ -196,4 +196,4 @@ gem 'doorkeeper', '~> 5.8'
 
 gem 'axlsx'
 
-gem 'axlsx_rails'
+gem 'caxlsx_rails'
