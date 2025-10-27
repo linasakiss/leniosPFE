@@ -213,6 +213,6 @@
     }
 
     // Redirect to export URL with state
-    window.location.href = `<%= export_excel_batches_path(format: :xlsx, component: params[:component], semi_finished: params[:semi_finished], final: params[:final]) %>&state=${state}`;
+    window.location.href = "<%= export_excel_batches_path(format: :xlsx, component: params[:component], semi_finished: params[:semi_finished], final: params[:final]) %>?state=" + state;
   });
 </script>
