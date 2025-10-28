@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_10_19_192442) do
+ActiveRecord::Schema.define(version: 2025_10_28_114733) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -198,11 +198,11 @@ ActiveRecord::Schema.define(version: 2025_10_19_192442) do
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
     t.string "foreign_id"
-    t.datetime "next_quality_check_date"
-    t.boolean "quality_check_validated"
     t.boolean "image_stock_source", default: false
     t.datetime "image_stock_time"
     t.string "currency"
+    t.boolean "quality_check_validated"
+    t.datetime "next_quality_check_date"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
@@ -223,6 +223,19 @@ ActiveRecord::Schema.define(version: 2025_10_19_192442) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["product_id"], name: "index_boms_on_product_id"
     t.index ["reference"], name: "index_boms_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
+  end
+
+  create_table "category_consumed_articles", force: :cascade do |t|
+    t.bigint "product_category_id", null: false
+    t.bigint "production_id", null: false
+    t.float "quantity"
+    t.string "unit"
+    t.float "waste_rate"
+    t.float "loss_rate"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["product_category_id"], name: "index_category_consumed_articles_on_product_category_id"
+    t.index ["production_id"], name: "index_category_consumed_articles_on_production_id"
   end
 
   create_table "companies", id: :serial, force: :cascade do |t|
@@ -1068,8 +1081,8 @@ ActiveRecord::Schema.define(version: 2025_10_19_192442) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
-    t.integer "foreign_id"
     t.integer "alert_duration", default: 0, null: false
+    t.integer "foreign_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
@@ -1512,6 +1525,8 @@ ActiveRecord::Schema.define(version: 2025_10_19_192442) do
   add_foreign_key "batches", "products"
   add_foreign_key "batches", "suppliers"
   add_foreign_key "boms", "products"
+  add_foreign_key "category_consumed_articles", "product_categories"
+  add_foreign_key "category_consumed_articles", "productions"
   add_foreign_key "companies", "company_types"
   add_foreign_key "consumed_articles", "productions"
   add_foreign_key "consumed_articles", "products"

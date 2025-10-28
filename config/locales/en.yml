@@ -95,6 +95,13 @@ en:
           draft: Draft
       category:
         name: Name
+      category_consumed_article:
+        category_name: Category name
+        loss_rate: Loss rate
+        product: Product
+        quantity: Quantity
+        total_quantity: Total quantity
+        waste_rate: Waste rate
       company:
         StockPicking: Stock picking
         address: Address
@@ -3489,6 +3496,10 @@ en:
         all_part: All part
         back: Back
         total: Total
+      category_consumed_articles:
+        consumed_articles_per_product_category: Consumed articles per product category
+        no_articles: No articles
+        nothing_consumed: Nothing consumed
       consumed_articles:
         nothing_consumed: No items consumed
         title: Raw material / Component consumed

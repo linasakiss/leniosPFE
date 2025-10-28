@@ -41,6 +41,7 @@ class Production < ApplicationRecord
   has_many :stock_pickings, as: :origin_document, dependent: :destroy, inverse_of: :origin_document
   has_many :origin_documents, as: :documentable, dependent: :destroy, inverse_of: :documentable
   has_many :sub_productions, dependent: :destroy
+  has_many :category_consumed_articles, dependent: :destroy
 
   accepts_nested_attributes_for :wastes
   accepts_nested_attributes_for :consumed_articles
@@ -565,8 +566,40 @@ class Production < ApplicationRecord
         end
       end
     end
+    update_category_consumed_articles
     save_consumed_electricity
     update_total_cost
+  end
+
+  def update_category_consumed_articles
+    return unless consumed_articles.any?
+
+    categories = consumed_articles.includes(product: :product_categories).map { |ca| ca.product.product_categories.first }.compact.uniq
+
+    categories.each do |category|
+      next unless category
+
+      record = CategoryConsumedArticle.find_or_initialize_by(
+        production: self,
+        product_category: category
+      )
+
+      total_quantity = consumed_articles
+                       .joins(:product)
+                       .where(products: { id: category.products.pluck(:id) })
+                       .sum(:quantity)
+
+      record.quantity = total_quantity
+      record.unit = consumed_articles_unit(category)
+      record.save!
+    end
+  end
+
+  def consumed_articles_unit(category)
+    consumed_articles
+      .joins(:product)
+      .where(products: { id: category.products.pluck(:id) })
+      .first&.unit
   end
 
   def calculate_consumed_electricity

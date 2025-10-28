@@ -95,6 +95,13 @@ pt:
           draft: Rascunho
       category:
         name: Nome
+      category_consumed_article:
+        category_name: Nome da categoria
+        loss_rate: Taxa de perda
+        product: Produto
+        quantity: Quantidade
+        total_quantity: Quantidade total
+        waste_rate: Taxa de desperdício
       company:
         StockPicking: Seleção de acções
         address: Endereço
@@ -3489,6 +3496,10 @@ pt:
         all_part: Toda a parte
         back: voltar
         total: Total
+      category_consumed_articles:
+        consumed_articles_per_product_category: Artigos consumidos por categoria de produto
+        no_articles: Sem artigos
+        nothing_consumed: Nada consumido
       consumed_articles:
         nothing_consumed: Nenhum item consumido
         title: Matéria-prima / Componente consumido

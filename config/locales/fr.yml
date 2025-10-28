@@ -95,6 +95,13 @@ fr:
           draft: Brouillon
       category:
         name: Nom
+      category_consumed_article:
+        category_name: Nom de catégorie
+        loss_rate: Taux de perte
+        product: Produit
+        quantity: Quantité
+        total_quantity: Quantité totale
+        waste_rate: Taux de gaspillage
       company:
         StockPicking: Prélèvement de stock
         address: Address
@@ -3489,6 +3496,10 @@ fr:
         all_part: Toute la partie
         back: Retour
         total: Total
+      category_consumed_articles:
+        consumed_articles_per_product_category: Articles consommés par catégorie de produits
+        no_articles: Aucun article
+        nothing_consumed: Rien consommé
       consumed_articles:
         nothing_consumed: Aucuns articles consommés
         title: Matière première / Composante consommées

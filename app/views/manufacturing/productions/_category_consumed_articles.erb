@@ -1,0 +1,65 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.consumed_articles_per_product_category') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <% if @production.category_consumed_articles.any? %>
+      <table class="highlight responsive-table centered" style="margin: 0 auto; text-align: center;">
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.category_consumed_article.category_name') %></th>
+            <th><%= t('activerecord.attributes.category_consumed_article.product') %></th>
+            <th><%= t('activerecord.attributes.category_consumed_article.quantity') %></th>
+            <th><%= t('activerecord.attributes.category_consumed_article.total_quantity') %></th>
+            <th><%= t('activerecord.attributes.category_consumed_article.waste_rate') %></th>
+            <th><%= t('activerecord.attributes.category_consumed_article.loss_rate') %></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @production.category_consumed_articles.includes(:product_category).each do |category_consumed_article| %>
+            <% articles = @production.consumed_articles.includes(:product).select do |ca| 
+                 ca.product.product_categories.include?(category_consumed_article.product_category) 
+               end %>
+
+            <% articles.each_with_index do |ca, index| %>
+              <tr style="border-left: 5px solid <%= category_consumed_article.product_category.color %>; text-align: center;">
+                <% if index == 0 %>
+                  <td rowspan="<%= articles.size %>" class="font-semibold">
+                    <%= category_consumed_article.product_category.name %>
+                  </td>
+                <% end %>
+
+                <td><%= ca.product.name %></td>
+                <td><%= formatted_number(ca.quantity&.round(5)) %> <%= ca.unit %></td>
+
+                <% if index == 0 %>
+                  <td rowspan="<%= articles.size %>">
+                    <%= formatted_number(category_consumed_article.quantity&.round(5)) %> <%= category_consumed_article.unit %>
+                  </td>
+                  <td rowspan="<%= articles.size %>"><%= category_consumed_article.waste_rate || 0 %> %</td>
+                  <td rowspan="<%= articles.size %>"><%= category_consumed_article.loss_rate || 0 %> %</td>
+                <% end %>
+              </tr>
+            <% end %>
+
+            <% if articles.empty? %>
+              <tr style="border-left: 5px solid <%= category_consumed_article.product_category.color %>; text-align: center;">
+                <td><%= category_consumed_article.product_category.name %></td>
+                <td colspan="2"><em><%= t('.no_articles') %></em></td>
+                <td><%= formatted_number(category_consumed_article.quantity&.round(5)) %> <%= category_consumed_article.unit %></td>
+                <td><%= category_consumed_article.waste_rate || 0 %> %</td>
+                <td><%= category_consumed_article.loss_rate || 0 %> %</td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="center-align">
+        <%= t('.nothing_consumed') %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -7,7 +7,6 @@ class ConsumedArticle < ApplicationRecord
 
   after_commit :create_transactions, :on_create_integrations_callbacks, on: :create
   after_commit :update_transactions, :on_update_integrations_callbacks, on: :update
-
   before_destroy :check_product_before_destroy_production, :on_destroy_integrations_callbacks
 
   def self.filtred_params(params)
