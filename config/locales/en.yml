@@ -151,6 +151,7 @@ en:
       consumed_article:
         batch: Batch
         cost: Total Cost
+        custom_properties: Custom properties
         loss_rate: Loss rate
         product: Article
         quantity: Total Quantity

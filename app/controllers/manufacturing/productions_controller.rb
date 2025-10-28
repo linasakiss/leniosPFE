@@ -121,6 +121,7 @@ module Manufacturing
       quality_operation = Operation.where(operation_type: 'quality_control', bom_id: @production.bom_id, step: 0).first
       quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: @production.operation_id).first
       @op_quality_control = OperationQualityControl.where(operation_id: quality_operation&.id)
+      @consumed_articles_custom_properties = CustomProperty.where(related_model: 'ConsumedArticle')
       return unless @current_company.connected_factory
 
       ot_flow = Timeseries::OtFlow.new(@current_company.subdomain)
@@ -395,7 +396,7 @@ module Manufacturing
         :global_waste,
         :bom_id,
         wastes_attributes: %i[id product_id quantity unit scrap_quantiy waste_type wastable scrapable reusable],
-        consumed_articles_attributes: %i[id product_id quantity unit],
+        consumed_articles_attributes: [:id, :product_id, :quantity, :unit, *consumed_article_custom_properties],
         sub_productions_attributes: %i[id quantity defective_quantity]
       ).merge(
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
@@ -409,6 +410,10 @@ module Manufacturing
 
     def custom_properties
       CustomProperty.where(related_model: 'Production').pluck(:internal_name)
+    end
+
+    def consumed_article_custom_properties
+      CustomProperty.where(related_model: 'ConsumedArticle').pluck(:internal_name)
     end
 
     def set_since_till_params

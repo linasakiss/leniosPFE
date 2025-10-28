@@ -549,7 +549,7 @@ class Production < ApplicationRecord
         # save consumed_article(production needs + sum all component wastes quantity)
         total_consumed_quantity = consumed_quantity.to_f + total_waste_quantity.to_f + scrap_quantity.to_f
         if association.variable_consumption
-          total_consumed_quantity = consumed_article.quantity
+          total_consumed_quantity = consumed_article.quantity.to_f
           over_consumption = total_consumed_quantity - (association.proportion * quantity)
           loss_rate = over_consumption / (association.proportion * quantity)
         else
@@ -884,6 +884,14 @@ class Production < ApplicationRecord
   def forumla_validation
     validation_formula = Formula.find_by(formula_type: 'Validation')&.formula
     instance_eval(validation_formula) if validation_formula
+  end
+
+  def consumed_articles_attributes=(attrs)
+    attrs.each do |_i, ca_attrs|
+      ca = consumed_articles.find { |c| c.id == ca_attrs[:id].to_i } || consumed_articles.build
+      decorated = CustomPropertyDecorator.new(ca)
+      decorated.assign_attributes(ca_attrs)
+    end
   end
 
   def assign_quality_defects

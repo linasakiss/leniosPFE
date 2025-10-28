@@ -151,6 +151,7 @@ de:
       consumed_article:
         batch: Batch
         cost: Gesamtkosten
+        custom_properties: Benutzerdefinierte Felder
         loss_rate: Verlustquote
         product: Artikel
         quantity: Gesamtkosten

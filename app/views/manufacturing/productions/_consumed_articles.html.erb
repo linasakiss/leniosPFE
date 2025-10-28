@@ -20,6 +20,9 @@
             <% if show_loss_rate %>
               <th><%= t('activerecord.attributes.consumed_article.loss_rate') %></th>
             <% end %>
+            <% if @consumed_articles_custom_properties.any? %>
+              <th><%= t('activerecord.attributes.consumed_article.custom_properties') %></th>
+            <% end %>
             <th><%= t('activerecord.attributes.consumed_article.report') %></th>
           </tr>
         </thead>
@@ -53,8 +56,20 @@
               <% if show_loss_rate %>
                 <td><%= consumed_article.loss_rate %> %</td>
               <% end %>
-              
-              
+
+              <td>
+                <% if @consumed_articles_custom_properties.any? %>
+                  <% @consumed_articles_custom_properties.each do |custom_property| %>
+                    <% if consumed_article.custom_properties[custom_property.internal_name].present? %>
+                      <div class="inline-flex items-center bg-white dark:bg-darkelement rounded-full p-2 m-1 shadow text-sm">
+                        <span class="inline-flex bg-gray-700 text-white rounded-full h-6 px-3 justify-center items-center mr-2"><%= h(custom_property.internal_name.humanize) %></span>
+                        <span class="text-gray-800 dark:text-gray-200"><%= h(consumed_article.custom_properties[custom_property.internal_name].presence || 'N/A') %></span>
+                      </div>
+                    <% end %>
+                  <% end %>
+                <% end %>
+              </td>
+
               <% if consumed_article.product.productions.size < 2 %>
                 <% consumed_article.product.productions.each do |cons_pro| %>
                   <td><%= link_to icon('visibility'), production_path(cons_pro), class: "btn-floating" %></td>

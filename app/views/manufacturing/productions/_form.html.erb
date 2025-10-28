@@ -164,23 +164,44 @@
           <li class="<%= 'active' if @production.consumed_articles.any? %>">
             <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
             <div class="collapsible-body">
-              <div class="row">
+              <div class="row p-2">
                 <% if @production.consumed_articles.any? %>
                   <%= f.fields_for :consumed_articles, @production.consumed_articles do |consumed_article| %>
-                    <div class="col s4 m4 left-align">
-                      <%= consumed_article.label :product %>
-                      <%= consumed_article.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
-                      <%= consumed_article.hidden_field :product_id %>
-                    </div>
-                    <div class="col s4 m4  left-align">
-                      <%= consumed_article.label :quantity %>
-                      <%= consumed_article.number_field :quantity, step: :any%>
-                    </div>
-                    <div class="col s4 m4 left-align">
-                      <%= consumed_article.label :unit %>
-                      <%= consumed_article.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
+                    <div class="w-full border border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm p-4 mb-6 bg-white dark:bg-darkelement transition hover:shadow-md">
+                      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <% if CustomProperty.where(related_model: 'ConsumedArticle').any? %>
+                          <% CustomProperty.where(related_model: 'ConsumedArticle').each do |field| %>
+                            <div class="col-span-1">
+                              <%= custom_field_input(consumed_article, field) %>
+                            </div>
+                          <% end %>
+                        <% end %>
+
+                        <div>
+                          <%= consumed_article.label :product, class: "block text-gray-700 dark:text-gray-200 font-semibold mb-1" %>
+                          <%= consumed_article.collection_select :product_id, @production.product.components, :id, :name, 
+                                { disabled: true }, 
+                                class: "w-full border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-gray-100" %>
+                          <%= consumed_article.hidden_field :product_id %>
+                        </div>
+
+                        <div>
+                          <%= consumed_article.label :quantity, class: "block text-gray-700 dark:text-gray-200 font-semibold mb-1" %>
+                          <%= consumed_article.number_field :quantity, step: :any,
+                                class: "w-full border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-gray-100" %>
+                        </div>
+
+                        <div>
+                          <%= consumed_article.label :unit, class: "block text-gray-700 dark:text-gray-200 font-semibold mb-1" %>
+                          <%= consumed_article.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s,
+                                { prompt: t('.choose_unit') },
+                                class: "w-full border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-gray-100") %>
+                        </div>
+                      </div>
+
                     </div>
                   <% end %>
+
                 <% else %>
                   <div class="out-field p-4" > <%= 't('.this_product_has_no_components_defined')' %> </div>
                 <% end %>

@@ -236,6 +236,7 @@ module Manufacturing
     def add_production
       production = CustomPropertyDecorator.new(Production.new)
       production.assign_attributes(production_params.except(:next_operation_id, :next_machine_id))
+
       if production.save
         wo = Workorder.find(production_params[:workorder_id])
         wo.update_column(:user_id, nil)
@@ -560,7 +561,7 @@ module Manufacturing
         :duration,
         :quantity_type,
         wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type wastable scrapable reusable],
-        consumed_articles_attributes: %i[id product_id quantity unit],
+        consumed_articles_attributes: [:id, :product_id, :quantity, :unit, *consumed_article_custom_properties],
         sub_productions_attributes: %i[id product_id quantity unit operation_id production_id defective_quantity workorder_id]
       )
       params_hash[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]
@@ -571,6 +572,10 @@ module Manufacturing
 
     def custom_properties
       CustomProperty.where(related_model: 'Production').pluck(:internal_name)
+    end
+
+    def consumed_article_custom_properties
+      CustomProperty.where(related_model: 'ConsumedArticle').pluck(:internal_name)
     end
 
     def production_custom_properties

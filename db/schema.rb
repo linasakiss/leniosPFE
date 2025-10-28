@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_10_28_114733) do
+ActiveRecord::Schema.define(version: 2025_10_28_152615) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -292,6 +292,7 @@ ActiveRecord::Schema.define(version: 2025_10_28_114733) do
     t.datetime "updated_at", null: false
     t.string "reference"
     t.float "loss_rate"
+    t.jsonb "custom_properties", default: {}, null: false
     t.index ["product_id", "production_id"], name: "index_consumed_articles_on_product_id_and_production_id", unique: true
     t.index ["product_id"], name: "index_consumed_articles_on_product_id"
     t.index ["production_id"], name: "index_consumed_articles_on_production_id"

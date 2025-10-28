@@ -1,5 +1,5 @@
 class Formula < ApplicationRecord
-  FORMULA_TYPES = %w[Productivity Quantity Performance Quality Energy Ooe Validation Transaction_Quantity GlobalWasteQuantity].freeze
+  FORMULA_TYPES = %w[Productivity Quantity Performance Quality Energy Ooe Validation Transaction_Quantity GlobalWasteQuantity ConsumedArticleQuantity].freeze
 
   validates :formula_type, presence: true
   validates :formula, presence: true
