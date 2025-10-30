@@ -37,9 +37,9 @@ class CategoryConsumedArticle < ApplicationRecord
   def product_category_quantity_proportion
     total_quantity = 0
     production.bom.associations.each do |association|
-      total_quantity += association.component.quantity * association.proportion if association.component.product_categories.include?(product_category)
+      total_quantity += production.quantity * association.proportion if association.component.product_categories.include?(product_category)
     end
-    total_quantity / production.bom.associations.where(unit: %w[kg KG Kg]).sum(:quantity)
+    total_quantity / (production.bom.associations.where(unit: %w[kg KG Kg]).sum(:proportion) * production.quantity)
   end
 
   def calculate_waste_rate
