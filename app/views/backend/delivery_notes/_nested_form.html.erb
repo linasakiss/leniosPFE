@@ -4,7 +4,7 @@
       <div class="row">
         <div class="col s4">
           <%= transaction_field.label :article %>
-          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
+          <%= transaction_field.collection_select :product_id, Product.all, :id, :name, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
         </div>
         <div class="col s4">
           <%= transaction_field.label :batch_id, t('.batch') %>
