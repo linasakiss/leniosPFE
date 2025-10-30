@@ -165,13 +165,14 @@ pt:
         related_models:
           association: Associação
           batch: lote
+          consumed_article: Verbrauchter Artikel
           operations_machine: Operations machine
           operationsmachine: Máquina de operações
           operator_allocation: Atribuição do operador
           order: Encomendado
           product: produtos
           production: Produção
-          transaction: Transaction
+          transaction: Transação
         required: Campo obrigatório?
       customer:
         contact_name: Nome de contato
@@ -3499,7 +3500,6 @@ pt:
         total: Total
       category_consumed_articles:
         consumed_articles_per_product_category: Artigos consumidos por categoria de produto
-        no_articles: Sem artigos
         nothing_consumed: Nada consumido
       consumed_articles:
         nothing_consumed: Nenhum item consumido

@@ -165,6 +165,7 @@ en:
         related_models:
           association: Association
           batch: Batch
+          consumed_article: Consumed article
           operations_machine: Operations machine
           operationsmachine: Operations machine
           operator_allocation: Operator allocation
@@ -3499,7 +3500,6 @@ en:
         total: Total
       category_consumed_articles:
         consumed_articles_per_product_category: Consumed articles per product category
-        no_articles: No articles
         nothing_consumed: Nothing consumed
       consumed_articles:
         nothing_consumed: No items consumed

@@ -165,13 +165,14 @@ de:
         related_models:
           association: Verknüpfung
           batch: Charge
+          consumed_article: Artigo consumido
           operations_machine: Operations machine
           operationsmachine: Betriebsmaschine
           operator_allocation: Betreiberzuweisung
           order: Bestellung
           product: Produkt
           production: Produktion
-          transaction: Transaction
+          transaction: Transaktion
         required: Pflichtfeld ?
       customer:
         contact_name: Kontaktname
@@ -3499,7 +3500,6 @@ de:
         total: Insgesamt
       category_consumed_articles:
         consumed_articles_per_product_category: Verbrauchte Artikel pro Produktkategorie
-        no_articles: Keine Artikel
         nothing_consumed: Nichts verbraucht
       consumed_articles:
         nothing_consumed: Kein Material verbraucht
