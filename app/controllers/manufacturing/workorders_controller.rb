@@ -4,7 +4,6 @@ module Manufacturing
     before_action :set_workorder, only: %i[workorder_list_action auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration]
 
     before_action :find_production, only: %i[edit_production update_production]
-    before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
 
     def user_for_paper_trail
       current_user.email
@@ -631,7 +630,7 @@ module Manufacturing
         :next_operation_id,
         :next_machine_id,
         wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type wastable scrapable reusable],
-        consumed_articles_attributes: %i[id product_id quantity unit],
+        consumed_articles_attributes: [:id, :product_id, :quantity, :unit, *consumed_article_custom_properties],
         sub_productions_attributes: %i[id product_id quantity unit operation_id production_id]
       ).merge!(
         labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
@@ -650,8 +649,8 @@ module Manufacturing
       CustomProperty.where(related_model: 'Production').pluck(:internal_name)
     end
 
-    def production_custom_properties
-      @custom_properties = CustomProperty.where(related_model: 'Production')
+    def consumed_article_custom_properties
+      CustomProperty.where(related_model: 'ConsumedArticle').pluck(:internal_name)
     end
 
     def open_downtime_params

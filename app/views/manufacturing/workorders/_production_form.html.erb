@@ -201,34 +201,36 @@
             <li class="<%= 'active' if @production.consumed_articles.any? %>">
               <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
               <div class="collapsible-body">
-                <div class="row">
-                  <% if @production.consumed_articles.any? %>
-                    <%= f.fields_for :consumed_articles, @production.consumed_articles do |consumed_article| %>
-                      <% if CustomProperty.where(related_model: 'ConsumedArticle').any? %>
-                        <% CustomProperty.where(related_model: 'ConsumedArticle').each do |field| %>
-                          <div class="col s4 m2 left-align">
-                            <%= custom_field_input(consumed_article, field) %>
-                          </div>
-                        <% end%>
-                      <% end%>
-                      <div class="col s4 m2 left-align">
+                
+                <% if @production.consumed_articles.any? %>
+                  <%= f.fields_for :consumed_articles, @production.consumed_articles do |consumed_article| %>
+                    <div class="flex gap-2">
+                      <div class="w-1/3 flex-none">
                         <%= consumed_article.label :product %>
                         <%= consumed_article.collection_select :product_id, @workorder.product.components , :id, :name, disabled: true %>
                         <%= consumed_article.hidden_field :product_id %>
                       </div>
-                      <div class="col s4 m2  left-align">
+                      <% if CustomProperty.where(related_model: 'ConsumedArticle').any? %>
+                        <% CustomProperty.where(related_model: 'ConsumedArticle').each do |field| %>
+                          <div>
+                            <%= custom_field_input(consumed_article, field) %>
+                          </div>
+                        <% end%>
+                      <% end%>
+                      <div>
                         <%= consumed_article.label :quantity %>
                         <%= consumed_article.number_field :quantity, step: :any %>
                       </div>
-                      <div class="col s4 m2 left-align">
+                      <div>
                         <%= consumed_article.label :unit %>
                         <%= consumed_article.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
                       </div>
-                    <% end %>
-                  <% else %>
-                    <%= t('.this_product_has_no_components_defined') %>
+                    </div>
                   <% end %>
-                </div>
+                <% else %>
+                  <%= t('.this_product_has_no_components_defined') %>
+                <% end %>
+            
               </div>
             </li>
           <% end %>

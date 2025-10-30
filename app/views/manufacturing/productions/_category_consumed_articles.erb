@@ -20,8 +20,8 @@
             <tr style="border-left: 5px solid <%= category_consumed_article.product_category.color %>">
               <td><%= category_consumed_article.product_category.name %></td>
               <td><%= formatted_number(category_consumed_article.quantity&.round(5)) %> <%= category_consumed_article.unit %></td>
-              <td><%= category_consumed_article.waste_rate || 0 %> %</td>
-              <td><%= category_consumed_article.loss_rate || 0 %> %</td>
+              <td><%= category_consumed_article.waste_rate&.round(2) || 0 %> %</td>
+              <td><%= category_consumed_article.loss_rate&.round(2) || 0 %> %</td>
             </tr>
           <% end %>
         </tbody>
