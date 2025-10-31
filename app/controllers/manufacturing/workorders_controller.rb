@@ -450,7 +450,7 @@ module Manufacturing
       cummulative_defective = 0
       @operations.each_with_index do |operation, index|
         current_operation_productions = grouped_productions[operation.id] || []
-        total = current_operation_productions.sum(&:quantity)
+        total = current_operation_productions.sum { |p| p.quantity.to_f }
         defective = current_operation_productions.sum(&:defective_quantity)
         cummulative_defective += defective
         if operation.step == max_step

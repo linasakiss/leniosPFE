@@ -49,6 +49,7 @@ en:
         reports_production_non_conformity_quantity: Non-Conforming Quantity
         reports_production_non_conformity_weight: Non-Conforming Weight
         reports_production_quantity: Quantity
+        reports_production_quantity_target: Target quantity
         reports_production_total_weight: Total Weight
         reports_production_unit_weight: Unit Weight
       association:

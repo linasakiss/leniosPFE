@@ -49,6 +49,7 @@ de:
         reports_production_non_conformity_quantity: Nicht konforme Menge
         reports_production_non_conformity_weight: Nicht konformes Gewicht
         reports_production_quantity: Menge
+        reports_production_quantity_target: Zielmenge
         reports_production_total_weight: Gesamtgewicht
         reports_production_unit_weight: Gewichtseinheit
       association:
