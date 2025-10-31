@@ -48,6 +48,7 @@ en:
         reports_production_labor_time: Labor Time
         reports_production_non_conformity_quantity: Non-Conforming Quantity
         reports_production_non_conformity_weight: Non-Conforming Weight
+        reports_production_quantity: Quantity
         reports_production_total_weight: Total Weight
         reports_production_unit_weight: Unit Weight
       association:
@@ -128,6 +129,7 @@ en:
         reports_production_labor_time: Labor Time
         reports_production_non_conformity_quantity: Non-Conforming Quantity
         reports_production_non_conformity_weight: Non-Conforming Weight
+        reports_production_quantity: Quantity
         reports_production_total_weight: Total Weight
         reports_production_unit_weight: Unit Weight
         stock_module: Stock module

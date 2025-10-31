@@ -33,6 +33,7 @@ class Area < ApplicationRecord
     reports_production_global_waste Boolean, default: true
     reports_production_non_conformity_quantity Boolean, default: true
     reports_production_non_conformity_weight Boolean, default: true
+    reports_production_quantity Boolean, default: true
   end
 
   def self.filtred_params(params)

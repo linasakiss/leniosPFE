@@ -24,6 +24,12 @@
 		<div class="row">
 			<div>
 				<label>
+					<%= f.check_box :reports_production_quantity, checked: @area.reports_production_quantity %>
+					<span><b><%= f.label :reports_production_quantity %> </b></span>
+				</label> 
+			</div>
+			<div>
+				<label>
 					<%= f.check_box :reports_production_unit_weight, checked: @area.reports_production_unit_weight %>
 					<span><b><%= f.label :reports_production_unit_weight %> </b></span>
 				</label> 

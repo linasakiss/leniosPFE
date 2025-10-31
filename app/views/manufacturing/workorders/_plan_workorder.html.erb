@@ -11,7 +11,7 @@
     
   <% end %>
 
-  <% parent_workorder.workorder_bom.associations.order(created_at: :asc).where.not(component_id: parent_workorder.children.pluck(:product_id)).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
+  <% parent_workorder.workorder_bom.associations.order(order: :asc).where.not(component_id: parent_workorder.children.pluck(:product_id)).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
     <div id="workorder-component-inline-<%= association.id %>">
       <%= render 'workorder_component_inline', association: association, parent_workorder: parent_workorder %>
     </div>

@@ -29,11 +29,13 @@
     <% @reference = @production&.machine&.area ?  @production.machine.area : @current_company %>
     <%= @area.name  if @area%>
 
-    <div class="input-field w-1/2 mx-auto" style="margin-bottom: 0px;">
-      <i class="material-icons prefix">add_box</i>
-      <%= f.number_field :quantity, step: 'any', required: true %>
-      <%= f.label :quantity, class: 'active'%>
-    </div>
+    <% if @reference.reports_production_quantity == true %>
+      <div class="input-field w-1/2 mx-auto" style="margin-bottom: 0px;">
+        <i class="material-icons prefix">add_box</i>
+        <%= f.number_field :quantity, step: 'any', required: true %>
+        <%= f.label :quantity, class: 'active'%>
+      </div>
+    <% end %> 
     <ul class="collapsible expandable">
       <% if @reference.reports_production_total_weight == true %>
       <div class="input-field col s4 m3" style="margin-bottom: 0px;">

@@ -54,6 +54,7 @@ module Manufacturing
     def area_params
       params.require(:area).permit(
         :name,
+        :reports_production_quantity,
         :reports_production_unit_weight,
         :reports_production_total_weight,
         :reports_production_labor_time,

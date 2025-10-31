@@ -20,11 +20,13 @@
 
       <%= component :duration_fields, object: @production %>
       <div class="row mb-0">
-        <div class="input-field col s6 m6">
-          <i class="material-icons prefix">add_box</i>
-          <%= f.label :quantity %>
-          <%= f.number_field :quantity, step: :any, required: true %>
-        </div>
+        <% if @current_company.reports_production_quantity == true %>
+          <div class="input-field col s6 m6">
+            <i class="material-icons prefix">add_box</i>
+            <%= f.label :quantity %>
+            <%= f.number_field :quantity, step: :any, required: true %>
+          </div>
+        <% end %>
         <% if @current_company.reports_production_total_weight == true %>
           <div class="input-field col s6 m6" style="margin-bottom: 0px;">
             <i class="material-icons prefix">monitor_weight</i>

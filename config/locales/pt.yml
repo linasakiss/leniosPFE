@@ -48,8 +48,10 @@ pt:
         reports_production_labor_time: Duração do Trabalho
         reports_production_non_conformity_quantity: Quantidade Não Conforme
         reports_production_non_conformity_weight: Peso Não Conforme
+        reports_production_quantity: Quantidade conforme
         reports_production_total_weight: Peso Total
         reports_production_unit_weight: peso Unitário
+        reports_production_quantity_target: Quantidade alvo
       association:
         flat: Forfetária
         global_waste_consumable: Resíduos / Sucata Global

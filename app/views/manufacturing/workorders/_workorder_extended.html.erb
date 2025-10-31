@@ -90,10 +90,10 @@
                     <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
                   <% end %>
                 <% else %>
-                  <% if @workorder.children %>
+                  <% if @workorder.children.any? %>
                     <%= render 'plan_workorder', parent_workorder: @workorder %>
                   <% else %>
-                    <% @associations.order(created_at: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
+                    <% @associations.includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').order(order: :asc).each do |association| %>
                       <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
                     <% end %>
                   <% end %>

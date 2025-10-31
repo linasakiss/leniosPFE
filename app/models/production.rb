@@ -49,6 +49,10 @@ class Production < ApplicationRecord
 
   has_paper_trail
 
+  before_save :clean_up_production,
+              :store_old_workorder_id,
+              :quantity_from_total_weight
+
   validate :quantity_validation
   validate :duration_validation
 
@@ -63,9 +67,6 @@ class Production < ApplicationRecord
 
   # Important! To not remove or edit this scope, it is used to join productions with operations and products(we can't use direct association because the production can be created with product or operation)
   scope :join_product, -> { left_outer_joins(:operation).joins('JOIN products ON products.id = COALESCE(productions.product_id, operations.product_id)') }
-
-  before_save :clean_up_production,
-              :store_old_workorder_id
 
   after_create :check_date, :assign_number, :enqueue_company_automation_execution, :assign_current_note
 
@@ -119,8 +120,15 @@ class Production < ApplicationRecord
   def quantity_validation
     return true if Formula.find_by(formula_type: 'Quantity').present?
     return true if quantity.present?
+    return unless machine.area&.reports_production_quantity
 
     errors.add(:quantity, :invalid_quantity)
+  end
+
+  def quantity_from_total_weight
+    return if total_weight.blank? || machine.area&.reports_production_quantity
+
+    self.quantity = total_weight
   end
 
   def orders

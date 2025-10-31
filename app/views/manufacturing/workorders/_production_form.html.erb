@@ -47,13 +47,16 @@
         <br>
         <%= component :duration_fields, object: @production unless CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
         <div class="row mb-0">
-          <% unless Formula.where(formula_type: 'Quantity').any? && ((@area&.reports_production_total_weight == true && @workorder.product&.weight) || (CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 }) || (@area&.settings&.include?(:compteur_debut) && @area&.settings&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1)) %> 
-            <div class="input-field col s6 m6" style="margin-bottom: 0px;">
-              <i class="material-icons prefix">add_box</i>
-              <%= f.number_field :quantity, step: 'any'%>
-              <%= f.label :quantity %>
-            </div>
+          <% if @reference.reports_production_quantity == true %>
+            <% unless Formula.where(formula_type: 'Quantity').any? && ((@area&.reports_production_total_weight == true && @workorder.product&.weight) || (CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 }) || (@area&.settings&.include?(:compteur_debut) && @area&.settings&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1)) %> 
+              <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+                <i class="material-icons prefix">add_box</i>
+                <%= f.number_field :quantity, step: 'any'%>
+                <%= f.label :quantity %>
+              </div>
+            <% end %>
           <% end %>
+            
           <% if @workorder.product.packagings.any? %>
             <div class="input-field col s6 m6" style="margin-bottom: 0px;">
               <i class="material-icons prefix">inventory_2</i>
@@ -61,20 +64,22 @@
               <%= f.label :packaging_quantity, class: 'active'%>
             </div>
           <% end %>
-          <% if @reference.reports_production_total_weight == true %>
-            <div class="input-field col s4 m3" style="margin-bottom: 0px;">
-              <i class="material-icons prefix">monitor_weight</i>
-              <%= f.number_field :total_weight, step: 0.001, required: false %>
-              <%= f.label :total_weight_with_unit %>
-            </div>
-          <% end %>
-          <% if @reference.reports_production_unit_weight == true %>
-            <div class="input-field col s4 m3" style="margin-bottom: 0px;">
-              <i class="material-icons prefix">monitor_weight</i>
-              <%= f.number_field :unit_weight, step: 0.001, required: false %>
-              <%= f.label :unit_weight_with_unit %>
-            </div>
-          <% end %>
+          <div class="flex gap-4 items-center m-4">
+            <% if @reference.reports_production_total_weight == true %>
+              <div class="input-field" style="margin-bottom: 0px;">
+                <i class="material-icons prefix">monitor_weight</i>
+                <%= f.number_field :total_weight, step: 0.001, required: false %>
+                <%= f.label :total_weight_with_unit %>
+              </div>
+            <% end %>
+            <% if @reference.reports_production_unit_weight == true %>
+              <div class="input-field" style="margin-bottom: 0px;">
+                <i class="material-icons prefix">monitor_weight</i>
+                <%= f.number_field :unit_weight, step: 0.001, required: false %>
+                <%= f.label :unit_weight_with_unit %>
+              </div>
+            <% end %>
+          </div>
         </div>
         <% if @current_operation&.operation_associations&.any? %>
           <%= f.fields_for :sub_productions, @production.sub_productions do |sub_production_fields| %>

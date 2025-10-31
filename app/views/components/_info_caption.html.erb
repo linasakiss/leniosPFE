@@ -13,7 +13,10 @@
 
 <div class="text-center w-full my-2  <%= local_assigns[:class] %>">
   <div class="<%= value_text_size&.html_safe %> font-medium">
-    <%= value %> <span class="<%= attribute_text_size %> text-gray-400"><%= local_assigns[:unit] %></span>
+    <%= value %> <span class="<%= attribute_text_size %> text-gray-400"><%= local_assigns[:unit] %></span> 
+    <% if local_assigns[:target].present? %>
+      <span class="text-xs text-gray-700"> / <%= local_assigns[:target] %></span>
+    <% end %>
   </div>
   <div class="<%= attribute_text_size %> text-gray-400 mt-1"><%= attribute.html_safe %></div>
 </div>

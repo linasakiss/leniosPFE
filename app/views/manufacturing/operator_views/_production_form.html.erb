@@ -12,20 +12,21 @@
       <%= @area.name  if @area%>
       <ul class="collapsible expandable">
         <div class="flex gap-4 items-center m-4">
-          <div class="input-field col s6 m6" style="margin-bottom: 0px;">
-            <i class="material-icons prefix">add_box</i>
-            <%= f.number_field :quantity, step: 'any', required: true %>
-            <%= f.label :quantity, class: 'active'%>
-          </div>
-        <% if packagings&.any? %>
-
-          <div class="input-field col s6 m6" style="margin-bottom: 0px;">
-            <i class="material-icons prefix">inventory_2</i>
-            <%= f.number_field :packaging_quantity  , step: 'any', required: true, value: @production.packaging_quantity %>
-            <%= f.label :packaging_quantity, class: 'active'%>
-          </div>
+          <% if @reference.reports_production_quantity == true %>
+            <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+              <i class="material-icons prefix">add_box</i>
+              <%= f.number_field :quantity, step: 'any', required: true %>
+              <%= f.label :quantity, class: 'active'%>
+            </div>
           <% end %>
 
+          <% if packagings&.any? %>
+            <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+              <i class="material-icons prefix">inventory_2</i>
+              <%= f.number_field :packaging_quantity  , step: 'any', required: true, value: @production.packaging_quantity %>
+              <%= f.label :packaging_quantity, class: 'active'%>
+            </div>
+          <% end %>
         </div>
         <br>
         <% if packagings.any? %>
@@ -36,23 +37,23 @@
           <% end %>
         <br>
         <br>
+        <div class="flex gap-4 items-center m-4">
+          <% if @reference.reports_production_total_weight == true %>
+            <div class="input-field" style="margin-bottom: 0px;">
+              <i class="material-icons prefix">monitor_weight</i>
+              <%= f.number_field :total_weight, step: 0.001, required: false %>
+              <%= f.label :total_weight_with_unit, class: 'active' %>
+            </div>
+          <% end %>
 
-        <% if @reference.reports_production_total_weight == true %>
-          <div class="input-field col s4 m3" style="margin-bottom: 0px;">
-            <i class="material-icons prefix">monitor_weight</i>
-            <%= f.number_field :total_weight, step: 0.001, required: false %>
-            <%= f.label :total_weight_with_unit, class: 'active' %>
-          </div>
-        <% end %>
-
-        <% if @reference.reports_production_unit_weight == true %>
-          <div class="input-field col s4 m3" style="margin-bottom: 0px;">
-            <i class="material-icons prefix">monitor_weight</i>
-            <%= f.number_field :unit_weight, step: 0.001, required: false %>
-            <%= f.label :unit_weight_with_unit, class: 'active' %>
-          </div>
-        <% end %>
-
+          <% if @reference.reports_production_unit_weight == true %>
+            <div class="input-field" style="margin-bottom: 0px;">
+              <i class="material-icons prefix">monitor_weight</i>
+              <%= f.number_field :unit_weight, step: 0.001, required: false %>
+              <%= f.label :unit_weight_with_unit, class: 'active' %>
+            </div>
+          <% end %>
+        </div>
         <% if @reference.reports_production_labor_time == true %>
           <li class="active">
             <div class="collapsible-header"><i class="material-icons">group</i><%= t('activerecord.attributes.production.labor_time') %></div>

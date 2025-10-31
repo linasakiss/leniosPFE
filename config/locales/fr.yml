@@ -48,6 +48,7 @@ fr:
         reports_production_labor_time: Durée Main D'oeuvre
         reports_production_non_conformity_quantity: Quantité non conforme
         reports_production_non_conformity_weight: Poids non conforme
+        reports_production_quantity: Quantité conforme
         reports_production_total_weight: Poids Total
         reports_production_unit_weight: Poids Unitaire
       association:
@@ -128,6 +129,7 @@ fr:
         reports_production_labor_time: Durée Main D'oeuvre
         reports_production_non_conformity_quantity: Quantité non conforme
         reports_production_non_conformity_weight: Poids non conforme
+        reports_production_quantity: Quantité conforme
         reports_production_total_weight: Poids Total
         reports_production_unit_weight: Poids Unitaire
         stock_module: Stock module

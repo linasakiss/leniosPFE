@@ -96,6 +96,7 @@ class Company < ApplicationRecord
     reports_excluded_product_category_ids Array, default: []
 
     # Production Report
+    reports_production_quantity Boolean, default: true
     reports_production_unit_weight Boolean, default: true
     reports_production_total_weight Boolean, default: true
     reports_production_labor_time Boolean, default: true

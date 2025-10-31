@@ -19,7 +19,7 @@ class CategoryConsumedArticle < ApplicationRecord
 
   def calculate_loss_rate
     if production.total_weight.present?
-      (quantity - (production.total_weight * product_category_quantity_proportion) / production.total_weight) * 100
+      ((quantity - (production.total_weight * product_category_quantity_proportion)) / quantity) * 100
     else
       ((quantity - total_quantity_from_bom) / total_quantity_from_bom) * 100
     end
@@ -37,9 +37,9 @@ class CategoryConsumedArticle < ApplicationRecord
   def product_category_quantity_proportion
     total_quantity = 0
     production.bom.associations.each do |association|
-      total_quantity += production.quantity * association.proportion if association.component.product_categories.include?(product_category)
+      total_quantity += association.proportion if association.component.product_categories.include?(product_category)
     end
-    total_quantity / (production.bom.associations.where(unit: %w[kg KG Kg]).sum(:proportion) * production.quantity)
+    total_quantity / production.bom.associations.where(unit: Production::WEIGHT_UNITS).sum(:proportion)
   end
 
   def calculate_waste_rate
