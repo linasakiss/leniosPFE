@@ -354,6 +354,7 @@ Rails.application.routes.draw do
           get 'new_inplace'
           post 'inplace_create'
           get 'export_products_with_boms_excel', defaults: { format: :xlsx }
+          get :sync_workorder_required_raw_material_stock
         end
         resources :prices
         resources :packagings do

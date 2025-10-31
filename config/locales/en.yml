@@ -2000,6 +2000,14 @@ en:
         quantity: Quantity
         real_time_stock_check_notice: Real time stock check notice
         warehouse: Warehouse
+      sync_workorder_required_raw_material_stock:
+        all_products_failed: Synchronization failed for all products.
+        all_products_synced_successfully: All products were successfully synchronized.
+        error_from_integration_with_product: An error occurred during integration with the product.
+        no_active_integration: No active integration is currently available.
+        partial_sync_notice: Partial synchronization completed — some products failed.
+        stock_sync_success: Stock synchronization completed successfully.
+        unexpected_response: Unexpected response received from the integration service.
       update:
         product_updated: the article has been updated successfully
       update_picture:
@@ -3677,8 +3685,10 @@ en:
       add_production:
         success: Production report successfully added
       batch_operator_scanner_view:
+        confirmation_message: Confirmation message
         create_all_stock_pickings: Create all stock pickings
         save: Save Default Scale
+        sync_raw_marterial_stock: Sync raw marterial stock
       create:
         notice: M.O Created successfully!
       create_internal_order:

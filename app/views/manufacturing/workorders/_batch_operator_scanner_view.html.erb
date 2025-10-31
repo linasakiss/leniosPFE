@@ -1,4 +1,18 @@
 <div class="panel full-height-scrollable-column">
+  <turbo-frame id="flash-messages">
+    <% flash.each do |key, value| %>
+      <div class="card-panel flash dark:!text-gray-200 dark:border dark:border-darkborder flex items-center gap-2 shadow rounded-lg p-3 mb-2 transition">
+        <div class="flash-icon <%= flash_class(key) %> flex items-center justify-center w-8 h-8 rounded-full text-white">
+          <i class="material-icons small">
+          </i>
+        </div>
+        <div class="flash-message dark:!text-gray-200 text-sm">
+          <%= value %>
+        </div>
+      </div>
+    <% end %>
+  </turbo-frame>
+
   <% if @allocated_product&.errors&.any? %>
     <div id="error_explanation">
       <ul>
@@ -54,12 +68,14 @@
       <% end %>
     <% end %>
 
-    <% if @current_company.features['stock_picking_view_feature'] && @current_company.workorder_iteration_feature == true%>
-    <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-2 mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
-    <%elsif @current_company.features['stock_picking_view_feature']%>
-    <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-auto mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
-    <% end %>
-
+    <div>
+      <% if @current_company.features['stock_picking_view_feature'] && @current_company.workorder_iteration_feature == true%>
+      <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-2 mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
+      <%elsif @current_company.features['stock_picking_view_feature']%>
+      <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-auto mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
+      <% end %>
+      <%= link_to icon('sync'), sync_workorder_required_raw_material_stock_products_path(workorder_id: @workorder.id), data: { confirm: t('.confirmation_message') }, class: "btn-floating  ml-auto mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.sync_raw_marterial_stock') %>
+    </div>
   </div>
 
   <div class="panel-body">

@@ -218,11 +218,52 @@ module Backend
       when 200
         @success = true
         @product_quantity_per_warehouse = Oj.load(response.body)
-        sync_stock(@product_quantity_per_warehouse)
+        sync_stock(@product_quantity_per_warehouse, @product)
       when 400
         @success = false
         @alert = t('.error_from_integration')
       end
+    end
+
+    def sync_workorder_required_raw_material_stock
+      return @alert = t('.no_active_integration') unless Serverless.active.any?
+
+      @results = []
+      @workorder = Workorder.find(params[:workorder_id])
+      products = @workorder.product&.default_bom&.associations&.map(&:component)
+
+      return unless products
+
+      products.each do |product|
+        next unless product.reference
+
+        response = Serverless.active.first.real_time_stock_check(product.reference)
+        next unless response
+
+        case response.status
+        when 200
+          product_quantity_per_warehouse = Oj.load(response.body)
+          sync_stock(product_quantity_per_warehouse, product)
+          @results << { product: product, success: true, notice: t('.stock_sync_success', product: product.name) }
+        when 400
+          @results << { product: product, success: false, alert: t('.error_from_integration_with_product', product: product.name) }
+        else
+          @results << { product: product, success: false, alert: t('.unexpected_response', product: product.name, code: response.status) }
+        end
+      end
+      success_count = @results.count { |r| r[:success] }
+      failure_count = @results.count { |r| !r[:success] }
+
+      # Build a dynamic message
+      notice_message = if failure_count.zero?
+                         t('.all_products_synced_successfully', count: success_count)
+                       elsif success_count.zero?
+                         t('.all_products_failed')
+                       else
+                         t('.partial_sync_notice', success: success_count, failed: failure_count)
+                       end
+
+      redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder), notice: notice_message
     end
 
     def export_products_with_boms_excel
@@ -258,32 +299,34 @@ module Backend
       user_has_role_admin?
     end
 
-    def sync_stock(data)
-      @product.transactions.destroy_all
-      @product.warehouses_products.destroy_all
-      data.each do |item|
-        warehouse = Warehouse.find_or_create_by(reference: item['warehouse_reference']) do |w|
-          w.name = (item['warehouse'].presence || item['warehouse_reference'].gsub(/-nil|-None|-$/, ''))
+    def sync_stock(data, product)
+      ActiveRecord::Base.transaction do
+        product.transactions.destroy_all
+        product.warehouses_products.destroy_all
+        data.each do |item|
+          warehouse = Warehouse.find_or_create_by(reference: item['warehouse_reference']) do |w|
+            w.name = (item['warehouse'].presence || item['warehouse_reference'].gsub(/-nil|-None|-$/, ''))
+          end
+          warehouse.save if warehouse.changed?
+          batch = Batch.find_or_initialize_by(number: item['lot'])
+          batch.assign_attributes(
+            quantity: item['quantity'],
+            product: product,
+            image_stock_source: true,
+            image_stock_time: Time.zone.now,
+            number: item['lot']
+          )
+          batch.save if batch.changed?
+          Transaction.create!(
+            product: product,
+            warehouse: warehouse,
+            transaction_type: 'in',
+            quantity: item['quantity'],
+            transactorable: current_user,
+            batch_id: batch.id,
+            date: Time.zone.now
+          )
         end
-        warehouse.save if warehouse.changed?
-        batch = Batch.find_or_initialize_by(number: item['lot'])
-        batch.assign_attributes(
-          quantity: item['quantity'],
-          product: @product,
-          image_stock_source: true,
-          image_stock_time: Time.zone.now,
-          number: item['lot']
-        )
-        batch.save if batch.changed?
-        Transaction.create!(
-          product: @product,
-          warehouse: warehouse,
-          transaction_type: 'in',
-          quantity: item['quantity'],
-          transactorable: current_user,
-          batch_id: batch.id,
-          date: Time.zone.now
-        )
       end
     end
 

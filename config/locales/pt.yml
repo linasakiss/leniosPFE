@@ -2000,6 +2000,14 @@ pt:
         quantity: Quantidades
         real_time_stock_check_notice: As informações de stock foram atualizadas com sucesso.
         warehouse: Armazém
+      sync_workorder_required_raw_material_stock:
+        all_products_failed: A sincronização falhou para todos os produtos.
+        all_products_synced_successfully: Todos os produtos foram sincronizados com sucesso.
+        error_from_integration_with_product: Ocorreu um erro durante a integração com o produto.
+        no_active_integration: Nenhuma integração ativa está atualmente disponível.
+        partial_sync_notice: Sincronização parcial concluída — alguns produtos falharam.
+        stock_sync_success: Sincronização de estoque concluída com sucesso.
+        unexpected_response: Resposta inesperada recebida do serviço de integração.
       update:
         product_updated: O artigo foi atualizado com sucesso
       update_picture:
@@ -3677,8 +3685,10 @@ pt:
       add_production:
         success: Relatório de produção adicionado com sucesso
       batch_operator_scanner_view:
+        confirmation_message: Confirmation message
         create_all_stock_pickings: Criar todas as escolhas de stock
         save: Guardar a escala predefinida
+        sync_raw_marterial_stock: Sync raw marterial stock
       create:
         notice: O.F Criado com sucesso!
       create_internal_order:
