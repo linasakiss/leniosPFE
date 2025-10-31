@@ -407,9 +407,11 @@ en:
         product: Article
         product_category: Product category
         productivity: Productivity
+        qty_theoretical: Qty Theoretical
         quality: Quality
         quantity: Qty Compliant
         quantity_validation: Quantity Validation
+        rate_theoretical: Rate Theoretical
         raw_product: Article
         reference: Reference
         shift: Shift
@@ -423,6 +425,7 @@ en:
         unit_weight_with_unit: unit weight (in g)
         user: Team Leader
         waste_quantity: Waste Quantity
+        waste_rate: Waste Rate
         wastes: Design / Global / Machine waste
       production_quality_check:
         conform: Conform Qty
@@ -2708,6 +2711,8 @@ en:
           categories_link: Towards category management
           consumed_quantity: Qty consumed
           no_raw_material_categories: You don't have any categories marked as raw material yet
+          qty_theoretical: Qté Théorique
+          rate_theoretical: Taux théorique
           waste_rate: Waste rate
           wasted_quantity: Qty Waste
     ordering:
@@ -3238,7 +3243,7 @@ en:
         planned: planned ?
       index:
         add_new_downtime_category: Add new Downtime Category
-        no_downtime_categories: No Downtime Categories
+        no_downtime_categories: No downtime categories
         panel_heading: List of Downtime Categories
       new:
         panel_heading: Add Downtime Category

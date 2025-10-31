@@ -407,9 +407,11 @@ de:
         product: Artikel
         product_category: Artikelkategorie
         productivity: Produktivität
+        qty_theoretical: Qty Theoretical
         quality: Qualität
         quantity: Menge (konform)
         quantity_validation: Menge kann keine Bank sein & ohne Mengenformel!
+        rate_theoretical: Rate Theoretical
         raw_product: Artikel
         reference: Referenz
         shift: Schicht
@@ -423,6 +425,7 @@ de:
         unit_weight_with_unit: Gewichtseinheit (in g)
         user: Benutzer
         waste_quantity: Abfallmenge
+        waste_rate: Waste Rate
         wastes: Abfall
       production_quality_check:
         conform: Konforme Menge
@@ -2708,6 +2711,8 @@ de:
           categories_link: Zur Verwaltung der Kategorien
           consumed_quantity: Verbrauchte Menge
           no_raw_material_categories: Sie haben noch keine Kategorien als Rohmaterial markiert
+          qty_theoretical: Qté Théorique
+          rate_theoretical: Taux théorique
           waste_rate: Abfallrate
           wasted_quantity: Abfallmenge
     ordering:
@@ -3238,7 +3243,7 @@ de:
         planned: Palnifiziert?
       index:
         add_new_downtime_category: Neue Ausfallzeitkategorie hinzufügen
-        no_downtime_categories: Keine Ausfallzeitkategorien
+        no_downtime_categories: No downtime categories
         panel_heading: Liste der Ausfallzeitkategorien
       new:
         panel_heading: Ausfallzeitkategorie hinzufügen

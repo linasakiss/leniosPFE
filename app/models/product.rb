@@ -274,6 +274,10 @@ class Product < ApplicationRecord
     boms.default_bom&.first || boms.active_bom&.first
   end
 
+  def bom_by_id(bom_id)
+    boms.active_bom.find_by(id: bom_id)
+  end
+
   def set_uuid
     self.uuid ||= SecureRandom.uuid
   end

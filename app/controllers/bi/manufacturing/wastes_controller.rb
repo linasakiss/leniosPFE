@@ -1,36 +1,77 @@
 module Bi
   module Manufacturing
     class WastesController < BiController
-      def index
-        @categories_components_quantity = {}
-        @categories_components_waste = {}
-        @colors = {}
+      def calculate_categories_components(params)
+        categories_components_quantity_calculated = {}
+        colors = {}
+        categories_components_quantity = {}
+        categories_components_waste = {}
+
         ProductCategory.where(raw_material: true).each do |category|
-          @categories_components_quantity[category.name] = ConsumedArticle.joins(product: :products_categories).where(products_categories: { product_category_uuid: category.uuid }).filtred_params(params).group('products.name').sum(:quantity)
-          @categories_components_waste[category.name] = Waste.joins(product: :products_categories).filtred_params(params).where(products_categories: { product_category_uuid: category.uuid }).group('products.name').sum(:quantity)
-          @colors[category.name] = category.color
+          colors[category.name] = category.color
+
+          categories_components_quantity[category.name] = ConsumedArticle
+                                                          .joins(product: :products_categories)
+                                                          .where(products_categories: { product_category_uuid: category.uuid })
+                                                          .filtred_params(params)
+                                                          .group('products.name', 'products.id')
+                                                          .sum(:quantity)
+
+          categories_components_waste[category.name] = Waste
+                                                       .joins(product: :products_categories)
+                                                       .filtred_params(params)
+                                                       .where(products_categories: { product_category_uuid: category.uuid })
+                                                       .group('products.name')
+                                                       .sum(:quantity)
+
+          consumed_product_ids = ConsumedArticle
+                                 .joins(product: :products_categories)
+                                 .where(products_categories: { product_category_uuid: category.uuid })
+                                 .filtred_params(params)
+                                 .pluck('products.id').uniq
+
+          productions = Production
+                        .joins(:consumed_articles)
+                        .where(consumed_articles: { product_id: consumed_product_ids })
+                        .filtred_params(params)
+
+          calculated_quantities = Hash.new(0)
+
+          productions.each do |p|
+            p.product.bom_by_id(p.bom_id).associations.each do |assoc|
+              quantity = p.quantity.to_f * assoc.proportion.to_f
+              calculated_quantities[assoc.component_id] += quantity
+            end
+          end
+          categories_components_quantity_calculated[category.name] = calculated_quantities
         end
+
+        {
+          categories: ProductCategory.where(raw_material: true),
+          categories_components_quantity: categories_components_quantity,
+          categories_components_waste: categories_components_waste,
+          categories_components_quantity_calculated: categories_components_quantity_calculated,
+          colors: colors
+        }
+      end
+
+      def index
+        result = calculate_categories_components(params)
+        @categories_components_quantity = result[:categories_components_quantity]
+        @categories_components_waste = result[:categories_components_waste]
+        @categories_components_quantity_calculated = result[:categories_components_quantity_calculated]
+        @colors = result[:colors]
       end
 
       def generate_pdf
-        categories_components_quantity = {}
-        categories_components_waste = {}
-        colors = {}
-        categories = ProductCategory.where(raw_material: true)
-        categories.each do |category|
-          categories_components_quantity[category.name] = ConsumedArticle.joins(product: :products_categories).where(products_categories: { product_category_uuid: category.uuid }).filtred_params(params).group('products.name').sum(:quantity)
-          categories_components_waste[category.name] = Waste.joins(product: :products_categories).filtred_params(params).where(products_categories: { product_category_uuid: category.uuid }).group('products.name').sum(:quantity)
-          colors[category.name] = category.color
-        end
-
-        since_date = params[:since_date].present? ? Date.parse(params[:since_date]) : nil
-        till_date = params[:till_date].present? ? Date.parse(params[:till_date]) : nil
+        result = calculate_categories_components(params)
         pdf = WastePdf.new(
-          categories,
-          categories_components_quantity,
-          categories_components_waste,
-          since_date,
-          till_date
+          result[:categories],
+          result[:categories_components_quantity],
+          result[:categories_components_waste],
+          params[:since_date].present? ? Date.parse(params[:since_date]) : nil,
+          params[:till_date].present? ? Date.parse(params[:till_date]) : nil,
+          result[:categories_components_quantity_calculated]
         )
 
         send_data pdf.render,
@@ -40,15 +81,13 @@ module Bi
       end
 
       def generate_xlsx
-        categories_components_quantity = {}
-        categories_components_waste = {}
-        categories = ProductCategory.where(raw_material: true)
-        categories.each do |category|
-          categories_components_quantity[category.name] = ConsumedArticle.joins(product: :products_categories).where(products_categories: { product_category_uuid: category.uuid }).filtred_params(params).group('products.name').sum(:quantity)
-          categories_components_waste[category.name] = Waste.joins(product: :products_categories).filtred_params(params).where(products_categories: { product_category_uuid: category.uuid }).group('products.name').sum(:quantity)
-        end
-
-        xlsx = WasteXlsx.new(categories, categories_components_quantity, categories_components_waste)
+        result = calculate_categories_components(params)
+        xlsx = WasteXlsx.new(
+          result[:categories],
+          result[:categories_components_quantity],
+          result[:categories_components_waste],
+          result[:categories_components_quantity_calculated]
+        )
         send_data xlsx.generate,
                   filename: "waste_report_#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.xlsx",
                   type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

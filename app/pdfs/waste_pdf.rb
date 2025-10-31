@@ -1,10 +1,11 @@
 class WastePdf < Prawn::Document
-  def initialize(categories, categories_components_quantity, categories_components_waste, since_date, till_date)
+  def initialize(categories, categories_components_quantity, categories_components_waste, since_date, till_date, categories_components_quantity_calculated = {})
     super(page_size: 'A4', margin: [50, 50, 50, 70])
     @current_company = Company.find_by(subdomain: Apartment::Tenant.current)
     @categories = categories
     @categories_components_quantity = categories_components_quantity
     @categories_components_waste = categories_components_waste
+    @categories_components_quantity_calculated = categories_components_quantity_calculated
     @since_date = since_date
     @till_date = till_date
     @current_date = Time.zone.now.strftime('%F %R')
@@ -87,27 +88,41 @@ class WastePdf < Prawn::Document
         table_headers = [
           I18n.t('activerecord.attributes.production.product'),
           I18n.t('activerecord.attributes.production.consumed_quantity', default: 'Consumed Quantity'),
-          I18n.t('activerecord.attributes.production.waste_quantity', default: 'Waste Quantity')
+          I18n.t('activerecord.attributes.production.qty_theoretical', default: 'Qty Theoretical'),
+          I18n.t('activerecord.attributes.production.rate_theoretical', default: 'Rate Theoretical'),
+          I18n.t('activerecord.attributes.production.waste_quantity', default: 'Waste Quantity'),
+          I18n.t('activerecord.attributes.production.waste_rate', default: 'Waste Rate')
         ]
 
+        calculated_quantities = @categories_components_quantity_calculated[category.name] || {}
         total_consumed = consumed_quantities.values.sum
         total_waste = waste_quantities.values.sum
+        total_theoretical = calculated_quantities.values.sum.to_f
+        theoretical_rate = total_theoretical.positive? ? (total_consumed / total_theoretical).round(2) : 0
         waste_rate = total_consumed.positive? ? (total_waste.to_f / total_consumed) * 100 : 0
 
         category_table_data = [table_headers]
         category_table_data << [
           "<b>#{I18n.t('activerecord.pdfs.general.total')}</b>",
-          "<b>#{total_consumed.round(0)}</b>",
-          "<b>#{total_waste.round(2)} (#{waste_rate.round(2)}%)</b>"
+          "<b>#{total_consumed.round(2)}</b>",
+          "<b>#{total_theoretical.round(2)}</b>",
+          "<b>#{theoretical_rate}</b>",
+          "<b>#{total_waste.round(2)}</b>",
+          "<b>#{waste_rate.round(2)}%</b>"
         ]
 
-        consumed_quantities.each do |product_name, quantity|
-          waste_q = waste_quantities[product_name] || 0
+        consumed_quantities.each do |(component_name, component_id), quantity|
+          waste_q = waste_quantities[component_name] || 0
+          theoretical_q = calculated_quantities[component_id] || 0
+          theoretical_r = theoretical_q.positive? ? (quantity.to_f / theoretical_q) : 0
           waste_r = quantity.positive? ? (waste_q.to_f / quantity) * 100 : 0
           category_table_data << [
-            product_name,
-            quantity.round(0),
-            "#{waste_q.round(2)} (#{waste_r.round(2)}%)"
+            component_name,
+            quantity.round(2),
+            theoretical_q.round(2),
+            theoretical_r.round(2),
+            waste_q.round(2),
+            "#{waste_r.round(2)}%"
           ]
         end
 
@@ -132,7 +147,7 @@ class WastePdf < Prawn::Document
           }
 
           columns([0]).align = :left
-          columns([1, 2]).align = :right
+          columns([1, 2, 3, 4, 5]).align = :right
         end
       else
         text I18n.t('activerecord.pdfs.waste_pdf.no_products_in_category', default: 'No products in this category'), size: @text_size, style: :italic

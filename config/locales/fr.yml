@@ -407,9 +407,11 @@ fr:
         product: Article
         product_category: Catégorie d'article
         productivity: Productivité
+        qty_theoretical: Qté Théorique
         quality: Qualité
         quantity: Qté Conforme
         quantity_validation: La quantité ne peut pas être une banque & sans formule de quantité !
+        rate_theoretical: Taux Théorique
         raw_product: Produit
         reference: Reference
         shift: Poste de travail
@@ -423,6 +425,7 @@ fr:
         unit_weight_with_unit: poids unitaire (en g)
         user: Opérateur
         waste_quantity: Quantité de déchets
+        waste_rate: Taux de déchets
         wastes: Déchets
       production_quality_check:
         conform: Qté conforme
@@ -2708,6 +2711,8 @@ fr:
           categories_link: Vers la gestion des catégories
           consumed_quantity: Qté consommée
           no_raw_material_categories: Vous n'avez pas encore des catégories marqués comme matière première
+          qty_theoretical: Qté Théorique
+          rate_theoretical: Taux théorique
           waste_rate: Taux de déchet
           wasted_quantity: Qté Déchet
     ordering:
@@ -3238,7 +3243,7 @@ fr:
         planned: Planifiée ?
       index:
         add_new_downtime_category: Ajouter une nouvelle catégorie de temps d'arrêt
-        no_downtime_categories: Aucune catégorie de temps d'arrêt
+        no_downtime_categories: No downtime categories
         panel_heading: Liste des catégories de temps d'arrêt
       new:
         panel_heading: Ajouter une nouvelle catégorie de temps d'arrêt

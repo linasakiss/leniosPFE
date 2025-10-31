@@ -407,9 +407,11 @@ pt:
         product: Artigo
         product_category: Categoria do item
         productivity: Produtividade
+        qty_theoretical: Qty Theoretical
         quality: Taxa de qualidade
         quantity: Em conformidade com a quantidade
         quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
+        rate_theoretical: Rate Theoretical
         raw_product: Article
         reference: Reference
         shift: Camada
@@ -423,6 +425,7 @@ pt:
         unit_weight_with_unit: peso unitário (em g)
         user: Operador
         waste_quantity: Quantidade de resíduos
+        waste_rate: Waste Rate
         wastes: Desperdício
       production_quality_check:
         conform: Quantidade conforme
@@ -2708,6 +2711,8 @@ pt:
           categories_link: Em direção ao gerenciamento de categorias
           consumed_quantity: Quantidade consumida
           no_raw_material_categories: Você ainda não tem categorias marcadas como matéria-prima
+          qty_theoretical: Qté Théorique
+          rate_theoretical: Taux théorique
           waste_rate: Taxa de desperdício
           wasted_quantity: Quantidade de Resíduos
     ordering:
@@ -3238,7 +3243,7 @@ pt:
         planned: Palnificação ?
       index:
         add_new_downtime_category: Adicionar nova categoria de tempo de inatividade
-        no_downtime_categories: Sem categorias de tempo de inatividade
+        no_downtime_categories: No downtime categories
         panel_heading: Lista de categorias de tempo de inatividade
       new:
         panel_heading: Adicionar categoria de tempo de inatividade

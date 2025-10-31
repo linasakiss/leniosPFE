@@ -3,54 +3,46 @@
   <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
   <%= bc_link t('bi.manufacturing.shared.navigation.waste') %>
 <% end %>
-
 <%= render 'bi/manufacturing/shared/navigation',
       search_path: bi_manufacturing_wastes_path,
       xlsx_export_path: generate_xlsx_bi_manufacturing_wastes_path(format: :xlsx, since: params[:since], till: params[:till]),
       pdf_path: generate_pdf_bi_manufacturing_wastes_path(format: :pdf, since: params[:since], till: params[:till]) %>
-
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
-
-    <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id) %>
-    <!-- Users Filter -->
-    <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
-      <% if params['user_id'].present? %>
-        <%= User.undeleted_user.find(params[:user_id]).full_name %>
-      <% else %>
-        <%= t('.all_operators') %>
-      <% end %>
-    </a>
-
-    <ul id='users-dropdown' class='dropdown-content'>
-      <li><%= link_to t('.all_operators'), bi_manufacturing_wastes_path(permitted_filter_params.except(:user_id)) %></li>
-      <% User.undeleted_user.with_any_role(:production, :production_admin, :administrator).each do |user| %>
-        <li><%= link_to user.full_name, bi_manufacturing_wastes_path(permitted_filter_params.merge(user_id: user.id)) %></li>
-      <% end %>
-    </ul>
-    <!-- End Users Filter -->
-
-     <!-- Machines Filter -->
-    <a class='dropdown-trigger btn' href='#' data-target='machines-dropdown'>
-      <% if params['machine_id'].present? %>
-        <%= Machine.find(params[:machine_id]).name %>
-      <% else %>
-        <%= t('.all_machines') %>
-      <% end %>
-    </a>
-
-    <ul id='machines-dropdown' class='dropdown-content'>
-      <li><%= link_to t('.all_machines'), bi_manufacturing_wastes_path(permitted_filter_params.except(:machine_id)) %></li>
-      <% Machine.undeleted_machine.each do |machine| %>
-        <li><%= link_to machine.name, bi_manufacturing_wastes_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
-      <% end %>
-    </ul>
-    <!-- End Machines Filter -->
-
-    <%= link_to icon('close'), bi_manufacturing_wastes_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+  <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id) %>
+  <!-- Users Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
+    <% if params['user_id'].present? %>
+      <%= User.undeleted_user.find(params[:user_id]).full_name %>
+    <% else %>
+      <%= t('.all_operators') %>
+    <% end %>
+  </a>
+  <ul id='users-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_operators'), bi_manufacturing_wastes_path(permitted_filter_params.except(:user_id)) %></li>
+    <% User.undeleted_user.with_any_role(:production, :production_admin, :administrator).each do |user| %>
+      <li><%= link_to user.full_name, bi_manufacturing_wastes_path(permitted_filter_params.merge(user_id: user.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Users Filter -->
+  <!-- Machines Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='machines-dropdown'>
+    <% if params['machine_id'].present? %>
+      <%= Machine.find(params[:machine_id]).name %>
+    <% else %>
+      <%= t('.all_machines') %>
+    <% end %>
+  </a>
+  <ul id='machines-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_machines'), bi_manufacturing_wastes_path(permitted_filter_params.except(:machine_id)) %></li>
+    <% Machine.undeleted_machine.each do |machine| %>
+      <li><%= link_to machine.name, bi_manufacturing_wastes_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Machines Filter -->
+  <%= link_to icon('close'), bi_manufacturing_wastes_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
-
 <% if @categories_components_quantity.any? %>
-<div class="row mt-2">
+  <div class="row mt-2">
     <% @categories_components_quantity.sort.each do |product_category, component_quantities| %>
       <div class="col s12 m4 xl3">
         <div class="panel panel-bi" style="border-top: 4px solid <%= @colors[product_category]%>;border-bottom: 4px solid <%= @colors[product_category]%>">
@@ -64,25 +56,52 @@
                   <tr>
                     <th><%= t('activerecord.attributes.production.product') %></th>
                     <th><%= t('.consumed_quantity') %></th>
+                    <th><%= t('.qty_theoretical') %></th>
+                    <th><%= t('.rate_theoretical') %></th>
                     <th><%= t('.wasted_quantity') %></th>
                     <th><%= t('.waste_rate') %></th>
                   </tr>
                 </thead>
-
                 <tbody>
                   <tr>
                     <td><strong>Total</strong></td>
-                    <td><strong><%= formatted_number total_consumed = component_quantities.values.sum.round(2) %></strong></td>
-                    <td><strong><%= formatted_number total_wasted = @categories_components_waste[product_category].values.sum.round(2) %></strong></td>
-                    <td><strong><%= "#{total_wasted&.percent_of(total_consumed)&.round(2)} %" || '0 %' %></strong></td>
+                    <% total_consumed = component_quantities.values.map(&:to_f).sum.round(2) %>
+                    <% total_theoretical = component_quantities.keys.sum do |(_, component_id)|
+                      @categories_components_quantity_calculated[product_category][component_id].to_f
+                    end.round(2) %>
+                    <% total_wasted = component_quantities.keys.sum do |(component_name, _)|
+                      @categories_components_waste[product_category][component_name].to_f
+                    end.round(2) %>
+                    <% total_ratio = total_theoretical > 0 ? (total_consumed / total_theoretical).round(2) : 0 %>
+                    <td><strong><%= formatted_number(total_consumed) %></strong></td>
+                    <td><%= formatted_number(total_theoretical) %></td>
+                    <td><%= formatted_number(total_ratio) %></td>
+                    <td><strong><%= formatted_number(total_wasted) %></strong></td>
+                    <td><strong><%= "#{total_wasted.percent_of(total_consumed).round(2)} %" rescue '0 %' %></strong></td>
                   </tr>
-
-                  <% component_quantities.each do |component, quantity| %>
+                  <% component_quantities.each do |(component_name, component_id), quantity| %>
                     <tr>
-                      <td><%=  component %></td>
-                      <td><%= formatted_number quantity&.round(2) %></td>
-                      <td><%= formatted_number @categories_components_waste[product_category][component]&.round(2) || 0 %></td>
-                      <td><%= "#{ @categories_components_waste[product_category][component]&.percent_of(quantity)&.round(2) } %" || '0 %' %></td>
+                      <td><%= component_name %></td>
+                      <% consumed = quantity.to_f %>
+                      <% theorical = @categories_components_quantity_calculated[product_category][component_id].to_f %>
+                      <% wasted = @categories_components_waste[product_category][component_name].to_f %>
+                      <% ratio_pct = theorical > 0 ? (consumed / theorical) : 0 %>
+                      <td><%= formatted_number(consumed.round(2)) %></td>
+                      <td><%= formatted_number(theorical.round(2)) %></td>
+                      <td class="<%= 
+                        if ratio_pct.between?(0.95, 1.05)
+                          'text-green-600'
+                        elsif ratio_pct > 1.05 && ratio_pct <= 1.10 
+                          'text-orange-500'
+                        elsif ratio_pct > 1.10 
+                          'text-red-600'
+                        else
+                          ''
+                        end %>">
+                        <%= formatted_number(ratio_pct.round(2)) %>
+                      </td>
+                      <td><%= formatted_number(wasted.round(2)) %></td>
+                      <td><%= "#{wasted.percent_of(consumed).round(2)} %" rescue '0 %' %></td>
                     </tr>
                   <% end %>
                 </tbody>
@@ -106,7 +125,6 @@
     </div>
   </div>
 <% end %>
-
 <script type="text/javascript">
   $(document).ready(function(){
     $('.container').css('width', '100%');
