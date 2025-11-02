@@ -83,4 +83,8 @@ class Association < ApplicationRecord
     last_sequence = final_product.final_product_associations&.pluck(:sequence)&.max
     self.sequence = (last_sequence.to_i + 5).to_i
   end
+
+  def bom_weight_proportion
+    proportion / bom.associations.where(unit: Production::WEIGHT_UNITS).sum(:proportion)
+  end
 end

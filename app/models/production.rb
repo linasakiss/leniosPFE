@@ -499,7 +499,7 @@ class Production < ApplicationRecord
           end
 
           waste = wastes.find_or_create_by(product: association.component, waste_type: :global)
-          waste&.update_column(:quantity, global_waste_quantity)
+          waste&.update_column(:quantity, global_waste_quantity * association.bom_weight_proportion)
           waste.on_update_integrations_callbacks
         end
 
