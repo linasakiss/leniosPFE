@@ -113,8 +113,6 @@ module Manufacturing
       @sensors = @production.machine.sensors.map { |sensor| ot_sensor.where_production(@production, id: sensor.reference)&.group_by { |point| point['id'] }&.compact } if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
       @productions = Production.includes(:product, :user, :machine, order: :customer).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
-      step = @production.operation&.step || 0
-      @previous_productions = Production.includes(:product, :user, :machine, order: :customer).joins(:operation).where(workorder_id: @production.workorder_id).where('operations.step > ? ', step).where.not(id: @production.id).order('operations.step ASC, productions.id ASC')
       @quality_check = QualityCheck.find_by(production_id: @production)
       @sub_productions = @production.sub_productions
       @full_name_validation_agent = User.find_by(id: @production.validation_agent_id)&.full_name

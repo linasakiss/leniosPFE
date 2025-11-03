@@ -871,7 +871,6 @@ de:
         start_date: Startdatum
         start_time: Startzeit
         started_at: Gestartet um
-        stock_temporaire: Temporärer Bestand | N/A
         sub_prod_date: Unterproduktion Datum
         sub_prod_defective_quantity: Unterproduktion fehlerhafte Menge
         sub_prod_machine: Unterproduktion Maschine

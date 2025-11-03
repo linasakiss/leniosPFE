@@ -871,7 +871,6 @@ fr:
         start_date: Date début
         start_time: Heure de début
         started_at: Commencé à
-        stock_temporaire: Stock Temporaire | N/A
         sub_prod_date: Date sous-production
         sub_prod_defective_quantity: Quantité défectueuse sous-production
         sub_prod_machine: Machine sous-production

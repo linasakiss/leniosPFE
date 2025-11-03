@@ -1,9 +1,11 @@
 class ProductionPdf < Prawn::Document
+  include ActionView::Helpers::NumberHelper
+
   def initialize(current_company, production, previous_productions = [])
     super(page_size: 'A4', page_layout: :portrait, margin: [50, 50, 50, 70])
     @current_company = current_company
     @current_date = Time.zone.now.strftime('%FT%R')
-
+    @production = production
     @header_size = 18
     @label_size = 12
     @caption_size = 10
@@ -93,7 +95,7 @@ class ProductionPdf < Prawn::Document
       [I18n.t('activerecord.pdfs.production_pdf.unit_weight'), production.unit_weight&.round(3) || '0'],
       [I18n.t('activerecord.pdfs.production_pdf.non_conforme_weight'), production.defective_weight || 'N/A'],
       [I18n.t('activerecord.pdfs.production_pdf.quantity_per_pallet'), production.packaging&.quantity || '0'],
-      [I18n.t('activerecord.pdfs.production_pdf.scrap'), @production&.global_waste || 'N/A']
+      [I18n.t('activerecord.pdfs.production_pdf.scrap'), production.global_waste || 'N/A']
     ]
 
     text I18n.t('activerecord.pdfs.production_pdf.production_details'), size: @header_size, style: :bold
@@ -267,8 +269,6 @@ class ProductionPdf < Prawn::Document
           batch = consumed_article.product.productions&.first&.batch
           if batch
             "<font name='Helvetica'><color rgb='0000FF'><u><a href='#{@batche_path}#{batch.id}'>#{batch.number}</a></u></color></font>"
-          else
-            I18n.t('activerecord.pdfs.production_pdf.stock_temporaire')
           end
         else
           I18n.t('activerecord.pdfs.production_pdf.multiple')
@@ -319,6 +319,38 @@ class ProductionPdf < Prawn::Document
     move_down 22
   end
 
+  def category_consumed_articles_section
+    return if @production.category_consumed_articles.blank?
+
+    text I18n.t('manufacturing.productions.category_consumed_articles.consumed_articles_per_product_category'), size: @header_size, style: :bold
+    move_down 10
+
+    rows = [
+      I18n.t('activerecord.attributes.category_consumed_article.category_name'),
+      I18n.t('activerecord.attributes.category_consumed_article.total_quantity'),
+      I18n.t('activerecord.attributes.category_consumed_article.waste_rate'),
+      I18n.t('activerecord.attributes.category_consumed_article.loss_rate')
+    ]
+    category_consumed_articles_data = @production.category_consumed_articles.map do |category_consumed_article|
+      [
+        category_consumed_article.product_category&.name || '-',
+        category_consumed_article.quantity&.round(5),
+        "#{number_to_percentage(category_consumed_article.waste_rate&.round(2) || 0, precision: 0)} #{category_consumed_article.unit}",
+        number_to_percentage(category_consumed_article.loss_rate&.round(2) || 0, precision: 0)
+      ]
+    end
+
+    table([rows] + category_consumed_articles_data, width: bounds.width, cell_style: { inline_format: true }) do
+      row(0).font_style = :bold
+      row(0).background_color = 'DDDDDD'
+      row(0..-1).borders = [:bottom]
+      row(0..-1).border_width = 0.5
+      column(0).font_style = :bold
+      column(0).align = :left
+      columns(1..-1).align = :right
+    end
+  end
+
   def body(production)
     move_down 22
     details_section(production)
@@ -351,6 +383,7 @@ class ProductionPdf < Prawn::Document
       consumed_articles_section(production)
       move_down 22
     end
+    category_consumed_articles_section
     production_wastes_section(production)
   end
 

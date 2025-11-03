@@ -871,7 +871,6 @@ en:
         start_date: Start date
         start_time: Start time
         started_at: Started at
-        stock_temporaire: Temporary Stock | N/A
         sub_prod_date: Sub prod date
         sub_prod_defective_quantity: Sub prod defective quantity
         sub_prod_machine: Sub prod machine
