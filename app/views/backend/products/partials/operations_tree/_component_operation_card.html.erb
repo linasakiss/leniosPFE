@@ -2,10 +2,10 @@
 <div class="product-component" id="component-<%= association.id%>">
 <% if association.component.operations.any? %>
   <% association.component.operations.each do |operation| %>
-    <%= render 'backend/products/partials/operations_tree/product_operation_card', product: association.component, operation: operation, quantity: local_assigns[:quantity] %>
+    <%= render 'backend/products/partials/operations_tree/product_operation_card', product: association.component, operation: operation, quantity: local_assigns[:quantity],association: association %>
   <% end %>
 <% else %>
-  <%= render 'backend/products/partials/operations_tree/product_operation_card', product: association.component, quantity: local_assigns[:quantity] %>
+  <%= render 'backend/products/partials/operations_tree/product_operation_card', product: association.component, quantity: local_assigns[:quantity],association: association %>
 <% end %>
 </div>
 <ul>

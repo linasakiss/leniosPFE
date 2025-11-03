@@ -8,21 +8,22 @@
 <div class="grid grid-cols-1 lg:grid-cols-5 lg:contents">
     <%= render 'partials/subnav_search', path: stock_warehouses_overview_path, class: 'col-span-2' %>
     <div class=" gap-x-6 flex flex-wrap gap-y-3" >
-      <% if @current_company.features['stock_picking_view_feature']%>
-        <% unread_open = StockPicking.where(status: 'open').count %>
-        <% tooltip_text = "#{t('.pending_stock_pickings')}<br> #{t('.open')}: #{unread_open}" %>
-        <div class="action-box relative">
-            <%= link_to warehouse_notification_notifications_path, class: "mx-1 relative text-blue-500 hover:text-blue-700 tooltipped", 'data-position': 'bottom', "data-tooltip": tooltip_text do %>
-            <i class="material-icons text-4xl">notifications</i>
-            <% end %>
-            <% unread_count = StockPicking.where(status: 'open').count %>
-            <% if unread_count.positive? %>
-            <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-1 ">
-                <%= unread_count %>
-            </span>
-            <% end %>
-        </div>
+        <% if @current_company.features['stock_picking_view_feature']%>
+            <% unread_open = StockPicking.where(status: 'open').count %>
+            <% tooltip_text = "#{t('.pending_stock_pickings')}<br> #{t('.open')}: #{unread_open}" %>
+            <div class="action-box relative">
+                <%= link_to warehouse_notification_notifications_path, class: "mx-1 relative text-blue-500 hover:text-blue-700 tooltipped", 'data-position': 'bottom', "data-tooltip": tooltip_text do %>
+                <i class="material-icons text-4xl">notifications</i>
+                <% end %>
+                <% unread_count = StockPicking.where(status: 'open').count %>
+                <% if unread_count.positive? %>
+                <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-1 ">
+                    <%= unread_count %>
+                </span>
+                <% end %>
+            </div>
         <% end %>
+        <%= link_to icon('fact_check'), stock_next_quality_checks_path, class: "btn-floating tooltipped", 'data-position': 'bottom', "data-tooltip": t('.next_quality_check')  %>
         <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
         <%= render 'partials/subnav_link', path: stock_operator_view_path, text: t('.operator_view'), icon_key: 'settings_overscan' %>
         <div class="print:hidden">

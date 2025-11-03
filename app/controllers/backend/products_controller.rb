@@ -8,8 +8,14 @@ module Backend
     def index
       @warehouses = Warehouse.undeleted_warehouse
       respond_to do |format|
-        format.html { @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500) }
-        format.json { @products = Product.all }
+        format.html do
+          @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
+        end
+
+        format.json do
+          @products = Product.all
+          render json: @products.as_json(only: %i[id name unit])
+        end
       end
     end
 

@@ -2,6 +2,7 @@
     <div class="panel-heading ">
         <h4><%= @product.name %></h4>
         <div class="action-box">
+            <%= link_to icon('delete'), @product, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2", id: "delete_button_#{@product.id}" %>
             <%= link_to icon('edit'), edit_product_path(@product), class: "btn-floating" %>
             <%= link_to icon('history'), history_product_product_path(@product), class: "btn-floating" %>
         </div>

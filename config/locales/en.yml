@@ -1909,6 +1909,7 @@ en:
         details:
           add_sell_purchase_price: Add a buy price or a sell price
           code: Bar code / QR code
+          confirmation_message: Are you sure to delete this article? all production reports, stock movements and deliveries will be deleted!
           customer_reference: Client reference
           lead_time: DLC near
           material_cost: Total Material Cost (Purchase Price)
@@ -4348,15 +4349,25 @@ en:
       back: Back
       list_defaut_quality: List of Quality defects
       report_of: 'Report of '
+    quality_control:
+      update_quality_status:
+        update_failed: Update failed
+        updated_successfully: Updated successfully
     quality_control_stock_form:
       all_part: All parts
       back: Back
       product: Product
       quality_submit: Validate Quality
+      quality_validation: Quality validation
+      rejected: Rejected
       select_product: Select product
       select_transaction: Select transaction
+      this_batch_is_rejected: This batch is rejected
+      this_batch_is_validated: This batch is validated
       total: Total
       transaction: Transaction
+      update_quality_recheck_date: Update quality recheck date
+      validated: Validated
     stock_chart:
       no_data: No data
     stock_new_quality_control:
@@ -4691,9 +4702,22 @@ en:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Scanned batch or product does not match the selected stock picking please check your inputs
         stock_picking_updated_successfully: Stock picking updated successfully
     warehouses:
+      next_quality_check:
+        actions: Actions
+        batch_number: Batch number
+        created_at: Created at
+        created_by: Created by
+        new_quality_check: New quality check
+        next_quality_checks: Next quality checks
+        next_quality_controle_checks: Next quality controle checks
+        product_name: Product name
+        recheck_date: Recheck date
+        reference: Reference
+        warehouse: Warehouse
       overview:
         add_warehouse: add warehouse
         export: Export
+        next_quality_check: Next quality check
         open: Open
         operator_view: Terminal Operator
         pending_stock_pickings: Pending stock pickings

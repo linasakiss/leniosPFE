@@ -204,6 +204,7 @@ Rails.application.routes.draw do
       get 'smart_scan', to: 'operator_view#smart_scan'
       get 'find_warehouse_by_id', to: 'operator_view#find_warehouse_by_id'
       get 'find_warehouse_by_uuid', to: 'operator_view#find_warehouse_by_uuid'
+      get 'warehouses/next_quality_check', to: 'warehouses#next_quality_check', as: 'next_quality_checks'
     end
 
     # Backend : Stock managament
@@ -430,6 +431,7 @@ Rails.application.routes.draw do
           get '/:warehouse_id/stock_new_quality_control', to: 'quality_control#stock_new_quality_control', as: :stock_quality
           get 'quality_check_report/:quality_defect_id', to: 'quality_control#stock_quality_check_report', as: :quality_check_report
           post 'stock_create_quality', to: 'quality_control#stock_create_quality'
+          patch 'update_quality_status/:id', to: 'quality_control#update_quality_status', as: :update_quality_status
         end
       end
     end

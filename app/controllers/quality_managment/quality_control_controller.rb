@@ -193,6 +193,21 @@ module QualityManagment
       redirect_to action: :stock_new_quality_control, product_id: params[:product_id], transaction_id: params[:transaction_id], warehouse_id: params[:warehouse].to_i
     end
 
+    def update_quality_status
+      @batch = Batch.find(params[:id])
+
+      if @batch.update(batch_params)
+        first_tx = @batch.transactions.first
+        redirect_to stock_quality_warehouse_details_path(
+          warehouse_id: first_tx&.warehouse_id,
+          product_id: @batch.product.id,
+          transaction_id: first_tx&.id
+        ), notice: t('.updated_successfully')
+      else
+        redirect_back fallback_location: quality_report_batch_path(@batch), alert: t('.update_failed')
+      end
+    end
+
     def stock_new_quality_control
       path = params[:warehouse_id] ? params[:warehouse_id].to_i : params[:warehouse].to_i
       @warehouse = Warehouse.undeleted_warehouse.find(path)
@@ -202,6 +217,8 @@ module QualityManagment
       @products = Product.all
       @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse)
       @transaction = Transaction.find(params[:checkable]) if params[:checkable].present?
+      @transaction = Transaction.find(params[:transaction_id]) if params[:transaction_id].present?
+      @batch = @transaction&.batch
       Operation.where(product_id: @product, operation_type: 'quality_control').each do |op|
         @op_quality = op.operation_quality_controls
       end
@@ -240,6 +257,10 @@ module QualityManagment
     end
 
     private
+
+    def batch_params
+      params.require(:batch).permit(:next_quality_check_date, :quality_check_validated)
+    end
 
     def set_quality_defect
       @quality_defect = QualityDefect.find_by(name: params[:quality_defect_name] || params[:selected_quality_defect])

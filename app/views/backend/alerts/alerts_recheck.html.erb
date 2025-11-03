@@ -45,7 +45,7 @@
                 <%= link_to new_quality_control_warehouse_transactions_path(
                       warehouse_id: batch.last_warehouse.id,
                       product_id: batch.product.id,
-                      transaction_id: batch.transactions.first&.id
+                      transaction_id: batch.transactions.first&.id,source:'alert'
                     ),
                     class: 'inline-flex items-center gap-2 p-2 bg-orange-500 hover:bg-orange-700 text-white m-2 rounded-full',
                     data: { turbo: false } do %>

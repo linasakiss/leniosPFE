@@ -1909,6 +1909,7 @@ fr:
         details:
           add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente
           code: Code à barre / Code-QR
+          confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
           customer_reference: Référence client
           lead_time: DLC proche
           material_cost: Coût total des matières (Prix d'achat)
@@ -4348,15 +4349,25 @@ fr:
       back: Retour
       list_defaut_quality: Liste des défauts de qualité
       report_of: 'Rapport de '
+    quality_control:
+      update_quality_status:
+        update_failed: Échec de la mise à jour
+        updated_successfully: Mise à jour réussie
     quality_control_stock_form:
       all_part: Toutes les pièces
       back: Retour
       product: Produit
       quality_submit: Valider la qualité
+      quality_validation: Validation de la qualité
+      rejected: Rejeté
       select_product: Choisir le produit
       select_transaction: Choisir la transaction
+      this_batch_is_rejected: Ce lot est rejeté
+      this_batch_is_validated: Ce lot est validé
       total: Total
       transaction: Transaction
+      update_quality_recheck_date: Date de nouvelle vérification de la qualité
+      validated: Validé
     stock_chart:
       no_data: Pas de données
     stock_new_quality_control:
@@ -4691,9 +4702,22 @@ fr:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Le lot ou le produit scanné ne correspond pas au stock picking sélectionné. Veuillez vérifier vos entrées.
         stock_picking_updated_successfully: Prélèvement de stock mis à jour avec succès
     warehouses:
+      next_quality_check:
+        actions: Actions
+        batch_number: Numéro de lot
+        created_at: Créé le
+        created_by: Créé par
+        new_quality_check: Nouveau contrôle qualité
+        next_quality_checks: Prochains contrôles qualité
+        next_quality_controle_checks: Prochains contrôles qualité
+        product_name: Nom du produit
+        recheck_date: Date de revérification
+        reference: Référence
+        warehouse: Entrepôt
       overview:
         add_warehouse: ajouter un entrepôt
         export: Exporter
+        next_quality_check: Prochain contrôle qualité
         open: Ouvert
         operator_view: Terminal Opérateur
         pending_stock_pickings: Prélèvements des stocks en attente

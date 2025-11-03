@@ -189,21 +189,29 @@
 
 <script type="text/javascript">
     // Autocomplete for Products
-	$(document).ready(function(){
-		var obj = {};
+  $(document).ready(function(){
+    var productsData = {};
+    var productsMap = {};
 
-		$.get( "/products.json", function( products ) {
+    $.get("/products.json", function(products) {
+      for (const product of products) {
+        productsData[product.name] = null; 
+        productsMap[product.name] = product; 
+      }
 
-			for (const product of products) {
-				obj[product.name] = null;
-			}
-			$('.products-autocomplete').autocomplete({
-				data: obj,
-			});
-		});
-
-			$('select').formSelect();
+      $('.products-autocomplete').autocomplete({
+        data: productsData,
+        onAutocomplete: function(selectedName) {
+          const product = productsMap[selectedName];
+          if (product && product.unit) {
+            $('#association_unit').val(product.unit).trigger('change');
+          }
+        }
+      });
     });
+
+    $('select').formSelect();
+  });
 
 	function set_proportion(digit) {
 		$('#proportion-label').hide();

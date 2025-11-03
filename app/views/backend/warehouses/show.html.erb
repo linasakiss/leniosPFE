@@ -118,7 +118,7 @@
               <br>
             </div>
             <div class="col m4 s12 center-align">
-              <%= link_to icon('verified_user', 'left') + t('.quality_control'), new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn orange accent-3', data: { turbo: false}  %>
+              <%= link_to icon('verified_user', 'left') + t('.quality_control'), new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id,source:'warehouse_show'), class: 'waves-effect waves-light btn orange accent-3', data: { turbo: false}  %>
               <br>
               <br>
             </div>

@@ -67,9 +67,9 @@ module Stock
       @batch = Batch.find(params[:id])
       if @batch.update(batch_params)
         redirect_to new_quality_control_warehouse_transactions_path(
-          warehouse_id: @batch.transactions.first&.warehouse_id,
+          warehouse_id: @batch.transactions.last&.warehouse_id,
           product_id: @batch.product.id,
-          transaction_id: @batch.transactions.first&.id
+          transaction_id: @batch.transactions.last&.id
         ), notice: t('.updated_successfully')
       else
         redirect_back fallback_location: quality_report_batch_path(@batch), alert: t('.update_failed')

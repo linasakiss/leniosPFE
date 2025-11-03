@@ -1909,6 +1909,7 @@ de:
         details:
           add_sell_purchase_price: Hinzufügen eines Kauf- oder Verkaufspreises
           code: Barcode / QR-Code
+          confirmation_message: Möchten Sie diesen Artikel wirklich löschen? Alle Produktionsberichte, Lagertransaktionen und Lieferungen werden gelöscht!
           customer_reference: Kundenreferenz
           lead_time: dlc naher
           material_cost: Gesamtkosten materialkosten (Kaufpreis)
@@ -4348,15 +4349,25 @@ de:
       back: Zurück
       list_defaut_quality: Liste der Qualitätsmängel
       report_of: 'Bericht von '
+    quality_control:
+      update_quality_status:
+        update_failed: Aktualisierung fehlgeschlagen
+        updated_successfully: Aktualisierung erfolgreich
     quality_control_stock_form:
       all_part: Alle Teile
       back: Zurück
       product: Produkt
       quality_submit: Qualität einreichen
+      quality_validation: Qualitätsprüfung
+      rejected: Abgelehnt
       select_product: Produkt auswählen
       select_transaction: Transaktion auswählen
+      this_batch_is_rejected: Dieser Stapel wurde abgelehnt
+      this_batch_is_validated: Dieser Stapel wurde validiert
       total: Insgesamt
       transaction: Transaktion
+      update_quality_recheck_date: Datum der erneuten Qualitätsüberprüfung
+      validated: Validiert
     stock_chart:
       no_data: Keine Daten
     stock_new_quality_control:
@@ -4691,9 +4702,22 @@ de:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Die gescannte Charge oder das gescannte Produkt stimmt nicht mit der ausgewählten Auslagerung überein, bitte überprüfen Sie Ihre Eingaben
         stock_picking_updated_successfully: Erfolgreich aktualisiertes Stockpicking
     warehouses:
+      next_quality_check:
+        actions: Aktionen
+        batch_number: Stapelnummer
+        created_at: Erstellt am
+        created_by: Erstellt von
+        new_quality_check: Neue Qualitätsprüfung
+        next_quality_checks: Nächste Qualitätsprüfungen
+        next_quality_controle_checks: Nächste Qualitätskontrollen
+        product_name: Produktname
+        recheck_date: Datum der erneuten Überprüfung
+        reference: Referenz
+        warehouse: Lager
       overview:
         add_warehouse: Lager hinzufügen
         export: Exportieren
+        next_quality_check: Nächste Qualitätsprüfung
         open: Offen
         operator_view: Terminalbetreiber
         pending_stock_pickings: Schwebende Kommissionierungen

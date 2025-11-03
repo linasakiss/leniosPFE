@@ -36,7 +36,7 @@
             new_quality_control_warehouse_transactions_path(
               warehouse_id: batch.transactions.first&.warehouse_id,
               product_id: batch.product_id,
-              transaction_id: batch.transactions.first&.id
+              transaction_id: batch.transactions.first&.id,source:'qc_stock'
             ),
             class: "btn bg-green-500 hover:bg-green-700 text-white  px-2 rounded-full"
           %>

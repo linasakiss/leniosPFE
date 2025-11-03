@@ -38,10 +38,10 @@
     <%= component :geolocation_picker_field, form: f, object: @order, field_key: :delivery_geolocation %>
   <% end %>
 
-  <div class="input-field" >
-      <i class="material-icons prefix">note</i>
-      <%= f.label :note %>
-      <%= f.text_field :note %>
+  <div class="input-field">
+    <i class="material-icons prefix">note</i>
+    <%= f.label :note %>
+    <%= f.text_field :note, required: f.object.internal? %>
   </div>
 
   <% if @custom_properties&.any? %>

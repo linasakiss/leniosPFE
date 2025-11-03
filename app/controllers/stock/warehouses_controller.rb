@@ -80,6 +80,25 @@ module Stock
       render 'stock/warehouses/warehouses_alerts/alerts'
     end
 
+    def next_quality_check
+      @batches = Batch.includes(:product, :transactions).where.not(next_quality_check_date: nil).order(:next_quality_check_date)
+      @batch_info = {}
+      @batches.each do |batch|
+        first_tx = batch.transactions.first
+        last_tx  = batch.transactions.last
+        user = if first_tx&.transactorable_type == 'User'
+                 User.find_by(id: first_tx.transactorable_id)
+               end
+        warehouse = if last_tx&.warehouse_id
+                      Warehouse.find_by(id: last_tx.warehouse_id)
+                    end
+        @batch_info[batch.id] = {
+          user: user,
+          warehouse: warehouse
+        }
+      end
+    end
+
     def stock_alerts
       @warehouse = Warehouse.find(params[:id])
 
