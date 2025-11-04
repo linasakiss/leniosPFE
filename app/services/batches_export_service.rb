@@ -12,7 +12,6 @@ class BatchesExportService
       header_style = styles.add_style(b: true, bg_color: 'E5E7EB', alignment: { horizontal: :center })
       centered = styles.add_style(alignment: { horizontal: :center })
       # currency_style = styles.add_style(num_fmt: 5, alignment: { horizontal: :center })
-
       p.workbook.add_worksheet(name: @state.to_s.capitalize) do |sheet|
         # Header
         sheet.add_row [

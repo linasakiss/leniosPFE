@@ -2446,6 +2446,12 @@ pt:
           quality: Qualidade
         compute_machine_metrics_by_shift:
           shift: Shift
+        detailed_downtime_chart:
+          cumulatif_label: cumulativo %
+          cumulative_percentage: Percentagem cumulativa
+          downtime_label: tempo de paragem %
+          downtime_percentage: Percentagem de tempo de paragem
+          pareto: Pareto
         downtime_chart_by_category:
           downtime_by_category: Tempo de inatividade por categoria
         downtime_chart_by_issue:

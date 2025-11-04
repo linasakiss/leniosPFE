@@ -2446,6 +2446,12 @@ en:
           quality: Quality
         compute_machine_metrics_by_shift:
           shift: Shift
+        detailed_downtime_chart:
+          cumulatif_label: Cumulative %
+          cumulative_percentage: Cumulative percentage
+          downtime_label: Downtime %
+          downtime_percentage: Downtime percentage
+          pareto: Pareto
         downtime_chart_by_category:
           downtime_by_category: Downtime by category / Machine
         downtime_chart_by_issue:

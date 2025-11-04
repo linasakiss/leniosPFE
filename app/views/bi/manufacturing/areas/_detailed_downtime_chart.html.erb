@@ -1,0 +1,74 @@
+<div class="w-full mt-6">
+  <% if @issues_by_machine.present? %>
+    <% @issues_by_machine.each do |issue_data| %>
+      <% issue_name = issue_data[:issue] %>
+      <% cat_name = issue_data[:category] %>
+      <% machines = issue_data[:machines].sort_by { |m| -m[:percent] } %>
+      <% cumulative = 0 %>
+      <% cumulative_data = machines.map do |m| 
+          cumulative += m[:percent]
+          [m[:machine], cumulative.round(2)]
+        end %>
+      <div class="panel mt-3">
+        <div class="panel-body">
+          <div class="panel-heading">
+            <h4> <%= t(".pareto")%> - <%= issue_name %>- <%= cat_name%></h4>
+          </div>
+          <canvas id="pareto_<%= issue_name.parameterize %>" height="120"></canvas>
+          <script>
+            document.addEventListener("DOMContentLoaded", () => {
+              const ctx = document.getElementById("pareto_<%= issue_name.parameterize %>").getContext("2d");
+
+              new Chart(ctx, {
+                type: 'bar',
+                data: {
+                  labels: <%= raw machines.map { |m| m[:machine] }.to_json %>,
+                  datasets: [
+                    {
+                      label: '<%= t(".downtime_label") %>',
+                      data: <%= raw machines.map { |m| m[:percent] }.to_json %>,
+                      backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                      borderColor: 'rgba(54, 162, 235, 1)',
+                      borderWidth: 1
+                    },
+                    {
+                      label: '<%= t(".cumulatif_label") %>',
+                      data: <%= raw cumulative_data.map { |_, val| val }.to_json %>,
+                      type: 'line',
+                      yAxisID: 'y1',
+                      borderColor: 'red',
+                      backgroundColor: 'transparent',
+                      tension: 0.3,
+                      pointRadius: 4
+                    }
+                  ]
+                },
+                options: {
+                  responsive: true,
+                  interaction: { mode: 'index', intersect: false },
+                  scales: {
+                    y: {
+                      beginAtZero: true,
+                      title: { display: true, text: '<%= t(".downtime_percentage") %>' }
+                    },
+                    y1: {
+                      position: 'right',
+                      min: 0,
+                      max: 100,
+                      title: { display: true, text: '<%= t(".cumulative_percentage") %>' },
+                      grid: { drawOnChartArea: false }
+                    }
+                  },
+                  plugins: {
+                    title: { display: true, text: '<%= issue_name %>' },
+                    legend: { position: 'bottom' }
+                  }
+                }
+              });
+            });
+          </script>
+        </div>
+      </div>
+    <% end %>
+  <%end%>
+</div>
