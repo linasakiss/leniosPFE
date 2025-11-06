@@ -174,7 +174,6 @@ module Manufacturing
       @production.machine_id = params[:machine_id] if params[:machine_id]
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @boms = []
-
       if params[:product_id]
         @product = Product.find(params[:product_id])
         @production.product = @product
@@ -191,10 +190,16 @@ module Manufacturing
 
         bom = Bom.find(params[:bom_id])
         @product = bom.product
-
         @production.product = @product
         @production.bom = bom
 
+      end
+
+      if params[:area_id].present?
+        @area = Area.find(params[:area_id])
+        @machines = Machine.undeleted_machine.where(area: @area).order(:name)
+      else
+        @machines = Machine.undeleted_machine.order(:name)
       end
       bom ||= @production.product&.default_bom
 
@@ -224,6 +229,7 @@ module Manufacturing
     def edit
       @boms = @production.product&.boms&.active_bom
       @boms = @production.operation.product.boms.active_bom if @production.operation
+      @machines = Machine.undeleted_machine.order(:name)
       if params[:product_id]
         product = Product.find(params[:product_id])
         @production.product = product

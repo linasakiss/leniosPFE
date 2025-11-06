@@ -99,7 +99,7 @@
         <% end %>
       <div class="input-field">
         <p> <%= f.label :machine %></p>
-          <%= f.collection_select :machine_id, Machine.undeleted_machine, :id, :name, { selected: @production&.machine_id }, id: 'production_machine_id', class: 'select2 browser-default' %>
+          <%= f.collection_select :machine_id, @machines, :id, :name, { selected: @production&.machine_id }, id: 'production_machine_id', class: 'select2 browser-default' %>
       </div>
       <div class="input-field">
         <p> <%= f.label :user %></p>
