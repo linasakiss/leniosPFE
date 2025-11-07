@@ -2446,6 +2446,13 @@ fr:
           quality: Qualité
         compute_machine_metrics_by_shift:
           shift: Shift
+        delay_advance_chart:
+          delay_days: Retard (jours)
+          jours_info: 'Jour : c’est le nombre d’heures total de durée des shifts'
+          machines: Machines
+          planned_quantity: Quantité planifiée
+          produced_quantity: Quantité produite
+          workorder: Ordre de fabrication
         detailed_downtime_chart:
           cumulatif_label: Cumulatif %
           cumulative_percentage: Pourcentage cumulatif

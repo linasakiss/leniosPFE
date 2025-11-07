@@ -11,6 +11,7 @@ module Bi
         load_scrap_data
         compute_machine_metrics
         compute_machine_metrics_by_shift
+        @productions_summary = production_delay(@machines, params)
         @downtime_data = downtime_duration_by_machine_and_category(@machines)
         @category_downtime_chart_data = flatten_to_category_duration(@downtime_data)
         @result = downtime_percentages_by_category(@machines)
@@ -91,6 +92,23 @@ module Bi
             TRS_target: (@machines.map(&:oee).compact.sum.to_f / @machines.size),
             TRG_target: (@machines.map(&:ooe).compact.sum.to_f / @machines.size)
           }
+        end.compact
+      end
+
+      def production_delay(machines, params)
+        shifts_by_id = Shift.all.index_by(&:id)
+        Production.where(machine_id: machines.map(&:id)).filtred_params(params).includes(:machine).group_by(&:workorder_id).map do |wo_id, prods|
+          wo = Workorder.find_by(id: wo_id)
+          next unless wo
+
+          shift_time = prods.map(&:shift_id).compact.uniq.sum { |id| shifts_by_id[id]&.duration.to_f }.round(2)
+          machines_data = prods.map do |p|
+            op = OperationsMachine.find_by(operation_id: p.operation_id, machine_id: p.machine_id)
+            { machine_name: p.machine&.name || 'Machine_Deleted', machine_capacity: op&.batch_size.to_f || 0, setup_time: op&.batch_duration.to_f || 0 }
+          end
+          max_capacity = machines_data.map { |m| m[:machine_capacity] }.compact.max.to_f
+          day = shift_time.positive? && max_capacity.positive? ? ((wo.quantity.to_f - wo.produced_quantity.to_f) / (max_capacity * shift_time)).round(2) : 0
+          { wo_name: wo.beautiful_name, workorder_quantity: wo.quantity.to_f, produced_quantity: wo.produced_quantity.to_f, day: day, machines: machines_data.map { |m| m[:machine_name] }.uniq }
         end.compact
       end
 

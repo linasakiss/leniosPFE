@@ -2446,6 +2446,13 @@ de:
           quality: Qualität
         compute_machine_metrics_by_shift:
           shift: Shift
+        delay_advance_chart:
+          delay_days: Verzögerung (Tage)
+          jours_info: 'Tag: ist die Gesamtzahl der Stunden der Schichtdauer'
+          machines: Maschinen
+          planned_quantity: Geplante Menge
+          produced_quantity: Produzierte Menge
+          workorder: Arbeitsauftrag
         detailed_downtime_chart:
           cumulatif_label: Kumulatives %
           cumulative_percentage: Kumulativer Prozentsatz
