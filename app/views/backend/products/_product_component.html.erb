@@ -15,10 +15,13 @@
 
       <div class="card-content center-align col-span-4 center-align whitespace-normal">
         <h3 class="p-2">
-          <p>
-            <%= link_to association.component.name, products_navigator_path(association.component), class: 'font-bold', data: { turbo: false} %>
-            <%= icon('delete_sweep', 'vertical-mid-align text-gray-500 text-xl') if  association.wastable %>
-          </p>
+          <%= link_to products_navigator_path(association.component), class: 'font-bold text-indigo-700 hover:text-indigo-900 transition-colors duration-150', data: { turbo: false } do %>
+            <span ><%= association.component.name %></span>
+            <span class="ml-2 text-sm text-gray-500 font-medium">
+              <%= "(#{association.component.reference})" if association&.component&.reference.present? %>
+            </span>
+          <% end %>
+          <%= icon('delete_sweep', 'vertical-mid-align text-gray-500 text-xl') if  association.wastable %>
         </h3>
         <% association.custom_properties&.each do |key, value| %>
           <div class="text-center center-align">
