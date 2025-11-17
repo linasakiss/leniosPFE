@@ -38,7 +38,8 @@ module Bi
           calculated_quantities = Hash.new(0)
 
           productions.each do |p|
-            p.product.bom_by_id(p.bom_id).associations.each do |assoc|
+            bom = p.bom || p.product&.default_bom
+            bom&.associations.each do |assoc|
               quantity = p.quantity.to_f * assoc.proportion.to_f
               calculated_quantities[assoc.component_id] += quantity
             end
