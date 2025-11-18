@@ -39,7 +39,7 @@ module Bi
 
           productions.each do |p|
             bom = p.bom || p.product&.default_bom
-            bom&.associations.each do |assoc|
+            bom&.associations&.each do |assoc|
               quantity = p.quantity.to_f * assoc.proportion.to_f
               calculated_quantities[assoc.component_id] += quantity
             end

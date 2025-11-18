@@ -559,11 +559,24 @@ class Production < ApplicationRecord
         if association.variable_consumption
           total_consumed_quantity = consumed_article.quantity.to_f
           over_consumption = total_consumed_quantity - (association.proportion * quantity)
-          loss_rate = over_consumption / (association.proportion * quantity)
+          loss_rate_formula = Formula.find_by(formula_type: 'ConsumedArticleLossRate')&.formula
+          loss_rate = if loss_rate_formula
+                        instance_eval(loss_rate_formula)
+                      else
+                        over_consumption / (association.proportion * quantity)
+                      end
         else
           loss_rate = nil
         end
-        consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (total_waste_quantity / total_consumed_quantity), unit: association.unit, loss_rate: loss_rate }
+
+        scrap_rate_formula = Formula.find_by(formula_type: 'ConsumedArticleScrapRate')&.formula
+        scrap_rate = if scrap_rate_formula
+                       instance_eval(scrap_rate_formula)
+                     else
+                       (total_waste_quantity / total_consumed_quantity)
+                     end
+
+        consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: scrap_rate, unit: association.unit, loss_rate: loss_rate }
         consumed_article.save!
         if price > 0 || warehouse_transactions.any?
           allocated_batches_cost = consumed_article.costs

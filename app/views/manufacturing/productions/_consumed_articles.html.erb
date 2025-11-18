@@ -51,12 +51,15 @@
               <td><%= consumed_article.unit %></td>
               
               <% if show_scrap_rate %>
-                <td><%= consumed_article.scrap_rate %> %</td>
+                <td class="text-right font-medium text-gray-700">
+                  <%= number_to_percentage(consumed_article.scrap_rate, precision: 2) %>
+                </td>
               <% end %>
               <% if show_loss_rate %>
-                <td><%= consumed_article.loss_rate %> %</td>
+                <td class="text-right font-medium text-gray-700">
+                  <%= number_to_percentage(consumed_article.loss_rate, precision: 2) %>
+                </td>
               <% end %>
-
               <td>
                 <% if @consumed_articles_custom_properties.any? %>
                   <% @consumed_articles_custom_properties.each do |custom_property| %>

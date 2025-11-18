@@ -10,8 +10,19 @@ class CategoryConsumedArticle < ApplicationRecord
   def calculate_waste_and_loss_rate
     return unless production.consumed_articles.any?
 
-    loss_rate = calculate_loss_rate
-    waste_rate = calculate_waste_rate
+    loss_rate_formula = Formula.find_by(formula_type: 'CategoryConsumedArticleLossRate')&.formula
+    loss_rate = if loss_rate_formula
+                  instance_eval(loss_rate_formula)
+                else
+                  calculate_loss_rate
+                end
+
+    waste_rate_formula = Formula.find_by(formula_type: 'CategoryConsumedArticleWasteRate')&.formula
+    waste_rate = if waste_rate_formula
+                   instance_eval(waste_rate_formula)
+                 else
+                   calculate_waste_rate
+                 end
 
     update_column(:loss_rate, loss_rate)
     update_column(:waste_rate, waste_rate)

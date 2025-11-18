@@ -15,9 +15,9 @@
 
   <td>
     <% if min_max_warehouses_product.stock_max_alert_exists %>
-      <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="Max Stock Alert" style="color: red">publish</i>') %>
+      <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="Max Stock Alert" style="color: orange">publish</i>') %>
     <% elsif min_max_warehouses_product.stock_min_alert_exists %>
-      <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="Min Stock Alert" style="color: orange">download</i>') %>
+      <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="Min Stock Alert" style="color: red">download</i>') %>
     <% else %>
       <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="Stock OK" style="color: green">check_circle</i>') %>
     <% end %>

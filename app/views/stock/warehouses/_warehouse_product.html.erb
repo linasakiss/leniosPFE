@@ -1,5 +1,5 @@
 <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm dark:border dark:!border-darkborder warehouse-product">
-  <span class="inline-flex <%= product[:stock_max_alert] ? 'bg-red-500' : (product[:stock_min_alert] ? 'bg-orange-500' : 'bg-gray-500') %> text-white rounded-full h-6 px-3 justify-center items-center">
+  <span class="inline-flex <%= product[:stock_max_alert] ? 'bg-orange-500' : (product[:stock_min_alert] ? 'bg-red-500' : 'bg-gray-500') %> text-white rounded-full h-6 px-3 justify-center items-center">
     <%= formatted_number(product[:quantity]) %>
   </span>
   <% if product[:dlc_alert] %>
