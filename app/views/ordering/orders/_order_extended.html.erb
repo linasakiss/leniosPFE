@@ -56,6 +56,7 @@
               <td><strong><%= formatted_number(@total_stocked) %></strong></td>
               <td><strong><%= formatted_number(total_produced = order.demand_line_items.map { |line_item| line_item.workorders.sum(:produced_quantity) }.sum) %></strong></td>
               <td><strong><%= formatted_number(ordered_total  - total_produced) %></strong></td>
+              <td><strong><%= formatted_number(order.demand_line_items.map { |line_item| line_item.total_sell_price }.sum) %></strong></td>
             </tr>
             <% order.demand_line_items.includes(:product).each do |line_item| %>
             <tr>
@@ -65,6 +66,9 @@
               <td><%= formatted_number(@line_item_stocked[line_item.id]) %></td>
               <td><%= formatted_number line_item.workorders.sum(:produced_quantity) %></td>
               <td><%= formatted_number line_item.workorders.sum(&:remaining) %></td>
+              <% if user_has_role_admin? %>
+               <td><%= formatted_number line_item.total_sell_price %></td>
+              <% end %>
               <td>
                 <% if line_item.estimated_min.to_f.zero? && line_item.estimated_max.to_f.zero? %>
                   N/A
@@ -274,7 +278,7 @@
 
   <div id="tab-<%= order.id %>-3">
     <div class="row">
-      <%= link_to icon('local_shipping', 'left') + "+ " + t('.add_delivery_note'), new_delivery_note_path(order_id: order.id, preselect_items: true), style: "background-color:##{ order.color }", class: 'btn' %>
+      <%= link_to icon('local_shipping', 'left') + "+ " + t('.add_delivery_note'), new_delivery_note_path(order_id: order.id, preselect_items: true,source:'order'), style: "background-color:##{ order.color }", class: 'btn' %>
     </div>
     <ul class="collapsible expandable">
           <li class="active">

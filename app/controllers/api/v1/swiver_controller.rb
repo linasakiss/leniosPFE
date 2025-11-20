@@ -26,9 +26,7 @@ module Api
           end
         when 'document.deliverynote.status.created'
           if swiver_integration&.connection_warehouse&.[]('deliverynote_flow')
-            Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver
-              .new(Apartment::Tenant.current)
-              .update_deliverynote_reference(params[:objectId])
+            Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver.new(Apartment::Tenant.current).update_deliverynote_reference(params[:objectId])
           else
             Rails.logger.info 'Skipped delivery note sync: deliverynote_flow disabled'
           end
@@ -45,40 +43,30 @@ module Api
       def sync_order_to_leanios
         company_subdomain = Apartment::Tenant.current
         user_id = @current_app.user_id
-        Integrations::Swiver::Flows::SyncOrderToLeanios
-          .new(company_subdomain, user_id)
-          .sync_from_swiver(params[:objectId])
+        Integrations::Swiver::Flows::SyncOrderToLeanios.new(company_subdomain, user_id).sync_from_swiver(params[:objectId])
       end
 
       def update_deliverynote_reference
         company_subdomain = Apartment::Tenant.current
-        Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver
-          .new(company_subdomain)
-          .update_deliverynote_reference(params[:objectId])
+        Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver.new(company_subdomain).update_deliverynote_reference(params[:objectId])
       end
 
       def sync_supplierdeliverynote_to_leanios
         company_subdomain = Apartment::Tenant.current
         user_id = @current_app.user_id
-        Integrations::Swiver::Flows::SyncSupplierdeliverynoteToLeanios
-          .new(company_subdomain, user_id)
-          .sync_supplierdeliverynote_from_swiver(params[:objectId])
+        Integrations::Swiver::Flows::SyncSupplierdeliverynoteToLeanios.new(company_subdomain, user_id).sync_supplierdeliverynote_from_swiver(params[:objectId])
       end
 
       def sync_deliverynote_to_leanios
         company_subdomain = Apartment::Tenant.current
         user_id = @current_app.user_id
-        Integrations::Swiver::Flows::SyncDeliverynoteToLeanios
-          .new(company_subdomain, user_id)
-          .sync_deliverynote_from_swiver(params[:objectId])
+        Integrations::Swiver::Flows::SyncDeliverynoteToLeanios.new(company_subdomain, user_id).sync_deliverynote_from_swiver(params[:objectId])
       end
 
       def sync_supplierorder_to_leanios
         company_subdomain = Apartment::Tenant.current
         user_id = @current_app.user_id
-        Integrations::Swiver::Flows::SyncSupplierOrderToLeanios
-          .new(company_subdomain, user_id)
-          .sync_supplier_order_from_swiver(params[:objectId])
+        Integrations::Swiver::Flows::SyncSupplierOrderToLeanios.new(company_subdomain, user_id).sync_supplier_order_from_swiver(params[:objectId])
       end
 
       def swiver_integration

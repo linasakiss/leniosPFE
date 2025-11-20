@@ -3,7 +3,7 @@ module Integrations
     class Supplier < Client
       ATTRIBUTES = %i[
         id name phone1 phone2 phone3 type email contact_address registration
-        company_name reference enabled debt turnover contact_phones fax
+        company_name reference enabled debt turnover contact_phones fax integration_data
       ].freeze
 
       ENDPOINT = '/suppliers/'.freeze

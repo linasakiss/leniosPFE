@@ -4,7 +4,7 @@ module Integrations
       ATTRIBUTES = %i[
         id reference state type version contact_label date taxes document_lines state_transitions convert_to currency
         exchange total_amount amount_to_pay contact notes default_amount_to_pay default_total_amount total_amount_ht
-        default_total_amount_ht is_converted _qr_code
+        default_total_amount_ht is_converted _qr_code integration_data delivery_date warehouse document_links unit_price
       ].freeze
 
       ENDPOINT = '/document/'.freeze

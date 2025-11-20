@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_10_28_152615) do
+ActiveRecord::Schema.define(version: 2025_11_16_023436) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -198,11 +198,11 @@ ActiveRecord::Schema.define(version: 2025_10_28_152615) do
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
     t.string "foreign_id"
-    t.datetime "next_quality_check_date"
-    t.boolean "quality_check_validated"
     t.boolean "image_stock_source", default: false
     t.datetime "image_stock_time"
     t.string "currency"
+    t.boolean "quality_check_validated"
+    t.datetime "next_quality_check_date"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
@@ -1082,8 +1082,8 @@ ActiveRecord::Schema.define(version: 2025_10_28_152615) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
-    t.integer "foreign_id"
     t.integer "alert_duration", default: 0, null: false
+    t.integer "foreign_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
@@ -1342,6 +1342,8 @@ ActiveRecord::Schema.define(version: 2025_10_28_152615) do
     t.jsonb "custom_properties", default: {}, null: false
     t.bigint "stock_picking_id"
     t.integer "foreign_id"
+    t.datetime "next_quality_check_date"
+    t.boolean "quality_check_validated"
     t.index ["batch_id"], name: "index_transactions_on_batch_id"
     t.index ["delivery_note_id"], name: "index_transactions_on_delivery_note_id"
     t.index ["foreign_id"], name: "index_transactions_on_foreign_id", where: "(foreign_id IS NOT NULL)"
@@ -1428,8 +1430,10 @@ ActiveRecord::Schema.define(version: 2025_10_28_152615) do
     t.string "reference"
     t.integer "warehouses_products_count", default: 0
     t.bigint "printer_id"
+    t.integer "foreign_id"
     t.index ["code"], name: "index_warehouses_on_code"
     t.index ["company_id"], name: "index_warehouses_on_company_id"
+    t.index ["foreign_id"], name: "index_warehouses_on_foreign_id", unique: true, where: "(foreign_id IS NOT NULL)"
     t.index ["parent_id"], name: "index_warehouses_on_parent_id"
     t.index ["printer_id"], name: "index_warehouses_on_printer_id"
     t.index ["reference"], name: "index_warehouses_on_reference"

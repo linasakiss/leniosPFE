@@ -4,7 +4,7 @@ module Integrations
       ATTRIBUTES = %i[
         id name phone1 phone2 phone3 type email contact_address registration
         company_name reference enabled debt turnover debit credit balance
-        contact_phones fax
+        contact_phones fax integration_data
       ].freeze
 
       ENDPOINT = '/customers/'.freeze

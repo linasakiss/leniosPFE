@@ -6,6 +6,14 @@ module Integrations
           leanios_delivery_note = DeliveryNote.find_by(id: delivery_note_id)
           return unless leanios_delivery_note
 
+          if leanios_delivery_note.foreign_id.present?
+            swiver_doc = Integrations::Swiver::Document.find(api_key, leanios_delivery_note.foreign_id)
+            if swiver_doc&.integration_data.nil? || swiver_doc.integration_data.empty?
+              Rails.logger.info "⛔ Skipping sync: DeliveryNote #{leanios_delivery_note.id} was created in Swiver"
+              return
+            end
+          end
+
           return if leanios_delivery_note.transactions.empty?
 
           out_transactions = ::Transaction.where(
@@ -21,8 +29,12 @@ module Integrations
             synced_product = Integrations::Swiver::Flows::SyncProduct.new(Apartment::Tenant.current).send_to_swiver(product)
             synced_products << synced_product if synced_product&.id
           end
+          return if synced_products.empty?
 
-          return if synced_products.empty? || leanios_delivery_note.foreign_id.present?
+          if leanios_delivery_note.foreign_id.present?
+            update_deliverynote_in_swiver(leanios_delivery_note, out_transactions)
+            return
+          end
 
           draft_document = Integrations::Swiver::Document.create_draft(api_key, { type: '5' })
           return unless draft_document.is_a?(Hash) && draft_document['id']
@@ -32,9 +44,9 @@ module Integrations
 
           Integrations::Swiver::Document.update(api_key, draft_document['id'], payload)
 
-          leanios_delivery_note.update(
-            foreign_id: draft_document['id']
-          )
+          leanios_delivery_note.update(foreign_id: draft_document['id'])
+          out_transactions.update_all(foreign_id: draft_document['id'])
+
           Rails.logger.info "DeliveryNote draft created in Swiver: foreign_id #{draft_document['id']}"
         end
 
@@ -52,10 +64,39 @@ module Integrations
           end
         end
 
+        def update_deliverynote_in_swiver(leanios_delivery_note, out_transactions)
+          swiver_id = leanios_delivery_note.foreign_id
+          existing_doc = Integrations::Swiver::Document.find(api_key, swiver_id)
+          return if existing_doc.nil?
+
+          Rails.logger.info "🟢 Updating Swiver DeliveryNote #{swiver_id}"
+
+          payload = build_payload_for_delivery_note(leanios_delivery_note, out_transactions)
+          return if payload[:document_lines].blank?
+
+          full_payload = {
+            id: swiver_id,
+            type: existing_doc.type,
+            date: format_date(leanios_delivery_note.duedate),
+            currency: existing_doc.currency,
+            contact: existing_doc.contact['id'],
+            warehouse: (leanios_delivery_note.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
+            document_lines: payload[:document_lines],
+            document_links: build_document_links(leanios_delivery_note),
+            notes: leanios_delivery_note.note&.presence,
+            integrationData: payload[:integrationData]
+          }
+
+          result = Integrations::Swiver::Document.update(api_key, swiver_id, full_payload)
+          out_transactions.update_all(foreign_id: swiver_id)
+          Rails.logger.info "🔄 Swiver update result for #{swiver_id}: #{result.inspect}"
+        end
+
         private
 
         def build_payload_for_delivery_note(leanios_delivery_note, out_transactions)
           leanios_customer = leanios_delivery_note.customer
+
           if leanios_customer.nil?
             leanios_customer = ::Customer.find_by(id: swiver_integration.leanios_customer)
             if leanios_customer.nil?
@@ -73,6 +114,12 @@ module Integrations
             product = transaction.product
             next unless product&.foreign_id
 
+            leanios_demand_line_item = if leanios_delivery_note.order.present?
+                                         leanios_delivery_note.order&.demand_line_items&.find { |dli| dli.product_id == product.id }
+                                       end
+
+            unit_price = leanios_demand_line_item&.unit_sell_price || 0
+            formatted_unit_price = format('%.3f', unit_price)
             swiver_product = Integrations::Swiver::Product.find(api_key, product.foreign_id.to_i)
             vat_value = swiver_product&.vat&.dig('vat')&.to_i || 0
             vat_value = swiver_integration.connection_warehouse['default_vat'] || 0 if vat_value.zero?
@@ -93,6 +140,7 @@ module Integrations
               qty1: 1,
               qty2: 1,
               unit: swiver_integration.units[product.unit] || swiver_integration.units['pcs'],
+              unit_price: formatted_unit_price,
               taxes: [],
               inventory: 1,
               product_inventory_extras: []
@@ -101,11 +149,13 @@ module Integrations
 
           {
             type: 5,
-            date: leanios_delivery_note.created_at.strftime('%Y-%m-%d'),
+            date: format_date(leanios_delivery_note.duedate),
             currency: @company.settings['default_currency'] || 'TND',
             contact: contact.id,
-            warehouse: swiver_integration.default_warehouse_id.to_s,
+            warehouse: (leanios_delivery_note.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
             document_lines: document_lines,
+            document_links: build_document_links(leanios_delivery_note),
+            notes: leanios_delivery_note.note&.presence,
             integrationData: [
               {
                 id: leanios_delivery_note.id,
@@ -116,6 +166,36 @@ module Integrations
               }
             ]
           }
+        end
+
+        def format_date(value)
+          return nil if value.blank?
+
+          if value.is_a?(String)
+            begin
+              parsed = Date.parse(value)
+            rescue StandardError
+              Rails.logger.error "❌ Impossible to parse date: #{value.inspect}"
+              return nil
+            end
+            parsed.strftime('%Y-%m-%d')
+          elsif value.respond_to?(:to_date)
+            value.to_date.strftime('%Y-%m-%d')
+          else
+            Rails.logger.error "❌ Unsupported date format: #{value.inspect}"
+            nil
+          end
+        end
+
+        def build_document_links(leanios_delivery_note)
+          return [] if leanios_delivery_note.order&.foreign_id.blank?
+
+          [
+            {
+              id: leanios_delivery_note.order.foreign_id,
+              type: 4
+            }
+          ]
         end
       end
     end

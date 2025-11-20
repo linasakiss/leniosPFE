@@ -626,6 +626,7 @@ en:
         status: Status
         total:
           cost: Cost
+        total_sell_price: Total sell price
         type_status:
           completed: Completed
           paused: Paused
@@ -1573,26 +1574,30 @@ en:
       edit:
         back: Return
         default_vat: Default vat
-        deliverynote_flow: Auto sync Delivery Note from Leanios
+        deliverynote_flow: Delivery Note from Leanios
         finished_product_warehouse: Finished product warehouse
         row_material_warehouse: Row material warehouse
         select_vat: Select vat
         select_warehouse: Select warehouse
-        stock_flow: Auto sync stock from production
-        supplier_delivery_note: Auto sync Supplier delivery note from Swiver
-        swiver_delivery_note: Auto sync delivery note from Swiver
+        stock_flow: stock from production
+        supplier_delivery_note: Supplier delivery note from Swiver (inbound transactions)
+        swiver_delivery_note: delivery note from Swiver (outbound transactions)
+        sync: 'Auto synchronisation of :'
+        transaction_flow: Transaction to swiver
       execute_action:
         alert: Error or action not found
         notice: Success!
         notice_print: Label printed Successfully!
         notice_sync: Synchronization success!
       form:
-        deliverynote_flow: Auto sync Delivery Note from Leanios
+        deliverynote_flow: Delivery Note from Leanios
         finished_product_warehouse: Finished product warehouse
         row_material_warehouse: Row material warehouse
-        stock_flow: Auto sync stock from production
-        supplier_delivery_note: Auto sync Supplier delivery note from Swiver
-        swiver_delivery_note: Auto sync delivery note from Swiver
+        stock_flow: stock from production
+        supplier_delivery_note: Supplier delivery note from Swiver (inbound transactions)
+        swiver_delivery_note: delivery note from Swiver (outbound transactions)
+        sync: 'Auto synchronisation of :'
+        transaction_flow: Transaction to swiver
       integration:
         active: Enable ?
         configure: Configure
@@ -1609,6 +1614,8 @@ en:
       show:
         sync_finished_products_with_bom: Synchronize finished products with BOMs
         sync_manufacturing_orders: Synchronise Workorders
+        sync_products: Synchronise products to leanios
+        sync_warehouses: Synchronise warehouses to leanios
       update:
         notice: Successfully updated integration
     notifications:
@@ -3608,6 +3615,7 @@ en:
         cost_per_hour: Cost per hour
         create_stock_picking: Create stock picking
         delete_production: Delete Production
+        delivery_note_id: 'Delivery note id :'
         downtime_machine_cost: Downtime machine cost
         edit_production: Modify Production
         edit_production_report_validation: Edit production report validation
@@ -3632,6 +3640,7 @@ en:
         raw_material_waste_cost: Raw material waste cost
         stock_picking_created: Stock picking created
         sub_productions: Sub productions
+        supplier_delivery_note_id: 'Supplier delivery note id :'
         total: Total
         validation_agent_name: Validation agent name
         valide: Valide

@@ -15,6 +15,16 @@
             </div>
         </div>
         <br>
-        <%= link_to t('.back_link'), delivery_notes_path %>
+        <% back_path = case params[:source] %>
+        <% when 'warehouse_show' %>
+        <% warehouse_path(@warehouse) %>
+        <% when 'warehouse' %>
+        <% stock_warehouses_overview_path %>
+        <% when 'order' %>
+        <% board_orders_path %>
+        <% else %>
+        <% delivery_notes_path %>
+        <% end %>
+        <%= link_to t('.back_link'), back_path %>
     </div>
 </div>

@@ -6,8 +6,9 @@
 
 <div class="row">
   <br>
-  <div class="col s12 m6 offset-m3">
-    <div class="panel">
+<div class="w-full flex justify-center">
+  <div class="max-w-4xl w-full">
+      <div class="panel">
       <div class="panel-body">     
         <div class="w-full p-4 mb-4">
           <%= image_tag "backend/integrations/#{@integration.type.downcase}.png", width: '200', class: 'mx-auto' %>
@@ -31,7 +32,8 @@
                 <%= f.text_field connection_param %>
               </div>
             <% end %>
-    <% if @integration.respond_to?(:row_material_warehouse_id) && @integration.respond_to?(:finished_product_warehouse_id) %>
+          <% if @integration.respond_to?(:row_material_warehouse_id) && @integration.respond_to?(:finished_product_warehouse_id) %>
+            <div class="font-b text-xl mb-2"><%= t('.sync') %></div>
             <label>
                 <%= f.check_box :connection_warehouse_stock_flow, { checked: @integration.connection_warehouse["stock_flow"] == true }, "true", "false" %>
               <span class="text-black"><%= t('.stock_flow', default: 'Enable Stock Flow') %></span>
@@ -50,6 +52,11 @@
             <label>
                 <%= f.check_box :connection_warehouse_supplier_delivery_note, { checked: @integration.connection_warehouse["supplier_delivery_note"] == true }, "true", "false" %>
               <span class="text-black"><%= t('.supplier_delivery_note', default: 'Enable supplier delivery note Flow') %></span>
+            </label>
+            <br>
+            <label>
+                <%= f.check_box :connection_warehouse_transaction_flow, { checked: @integration.connection_warehouse["transaction_flow"] == true }, "true", "false" %>
+              <span class="text-black"><%= t('.transaction_flow', default: 'Enable Transaction Flow') %></span>
             </label>
               <div class="input-field">
                 <p><%= label_tag :connection_warehouse_row_material_warehouse_id, t('.row_material_warehouse') %></p>
@@ -96,7 +103,8 @@
 
       </div>
     </div>
-    <br>
-    <%= link_to t('.back'), integrations_path %>
   </div>
+    </div>
+    <br>
+    <%= link_to t('.back'), integrations_path , class:'ml-10' %>
 </div>

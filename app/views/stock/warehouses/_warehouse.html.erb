@@ -9,7 +9,7 @@
         <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'), class: 'm-1 btn-floating red accent-2 tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_outbound_transaction') do %>
           <i class="material-icons">indeterminate_check_box</i>
         <% end %>
-        <%= link_to new_delivery_note_path(warehouse_id: @warehouse.id), class: 'm-1 btn-floating tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_delivery_note') do %>
+        <%= link_to new_delivery_note_path(warehouse_id: @warehouse.id,source:'warehouse'), class: 'm-1 btn-floating tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_delivery_note') do %>
           <i class="material-icons">local_shipping</i>
         <% end %>
         <%= link_to new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id,source:'warehouse'), class: 'm-1 btn-floating orange tooltipped', "data-position": "bottom", "data-tooltip": t('.quality_control_warehouse'), data: { turbo: false} do %>

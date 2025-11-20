@@ -14,6 +14,7 @@ class Swiver < Integration
     swiver_delivery_note Boolean, default: false
     supplier_delivery_note Boolean, default: false
     default_vat Integer, default: nil
+    transaction_flow Boolean, default: false
   end
 
   store_attributes :hidden_fields do
@@ -129,6 +130,17 @@ class Swiver < Integration
     @vats ||= Integrations::Swiver::Vat.all(api_key)
   end
 
+  def execute_view_action(action_name)
+    case action_name
+    when 'sync_warehouses'
+      Integrations::Swiver::Flows::SyncWarehouse.new(Apartment::Tenant.current).send_to_leanios(Integrations::Swiver::Warehouse.all(api_key))
+    when 'sync_products'
+      Integrations::Swiver::Flows::SyncProductsToLeanios.new(Apartment::Tenant.current).send_to_leanios(Integrations::Swiver::Product.all(api_key))
+    else
+      false
+    end
+  end
+
   def on_update_callbacks(object)
     method_name = "on_#{object.class.to_s.downcase}_update_callbacks"
     public_send(method_name, object) if respond_to?(method_name)
@@ -173,10 +185,59 @@ class Swiver < Integration
     Rails.logger.info 'Skipped SyncProductionToSwiver: both sync settings are disabled'
   end
 
+  def on_production_update_callbacks(production_id)
+    company = Company.find_by(subdomain: Apartment::Tenant.current)
+    settings = company&.settings
+    return unless settings && connection_warehouse['stock_flow'] == true
+
+    leanios_production = Production.find_by(id: production_id)
+    return unless leanios_production
+
+    sync = Integrations::Swiver::Flows::SyncProductionToSwiver.new(Apartment::Tenant.current)
+
+    if settings['production_auto_sync_final_products_stock'] ||
+       settings['production_auto_sync_raw_material_stock']
+
+      sync.update_swiver_documents(production_id)
+
+      Rails.logger.info "Production ##{production_id} updated → Swiver documents updated"
+    else
+      Rails.logger.info 'Skipped Swiver update on production update: sync disabled in settings'
+    end
+  end
+
   def on_deliverynote_create_callbacks(delivery_note_id)
     return unless connection_warehouse['deliverynote_flow'] == true
 
     Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver.new(Apartment::Tenant.current).sync_deliverynote_to_swiver(delivery_note_id)
+  end
+
+  def on_deliverynote_update_callbacks(delivery_note_id)
+    return unless connection_warehouse['deliverynote_flow'] == true
+
+    Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver.new(Apartment::Tenant.current).sync_deliverynote_to_swiver(delivery_note_id)
+  end
+
+  def on_transaction_create_callbacks(transaction_id)
+    leanios_transaction = Transaction.find_by(id: transaction_id)
+    return unless leanios_transaction
+    return if %w[Production DeliveryNote].include?(leanios_transaction.transactionable_type)
+
+    return unless connection_warehouse['transaction_flow'] == true
+    return unless finished_product_warehouse_id.present? && leanios_transaction.warehouse_id == finished_product_warehouse_id
+
+    Integrations::Swiver::Flows::SyncTransactionToSwiver.new(Apartment::Tenant.current).sync(transaction_id)
+  end
+
+  def on_transaction_update_callbacks(transaction_id)
+    leanios_transaction = Transaction.find_by(id: transaction_id)
+    return unless leanios_transaction
+    return if %w[Production DeliveryNote].include?(leanios_transaction.transactionable_type)
+
+    return unless connection_warehouse['transaction_flow'] == true
+    return unless finished_product_warehouse_id.present? && leanios_transaction.warehouse_id == finished_product_warehouse_id
+
+    Integrations::Swiver::Flows::SyncTransactionToSwiver.new(Apartment::Tenant.current).update_swiver_documents(transaction_id)
   end
 
   # def on_order_update_callbacks(order_id)

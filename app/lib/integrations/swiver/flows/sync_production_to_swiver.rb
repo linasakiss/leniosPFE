@@ -78,14 +78,39 @@ module Integrations
           end
         end
 
-        private
+        def update_swiver_documents(production_id)
+          leanios_production = Production.find_by(id: production_id)
+          return unless leanios_production
 
-        def build_payload_for_in_transaction(leanios_production)
           in_tx = ::Transaction.find_by(
             transactionable_id: leanios_production.id,
             transactionable_type: 'Production',
             transaction_type: 'in'
           )
+
+          if in_tx&.foreign_id.present?
+            payload_in = build_payload_for_in_transaction(leanios_production)
+            Integrations::Swiver::Document.update(api_key, in_tx.foreign_id, payload_in)
+            Rails.logger.info "Updated IN Swiver document #{in_tx.foreign_id} for Production ##{production_id}"
+          end
+
+          out_transactions = ::Transaction.where(
+            transactionable_id: leanios_production.id,
+            transactionable_type: 'Production',
+            transaction_type: 'out'
+          )
+
+          return unless out_transactions.any? && leanios_production.reference.present?
+
+          payload_out = build_payload_for_out_transactions(leanios_production)
+          Integrations::Swiver::Document.update(api_key, leanios_production.reference, payload_out)
+          Rails.logger.info "Updated OUT Swiver document #{leanios_production.reference} for Production ##{production_id}"
+        end
+
+        private
+
+        def build_payload_for_in_transaction(leanios_production)
+          in_tx = ::Transaction.find_by(transactionable_id: leanios_production.id, transactionable_type: 'Production', transaction_type: 'in')
           return {} unless in_tx&.product&.foreign_id
 
           leanios_product = in_tx.product
@@ -105,7 +130,7 @@ module Integrations
             date: leanios_production.created_at.strftime('%Y-%m-%d'),
             currency: @company.settings['default_currency'] || 'TND',
             contact: contact.id,
-            warehouse: swiver_integration.default_warehouse_id.to_s,
+            warehouse: (in_tx.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
             document_lines: [
               {
                 type: 0,
@@ -193,7 +218,7 @@ module Integrations
             date: leanios_production.created_at.strftime('%Y-%m-%d'),
             currency: @company.settings['default_currency'] || 'TND',
             contact: contact.id,
-            warehouse: swiver_integration.default_warehouse_id.to_s,
+            warehouse: (out_transactions.first.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
             document_lines: document_lines,
             integrationData: [
               {

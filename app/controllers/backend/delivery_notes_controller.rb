@@ -12,7 +12,7 @@ module Backend
     def new
       @delivery_note = DeliveryNote.new
       preload_batches_data
-
+      @warehouse = Warehouse.find(params[:warehouse_id]) if params[:warehouse_id].present?
       if params[:order_id].present?
         @delivery_note.order_id = params[:order_id]
         demand_line_items = @delivery_note.order.demand_line_items

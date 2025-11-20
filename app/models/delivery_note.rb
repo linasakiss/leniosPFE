@@ -19,6 +19,7 @@ class DeliveryNote < ApplicationRecord
   after_commit :assign_number, on: :create
 
   after_commit :on_create_integrations_callbacks, on: %i[create]
+  after_commit :on_update_integrations_callbacks, on: [:update]
 
   def current_company
     Company.find_by(subdomain: Apartment::Tenant.current)
@@ -68,5 +69,11 @@ class DeliveryNote < ApplicationRecord
     return unless Swiver.active.exists?
 
     Integration.on_create_callbacks(self)
+  end
+
+  def on_update_integrations_callbacks
+    return unless Swiver.active.exists?
+
+    Integration.on_update_callbacks(self)
   end
 end

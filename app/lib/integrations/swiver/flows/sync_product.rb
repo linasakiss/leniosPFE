@@ -27,6 +27,14 @@ module Integrations
             elsif leanios_product.reference.blank?
               leanios_product.update(reference: existing_product.manufacturer_ref.presence || existing_product.internal_ref.presence || existing_product.reference)
             end
+            if existing_product.manufacturer_ref.present?
+              internal_ref = existing_product.internal_ref.presence
+              if internal_ref.present? &&
+                 (leanios_product.customer_reference.blank? ||
+                  leanios_product.customer_reference != internal_ref)
+                leanios_product.update(customer_reference: internal_ref)
+              end
+            end
 
             Rails.logger.info "Product already exists in Swiver: #{existing_product.manufacturer_ref.presence || existing_product.internal_ref.presence || existing_product.reference}"
             existing_product
@@ -39,6 +47,14 @@ module Integrations
                 reference: product.manufacturer_ref.presence || product.internal_ref.presence || product.reference,
                 foreign_id: product.id
               )
+              if product.manufacturer_ref.present?
+                internal_ref = product.internal_ref.presence
+                if internal_ref.present? &&
+                   (leanios_product.customer_reference.blank? ||
+                    leanios_product.customer_reference != internal_ref)
+                  leanios_product.update(customer_reference: internal_ref)
+                end
+              end
               Rails.logger.info "Product synced successfully with Swiver: #{product.manufacturer_ref.presence || product.internal_ref.presence || product.reference}"
               product
             else
@@ -52,8 +68,10 @@ module Integrations
 
         def build_swiver_payload(leanios_product)
           vats = Integrations::Swiver::Vat.all(api_key)
+          sell_price = leanios_product.prices.find_by(price_type: '1')
           vat_id = swiver_integration.connection_warehouse['default_vat'].presence || vats.first&.id
-          {
+
+          payload = {
             name: leanios_product.name,
             enabled: true,
             unit: swiver_integration.units[leanios_product.unit] || swiver_integration.units['pcs'],
@@ -80,6 +98,8 @@ module Integrations
               }
             ]
           }
+          payload[:unit_price] = sell_price.amount if sell_price.present?
+          payload
         end
       end
     end

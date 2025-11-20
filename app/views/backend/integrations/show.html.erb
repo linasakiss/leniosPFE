@@ -9,14 +9,25 @@
 	<div id='flash'>
 		<%= render partial: 'partials/flash', locals: {flash: nil} %>
 	</div>
-<div class='p-8 max-w-xl bg-white rounded-xl border border-gray-200 shadow-md dark:bg-darkelement dark:border-darkborder relative'>
-	<div class='panel'>
-		<div class='panel-heading'>
-			<h4 >	<%= @integration.type %></h4>
+	<div class='p-full max-w-full bg-white rounded-xl border border-blue-200 shadow-md dark:bg-darkelement dark:border-darkborder justify-center gap-8'>
+		<div class='panel-heading h-auto w-full mx-auto flex flex-wrap justify-center mb-4 shadow-3xl font-bold text-4xl text-blue-500 mt-8 '>
+			<h1 > <%= @integration.type %></h1>
 		</div>
-		<div class='panel-body'>
-			  <%= link_to icon('download', 'left') + t('.sync_manufacturing_orders'), execute_action_integration_path(Odoo.active.last, view_action_name: 'sync_manufacturing_orders'), method: :post,class: "waves-effect waves-light btn hide-on-small-only print:hidden" %>
-			  <%= link_to icon('download', 'left') + t('.sync_finished_products_with_bom'), execute_action_integration_path(Odoo.active.last, view_action_name: 'sync_finished_products_with_bom'), method: :post,class: "waves-effect waves-light btn hide-on-small-only print:hidden" %>
+
+		<div class='panel bg-gradient-to-r from-blue-500 via-white to-blue-500 '>
+			<div class='panel-body h-auto w-full mx-auto mt-4 flex flex-wrap justify-center gap-4 mb-6 shadow-3xl   '>
+				<% if Odoo.active.any? %>
+						<%= link_to icon('download', 'left')+t('.sync_manufacturing_orders'), execute_action_integration_path(Odoo.active.last, view_action_name: 'sync_manufacturing_orders'), method: :post,class:" waves-effect waves-light  hide-on-small-only uppercase py-2 px-8 bottom-0 left-0 rounded-lg bg-transparent border-2 border-blue-500 text-blue-500 dark:text-white hover:bg-blue-500 hover:text-white text-md mx-auto w-full justify-center font-semibold ml-4 mr-4" %>
+						<%= link_to icon('download', 'left')+t('.sync_finished_products_with_bom'), execute_action_integration_path(Odoo.active.last, view_action_name: 'sync_finished_products_with_bom'), method: :post,class:" waves-effect waves-light  hide-on-small-only uppercase py-2 px-8 bottom-0 left-0 rounded-lg bg-transparent border-2 border-blue-500 text-blue-500 dark:text-white hover:bg-blue-500 hover:text-white text-md w-full font-semibold ml-4 mr-4" %>
+				<% elsif Swiver.active.any?%>
+							<%= link_to icon('download', 'left') + t('.sync_warehouses'), execute_action_integration_path(Swiver.active.last, view_action_name: 'sync_warehouses'), method: :post, class:" waves-effect waves-light  hide-on-small-only uppercase py-2 px-8 bottom-0 left-0 rounded-lg bg-transparent border-2 border-blue-500 text-blue-500 dark:text-white hover:bg-blue-500 hover:text-white text-md w-full font-semibold ml-4 mr-4" %>
+							<%= link_to icon('download', 'left') + t('.sync_products'), execute_action_integration_path(Swiver.active.last, view_action_name: 'sync_products'), method: :post, class:" waves-effect waves-light  hide-on-small-only uppercase py-2 px-8 bottom-0 left-0 rounded-lg bg-transparent border-2 border-blue-500 text-blue-500 dark:text-white hover:bg-blue-500 hover:text-white text-md w-full font-semibold ml-4 mr-4" %>
+
+				<% else %>
+					<div class='panel-body'>
+
+					</div>	
+				<% end %>
+			</div>
 		</div>
 	</div>
-</div>

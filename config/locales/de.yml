@@ -626,6 +626,7 @@ de:
         status: Status
         total:
           cost: Kosten
+        total_sell_price: Gesamtverkaufspreis
         type_status:
           completed: Abgeschlossen
           paused: Pause
@@ -1573,26 +1574,30 @@ de:
       edit:
         back: Zurück
         default_vat: Standard-Mehrwertsteuer
-        deliverynote_flow: Automatische Synchronisierung des Lieferscheins
+        deliverynote_flow: Lieferscheins
         finished_product_warehouse: Lager für fertige Produkte
         row_material_warehouse: Zeilenmateriallager
         select_vat: Mehrwertsteuer auswählen
         select_warehouse: Lager auswählen
-        stock_flow: Aktien automatisch synchronisieren
-        supplier_delivery_note: Automatische Synchronisierung des Lieferantenlieferscheins
-        swiver_delivery_note: Automatische Synchronisierung des Swiver-Lieferscheins
+        stock_flow: Aktien
+        supplier_delivery_note: Lieferantenlieferscheins
+        swiver_delivery_note: Swiver-Lieferscheins
+        sync: 'Automatische Synchronisierung des :'
+        transaction_flow: Transaktion automatisch mit Swiver synchronisieren
       execute_action:
         alert: Fehler oder Aktion nicht gefunden
         notice: Erfolg!
         notice_print: Etikett erfolgreich gedruckt!
         notice_sync: Erfolgreiche Synchronisation!
       form:
-        deliverynote_flow: Automatische Synchronisierung des LieferscheinsDeliverynote flow
+        deliverynote_flow: LieferscheinsDeliverynote flow
         finished_product_warehouse: Lager für fertige Produkte
         row_material_warehouse: Zeilenmateriallager
-        stock_flow: Aktien automatisch synchronisieren
-        supplier_delivery_note: Automatische Synchronisierung des Lieferantenlieferscheins
-        swiver_delivery_note: Automatische Synchronisierung des Swiver-Lieferscheins
+        stock_flow: Aktien
+        supplier_delivery_note: Lieferantenlieferscheins
+        swiver_delivery_note: Swiver-Lieferscheins
+        sync: 'Automatische Synchronisierung des :'
+        transaction_flow: Transaktion automatisch mit Swiver synchronisieren
       integration:
         active: Aktivieren ?
         configure: Konfigurieren
@@ -1609,6 +1614,8 @@ de:
       show:
         sync_finished_products_with_bom: Fertigprodukte mit Stücklisten synchronisieren
         sync_manufacturing_orders: Fertigungsaufträge synchronisieren
+        sync_products: Produkte synchronisieren
+        sync_warehouses: Lagerhäuser synchronisieren
       update:
         notice: Intégration erfolgreich berabeitet
     notifications:
@@ -3608,6 +3615,7 @@ de:
         cost_per_hour: Kosten pro Stunde
         create_stock_picking: Stockpicking erstellen
         delete_production: Produktion entfernen
+        delivery_note_id: 'Lieferschein :'
         downtime_machine_cost: Kosten pro Maschinenstunde
         edit_production: Produktion bearbeiten
         edit_production_report_validation: Bearbeiten Produktionsbericht validieren
@@ -3632,6 +3640,7 @@ de:
         raw_material_waste_cost: Kosten für Rohmaterialabfälle
         stock_picking_created: Stock Picking erstellt
         sub_productions: Unterproduktionen
+        supplier_delivery_note_id: 'Lieferschein des Lieferanten :'
         total: Gesamtkosten
         validation_agent_name: 'Name des Validierungsagenten: '
         valide: Gültig

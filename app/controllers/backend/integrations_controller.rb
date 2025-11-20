@@ -53,6 +53,9 @@ module Backend
       when 'Odoo'
         success = @integration.execute_view_action(params[:view_action_name])
         success_message = t('.notice_sync')
+      when 'Swiver'
+        success = @integration.execute_view_action(params[:view_action_name])
+        success_message = t('.notice_sync')
       else
         success = false
       end
@@ -87,10 +90,11 @@ module Backend
       swiver_delivery_note = params.dig(@integration.type.downcase, :connection_warehouse_swiver_delivery_note)
       supplier_delivery_note = params.dig(@integration.type.downcase, :connection_warehouse_supplier_delivery_note)
       default_vat = params.dig(@integration.type.downcase, :connection_warehouse_default_vat)
+      transaction_flow = params.dig(@integration.type.downcase, :connection_warehouse_transaction_flow)
 
       connection_warehouse = @integration.connection_warehouse || {}
 
-      if row_id.present? || finished_id.present? || stock_flow.present? || swiver_delivery_note.present? || supplier_delivery_note.present? || default_vat.present?
+      if row_id.present? || finished_id.present? || stock_flow.present? || swiver_delivery_note.present? || supplier_delivery_note.present? || default_vat.present? || transaction_flow.present?
         connection_warehouse['row_material_warehouse_id']      = row_id
         connection_warehouse['finished_product_warehouse_id']  = finished_id
         connection_warehouse['stock_flow']                     = ActiveModel::Type::Boolean.new.cast(stock_flow)
@@ -98,6 +102,7 @@ module Backend
         connection_warehouse['swiver_delivery_note']           = ActiveModel::Type::Boolean.new.cast(swiver_delivery_note)
         connection_warehouse['supplier_delivery_note']         = ActiveModel::Type::Boolean.new.cast(supplier_delivery_note)
         connection_warehouse['default_vat']                    = default_vat
+        connection_warehouse['transaction_flow']               = ActiveModel::Type::Boolean.new.cast(transaction_flow)
       end
 
       base_params[:connection_warehouse] = connection_warehouse

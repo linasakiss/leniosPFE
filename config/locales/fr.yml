@@ -626,6 +626,7 @@ fr:
         status: Status
         total:
           cost: Coût
+        total_sell_price: Prix de vente total
         type_status:
           completed: Terminée
           paused: Pause
@@ -1573,26 +1574,30 @@ fr:
       edit:
         back: Retour
         default_vat: TVA par défaut
-        deliverynote_flow: Synchronisation automatique du bon de livraison  depuis Leanios
+        deliverynote_flow: Bon de livraison depuis Leanios vers Swiver
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
         select_vat: Sélectionner la TVA
         select_warehouse: Selectionner Entrepôt
-        stock_flow: Synchronisation automatique des stocks depuis la production
-        supplier_delivery_note: Synchronisation automatique du bon de réception depuis Swiver
-        swiver_delivery_note: Synchronisation automatique du bon de livraison depuis Swiver
+        stock_flow: Mouvements des stocks depuis la production vers Swiver
+        supplier_delivery_note: Bon de réception depuis Swiver vers Leanios ( entrée de stock)
+        swiver_delivery_note: Bon de livraison depuis Swiver vers Leanios( sortie de stock)
+        sync: 'Synchronisation automatique des :'
+        transaction_flow: Mouvements des stocks vers Swiver
       execute_action:
         alert: Erreur ou action introuvable
         notice: Succés!
         notice_print: Étiquette imprimée avec succès !
         notice_sync: Synchronisation réussie !
       form:
-        deliverynote_flow: Synchronisation automatique du bon de livraison  depuis Leanios
+        deliverynote_flow: Bon de livraison depuis Leanios vers Swiver
         finished_product_warehouse: Entrepôt de produits finis
         row_material_warehouse: Entrepôt de matériaux premiere
-        stock_flow: Synchronisation automatique des stocks depuis la production
-        supplier_delivery_note: Synchronisation automatique du bon de réception depuis Swiver
-        swiver_delivery_note: Synchronisation automatique du bon de livraison Swiver depuis Swiver
+        stock_flow: Mouvements des stocks depuis la production vers Swiver
+        supplier_delivery_note: Bon de réception depuis Swiver vers Leanios  ( entrée de stock)
+        swiver_delivery_note: Bon de livraison depuis Swiver vers Leanios ( sortie de stock)
+        sync: 'Synchronisation automatique des :'
+        transaction_flow: Mouvements des stocks vers Swiver
       integration:
         active: Activer ?
         configure: Configurer
@@ -1609,6 +1614,8 @@ fr:
       show:
         sync_finished_products_with_bom: Synchroniser les produits finis avec les Process
         sync_manufacturing_orders: Synchroniser les OFs
+        sync_products: Synchroniser les produits vers Leanios
+        sync_warehouses: Synchroniser les entrepôts vers Leanios
       update:
         notice: Intégration mise à jour avec succés
     notifications:
@@ -3608,6 +3615,7 @@ fr:
         cost_per_hour: Coût par heure
         create_stock_picking: Créer un prélèvement de stock
         delete_production: Supprimer La Production
+        delivery_note_id: 'Bon de livraison id :'
         downtime_machine_cost: Coût de l'arrêt de la machine
         edit_production: Modifier La Production
         edit_production_report_validation: Modifier la validation du rapport de production
@@ -3632,6 +3640,7 @@ fr:
         raw_material_waste_cost: Coût des déchets de matières premières
         stock_picking_created: Prélèvement de stock créé
         sub_productions: Sous-productions
+        supplier_delivery_note_id: 'Bon de reception id :'
         total: Total
         validation_agent_name: 'Nom de l''agent de validation :'
         valide: Valide

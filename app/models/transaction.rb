@@ -54,13 +54,23 @@ class Transaction < ApplicationRecord
   end
 
   def on_update_integrations_callbacks
-    return unless Make.active.exists? || Serverless.active.exists?
+    return unless Make.active.exists? || Serverless.active.exists? || Swiver.active.exists?
+
+    if Swiver.active.exists?
+      swiver = Swiver.active.first
+      return unless swiver.finished_product_warehouse_id.present? && warehouse_id == swiver.finished_product_warehouse_id
+    end
 
     Integration.on_update_callbacks(self)
   end
 
   def on_create_integrations_callbacks
-    return unless Make.active.exists? || Serverless.active.exists?
+    return unless Make.active.exists? || Serverless.active.exists? || Swiver.active.exists?
+
+    if Swiver.active.exists?
+      swiver = Swiver.active.first
+      return unless swiver.finished_product_warehouse_id.present? && warehouse_id == swiver.finished_product_warehouse_id
+    end
 
     Integration.on_create_callbacks(self)
   end

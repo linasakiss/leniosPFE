@@ -113,7 +113,7 @@
 
           <div class="row center-align">
             <div class="col m4 s12 center-align">
-              <%= link_to icon('local_shipping', 'left') + t('.add_delivery_note'), new_delivery_note_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn' %>
+              <%= link_to icon('local_shipping', 'left') + t('.add_delivery_note'), new_delivery_note_path(warehouse_id: @warehouse.id,source:'warehouse_show'), class: 'waves-effect waves-light btn' %>
               <br>
               <br>
             </div>

@@ -626,6 +626,7 @@ pt:
         status: Status
         total:
           cost: do custo
+        total_sell_price: Total vendido
         type_status:
           completed: Concluído
           paused: Pausado
@@ -1573,26 +1574,30 @@ pt:
       edit:
         back: Retornar
         default_vat: IVA padrão
-        deliverynote_flow: Sincronização automática da nota de entrega
+        deliverynote_flow: nota de entrega
         finished_product_warehouse: Armazém de produto acabado
         row_material_warehouse: Armazém de material em linha
         select_vat: Selecionar IVA
         select_warehouse: Depósito de seleção
-        stock_flow: Sincronização automática do stock
+        stock_flow: stock
         supplier_delivery_note: Nota de entrega do fornecedor
         swiver_delivery_note: Nota de entrega da Swiver
+        sync: 'Sincronização automática da :'
+        transaction_flow: transação com o Swiver
       execute_action:
         alert: Erro ou ação não encontrada
         notice: Sucesso!
         notice_print: Etiqueta impressa com sucesso!
         notice_sync: Sucesso na sincronização!
       form:
-        deliverynote_flow: Sincronização automática da nota de entrega
+        deliverynote_flow: nota de entrega
         finished_product_warehouse: Armazém de produto acabado
         row_material_warehouse: Armazém de material em linha
-        stock_flow: Sincronização automática do stock
+        stock_flow: stock
         supplier_delivery_note: Nota de entrega do fornecedor
         swiver_delivery_note: Nota de entrega da Swiver
+        sync: 'Sincronização automática da :'
+        transaction_flow: transação com o Swiver
       integration:
         active: Permitir ?
         configure: Configurar
@@ -1609,6 +1614,8 @@ pt:
       show:
         sync_finished_products_with_bom: Sincronizar os produtos acabados com as listas técnicas
         sync_manufacturing_orders: Sincronizar as ordens de produção
+        sync_products: Sincronizar produtos
+        sync_warehouses: Sincronizar armazéns
       update:
         notice: Integração atualizada com sucesso
     notifications:
@@ -3608,6 +3615,7 @@ pt:
         cost_per_hour: Custo por hora
         create_stock_picking: Criar seleção de acções
         delete_production: Excluir produção
+        delivery_note_id: 'Nota de entrega :'
         downtime_machine_cost: Custo da máquina parada
         edit_production: Modificar produção
         edit_production_report_validation: Editar Validar relatório de produção
@@ -3632,6 +3640,7 @@ pt:
         raw_material_waste_cost: Custo dos resíduos de matérias-primas
         stock_picking_created: Criação de uma bolsa de valores
         sub_productions: Subproduções
+        supplier_delivery_note_id: 'Nota de entrega do fornecedor :'
         total: Total
         validation_agent_name: 'Nome do agente de validação: '
         valide: Válido
