@@ -1479,6 +1479,7 @@ pt:
         add_product: Adicionar Item
         batch: Lote
         choose_product: Escolha um item
+        expiration_date: Data de validade
         select_batch: Selecione um lote
       new:
         add_delivery_note: Adicionar uma nota de entrega

@@ -215,7 +215,10 @@ class Swiver < Integration
   def on_deliverynote_update_callbacks(delivery_note_id)
     return unless connection_warehouse['deliverynote_flow'] == true
 
-    Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver.new(Apartment::Tenant.current).sync_deliverynote_to_swiver(delivery_note_id)
+    delivery_note = DeliveryNote.find_by(id: delivery_note_id)
+    return if delivery_note&.foreign_id.blank?
+
+    Integrations::Swiver::Flows::SyncDeliveryNoteToSwiver.new(Apartment::Tenant.current).update_deliverynote_in_swiver(delivery_note, delivery_note.transactions.where(transaction_type: 'out'))
   end
 
   def on_transaction_create_callbacks(transaction_id)

@@ -35,12 +35,22 @@ module Backend
       warehouse_value = warehouse
       current_time = Time.zone.now
 
-      @delivery_note.transactions.each do |transaction|
-        transaction.order = @delivery_note.order
-        transaction.warehouse = warehouse_value
-        transaction.date = current_time
-        transaction.transactorable_type = 'User'
-        transaction.transactorable_id = transaction.user_id
+      if params[:delivery_note][:transactions_attributes].present?
+        params[:delivery_note][:transactions_attributes].each do |_, t_attr|
+          transaction = @delivery_note.transactions.find { |tx| tx.product_id.to_s == t_attr[:product_id].to_s && tx.batch_id.to_s == t_attr[:batch_id].to_s }
+          next unless transaction
+
+          transaction.order = @delivery_note.order
+          transaction.warehouse = warehouse_value
+          transaction.date = current_time
+          transaction.transactorable_type = 'User'
+          transaction.transactorable_id = transaction.user_id
+
+          if t_attr[:expiration_date].present? && transaction.batch.present?
+            transaction.batch.expiration_date = t_attr[:expiration_date]
+            transaction.batch.save
+          end
+        end
       end
 
       respond_to do |format|
@@ -78,6 +88,17 @@ module Backend
     def update
       respond_to do |format|
         if @delivery_note.update(delivery_note_params)
+          if params[:delivery_note][:transactions_attributes].present?
+            params[:delivery_note][:transactions_attributes].each do |_, t_attr|
+              transaction = @delivery_note.transactions.find { |tx| tx.id.to_s == t_attr[:id].to_s }
+              next unless transaction
+
+              if t_attr[:expiration_date].present? && transaction.batch.present?
+                transaction.batch.update(expiration_date: t_attr[:expiration_date])
+              end
+            end
+          end
+
           format.html { redirect_to @delivery_note, notice: t('.updated') }
           format.json { render :show, status: :ok, location: @product }
         else
@@ -107,7 +128,10 @@ module Backend
     end
 
     def delivery_note_params
-      params.require(:delivery_note).permit(:order_id, :warehouse_id, :note, :number, :duedate, transactions_attributes: {})
+      params.require(:delivery_note).permit(
+        :order_id, :warehouse_id, :note, :number, :duedate,
+        transactions_attributes: %i[id product_id batch_id quantity transaction_type user_id warehouse_id _destroy]
+      )
     end
 
     def set_delivery_note
@@ -119,9 +143,7 @@ module Backend
       allocated_sums = AllocatedProduct.where(batch_id: @batches.pluck(:id)).where('created_at > ?', 4.months.ago).group(:batch_id).sum(:quantity)
 
       @batches.each do |batch|
-        batch.define_singleton_method(:allocated_sum) do
-          allocated_sums[batch.id] || 0
-        end
+        batch.define_singleton_method(:allocated_sum) { allocated_sums[batch.id] || 0 }
       end
     end
   end

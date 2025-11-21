@@ -1,24 +1,28 @@
 <div id="fields-for-workorders" class="numerous">
-  <%= transaction_form.fields_for :transactions, Transaction.new, :child_index => 'replace_this' do |transaction_field| %>
-    <div class="input-field">
+  <%= transaction_form.fields_for :transactions, Transaction.new, child_index: 'replace_this' do |transaction_field| %>
+    <div class="input-field transaction-line" id="transaction_new">
       <div class="row">
-        <div class="col s4">
+        <div class="col s3">
           <%= transaction_field.label :article %>
-          <%= transaction_field.collection_select :product_id, Product.all, :id, :name, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
-        </div>
-        <div class="col s4">
-          <%= transaction_field.label :batch_id, t('.batch') %>
-          <%= transaction_field.collection_select :batch_id, @batches, :id, :name, {prompt: t('.select_batch') }, class: 'head-select browser-default select-transaction-product' %>
+          <%= transaction_field.collection_select :product_id, Product.all, :id, :name,{ prompt: t('.choose_product') }, { class: 'head-select browser-default select-transaction-product' } %>
         </div>
         <div class="col s3">
+          <%= transaction_field.label :batch_id, t('.batch') %>
+          <%= transaction_field.collection_select :batch_id, @batches, :id, :name,{ prompt: t('.select_batch') }, { class: 'head-select browser-default batch-select' } %>
+        </div>
+        <div class="col s3">
+          <%= transaction_field.label :expiration_date, t('.expiration_date') %>
+          <%= transaction_field.date_field :expiration_date, class: "expiration-date-field", value: "" %>
+        </div>
+        <div class="col s2">
           <%= transaction_field.label :quantity %>
           <%= transaction_field.number_field :quantity %>
+          <%= transaction_field.hidden_field :transaction_type, value: "out" %>
+          <%= transaction_field.hidden_field :user_id, value: current_user.id %>
+          <%= transaction_field.hidden_field :warehouse_id, value: transaction_field.object.warehouse_id, class: "tran_warehouse" %>
+          <%= transaction_field.check_box :_destroy, checked: false, class: 'destroy_line' %>
         </div>
-        <%= transaction_field.hidden_field :transaction_type, value: "out" %>
-        <%= transaction_field.hidden_field :user_id, value: current_user.id %>
-        <%= transaction_field.hidden_field :warehouse_id, value: transaction_field.object.warehouse_id, class: "tran_warehouse" %>
-        <br>
-        <br>
+        <br><br>
         <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
       </div>
     </div>
@@ -28,16 +32,21 @@
   <% @delivery_note.transactions.each_with_index do |transaction, index| %>
     <%= transaction_form.fields_for :transactions, transaction do |transaction_field| %>
       <div class="input-field transaction-line" id="transaction_<%= index %>">
-        <div class="row" >
-          <div class="col s4">
+        <div class="row">
+          <div class="col s3">
             <%= transaction_field.label :article %>
-            <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'select2 browser-default select-transaction-product' %>
-          </div>
-          <div class="col s4">
-            <%= transaction_field.label :batch_id, t('.batch') %>
-            <%= transaction_field.collection_select :batch_id, transaction_field.object.product_id ? @batches.where(product_id: transaction_field.object.product_id) : @batches, :id, :name, {prompt: t('.select_batch') }, class: 'select2 browser-default select-transaction-product' %>
+            <%= transaction_field.collection_select :product_id, @products, :id, :name,{ prompt: t('.choose_product') }, { class: 'select2 browser-default select-transaction-product' } %>
           </div>
           <div class="col s3">
+            <%= transaction_field.label :batch_id, t('.batch') %>
+            <%= transaction_field.collection_select :batch_id,transaction_field.object.product_id ? @batches.where(product_id: transaction_field.object.product_id) : @batches,:id, :name,{ prompt: t('.select_batch') },{ class: 'select2 browser-default batch-select' } %>
+          </div>
+          <div class="col s3">
+            <%= transaction_field.label :expiration_date, t('.expiration_date') %>
+            <%= transaction_field.date_field :expiration_date, class: "expiration-date-field",value: (transaction_field.object.batch&.expiration_date&.strftime('%Y-%m-%d') || "") %>
+          </div>
+
+          <div class="col s2">
             <%= transaction_field.label :quantity %>
             <%= transaction_field.number_field :quantity %>
             <%= transaction_field.hidden_field :transaction_type, value: "out" %>
@@ -55,60 +64,75 @@
     <% end %>
   <% end %>
 </div>
-<%= link_to icon('add', 'left') + t('.add_product'), '#', class: 'btn-flat', :id => 'add-to-workorders' %>
+
+<%= link_to icon('add', 'left') + t('.add_product'), '#', class: 'btn-flat', id: 'add-to-workorders' %>
 
 <script type="text/javascript">
-  function initDeliveryNoteForm() {
-
-
-    Numerous.init({
-      'workorders' : {
-        'add' : function(form){
-          $('.head-select').select2();
-          // $(form).find('input').first().css('display', 'contents');
-          var warehouse_id = $("#delivery_note_warehouse_id :selected").val();
-          $(".tran_warehouse").val(warehouse_id);
-          console.log("Warehouse ID set to:", warehouse_id);
-        },
-        'remove' : function(form){
-            $(form).find('input').remove();
-            $('.numerous-remove-field').remove();
-        }
-      }
-
-    });
-  }
-  $( ".num-remove" ).on( "click", function(e) {
-      // console.log($(this).closest(".input-field").find('input:checkbox:first').val('1'));
-    $(this).parent().find('.destroy_line').prop('checked', true);
-    $(this).closest(".input-field").remove();
-    e.preventDefault();
-  });
-
   function RemoveEmptyTransaction() {
     const transaction = $('#transaction_0');
     if (transaction.length === 0) return;
-
-    const totalTransactions = $('.transaction-line').length;
-    if (totalTransactions <= 1) {
-      console.log("Skip removal — only one transaction present.");
-      return;
-    }
+    if ($('.transaction-line').length <= 1) return;
 
     const productVal  = transaction.find('[name*="[product_id]"]').val();
     const batchVal    = transaction.find('[name*="[batch_id]"]').val();
     const quantityVal = transaction.find('[name*="[quantity]"]').val();
 
-    const allEmpty = (!productVal || productVal === '') &&
-                    (!batchVal || batchVal === '') &&
-                    (!quantityVal || quantityVal === '');
-    if (allEmpty) {
-      console.log("Removing transaction_0 — all fields empty and multiple transactions exist.");
-      transaction.remove();
-    } else {
-      console.log("transaction_0 not removed — some fields filled.");
-    }
-    }
-   document.addEventListener("turbo:load", initDeliveryNoteForm);
-   document.addEventListener("turbo:frame-render", RemoveEmptyTransaction);
+    if (!productVal && !batchVal && !quantityVal) transaction.remove();
+  }
+
+  function initDeliveryNoteForm() {
+    Numerous.init({
+      workorders: {
+        add: function(form) {
+          $(form).find('.select2').select2();
+          var warehouse_id = $("#delivery_note_warehouse_id :selected").val();
+          $(form).find(".tran_warehouse").val(warehouse_id);
+        },
+        remove: function(form) {
+          $(form).find('input').remove();
+          $('.numerous-remove-field').remove();
+        }
+      }
+    });
+
+    $('.select2').select2();
+    $(".tran_warehouse").val($("#delivery_note_warehouse_id :selected").val());
+  }
+
+  $(document).on("click", ".numerous-remove, .num-remove", function(e) {
+    $(this).closest(".row").find('.destroy_line').prop('checked', true);
+    $(this).closest(".input-field").remove();
+    e.preventDefault();
+  });
+
+  function initializeExpirationLogic() {
+    $(document).off("change.expiration");
+
+    $(document).on("change.expiration", ".batch-select", function() {
+      var line = $(this).closest(".transaction-line");
+      var dateField = line.find(".expiration-date-field");
+      var expiration = $(this).find("option:selected").data("expiration");
+
+      if (expiration) {
+        dateField.val(expiration);
+      } else if ($(this).val()) {
+        $.ajax({
+          url: "/batches/" + $(this).val() + "/expiration_date",
+          method: "GET",
+          success: function(data) { dateField.val(data?.expiration_date || ""); },
+          error: function() { dateField.val(""); }
+        });
+      } else {
+        dateField.val("");
+      }
+    });
+
+    $(".batch-select").each(function() { $(this).trigger("change.expiration"); });
+  }
+
+  document.addEventListener("turbo:load", initDeliveryNoteForm);
+  document.addEventListener("turbo:frame-render", RemoveEmptyTransaction);
+  document.addEventListener("turbo:load", initializeExpirationLogic);
+  document.addEventListener("turbo:frame-load", initializeExpirationLogic);
+  document.addEventListener("numerous:after-add", initializeExpirationLogic);
 </script>

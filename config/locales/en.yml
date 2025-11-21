@@ -1479,6 +1479,7 @@ en:
         add_product: Add An Item
         batch: Batch
         choose_product: Choose an Item
+        expiration_date: Expiration date
         select_batch: Select a Batch
       new:
         add_delivery_note: Add a delivery note

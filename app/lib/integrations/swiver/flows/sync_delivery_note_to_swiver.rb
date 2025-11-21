@@ -44,7 +44,7 @@ module Integrations
 
           Integrations::Swiver::Document.update(api_key, draft_document['id'], payload)
 
-          leanios_delivery_note.update(foreign_id: draft_document['id'])
+          leanios_delivery_note.update_column(:foreign_id, draft_document['id'])
           out_transactions.update_all(foreign_id: draft_document['id'])
 
           Rails.logger.info "DeliveryNote draft created in Swiver: foreign_id #{draft_document['id']}"
@@ -57,7 +57,7 @@ module Integrations
 
           transitioned_document = Integrations::Swiver::Document.find(api_key, swiver_document_id)
           if transitioned_document&.reference.present?
-            leanios_delivery_note.update(reference: transitioned_document.reference)
+            leanios_delivery_note.update_column(:reference, transitioned_document.reference)
             Rails.logger.info "DeliveryNote reference updated: #{transitioned_document.reference}"
           else
             Rails.logger.error "No reference found in Swiver for DeliveryNote foreign_id #{swiver_document_id}"
@@ -83,7 +83,7 @@ module Integrations
             warehouse: (leanios_delivery_note.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
             document_lines: payload[:document_lines],
             document_links: build_document_links(leanios_delivery_note),
-            notes: leanios_delivery_note.note&.presence,
+            notes: generate_notes_html(out_transactions),
             integrationData: payload[:integrationData]
           }
 
@@ -155,7 +155,7 @@ module Integrations
             warehouse: (leanios_delivery_note.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
             document_lines: document_lines,
             document_links: build_document_links(leanios_delivery_note),
-            notes: leanios_delivery_note.note&.presence,
+            notes: generate_notes_html(out_transactions),
             integrationData: [
               {
                 id: leanios_delivery_note.id,
@@ -166,6 +166,26 @@ module Integrations
               }
             ]
           }
+        end
+
+        def generate_notes_html(out_transactions)
+          return nil if out_transactions.blank?
+
+          html = "<ul style='list-style-type: disc; padding-left: 20px; font-size: 12px;'>"
+          out_transactions.each do |transaction|
+            product = transaction.product
+            next unless product
+
+            batch = transaction.batch
+            batch_number = batch&.number || 'N/A'
+            expiration = batch&.expiration_date&.strftime('%d/%m/%Y') || 'N/A'
+
+            html += "<li><strong>Product:</strong> #{product.name} | " \
+                    "<strong>Batch:</strong> #{batch_number} | " \
+                    "<strong>Expiration date:</strong> #{expiration}</li>"
+          end
+          html += '</ul>'
+          html
         end
 
         def format_date(value)

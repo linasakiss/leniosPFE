@@ -181,6 +181,7 @@ Rails.application.routes.draw do
           patch 'update_printer'
           patch 'update_quality_status'
           get 'quality_report'
+          get 'expiration_date'
         end
         collection do
           get :find_batch_by_number

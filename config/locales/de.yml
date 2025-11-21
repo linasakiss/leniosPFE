@@ -1479,6 +1479,7 @@ de:
         add_product: Artikel hinzufügen
         batch: Charge
         choose_product: Wählen Sie einen Artikel
+        expiration_date: Ablaufdatum
         select_batch: Wählen Sie eine Charge
       new:
         add_delivery_note: Lieferschein hinzufügen

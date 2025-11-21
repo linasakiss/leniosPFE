@@ -100,6 +100,11 @@ module Stock
       send_data package.to_stream.read, filename: filename, type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     end
 
+    def expiration_date
+      batch = Batch.find(params[:id])
+      render json: { expiration_date: batch.expiration_date&.to_date&.strftime('%Y-%m-%d') }
+    end
+
     private
 
     def set_batch

@@ -124,7 +124,7 @@ class Batch < ApplicationRecord
   end
 
   def name
-    inbound_tx = transactions.detect { |t| t.transaction_type == 'in' }
+    inbound_tx = transactions.select { |t| t.transaction_type == 'in' }.max_by(&:date)
     warehouse_name = inbound_tx&.warehouse&.name
     "#{number} - #{warehouse_name} - #{product.name} - #{supplier&.name} - A.Q: #{unallocated_quantity} - #{humane_date}"
   end

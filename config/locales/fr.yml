@@ -1479,6 +1479,7 @@ fr:
         add_product: Ajouter Article
         batch: Lot
         choose_product: Choisissez un Article
+        expiration_date: Date d'expiration
         select_batch: Sélectionnez un lot
       new:
         add_delivery_note: Ajouter un bon de livraison
