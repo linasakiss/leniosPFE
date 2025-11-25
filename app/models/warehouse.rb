@@ -97,8 +97,10 @@ class Warehouse < ApplicationRecord
     GenerateBarcodeWarehouse.new(self, Apartment::Tenant.current).call
   end
 
-  def recheck_batches
-    Batch.joins(:product, :transactions).where(transactions: { warehouse_id: id }).distinct
-         .select(&:recheck_alert?)
+  def recheck_transactions
+    Transaction.joins(:batch, :product)
+               .where(warehouse_id: id)
+               .distinct
+               .select(&:recheck_alert?)
   end
 end

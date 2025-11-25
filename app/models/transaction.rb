@@ -30,7 +30,8 @@ class Transaction < ApplicationRecord
   after_commit :check_alert_existence, on: %i[create update]
   after_commit :update_counts, :on_create_integrations_callbacks, on: %i[create]
   after_commit :on_update_integrations_callbacks, on: %i[update]
-
+  after_save :schedule_quality_check_alert, if: :saved_change_to_next_quality_check_date?
+  after_save :schedule_quality_check_reset, if: :saved_change_to_next_quality_check_date?
   before_update :update_counts_on_update
 
   before_destroy :reset_counts, :on_destroy_integrations_callbacks
@@ -333,6 +334,58 @@ class Transaction < ApplicationRecord
 
   def product_created_at
     product&.created_at
+  end
+
+  def recheck_alert?
+    return false if next_quality_check_date.blank? || product.alert_duration.blank?
+
+    start_date = next_quality_check_date - product.alert_duration.days
+
+    if quality_check_validated.nil?
+      Time.current >= start_date
+    else
+      Time.current >= start_date && Time.current < next_quality_check_date
+    end
+  end
+
+  def schedule_quality_check_alert
+    return if next_quality_check_date.blank? || product.alert_duration.blank?
+
+    alert_date = next_quality_check_date - product.alert_duration.days
+    User.undeleted_user.find_each do |user|
+      next unless (user.has_role?(:stock_admin) || user.has_role?(:administrator)) && !user.has_role?(:read_only)
+
+      Delayed::Job.enqueue(
+        QualityCheckAlertJob.new(id, user.id, product.id, warehouse.id, current_company.subdomain),
+        run_at: alert_date.beginning_of_day
+      )
+    end
+  end
+
+  def schedule_quality_check_reset
+    Delayed::Job.where('handler LIKE ?', "%ResetQualityCheckJob%transaction_id: #{id}%")
+                .where(locked_at: nil, failed_at: nil, tenant: Apartment::Tenant.current)
+                .delete_all
+
+    return if next_quality_check_date.blank?
+
+    Delayed::Job.enqueue(
+      ResetQualityCheckJob.new(id),
+      queue: 'SCHEDULED_QC',
+      run_at: next_quality_check_date
+    )
+  end
+
+  def visual_quantity
+    return quantity unless transaction_type == 'in' && batch_id.present? && warehouse_id.present?
+
+    batch_with_tx = Batch.includes(transactions: :warehouse).find(batch_id)
+
+    out_qty = batch_with_tx.transactions.select do |tx|
+      tx.transaction_type == 'out' && tx.warehouse_id == warehouse_id
+    end.sum(&:quantity)
+
+    (quantity - out_qty).clamp(0, Float::INFINITY)
   end
 
   private

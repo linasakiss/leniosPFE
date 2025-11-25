@@ -1,41 +1,41 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link @warehouse.name , warehouse_path(@warehouse) %>
-    <%= bc_link  t('backend.breadcrumb.warehouses.alerts') %>
+<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+<%= bc_link @warehouse.name , warehouse_path(@warehouse) %>
+<%= bc_link  t('backend.breadcrumb.warehouses.alerts') %>
 <% end %>
- <div class="panel" id="warehouses-products">
+<div class="panel" id="warehouses-products">
   <div class="panel-heading">
-  <div class="row">
-    <div class="col s6">
-      <div class="panel-heading">
-        <h4><%= t('.alerts_products_list') %>
-          <span class="badge">
-            total <%= @min_max_warehouses_products.count + @dlc_batches.count + @recheck_batches&.count %>
-          </span>
-        </h4>
+    <div class="row">
+      <div class="col s6">
+        <div class="panel-heading">
+          <h4><%= t('.alerts_products_list') %>
+            <span class="badge">
+              total <%= @min_max_warehouses_products.count + @dlc_batches.count + @recheck_transactions&.count %>
+            </span>
+          </h4>
+        </div>
       </div>
-    </div>
-    <div class="col s6 right-align">
-      <div class="input-field">
-        <i class="material-icons prefix">search</i>
-        <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'warehouses-products', 'warehouse-product')", autocomplete: "off" } %>
-        <%= label_tag :search, t('.search') %>
+      <div class="col s6 right-align">
+        <div class="input-field">
+          <i class="material-icons prefix">search</i>
+          <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'warehouses-products', 'warehouse-product')", autocomplete: "off" } %>
+          <%= label_tag :search, t('.search') %>
+        </div>
       </div>
-    </div>
     </div>
   </div>
 
   <div class="row">
     <div class="col s12">
- <ul class="tabs">
-    <li class="tab col s4"><a href="#min_max_tab"><%= t('.alerts_products_list_min_max') %></a></li>
-    <li class="tab col s4">
-      <a href="#dlc_tab" id="dlc_tab_link"><%= t('.alerts_products_list_DLC') %></a>
-    </li>
-      <li class="tab col s4">
-      <a href="#recheck_tab"><%= t('.alerts_products_list_recheck') %></a>
-      </li>
-  </ul>
+      <ul class="tabs">
+        <li class="tab col s4"><a href="#min_max_tab"><%= t('.alerts_products_list_min_max') %></a></li>
+        <li class="tab col s4">
+          <a href="#dlc_tab" id="dlc_tab_link"><%= t('.alerts_products_list_DLC') %></a>
+        </li>
+        <li class="tab col s4">
+          <a href="#recheck_tab"><%= t('.alerts_products_list_recheck') %></a>
+        </li>
+      </ul>
     </div>
   </div>
   <div id="min_max_tab" class="col s6">
@@ -45,20 +45,20 @@
       </div>
 
       <% if @min_max_warehouses_products.any? %>
-        <div class="row align center">
-          <%= will_paginate @min_max_warehouses_products %>
-        </div>
-        <table class="highlight responsive-table">
-          <%= render 'stock/warehouses/warehouses_alerts/alert_stock_min_max_header' %>
-          <tbody>
-           <% @min_max_warehouses_products.each do |min_max_warehouses_products| %>
-              <%= render 'stock/warehouses/warehouses_alerts/min_max_warehouses_product', min_max_warehouses_product: min_max_warehouses_products %>
-            <% end %>
-          </tbody>
-        </table>
-        <div class="row align center">
-          <%= will_paginate @min_max_warehouses_products %>
-        </div>
+      <div class="row align center">
+        <%= will_paginate @min_max_warehouses_products %>
+      </div>
+      <table class="highlight responsive-table">
+        <%= render 'stock/warehouses/warehouses_alerts/alert_stock_min_max_header' %>
+        <tbody>
+          <% @min_max_warehouses_products.each do |min_max_warehouses_products| %>
+          <%= render 'stock/warehouses/warehouses_alerts/min_max_warehouses_product', min_max_warehouses_product: min_max_warehouses_products %>
+          <% end %>
+        </tbody>
+      </table>
+      <div class="row align center">
+        <%= will_paginate @min_max_warehouses_products %>
+      </div>
       <% end %>
     </div>
   </div>
@@ -70,90 +70,88 @@
       </div>
 
       <% if @dlc_batches.any? %>
-        <%= form_with(url: stock_alerts_warehouse_path(anchor: 'dlc_tab'), method: :get, local: true, id: "filter-form") do %>
-          <div class="input-field">
-            <%= select_tag :filter, options_for_select([[t('activerecord.attributes.alerts.all'), 'all'], [t('activerecord.attributes.alerts.expired'), 'expired'], [t('activerecord.attributes.alerts.not_expired'), 'not_expired']], params[:filter]), { class: 'browser-default' } %>
-          </div>
-        <% end %>
+      <%= form_with(url: stock_alerts_warehouse_path(anchor: 'dlc_tab'), method: :get, local: true, id: "filter-form") do %>
+      <div class="input-field">
+        <%= select_tag :filter, options_for_select([[t('activerecord.attributes.alerts.all'), 'all'], [t('activerecord.attributes.alerts.expired'), 'expired'], [t('activerecord.attributes.alerts.not_expired'), 'not_expired']], params[:filter]), { class: 'browser-default' } %>
+      </div>
+      <% end %>
 
-        <div class="row align center">
-          <%= will_paginate @dlc_batches %>
-        </div>
-        <table class="highlight responsive-table">
-          <%= render 'stock/warehouses/warehouses_alerts/dlc_alert_stock_header' %>
-          <tbody>
-            <% @dlc_batches.each do |dlc_batch| %>
-              <%= render 'stock/warehouses/warehouses_alerts/dlc_batch', dlc_batch: dlc_batch %>
-            <% end %>
-          </tbody>
-        </table>
-        <div class="row align center">
-          <%= will_paginate @dlc_batches %>
-        </div>
+      <div class="row align center">
+        <%= will_paginate @dlc_batches %>
+      </div>
+      <table class="highlight responsive-table">
+        <%= render 'stock/warehouses/warehouses_alerts/dlc_alert_stock_header' %>
+        <tbody>
+          <% @dlc_batches.each do |dlc_batch| %>
+          <%= render 'stock/warehouses/warehouses_alerts/dlc_batch', dlc_batch: dlc_batch %>
+          <% end %>
+        </tbody>
+      </table>
+      <div class="row align center">
+        <%= will_paginate @dlc_batches %>
+      </div>
       <% end %>
     </div>
   </div>
-  
+
   <div id="recheck_tab" class="col s12">
-  <div class="panel-body">
-    <div class="panel-heading">
-      <h4><%= t('.alerts_products_list_recheck') %>
-        <span class="badge">total <%= @recheck_batches.count %></span>
-      </h4>
-    </div>
-
-    <% if @recheck_batches.any? %>
-      <div class="row align center">
-        <%= will_paginate @recheck_batches %>
+    <div class="panel-body">
+      <div class="panel-heading">
+        <h4><%= t('.alerts_products_list_recheck') %>
+          <span class="badge">total <%= @recheck_transactions.count %></span>
+        </h4>
       </div>
-<table class="highlight responsive-table">
-  <thead>
-    <tr>
-      <th><%= t('activerecord.attributes.batch.number') %></th>
-      <th><%= t('activerecord.attributes.product.name') %></th>
-      <th><%= t('activerecord.attributes.batch.next_quality_check_date') %></th>
-      <th><%= t('activerecord.attributes.product.recheck_past') %></th>
-      <th><%= t('activerecord.attributes.warehouse.warehouse') %></th>
-      <th><%= t('activerecord.attributes.actions') %></th> 
-    </tr>
-  </thead>
-  <tbody>
-    <% @recheck_batches.each do |batch| %>
-      <tr>
-        <td><%= batch.number %></td>
-        <td><%= batch.product.name %></td>
-        <td><%= batch.next_quality_check_date.strftime("%d %b %Y") %></td>
-        <td><%= alert_duration_days(batch) %></td>
-        <td><%= batch.last_warehouse&.name || "N/A" %></td>
-        <td>
-          <% if batch.last_warehouse.present? %>
-          <%= link_to new_quality_control_warehouse_transactions_path(
-                warehouse_id: @warehouse.id,
-                product_id: batch.product.id,
-                transaction_id: batch.transactions.first&.id,source:'warehouse_alert'
-              ),
-              class: 'inline-flex items-center gap-2 p-2 bg-orange-500 hover:bg-orange-700 text-white m-4 rounded-full',
-              data: { turbo: false } do %>
-            <i class="material-icons text-white">verified_user</i>
-            <span class="text-white"><%= t('.quality_recheck') %></span>
+
+      <% if @recheck_transactions.any? %>
+      <div class="row align center">
+        <%= will_paginate @recheck_transactions %>
+      </div>
+
+      <table class="highlight responsive-table">
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.transaction.id') %></th>
+            <th><%= t('activerecord.attributes.transaction.batch_number') %></th>
+            <th><%= t('activerecord.attributes.product.name') %></th>
+            <th><%= t('activerecord.attributes.transaction.next_quality_check_date') %></th>
+            <th><%= t('activerecord.attributes.product.recheck_past') %></th>
+            <th><%= t('activerecord.attributes.warehouse.warehouse') %></th>
+            <th><%= t('activerecord.attributes.actions') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recheck_transactions.each do |tx| %>
+          <tr>
+            <td><%= tx.id %></td>
+            <td><%= tx.batch.number %></td>
+            <td><%= tx.product.name %></td>
+            <td><%= tx.next_quality_check_date&.strftime("%d %b %Y") %></td>
+            <td><%= alert_duration_days(tx) %></td>
+            <td><%= tx.warehouse&.name || "N/A" %></td>
+            <td>
+              <% if tx.warehouse.present? %>
+              <%= link_to new_quality_control_warehouse_transactions_path(warehouse_id: tx.warehouse.id,product_id: tx.product.id,transaction_id: tx.id,source:'warehouse_alert'),class: 'inline-flex items-center gap-2 p-2 bg-orange-500 hover:bg-orange-700 text-white m-4 rounded-full',data: { turbo: false } do %>
+              <i class="material-icons text-white">verified_user</i>
+              <span class="text-white"><%= t('.quality_recheck') %></span>
+              <% end %>
+              <% else %>
+              N/A
+              <% end %>
+            </td>
+          </tr>
           <% end %>
-          <% else %>
-            N/A
-          <% end %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+        </tbody>
+      </table>
 
       <div class="row align center">
-        <%= will_paginate @recheck_batches %>
+        <%= will_paginate @recheck_transactions %>
       </div>
-    <% else %>
+      <% else %>
       <p class="center grey-text"><%= t('.no_recheck_alerts') %></p>
-    <% end %>
+      <% end %>
+    </div>
   </div>
-</div>
+
 
 </div>
 

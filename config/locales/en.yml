@@ -533,9 +533,12 @@ en:
         number: Number
       transaction:
         batch_no: Batch number
+        batch_number: Batch number
         created_at: Entry Date
         expired_on: Expired On
+        id: Id
         inbound_quantity: Entrance / Reception
+        next_quality_check_date: Next quality check date
         note: Note / connected to
         order: Order / PO
         outbound_quantity: Exit / Delivery
@@ -2140,8 +2143,8 @@ en:
           select_transaction: Select transaction
           submit_out_of_stock: Submit & out of stock
           submit_transfer: Submit & transfer
-          this_batch_is_rejected: This batch is rejected
-          this_batch_is_validated: This batch is validated
+          this_transaction_is_rejected: This transaction is rejected
+          this_transaction_is_validated: This transaction is validated
           total: Total
           transaction: Transaction
           update_quality_recheck_date: Update quality recheck date
@@ -2156,12 +2159,16 @@ en:
           out_of_stock: Outbound Movement
           quantity: quantities
           recheck_date: Recheck date
+          rejected: Rejected
           select_product: Choose an item
           select_warehouse: Select warehouse
           submit_btn: To confirm
+          this_transaction_is_rejected: This transaction is rejected
+          this_transaction_is_validated: This transaction is validated
           transfer_to_another_stock: Transfer to Another Stock
           transfert_note: Internal transfer to
           unit_price: Unit price
+          validated: Validated
       handle_quality_submit:
         quality_control_validated: Quality control validated
       index:
@@ -2193,8 +2200,10 @@ en:
         batch_number: Batch number
         batch_quality_report: Batch quality report
         product_name: Product name
+        quantity: Quantity
         recheck_date: Recheck date
         reference: Reference
+        transaction_id: Transaction
         update: Update
       transaction:
         confirm: Are you sure you want to delete this transaction?
@@ -2208,6 +2217,9 @@ en:
       update:
         alert: An error has occurred
         notice: The movement has been updated successfully
+      update_quality_status:
+        update_failed: Update failed
+        updated_successfully: Updated successfully
     users:
       accept:
         user_accept: user request accept
@@ -3941,19 +3953,19 @@ en:
       weekly_company_mail: Weekly company mail
   notify_quality_check_mailer:
     alert:
-      batch_number: Batch number
       cordially: Cordially
       days_remaining: Days remaining
       dear: Dear
       if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: If you have any questions or need further assistance please contact us at
       leanios_team: Leanios team
-      please_review_the_batch_details_and_take_necessary_action_at_your_earliest_convenience: Please review the batch details and take necessary action at your earliest convenience
+      please_review_the_transaction_details_and_take_necessary_action_at_your_earliest_convenience: Please review the transaction details and take necessary action at your earliest convenience
       product_details: Product details
       product_name: Product name
       quality_check_date: Quality check date
       quantity: Quantity
       that_the_quality_check_date_for_the_following_product_is_approaching: That the quality check date for the following product is approaching
-      view_batch_details: View batch details
+      transaction_id: Transaction
+      view_transaction_details: View transaction details
       warehouse_name: Warehouse name
       we_would_like_to_inform_you: We would like to inform you
   notify_stock_admin:
@@ -4335,8 +4347,10 @@ en:
       next_quality_checks: Next quality checks
       product_name: Product name
       qc_stock: Qc stock
+      quantity: Quantity
       recheck_date: Recheck date
       reference: Reference
+      transaction_id: Transaction
       warehouse: Warehouse
     pending_workorder:
       tooltip:
@@ -4384,8 +4398,8 @@ en:
       rejected: Rejected
       select_product: Select product
       select_transaction: Select transaction
-      this_batch_is_rejected: This batch is rejected
-      this_batch_is_validated: This batch is validated
+      this_transaction_is_rejected: This transaction is rejected
+      this_transaction_is_validated: This transaction is validated
       total: Total
       transaction: Transaction
       update_quality_recheck_date: Update quality recheck date
@@ -4445,6 +4459,7 @@ en:
     batches:
       index:
         available_batches: Available Batches
+        partially_validated: Partially validated
         rejected_batches: Rejected batches
         unavailable_batches: Unavailable Batches
       print:
@@ -4466,9 +4481,6 @@ en:
       update_printer:
         failure: Failure printer not updated
         success: printer has been updated successfully
-      update_quality_status:
-        update_failed: Update failed
-        updated_successfully: Updated successfully
     breadcrumb:
       Home: Home
       NewStockPicking: New stock picking
@@ -4726,15 +4738,18 @@ en:
     warehouses:
       next_quality_check:
         actions: Actions
+        back: Back
         batch_number: Batch number
         created_at: Created at
         created_by: Created by
-        new_quality_check: New quality check
         next_quality_checks: Next quality checks
         next_quality_controle_checks: Next quality controle checks
         product_name: Product name
+        quality_recheck: Quality recheck
+        quantity: Quantity
         recheck_date: Recheck date
         reference: Reference
+        transaction_id: Transaction
         warehouse: Warehouse
       overview:
         add_warehouse: add warehouse

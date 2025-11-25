@@ -1,22 +1,22 @@
 module Notify
   class QualityCheckDue < ApplicationJob
-    def initialize(user_id, product_id, batch_id, warehouse_id)
+    def initialize(user_id, product_id, transaction_id, warehouse_id)
       super
       @user_id = user_id
       @product_id = product_id
-      @batch_id = batch_id
+      @transaction_id = transaction_id
       @warehouse_id = warehouse_id
     end
 
     def perform
-      product = Product.find(@product_id)
-      batch = Batch.find(@batch_id)
-      warehouse = Warehouse.find(@warehouse_id)
-      user = User.find(@user_id)
+      user = User.find_by(id: @user_id)
+      product = Product.find_by(id: @product_id)
+      transaction = Transaction.find_by(id: @transaction_id)
+      warehouse = Warehouse.find_by(id: @warehouse_id)
 
-      return if product.nil? || batch.nil? || warehouse.nil? || user.nil?
+      return if user.blank? || product.blank? || transaction.blank? || warehouse.blank?
 
-      NotifyQualityCheckMailer.alert(user, product, batch, warehouse).deliver_now
+      NotifyQualityCheckMailer.alert(user, product, transaction, warehouse).deliver_now
     end
 
     def max_attempts

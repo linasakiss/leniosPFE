@@ -2,70 +2,55 @@
   <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
   <%= bc_link t('backend.breadcrumb.warehouses.index'), stock_warehouses_overview_path %>
   <%= bc_link @warehouse.name, warehouse_path(@warehouse) %>
-  <%= bc_link t('backend.breadcrumb.warehouses.quality_control'), new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id) %>
-  <%= bc_link t('backend.breadcrumb.warehouses.quality_report'), quality_report_batch_path(@batch) %>
-
+  <%= bc_link t('backend.breadcrumb.warehouses.quality_control'),new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id,product_id: @transaction.product_id,transaction_id: @transaction.id) %>
+  <%= bc_link t('backend.breadcrumb.warehouses.quality_report'),quality_report_warehouse_transaction_path(@warehouse, @transaction) %>
 <% end %>
 
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.batch_quality_report')%> </h4>
+    <h4><%= t('.batch_quality_report') %></h4>
   </div>
-  <div class="panel-body"> 
-<table class="table-auto border-collapse border border-gray-300 w-full mb-6">
-  <thead >
-    <tr>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.batch_number') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.product_name') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.reference') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.recheck_date') %></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="border border-gray-300 px-4 py-2"><%= @batch.number %></td>
-      <td class="border border-gray-300 px-4 py-2"><%= @batch.product.name %></td>
-      <td class="border border-gray-300 px-4 py-2"><%= @batch.reference %></td>
-      <td class="border border-gray-300 px-4 py-2">
-        <% if params[:source] == 'transactions' %>
-          <%= form_with(model: @batch, url: update_quality_status_batch_path(@batch), method: :patch, local: true) do |f| %>
-            <%= f.date_field :next_quality_check_date,
-                  value: @batch.next_quality_check_date&.strftime("%Y-%m-%d"),
-                  class: "border p-1 rounded" %>
-            <%= f.submit t('.update'),
-                  class: "ml-2 bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded" %>
-          <% end %>
-        <% elsif params[:source] == 'quality_management' %>
-          <%= form_with(model: @batch, url: update_quality_status_warehouse_details_path(@batch), method: :patch, local: true) do |f| %>
-            <%= f.date_field :next_quality_check_date,
-                  value: @batch.next_quality_check_date&.strftime("%Y-%m-%d"),
-                  class: "border p-1 rounded" %>
-            <%= f.submit t('.update'),
-                  class: "ml-2 bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded" %>
-          <% end %>
-        <% end %>
-      </td>
-    </tr>
-  </tbody>
-</table>
-</div>
-<% if params[:source] == 'transactions' %>
-  <%= link_to t('.back'),
-    new_quality_control_warehouse_transactions_path(
-      warehouse_id: @warehouse.id,
-      product_id: @batch.product.id,
-      transaction_id: @batch.transactions.last&.id
-    ),
-    class: "btn bg-green-500 hover:bg-green-700 text-white m-4 rounded-full"
-  %>
-<% elsif params[:source] == 'quality_management' %>
-  <%= link_to t('.back'),
-    stock_quality_warehouse_details_path(
-      warehouse_id: @warehouse.id,
-      product_id: @batch.product.id,
-      transaction_id: @batch.transactions.last&.id
-    ),
-    class: "btn bg-green-500 hover:bg-green-700 text-white m-4 rounded-full"
-  %>
-<% end %>
+
+  <div class="panel-body">
+    <table class="table-auto border-collapse border border-gray-300 w-full mb-6">
+      <thead>
+        <tr>
+          <th class="border border-gray-300 px-4 py-2"><%= t('.batch_number') %></th>
+          <th class="border border-gray-300 px-4 py-2"><%= t('.transaction_id') %></th>
+          <th class="border border-gray-300 px-4 py-2"><%= t('.quantity') %></th>
+          <th class="border border-gray-300 px-4 py-2"><%= t('.product_name') %></th>
+          <th class="border border-gray-300 px-4 py-2"><%= t('.reference') %></th>
+          <th class="border border-gray-300 px-4 py-2"><%= t('.recheck_date') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="border border-gray-300 px-4 py-2"><%= @transaction.batch.number %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= @transaction.id %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= @transaction.quantity %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= @transaction.product.name %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= @transaction.reference %></td>
+          <td class="border border-gray-300 px-4 py-2">
+            <% if params[:source] == 'transactions' %>
+              <%= form_with(model: @transaction,url: update_quality_status_warehouse_transaction_path(@transaction),method: :patch,local: true) do |f| %>
+                <%= f.date_field :next_quality_check_date,value: @transaction.next_quality_check_date&.strftime("%Y-%m-%d"),class: "border p-1 rounded" %>
+                <%= f.submit t('.update'),class: "ml-2 bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded" %>
+              <% end %>
+            <% elsif params[:source] == 'quality_management' %>
+              <%= form_with(model: @transaction,url: update_quality_status_warehouse_details_path(@transaction),method: :patch,local: true) do |f| %>
+                <%= f.date_field :next_quality_check_date,value: @transaction.next_quality_check_date&.strftime("%Y-%m-%d"),class: "border p-1 rounded" %>
+                <%= f.submit t('.update'),class: "ml-2 bg-blue-500 hover:bg-blue-700 text-white py-1 px-3 rounded" %>
+              <% end %>
+            <% end %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <% if params[:source] == 'transactions' %>
+    <%= link_to t('.back'),new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id,product_id: @transaction.product_id,transaction_id: @transaction.id),class: "btn bg-green-500 hover:bg-green-700 text-white m-4 rounded-full"%>
+  <% elsif params[:source] == 'quality_management' %>
+    <%= link_to t('.back'),stock_quality_warehouse_details_path(warehouse_id: @warehouse.id,product_id: @transaction.product_id,transaction_id: @transaction.id),class: "btn bg-green-500 hover:bg-green-700 text-white m-4 rounded-full"%>
+  <% end %>
 </div>

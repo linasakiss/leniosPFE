@@ -533,9 +533,12 @@ pt:
         number: Número
       transaction:
         batch_no: Batch Número
+        batch_number: Número de Lote
         created_at: Data de entrada
         expired_on: Expirou em
+        id: Id
         inbound_quantity: Entrada / Recepção
+        next_quality_check_date: Próxima data de verificação de qualidade
         note: Nota / conectado a
         order: Pedido / PO
         outbound_quantity: Saída / Entrega
@@ -1688,7 +1691,7 @@ pt:
         production: produção
         quality_control: Quality control
       operations_association:
-        back: Back
+        back: Retornar
         submit_text: Enviar
       update:
         notice: Operação atualizada com sucesso
@@ -2140,8 +2143,8 @@ pt:
           select_transaction: Selecionar transação
           submit_out_of_stock: Enviar fora de stock
           submit_transfer: Enviar transferência
-          this_batch_is_rejected: Este lote foi rejeitado
-          this_batch_is_validated: Este lote foi validado
+          this_transaction_is_rejected: Esta transação foi rejeitada
+          this_transaction_is_validated: Esta transação foi validada
           total: Total
           transaction: Transação
           update_quality_recheck_date: Atualizar data de nova verificação de qualidade
@@ -2156,12 +2159,16 @@ pt:
           out_of_stock: Fora de estoque
           quantity: quantidades
           recheck_date: Data de nova verificação
+          rejected: Rejeitado
           select_product: Escolher item
           select_warehouse: Selecionar o armazém
           submit_btn: Confirmar
+          this_transaction_is_rejected: Esta transação foi rejeitada
+          this_transaction_is_validated: Esta transação foi validada
           transfer_to_another_stock: Transferência para outro estoque
           transfert_note: Transferência interna para
           unit_price: Preço unitário
+          validated: Validado
       handle_quality_submit:
         quality_control_validated: Controlo de qualidade validado
       index:
@@ -2189,13 +2196,15 @@ pt:
         type: Tipos
         value: Valor
       quality_report:
-        back: Back
-        batch_number: Batch number
-        batch_quality_report: Batch quality report
-        product_name: Product name
-        recheck_date: Recheck date
-        reference: Reference
-        update: Update
+        back: Voltar
+        batch_number: Número do lote
+        batch_quality_report: Relatório de qualidade do lote
+        product_name: Nome do produto
+        quantity: Quantidade
+        recheck_date: Data de nova verificação
+        reference: Referência
+        transaction_id: Transação
+        update: Atualização
       transaction:
         confirm: Tem certeza de que deseja excluir esta transação?
         delete: Eliminar
@@ -2208,6 +2217,9 @@ pt:
       update:
         alert: ocorreu um erro
         notice: O movimento foi atualizado com sucesso
+      update_quality_status:
+        update_failed: Falha na atualização
+        updated_successfully: Atualizado com sucesso
     users:
       accept:
         user_accept: solicitação do usuário aceitar
@@ -2629,7 +2641,7 @@ pt:
           no_data: No data
         operator_allocation:
           absent: Absent
-          back: Back
+          back: Retornar
           no_production_data: No production data
         operator_presence_absence_chart:
           no_data: No data
@@ -3941,19 +3953,19 @@ pt:
       weekly_company_mail: Correio semanal da empresa
   notify_quality_check_mailer:
     alert:
-      batch_number: Número do lote
       cordially: Cordialement
       days_remaining: Dias restantes
       dear: Cher/Chère
       if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Se tiver alguma dúvida ou precisar de mais ajuda, entre em contacto connosco em
       leanios_team: Equipa Leanios
-      please_review_the_batch_details_and_take_necessary_action_at_your_earliest_convenience: Reveja os detalhes do lote e tome as medidas necessárias assim que possível
+      please_review_the_transaction_details_and_take_necessary_action_at_your_earliest_convenience: Por favor, reveja os detalhes da transação e tome as medidas necessárias assim que possível
       product_details: Detalhes do produto
       product_name: Nome do produto
       quality_check_date: Data da verificação de qualidade
       quantity: Quantidade
       that_the_quality_check_date_for_the_following_product_is_approaching: A data da verificação de qualidade do seguinte produto está a aproximar-se
-      view_batch_details: Ver detalhes do lote
+      transaction_id: Transação
+      view_transaction_details: Ver detalhes da transação
       warehouse_name: Nome do armazém
       we_would_like_to_inform_you: Gostaríamos de informar
   notify_stock_admin:
@@ -4327,17 +4339,19 @@ pt:
       in_production: Em produção
       pending: Pendente
     next_quality_checks:
-      actions: Actions
-      batch_number: Batch number
-      created_at: Created at
-      created_by: Created by
-      new_quality_check: New quality check
-      next_quality_checks: Next quality checks
-      product_name: Product name
-      qc_stock: Qc stock
-      recheck_date: Recheck date
-      reference: Reference
-      warehouse: Warehouse
+      actions: Ações
+      batch_number: Número do lote
+      created_at: Criado em
+      created_by: Criado por
+      new_quality_check: Nova verificação de qualidade
+      next_quality_checks: Próximas verificações de qualidade
+      product_name: Nome do produto
+      qc_stock: Estoque de controle de qualidade
+      quantity: Quantidade
+      recheck_date: Data de nova verificação
+      reference: Referência
+      transaction_id: Transação
+      warehouse: Armazém
     pending_workorder:
       tooltip:
         already_produced: Já produzido
@@ -4384,8 +4398,8 @@ pt:
       rejected: Rejeitado
       select_product: Selecionar produto
       select_transaction: Selecionar transação
-      this_batch_is_rejected: Este lote foi rejeitado
-      this_batch_is_validated: Este lote foi validado
+      this_transaction_is_rejected: Esta transação foi rejeitada
+      this_transaction_is_validated: Esta transação foi validada
       total: Total
       transaction: Transação
       update_quality_recheck_date: Data da nova verificação de qualidade
@@ -4445,6 +4459,7 @@ pt:
     batches:
       index:
         available_batches: Lotes disponíveis
+        partially_validated: Parcialmente validado
         rejected_batches: Lotes rejeitados
         unavailable_batches: Lotes não disponíveis
       print:
@@ -4466,9 +4481,6 @@ pt:
       update_printer:
         failure: Falha impressora não actualizada
         success: a impressora foi actualizada com êxito
-      update_quality_status:
-        update_failed: Falha na atualização
-        updated_successfully: Atualizado com sucesso
     breadcrumb:
       Home: Página inicial
       NewStockPicking: Retirada de stock novo
@@ -4726,15 +4738,18 @@ pt:
     warehouses:
       next_quality_check:
         actions: Ações
+        back: Retornar
         batch_number: Número do lote
         created_at: Criado em
         created_by: Criado por
-        new_quality_check: Nova verificação de qualidade
         next_quality_checks: Próximas verificações de qualidade
         next_quality_controle_checks: Próximas verificações de controle de qualidade
         product_name: Nome do produto
+        quality_recheck: Nova verificação de qualidade
+        quantity: Quantidade
         recheck_date: Data da reverificação
         reference: Referência
+        transaction_id: Transaction
         warehouse: Armazém
       overview:
         add_warehouse: adicionar armazém

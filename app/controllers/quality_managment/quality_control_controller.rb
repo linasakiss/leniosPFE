@@ -14,20 +14,17 @@ module QualityManagment
     end
 
     def next_quality_checks
-      @batches = Batch.includes(:product, :transactions).where.not(next_quality_check_date: nil).order(:next_quality_check_date)
-      @batch_info = {}
-      @batches.each do |batch|
-        first_tx = batch.transactions.first
-        last_tx  = batch.transactions.last
-        user = if first_tx&.transactorable_type == 'User'
-                 User.find_by(id: first_tx.transactorable_id)
-               end
-        warehouse = if last_tx&.warehouse_id
-                      Warehouse.find_by(id: last_tx.warehouse_id)
-                    end
-        @batch_info[batch.id] = {
+      @transactions = Transaction.includes(:product, :batch, :warehouse)
+                                 .where.not(next_quality_check_date: nil)
+                                 .order(:next_quality_check_date)
+
+      @transaction_info = {}
+
+      @transactions.each do |tx|
+        user = tx.transactorable_type == 'User' ? User.find_by(id: tx.transactorable_id) : nil
+        @transaction_info[tx.id] = {
           user: user,
-          warehouse: warehouse
+          warehouse: tx.warehouse
         }
       end
     end
@@ -194,17 +191,17 @@ module QualityManagment
     end
 
     def update_quality_status
-      @batch = Batch.find(params[:id])
+      @transaction = Transaction.find(params[:id])
 
-      if @batch.update(batch_params)
-        first_tx = @batch.transactions.first
+      if @transaction.update(transaction_params)
         redirect_to stock_quality_warehouse_details_path(
-          warehouse_id: first_tx&.warehouse_id,
-          product_id: @batch.product.id,
-          transaction_id: first_tx&.id
+          warehouse_id: @transaction.warehouse_id,
+          product_id: @transaction.product_id,
+          transaction_id: @transaction.id
         ), notice: t('.updated_successfully')
       else
-        redirect_back fallback_location: quality_report_batch_path(@batch), alert: t('.update_failed')
+        redirect_back fallback_location: quality_report_warehouse_transaction_path(@transaction),
+                      alert: t('.update_failed')
       end
     end
 
@@ -258,8 +255,8 @@ module QualityManagment
 
     private
 
-    def batch_params
-      params.require(:batch).permit(:next_quality_check_date, :quality_check_validated)
+    def transaction_params
+      params.require(:transaction).permit(:next_quality_check_date, :quality_check_validated)
     end
 
     def set_quality_defect

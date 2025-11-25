@@ -16,17 +16,15 @@ class Batch < ApplicationRecord
   belongs_to :supplier, optional: true
   belongs_to :batch_group, optional: true
 
-  scope :available, -> { includes(:product, :supplier).where('batches.quantity > ?', 0).where(quality_check_validated: [true, nil]).order(id: :desc) }
+  scope :available, -> { joins(:transactions).includes(:product, :supplier).where('batches.quantity > ?', 0).where(transactions: { quality_check_validated: [true, nil] }).distinct.order(id: :desc) }
   scope :unavailable, -> { includes(:product, :supplier).where('batches.quantity <= ?', 0).order(id: :desc) }
-  scope :rejected, -> { includes(:product, :supplier).where('batches.quantity > ?', 0).where(quality_check_validated: false).order(id: :desc) }
+  scope :rejected, -> { joins(:transactions).includes(:product, :supplier).where(transactions: { quality_check_validated: false }).where('batches.quantity > ?', 0).distinct.order(id: :desc) }
   store :details, coder: JSON
 
   has_one_attached :qr_code
   has_one_attached :barcode
   after_commit :save_qr_details_and_generate_codes, :assign_unit_price, on: :create
   after_update :handle_expiration_date_update, if: :saved_change_to_expiration_date?
-  after_save :schedule_quality_check_alert, if: :saved_change_to_next_quality_check_date?
-  after_save :schedule_quality_check_reset, if: :saved_change_to_next_quality_check_date?
 
   def save_qr_details_and_generate_codes
     details = {}
@@ -129,6 +127,29 @@ class Batch < ApplicationRecord
     "#{number} - #{warehouse_name} - #{product.name} - #{supplier&.name} - A.Q: #{unallocated_quantity} - #{humane_date}"
   end
 
+  def name_for_warehouse(warehouse_id)
+    preloaded_transactions = transactions.includes(:warehouse)
+    wh_tx = preloaded_transactions.select { |tx| tx.warehouse_id == warehouse_id }
+
+    in_qty  = wh_tx.select { |tx| tx.transaction_type == 'in'  }.sum(&:quantity)
+    out_qty = wh_tx.select { |tx| tx.transaction_type == 'out' }.sum(&:quantity)
+
+    available_qty = (in_qty - out_qty).clamp(0, Float::INFINITY)
+    total_qty = unallocated_quantity
+
+    qty_text =
+      if available_qty == total_qty
+        "Q: #{available_qty}"
+      else
+        "A.Q: #{available_qty} - T.Q: #{total_qty}"
+      end
+
+    inbound_tx = preloaded_transactions.select { |tx| tx.transaction_type == 'in' }.max_by(&:date)
+    warehouse_name = inbound_tx&.warehouse&.name
+
+    "#{number} - #{warehouse_name} - #{product.name} - #{supplier&.name} - #{qty_text} - #{humane_date}"
+  end
+
   def humane_date
     I18n.l(transactions.first.date, format: :short) if transactions.first&.date
   end
@@ -152,47 +173,12 @@ class Batch < ApplicationRecord
     transactions.last&.warehouse
   end
 
-  def recheck_alert?
-    return false if next_quality_check_date.blank? || product.alert_duration.blank?
-
-    start_date = next_quality_check_date - product.alert_duration.days
-
-    if quality_check_validated.nil?
-      Time.current >= start_date
-    else
-      Time.current >= start_date && Time.current < next_quality_check_date
-    end
-  end
-
   def current_company
     @current_company ||= Company.find_by(subdomain: Apartment::Tenant.current)
   end
 
-  def schedule_quality_check_alert
-    return if next_quality_check_date.blank? || product.alert_duration.blank?
-
-    alert_date = next_quality_check_date - product.alert_duration.days
-    warehouse = last_warehouse
-
-    return if warehouse.blank?
-
-    User.undeleted_user.find_each do |user|
-      if (user.has_role?(:stock_admin) || user.has_role?(:administrator)) && !user.has_role?(:read_only)
-        Delayed::Job.enqueue(
-          QualityCheckAlertJob.new(id, user.id, product.id, warehouse.id, current_company.subdomain),
-          run_at: alert_date.beginning_of_day
-        )
-      end
-    end
-  end
-
-  def schedule_quality_check_reset
-    Delayed::Job.where('handler LIKE ?', "%ResetQualityCheckJob%batch_id: #{id}%").where(locked_at: nil, failed_at: nil, tenant: Apartment::Tenant.current).delete_all
-
-    return if next_quality_check_date.blank?
-
-    Delayed::Job.enqueue(ResetQualityCheckJob.new(id),
-                         queue: 'SCHEDULED_QC',
-                         run_at: next_quality_check_date)
+  def partially_validated?
+    transactions.exists?(quality_check_validated: false) &&
+      transactions.exists?(quality_check_validated: [true, nil])
   end
 end

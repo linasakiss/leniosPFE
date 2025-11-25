@@ -78,7 +78,7 @@ module Integrations
             id: swiver_id,
             type: existing_doc.type,
             date: format_date(leanios_delivery_note.duedate),
-            currency: existing_doc.currency,
+            currency: resolve_currency_from_order(leanios_delivery_note),
             contact: existing_doc.contact['id'],
             warehouse: (leanios_delivery_note.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
             document_lines: payload[:document_lines],
@@ -93,6 +93,16 @@ module Integrations
         end
 
         private
+
+        def resolve_currency_from_order(delivery_note)
+          dli_currency = delivery_note&.order&.demand_line_items&.last&.price&.currency
+          return dli_currency if dli_currency.present?
+
+          company_currency = @company.settings['default_currency']
+          return company_currency if company_currency.present?
+
+          'TND'
+        end
 
         def build_payload_for_delivery_note(leanios_delivery_note, out_transactions)
           leanios_customer = leanios_delivery_note.customer
@@ -150,7 +160,7 @@ module Integrations
           {
             type: 5,
             date: format_date(leanios_delivery_note.duedate),
-            currency: @company.settings['default_currency'] || 'TND',
+            currency: resolve_currency_from_order(leanios_delivery_note),
             contact: contact.id,
             warehouse: (leanios_delivery_note.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
             document_lines: document_lines,

@@ -1,71 +1,68 @@
 <% content_for :breadcrumb do %>
-<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-<%= bc_link t('backend.breadcrumb.alerts_products_list_recheck'),alerts_recheck_alerts_path  %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.alerts_products_list_recheck'), alerts_recheck_alerts_path %>
 <% end %>
 <% content_for :subnav do %>
-<div>
+  <div>
     <%= render 'partials/panel_search', path: alerts_recheck_alerts_path %>
-</div>
+  </div>
 <% end %>
-<%= render 'tabs_headers'%>
+
+<%= render 'tabs_headers' %>
 
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.alerts_products_list_recheck') %>
-      <span class="badge"><%= @recheck_batches.count %></span>
+      <span class="badge"><%= @recheck_transactions.count %></span>
     </h4>
   </div>
-<div class="panel-body">
-  <% if @recheck_batches.any? %>
-    <div class="row align center">
-      <%= will_paginate @recheck_batches %>
-    </div>
+  <div class="panel-body">
+    <% if @recheck_transactions.any? %>
+      <div class="row align center">
+        <%= will_paginate @recheck_transactions %>
+      </div>
 
-    <table class="highlight responsive-table">
-      <thead>
-        <tr>
-          <th><%= t('activerecord.attributes.batch.number') %></th>
-          <th><%= t('activerecord.attributes.product.name') %></th>
-          <th><%= t('activerecord.attributes.batch.next_quality_check_date') %></th>
-          <th><%= t('activerecord.attributes.product.recheck_past') %></th>
-          <th><%= t('activerecord.attributes.warehouse.warehouse') %></th>
-          <th><%= t('activerecord.attributes.actions') %></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @recheck_batches.each do |batch| %>
+      <table class="highlight responsive-table">
+        <thead>
           <tr>
-            <td><%= batch.number %></td>
-            <td><%= batch.product.name %></td>
-            <td><%= batch.next_quality_check_date.strftime("%d %b %Y") %></td>
-            <td><%= alert_duration_days(batch) %></td>
-            <td><%= batch.last_warehouse&.name || "N/A" %></td>
-            <td>
-              <% if batch.last_warehouse.present? %>
-                <%= link_to new_quality_control_warehouse_transactions_path(
-                      warehouse_id: batch.last_warehouse.id,
-                      product_id: batch.product.id,
-                      transaction_id: batch.transactions.first&.id,source:'alert'
-                    ),
-                    class: 'inline-flex items-center gap-2 p-2 bg-orange-500 hover:bg-orange-700 text-white m-2 rounded-full',
-                    data: { turbo: false } do %>
-                  <i class="material-icons text-white">verified_user</i>
-                  <span class="text-white"><%= t('.quality_recheck') %></span>
-                <% end %>
-              <% else %>
-                N/A
-              <% end %>
-            </td>
+            <th><%= t('activerecord.attributes.transaction.id') %></th>
+            <th><%= t('activerecord.attributes.transaction.batch_number') %></th>
+            <th><%= t('activerecord.attributes.product.name') %></th>
+            <th><%= t('activerecord.attributes.transaction.next_quality_check_date') %></th>
+            <th><%= t('activerecord.attributes.product.recheck_past') %></th>
+            <th><%= t('activerecord.attributes.warehouse.warehouse') %></th>
+            <th><%= t('activerecord.attributes.actions') %></th>
           </tr>
-        <% end %>
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          <% @recheck_transactions.each do |tx| %>
+            <tr>
+              <td><%= tx.id %></td>
+              <td><%= tx.batch.number %></td>
+              <td><%= tx.product.name %></td>
+              <td><%= tx.next_quality_check_date&.strftime("%d %b %Y") %></td>
+              <td><%= alert_duration_days(tx) %></td>
+              <td><%= tx.warehouse&.name || "N/A" %></td>
+              <td>
+                <% if tx.warehouse.present? %>
+                  <%= link_to new_quality_control_warehouse_transactions_path(warehouse_id: tx.warehouse.id,product_id: tx.product.id,transaction_id: tx.id,source:'alert'),class: 'inline-flex items-center gap-2 p-2 bg-orange-500 hover:bg-orange-700 text-white m-2 rounded-full',data: { turbo: false } do %>
+                    <i class="material-icons text-white">verified_user</i>
+                    <span class="text-white"><%= t('.quality_recheck') %></span>
+                  <% end %>
+                <% else %>
+                  N/A
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
 
-    <div class="row align center">
-      <%= will_paginate @recheck_batches %>
-    </div>
-  <% else %>
-    <p class="center grey-text"><%= t('.no_recheck_alerts') %></p>
-  <% end %>
-</div>
+      <div class="row align center">
+        <%= will_paginate @recheck_transactions %>
+      </div>
+    <% else %>
+      <p class="center grey-text"><%= t('.no_recheck_alerts') %></p>
+    <% end %>
+  </div>
 </div>

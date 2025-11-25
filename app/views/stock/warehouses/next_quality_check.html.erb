@@ -4,44 +4,46 @@
   <%= bc_link t('.next_quality_controle_checks') %>
 <% end %>
 <div class="panel">
-<h2 class="text-xl center text-blue-600 font-bold mb-6 pt-4"><%= t('.next_quality_checks') %></h2>
-<table class="table  w-full border-collapse border border-gray-300">
-  <thead>
-    <tr>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.batch_number') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.product_name') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.reference') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.warehouse') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.recheck_date') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.created_at') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.created_by') %></th>
-      <th class="border border-gray-300 px-4 py-2"><%= t('.actions') %></th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @batches.each do |batch| %>
-      <% user = @batch_info[batch.id][:user] %>
-      <% warehouse = @batch_info[batch.id][:warehouse] %>
+  <h2 class="text-xl center text-blue-600 font-bold mb-6 pt-4"><%= t('.next_quality_checks') %></h2>
+  <table class="table  w-full border-collapse border border-gray-300">
+    <thead>
       <tr>
-        <td class="border border-gray-300 px-4 py-2"><%= batch.number %></td>
-        <td class="border border-gray-300 px-4 py-2"><%= batch.product.name %></td>
-        <td class="border border-gray-300 px-4 py-2"><%= batch.reference %></td>
-        <td class="border border-gray-300 px-4 py-2"><%= warehouse&.name || "N/A" %></td>
-        <td class="border border-gray-300 px-4 py-2"><%= batch.next_quality_check_date&.strftime('%Y-%m-%d') %></td>
-        <td class="border border-gray-300 px-4 py-2"><%= batch.created_at&.strftime('%Y-%m-%d') %></td>
-        <td class="border border-gray-300 px-4 py-2">  <%= [user&.firstname, user&.lastname].compact.join(" ").presence || "N/A" %></td>
-        <td class="border border-gray-300 px-4 py-2">
-          <%= link_to t('.new_quality_check'),
-            new_quality_control_warehouse_transactions_path(
-              warehouse_id: batch.transactions.first&.warehouse_id,
-              product_id: batch.product_id,
-              transaction_id: batch.transactions.first&.id
-            ),
-            class: "btn bg-green-500 hover:bg-green-700 text-white  px-2 rounded-full"
-          %>
-        </td>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.batch_number') %></th>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.transaction_id') %></th>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.quantity') %></th>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.product_name') %></th>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.reference') %></th>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.warehouse') %></th>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.recheck_date') %></th>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.created_at') %></th>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.created_by') %></th>
+        <th class="border border-gray-300 px-4 py-2"><%= t('.actions') %></th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <% @transactions.each do |transaction| %>
+        <% user = @transaction_info[transaction.id][:user] %>
+        <% warehouse = @transaction_info[transaction.id][:warehouse] %>
+
+        <tr>
+          <td class="border border-gray-300 px-4 py-2"><%= transaction.batch.number %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= transaction.id %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= transaction.quantity %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= transaction.product.name %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= transaction.reference %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= warehouse&.name || "N/A" %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= transaction.next_quality_check_date&.strftime('%Y-%m-%d') %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= transaction.created_at&.strftime('%Y-%m-%d') %></td>
+          <td class="border border-gray-300 px-4 py-2"><%= [user&.firstname, user&.lastname].compact.join(" ").presence || "N/A" %></td>
+          <td class="border border-gray-300 px-4 py-2">
+            <%= link_to new_quality_control_warehouse_transactions_path(warehouse_id: transaction.warehouse_id,product_id: transaction.product_id,transaction_id: transaction.id ,souce:'list'),class: 'inline-flex items-center gap-2 text-sm bg-orange-500 hover:bg-orange-700 text-white rounded-full',data: { turbo: false } do %>
+              <i class="material-icons text-white">verified_user</i>
+              <span class="text-white"><%= t('.quality_recheck') %></span>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+      <%= link_to t('.back'),stock_warehouses_overview_path,class: "btn text-white m-4 rounded-full"%>
 </div>

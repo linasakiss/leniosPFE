@@ -134,7 +134,8 @@ class DemandLineItem < ApplicationRecord
   end
 
   def update_sell_price
-    price&.update_columns(product_id: product.id, amount: unit_sell_price) || Price.create(product: product, price_type: 1, amount: unit_sell_price, source: self)
+    currency = Company.find_by(subdomain: Apartment::Tenant.current)&.settings&.dig('default_currency') || 'TND'
+    price&.update_columns(product_id: product.id, amount: unit_sell_price, currency: currency) || Price.create(product: product, price_type: 1, amount: unit_sell_price, currency: currency, source: self)
   end
 
   def update_line_item_total_sell_price

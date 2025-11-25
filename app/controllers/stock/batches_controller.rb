@@ -20,7 +20,7 @@ module Stock
         format.html do
           @batches = @batches.paginate(page: params[:page], per_page: 100)
           @unavailable_batches = Batch.unavailable.filtred_params(params).paginate(page: params[:page], per_page: 100)
-          @rejected_batches = Batch.rejected.filtred_params(params).paginate(page: params[:page], per_page: 100)
+          @rejected_batches = Batch.joins(:transactions).where('batches.quantity > 0').where(transactions: { quality_check_validated: false }).distinct.paginate(page: params[:page], per_page: 100)
         end
       end
     end
@@ -61,25 +61,6 @@ module Stock
       else
         redirect_to batch_path(@batch), alert: t('stock.batches.update_printer.failure')
       end
-    end
-
-    def update_quality_status
-      @batch = Batch.find(params[:id])
-      if @batch.update(batch_params)
-        redirect_to new_quality_control_warehouse_transactions_path(
-          warehouse_id: @batch.transactions.last&.warehouse_id,
-          product_id: @batch.product.id,
-          transaction_id: @batch.transactions.last&.id
-        ), notice: t('.updated_successfully')
-      else
-        redirect_back fallback_location: quality_report_batch_path(@batch), alert: t('.update_failed')
-      end
-    end
-
-    def quality_report
-      @batch = Batch.find(params[:id])
-      @warehouse = Warehouse.find(params[:warehouse_id])
-      render template: 'backend/transactions/quality_report'
     end
 
     def export_excel
@@ -137,10 +118,6 @@ module Stock
       else
         redirect_to params[:back_url] || batch_path(@batch), alert: t('stock.batches.print.printer_not_found')
       end
-    end
-
-    def batch_params
-      params.require(:batch).permit(:next_quality_check_date, :quality_check_validated)
     end
   end
 end

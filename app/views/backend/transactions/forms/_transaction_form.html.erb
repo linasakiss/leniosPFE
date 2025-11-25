@@ -12,7 +12,7 @@
   <% end %>
   <%= hidden_field_tag :source, params[:source] %>
   <%= hidden_field_tag :allow_rejected_batch_transactions, true if params[:source] == 'quality_controle' %>
-  <%# Batch Feature below %>
+ <%# Batch Feature below %>
   <%= turbo_frame_tag 'product_batch_filter' , data: { controller: 'navigate' } do %>
     <%= component :interactive_jumbotron_panel, active: @transaction.batch_sync_link, css_class: 'batch-form bg-gray-100 dark:bg-darkelement rounded-xl pt-2 mx-2' do %>
       <div class="row">
@@ -80,7 +80,7 @@
           <% else %>
             <div id="batch-select">
               <div class="input-field px-8">
-                <%= collection_select :transaction, :batch_id,  @warehouse_batches, :id, :name, { prompt: t('.select_batch'), selected: @selected_batch || @transaction.batch_id  }, class: 'select2 browser-default w-full', data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'), param_key: 'batch_id' }, id: 'batches-select2' if @warehouse_batches %>
+                <%= collection_select :transaction, :batch_id, @warehouse_batches,:id,Proc.new { |batch| batch.name_for_warehouse(@warehouse.id) },{ prompt: t('.select_batch'), selected: @selected_batch || @transaction.batch_id },class: 'select2 browser-default w-full',data: { action: 'change->navigate#to',  url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),  param_key: 'batch_id' },id: 'batches-select2' if @warehouse_batches %>
               </div>
             </div>
           <% end %>
@@ -95,22 +95,89 @@
   <div class="input-field" >
     <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
     <%= f.label :quantity, t('.quantity') %>
-    <%= f.number_field :quantity, required: true, step: 'any',value: params[:quantity] || @transaction.quantity %>
+    <%= hidden_field_tag :quantity, @tx&.visual_quantity %>
+    <%= f.number_field :quantity, required: true, step: 'any', value: @tx&.visual_quantity || @transaction&.quantity %>
   </div>
   <div class="input-field" >
     <i class="material-icons prefix">timer</i>
     <%= f.label :date, t('.date') %>
     <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
   </div>
-  <% if transaction_type == 'transfert' && params[:batch_id].present? && @batch.present? %>
-    <%= f.fields_for :batch, @batch do |bf| %>
-      <%= bf.hidden_field :id, value: @batch.id %>
-      <div class="input-field mt-4">
-        <i class="material-icons prefix">fact_check</i>
-        <%= bf.label :next_quality_check_date, t('.recheck_date'), for: "next_quality_check_date_#{@batch.id}" %>
-        <%= bf.text_field :next_quality_check_date,value: @batch.next_quality_check_date&.strftime("%Y-%m-%d"),class: 'date',id: "next_quality_check_date_#{@batch.id}",autocomplete: "off" %>
+  <% if transaction_type == 'transfert' && params[:transaction_id].present? %>
+    <%= f.hidden_field :original_transaction, value: params[:transaction_id] %>
+    <%= f.hidden_field :original_transaction_type, value: transaction_type %>
+    <% original_transaction =
+        if params[:transaction_id].present?
+          Transaction.find_by(id: params[:transaction_id])
+        end %>
+
+    <div class="input-field mt-4">
+      <i class="material-icons prefix">fact_check</i>
+      <%= f.label :next_quality_check_date, t('.recheck_date'),for: "next_quality_check_date_#{@transaction.id}" %>
+      <%= f.text_field :next_quality_check_date,value: (original_transaction&.next_quality_check_date || @transaction.next_quality_check_date)&.strftime("%Y-%m-%d"),class: 'date',id: "next_quality_check_date_#{@transaction.id}",autocomplete: "off" %>
+    </div>
+  <% end %>
+  <% if (transaction_type == 'transfert' || transaction_type == 'out') && params[:transaction_id].present? %>
+    <%= f.hidden_field :original_transaction, value: params[:transaction_id] %>
+    <%= f.hidden_field :original_transaction_type, value: transaction_type %>
+
+    <% original_transaction = if params[:transaction_id].present?
+                                Transaction.find_by(id: params[:transaction_id])
+                              else
+                                @transaction
+                              end %>
+
+    <div class="panel-body mt-4 text-center">
+      <%= f.hidden_field :quality_check_validated,id: "quality_check_validated_field",value: original_transaction.quality_check_validated %>
+      <div class="flex justify-center space-x-6 mt-6" id="quality_check_buttons">
+        <div id="validate_icon" class="<%= original_transaction.quality_check_validated == true ? '' : 'hidden' %> flex justify-center mt-4">
+          <%= content_tag(:i, "", class: "material-icons text-green-500 text-4xl tooltipped",'data-position': 'centre',  'data-tooltip': t('.this_transaction_is_validated')) do %>
+            check
+          <% end %>
+        </div>
+        <div id="reject_icon" class="<%= original_transaction.quality_check_validated == false ? '' : 'hidden' %> flex justify-center mt-4">
+          <%= content_tag(:i, "", class: "material-icons text-red-500 text-4xl tooltipped",'data-position': 'centre',  'data-tooltip': t('.this_transaction_is_rejected')) do %>
+            close
+          <% end %>
+        </div>
+        <button id="validate_button" type="button" class="<%= original_transaction.quality_check_validated == true ? 'hidden' : '' %> bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded flex items-center gap-2" onclick="setValidation(true)">
+          <i class="material-icons text-white">check</i>
+          <%= t('.validated') %>
+        </button>
+        <button id="reject_button" type="button" class="<%= original_transaction.quality_check_validated == false ? 'hidden' : '' %> bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded flex items-center gap-2" onclick="setValidation(false)">
+          <i class="material-icons text-white">close</i>
+          <%= t('.rejected') %>
+        </button>
       </div>
-    <% end %>
+    </div>
+
+    <script>
+      function setValidation(value) {
+        const field = document.getElementById('quality_check_validated_field');
+        const validateIcon = document.getElementById('validate_icon');
+        const rejectIcon = document.getElementById('reject_icon');
+        const validateBtn = document.getElementById('validate_button');
+        const rejectBtn = document.getElementById('reject_button');
+
+        field.value = value;
+
+        if (value === true || value === "true") {
+          validateIcon.classList.remove('hidden');
+          rejectIcon.classList.add('hidden');
+          validateBtn.classList.add('hidden');
+          rejectBtn.classList.remove('hidden');
+        } else {
+          validateIcon.classList.add('hidden');
+          rejectIcon.classList.remove('hidden');
+          validateBtn.classList.remove('hidden');
+          rejectBtn.classList.add('hidden');
+        }
+        if (typeof M !== 'undefined' && M.Tooltip) {
+          const elems = document.querySelectorAll('.tooltipped');
+          M.Tooltip.init(elems);
+        }
+      }
+    </script>
   <% end %>
   <div class="input-field row" >
     <% if transaction_type == 'transfert' %>

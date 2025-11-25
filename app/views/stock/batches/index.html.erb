@@ -90,6 +90,7 @@
               <% end %>
               <th><%= t('activerecord.attributes.batch.product') %></th>
               <th><%= t('activerecord.attributes.batch.quantity') %></th>
+              <th></th>
               <th><%= t('activerecord.attributes.batch.unit_price') %></th>
               <th><%= t('activerecord.attributes.batch.history') %></th>
             </tr>
@@ -100,6 +101,14 @@
                 <td><%= link_to batch.number, batch %></td>
                 <td><%= batch.product.name %></td>
                 <td><%= formatted_number batch.quantity %></td>
+                <td>
+                  <% if batch.partially_validated? %>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-yellow-400 text-black shadow-sm">
+                      <%= icon('check_circle', 'tiny') %>
+                      <%= t('.partially_validated') %>
+                    </span>
+                  <% end %>
+                </td>
                 <td><%= formatted_number batch.unit_price %><%= batch.currency %></td>
                 <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
               </tr>
@@ -157,6 +166,7 @@
               <% end %>
               <th><%= t('activerecord.attributes.batch.product') %></th>
               <th><%= t('activerecord.attributes.batch.quantity') %></th>
+              <th></th>
               <th><%= t('activerecord.attributes.batch.unit_price') %></th>
               <th><%= t('activerecord.attributes.batch.history') %></th>
             </tr>
@@ -167,6 +177,14 @@
                 <td><%= link_to batch.number, batch %></td>
                 <td><%= batch.product.name %></td>
                 <td><%= formatted_number batch.quantity %></td>
+                <td>
+                  <% if batch.partially_validated? %>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-yellow-400 text-black shadow-sm">
+                      <%= icon('check_circle', 'tiny') %>
+                      <%= t('.partially_validated') %>
+                    </span>
+                  <% end %>
+                </td>
                 <td><%= formatted_number batch.unit_price %><%= batch.currency %></td>
                 <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
               </tr>

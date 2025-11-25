@@ -13,7 +13,7 @@ module Backend
     end
 
     def alerts_recheck
-      @recheck_batches = Batch.joins(:product).where.not(next_quality_check_date: nil).select(&:recheck_alert?).paginate(page: params[:page], per_page: 20)
+      @recheck_transactions = Transaction.joins(:batch, :product).where.not(next_quality_check_date: nil).select(&:recheck_alert?).paginate(page: params[:page], per_page: 20)
     end
 
     def show; end

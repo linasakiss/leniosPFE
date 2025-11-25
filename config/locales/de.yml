@@ -533,9 +533,12 @@ de:
         number: Nummer
       transaction:
         batch_no: Batch Nummer
+        batch_number: Batch Nummer
         created_at: Eintrittsdatum
         expired_on: Abgelaufen am
+        id: Id
         inbound_quantity: Wareneingang / Empfang
+        next_quality_check_date: Datum der nächsten Qualitätsprüfung
         note: Hinweis / verbunden mit
         order: Bestellung / PO
         outbound_quantity: Warenausgang / Versand
@@ -2140,8 +2143,8 @@ de:
           select_transaction: Transaktion auswählen
           submit_out_of_stock: Nicht vorrätig melden
           submit_transfer: Übertragung melden
-          this_batch_is_rejected: Diese Charge wurde abgelehnt.
-          this_batch_is_validated: Diese Charge wurde validiert.
+          this_transaction_is_rejected: Diese Transaktion wurde abgelehnt
+          this_transaction_is_validated: Diese Transaktion wurde validiert
           total: Gesamt
           transaction: Transaktion
           update_quality_recheck_date: Datum für erneute Qualitätsprüfung aktualisieren
@@ -2156,12 +2159,16 @@ de:
           out_of_stock: Ausverkauft
           quantity: Menge
           recheck_date: Datum der erneuten Überprüfung
+          rejected: Abgelehnt
           select_product: Artikel auswählen
           select_warehouse: Lager auswählen
           submit_btn: Bestätigen
+          this_transaction_is_rejected: Diese Transaktion wurde abgelehnt.
+          this_transaction_is_validated: Diese Transaktion wurde validiert.
           transfer_to_another_stock: In eine andere Aktie übertragen
           transfert_note: Interner Warentransfer an
-          unit_price: Unit price
+          unit_price: Stückpreis
+          validated: Validiert
       handle_quality_submit:
         quality_control_validated: Qualitätskontrolle validiert
       index:
@@ -2189,13 +2196,15 @@ de:
         type: Art
         value: Wert
       quality_report:
-        back: Back
-        batch_number: Batch number
-        batch_quality_report: Batch quality report
-        product_name: Product name
-        recheck_date: Recheck date
-        reference: Reference
-        update: Update
+        back: Zurück
+        batch_number: Chargennummer
+        batch_quality_report: Chargenqualitätsbericht
+        product_name: Produktname
+        quantity: Menge
+        recheck_date: Datum der erneuten Überprüfung
+        reference: Referenz
+        transaction_id: Transaktion
+        update: Aktualisierung
       transaction:
         confirm: Sind Sie sicher, dass Sie diese Transaktion löschen möchten?
         delete: Löschen
@@ -2208,6 +2217,9 @@ de:
       update:
         alert: Ein Fehler ist aufgetreten
         notice: Die Lagerbewegung wurde erfolgreich geändert
+      update_quality_status:
+        update_failed: Aktualisierung fehlgeschlagen
+        updated_successfully: Aktualisierung erfolgreich
     users:
       accept:
         user_accept: Benutzeranforderung akzeptieren
@@ -2629,7 +2641,7 @@ de:
           no_data: No data
         operator_allocation:
           absent: Absent
-          back: Back
+          back: Zurück
           no_production_data: No production data
         operator_presence_absence_chart:
           no_data: No data
@@ -3941,19 +3953,19 @@ de:
       weekly_company_mail: Wöchentliche Firmenpost
   notify_quality_check_mailer:
     alert:
-      batch_number: Chargennummer
       cordially: Mit freundlichen Grüßen
       days_remaining: Verbleibende Tage
       dear: Sehr geehrte Damen und Herren,
       if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Wenn Sie Fragen haben oder weitere Hilfe benötigen, kontaktieren Sie uns bitte unter
       leanios_team: Leanios Team
-      please_review_the_batch_details_and_take_necessary_action_at_your_earliest_convenience: Bitte überprüfen Sie die Chargendetails und ergreifen Sie so schnell wie möglich die erforderlichen Maßnahmen.
+      please_review_the_transaction_details_and_take_necessary_action_at_your_earliest_convenience: Bitte überprüfen Sie die Transaktionsdetails und ergreifen Sie so schnell wie möglich die erforderlichen Maßnahmen.
       product_details: Produktdetails
       product_name: Produktname
       quality_check_date: Datum der Qualitätsprüfung
       quantity: Menge
       that_the_quality_check_date_for_the_following_product_is_approaching: Das Datum der Qualitätsprüfung für das folgende Produkt rückt näher
-      view_batch_details: Chargendetails anzeigen
+      transaction_id: Transaktion
+      view_transaction_details: Transaktionsdetails anzeigen
       warehouse_name: Name des Lagers
       we_would_like_to_inform_you: Wir möchten Sie darüber informieren
   notify_stock_admin:
@@ -4327,17 +4339,19 @@ de:
       in_production: In der Produktion
       pending: Anhängig
     next_quality_checks:
-      actions: Actions
-      batch_number: Batch number
-      created_at: Created at
-      created_by: Created by
-      new_quality_check: New quality check
-      next_quality_checks: Next quality checks
-      product_name: Product name
-      qc_stock: Qc stock
-      recheck_date: Recheck date
-      reference: Reference
-      warehouse: Warehouse
+      actions: Aktionen
+      batch_number: Chargennummer
+      created_at: Erstellt am
+      created_by: Erstellt von
+      new_quality_check: Neue Qualitätsprüfung
+      next_quality_checks: Nächste Qualitätsprüfungen
+      product_name: Produktname
+      qc_stock: Qc-Bestand
+      quantity: Menge
+      recheck_date: Datum der erneuten Überprüfung
+      reference: Referenz
+      transaction_id: Transaktion
+      warehouse: Lager
     pending_workorder:
       tooltip:
         already_produced: Bereits produziert
@@ -4384,8 +4398,8 @@ de:
       rejected: Abgelehnt
       select_product: Produkt auswählen
       select_transaction: Transaktion auswählen
-      this_batch_is_rejected: Dieser Stapel wurde abgelehnt
-      this_batch_is_validated: Dieser Stapel wurde validiert
+      this_transaction_is_rejected: Diese Transaktion wurde abgelehnt
+      this_transaction_is_validated: Diese Transaktion wurde validiert
       total: Insgesamt
       transaction: Transaktion
       update_quality_recheck_date: Datum der erneuten Qualitätsüberprüfung
@@ -4445,6 +4459,7 @@ de:
     batches:
       index:
         available_batches: Verfügbare Chargen
+        partially_validated: Teilweise validiert
         rejected_batches: Abgelehnte Chargen
         unavailable_batches: nicht verfügbare Chargen
       print:
@@ -4466,9 +4481,6 @@ de:
       update_printer:
         failure: Fehlerhafter Drucker nicht aktualisiert
         success: Der Drucker wurde erfolgreich aktualisiert.
-      update_quality_status:
-        update_failed: Aktualisierung fehlgeschlagen
-        updated_successfully: Erfolgreich aktualisiert
     breadcrumb:
       Home: Startseite
       NewStockPicking: Neue Auswahl von Aktien
@@ -4726,15 +4738,18 @@ de:
     warehouses:
       next_quality_check:
         actions: Aktionen
+        back: Zurück
         batch_number: Stapelnummer
         created_at: Erstellt am
         created_by: Erstellt von
-        new_quality_check: Neue Qualitätsprüfung
         next_quality_checks: Nächste Qualitätsprüfungen
         next_quality_controle_checks: Nächste Qualitätskontrollen
         product_name: Produktname
+        quality_recheck: Qualitätsüberprüfung
+        quantity: Menge
         recheck_date: Datum der erneuten Überprüfung
         reference: Referenz
+        transaction_id: Transaction
         warehouse: Lager
       overview:
         add_warehouse: Lager hinzufügen

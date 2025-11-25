@@ -51,7 +51,7 @@ module Stock
                       warehouses_products.sum { |wp| wp.stock_min_alert_exists ? 1 : 0 }
 
       dlc_count = warehouses_products.sum { |wp| wp.dlc_alert_exists ? 1 : 0 }
-      recheck_count = warehouses_products.first&.warehouse&.recheck_batches&.count || 0
+      recheck_count = warehouses_products.first&.warehouse&.recheck_transactions&.count || 0
 
       {
         min_max_alerts_count: min_max_count,
@@ -75,26 +75,21 @@ module Stock
       dlc_batches = dlc_batches.group_by(&:product_id).transform_values { |batches| batches.sort_by(&:expiration_date) }
       dlc_batches = dlc_batches.values.flatten
       @dlc_batches = dlc_batches.paginate(per_page: 100, page: params[:page])
-      @recheck_batches = @warehouse.recheck_batches.paginate(page: params[:page], per_page: 20)
+      @recheck_transactions = @warehouse.recheck_transactions.paginate(page: params[:page], per_page: 20)
 
       render 'stock/warehouses/warehouses_alerts/alerts'
     end
 
     def next_quality_check
-      @batches = Batch.includes(:product, :transactions).where.not(next_quality_check_date: nil).order(:next_quality_check_date)
-      @batch_info = {}
-      @batches.each do |batch|
-        first_tx = batch.transactions.first
-        last_tx  = batch.transactions.last
-        user = if first_tx&.transactorable_type == 'User'
-                 User.find_by(id: first_tx.transactorable_id)
-               end
-        warehouse = if last_tx&.warehouse_id
-                      Warehouse.find_by(id: last_tx.warehouse_id)
-                    end
-        @batch_info[batch.id] = {
+      @transactions = Transaction.includes(:product, :batch, :warehouse).where.not(next_quality_check_date: nil).order(:next_quality_check_date)
+      @transaction_info = {}
+      @transactions.each do |tx|
+        user = tx.transactorable_type == 'User' ? User.find_by(id: tx.transactorable_id) : nil
+        @transaction_info[tx.id] = {
           user: user,
-          warehouse: warehouse
+          warehouse: tx.warehouse,
+          batch: tx.batch,
+          product: tx.product
         }
       end
     end
@@ -104,7 +99,7 @@ module Stock
 
       @min_max_warehouses_products = @warehouse.min_max_alerts.paginate(page: params[:page], per_page: 20)
       @dlc_batches = @warehouse.dlc_batches.paginate(page: params[:page], per_page: 20)
-      @recheck_batches = @warehouse.recheck_batches.paginate(page: params[:page], per_page: 20)
+      @recheck_transactions = @warehouse.recheck_transactions.paginate(page: params[:page], per_page: 20)
     end
 
     def generate_xlsx_csv

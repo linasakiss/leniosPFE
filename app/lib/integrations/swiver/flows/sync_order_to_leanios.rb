@@ -8,6 +8,7 @@ module Integrations
           swiver_order = Integrations::Swiver::Document.find(api_key, swiver_order_id)
           leanios_order = fetch_leanios_order(swiver_order)
           customer = sync_customer(swiver_order)
+          currency = resolve_currency(swiver_order)
 
           if leanios_order
             Rails.logger.info "Order already exists in Leanios: #{leanios_order.reference}"
@@ -17,7 +18,7 @@ module Integrations
               Rails.logger.info "🔄 Updated Leanios order customer to #{customer.name}"
             end
 
-            sync_demand_line_items(leanios_order, swiver_order)
+            sync_demand_line_items(leanios_order, swiver_order, currency)
           else
             leanios_order = ::Order.create!(
               customer_id: customer&.id,
@@ -30,7 +31,7 @@ module Integrations
             )
 
             swiver_order.document_lines.each do |line|
-              create_demand_line_item(leanios_order, line, swiver_order)
+              create_demand_line_item(leanios_order, line, swiver_order, currency)
             end
 
             Rails.logger.info "✅ Created Leanios Order with ID: #{leanios_order.id}"
@@ -40,6 +41,18 @@ module Integrations
         end
 
         private
+
+        def resolve_currency(swiver_order)
+          return swiver_order.currency if swiver_order.currency.present?
+
+          last_price_currency = swiver_order&.order&.demand_line_items&.last&.price&.currency
+          return last_price_currency if last_price_currency.present?
+
+          company_currency = Company.find_by(subdomain: Apartment::Tenant.current)&.settings&.dig('default_currency')
+          return company_currency if company_currency.present?
+
+          'TND'
+        end
 
         def float_equal?(num_a, num_b, epsilon = 0.0001)
           return false if num_a.nil? || num_b.nil?
@@ -52,8 +65,8 @@ module Integrations
                   ::Order.find_by(foreign_id: swiver_order.id)
 
           if order
-            order.update(foreign_id: swiver_order.id) if order.foreign_id.blank?
-            order.update(reference: swiver_order.reference) if order.reference.blank?
+            order.update(foreign_id: swiver_order.id) if order.foreign_id.blank? || order.foreign_id != swiver_order.id
+            order.update(reference: swiver_order.reference) if order.reference.blank? || order.reference != swiver_order.reference
           end
 
           order
@@ -66,8 +79,8 @@ module Integrations
 
           if leanios_customer
             updates = {}
-            updates[:foreign_id] = contact['id'] if leanios_customer.foreign_id.blank?
-            updates[:reference]  = contact['reference'] if leanios_customer.reference.blank?
+            updates[:foreign_id] = contact['id'] if leanios_customer.foreign_id.blank? || leanios_customer.foreign_id != contact['id']
+            updates[:reference]  = contact['reference'] if leanios_customer.reference.blank? || leanios_customer.reference != contact['reference']
             updates[:name]       = contact['company_name'] if contact['company_name'].present? && leanios_customer.name != contact['company_name']
 
             leanios_customer.update!(updates) if updates.any?
@@ -95,27 +108,32 @@ module Integrations
           internal_ref     = product_data['internal_ref'].presence
           swiver_ref       = product_data['reference'].presence
           swiver_id        = product_data['id']
-          unit_price       = product_data['unit_price']
+
+          line_unit_price = line['unit_price'].to_f if line['unit_price'].present?
+          product_unit_price = product_data['unit_price'].to_f if product_data['unit_price'].present?
+          resolved_unit_price = if line_unit_price.present? && !float_equal?(line_unit_price, product_unit_price)
+                                  line_unit_price
+                                else
+                                  product_unit_price
+                                end
 
           prioritized_reference = manufacturer_ref || internal_ref || swiver_ref
 
-          leanios_product = ::Product.find_by(reference: prioritized_reference)
-          leanios_product ||= ::Product.find_by(foreign_id: swiver_id)
-          leanios_product ||= ::Product.find_by(name: product_data['name'])
+          leanios_product = ::Product.find_by(reference: prioritized_reference) ||
+                            ::Product.find_by(foreign_id: swiver_id) ||
+                            ::Product.find_by(name: product_data['name'])
 
           if leanios_product
             updates = {}
             updates[:foreign_id] = swiver_id if leanios_product.foreign_id.blank? || leanios_product.foreign_id != swiver_id
             updates[:reference]  = prioritized_reference if leanios_product.reference.blank? || leanios_product.reference != prioritized_reference
-
-            if manufacturer_ref.present? && (internal_ref.present? && (leanios_product.customer_reference.blank? || leanios_product.customer_reference != internal_ref))
-              updates[:customer_reference] = internal_ref
-            end
-
+            updates[:customer_reference] = internal_ref if manufacturer_ref.present? && internal_ref.present? &&
+                                                           (leanios_product.customer_reference.blank? || leanios_product.customer_reference != internal_ref)
             leanios_product.update!(updates) if updates.any?
             Rails.logger.info "🔄 Updated Product #{leanios_product.name} with #{updates.inspect}" if updates.any?
 
-            create_sell_price(leanios_product, unit_price, currency) if unit_price.present?
+            update_price_currency(leanios_product, resolved_unit_price, currency) if resolved_unit_price.present?
+
             leanios_product
           else
             ::Product.create!(
@@ -127,37 +145,41 @@ module Integrations
               customer_reference: (internal_ref if manufacturer_ref.present?)
             ).tap do |p|
               Rails.logger.info "✅ Product created in Leanios: #{p.name}"
-              create_sell_price(p, unit_price, currency) if unit_price.present?
+              update_price_currency(p, resolved_unit_price, currency) if resolved_unit_price.present?
             end
           end
         end
 
-        def create_sell_price(product, unit_price, currency)
-          unit_price = unit_price.to_f
-          latest_price = product.prices.where(price_type: '1').order(created_at: :desc).first
+        def update_price_currency(product, unit_price, currency)
+          resolved_currency = currency.presence || Company.find_by(subdomain: Apartment::Tenant.current)&.settings&.dig('default_currency') || 'TND'
+          resolved_currency = resolved_currency.to_s
 
-          if latest_price && float_equal?(latest_price.amount, unit_price)
-            Rails.logger.info "Sell price unchanged for #{product.name} (#{unit_price}). Skipping creation."
-            return latest_price
+          price = product.prices.where(price_type: '1').order(created_at: :desc).first
+
+          if price
+            if price.currency != resolved_currency
+              price.update!(currency: resolved_currency)
+              Rails.logger.info "🔄 Updated currency for Price of #{product.name} to #{resolved_currency}"
+            else
+              Rails.logger.info "Currency already correct for #{product.name}: #{resolved_currency}"
+            end
+          else
+            ::Price.create!(
+              product: product,
+              amount: unit_price,
+              price_type: '1',
+              currency: resolved_currency
+            )
+            Rails.logger.info "✅ Created Price for #{product.name} with currency #{resolved_currency}"
           end
-
-          new_price = ::Price.create!(
-            product: product,
-            amount: unit_price,
-            price_type: '1',
-            currency: currency || Company.find_by(subdomain: Apartment::Tenant.current)&.settings&.dig('default_currency') || 'TND'
-          )
-
-          Rails.logger.info "Sell price created for product #{product.name}: #{unit_price} #{currency}"
-          new_price
         end
 
-        def sync_demand_line_items(leanios_order, swiver_order)
+        def sync_demand_line_items(leanios_order, swiver_order, currency)
           existing_lines = leanios_order.demand_line_items.includes(:product).index_by { |d| d.product.foreign_id }
           swiver_product_ids = []
 
           swiver_order.document_lines.each do |line|
-            product = sync_product(line, swiver_order.currency)
+            product = sync_product(line, currency)
             next unless product
 
             swiver_product_ids << product.foreign_id
@@ -172,7 +194,7 @@ module Integrations
                 Rails.logger.info "🔄 Updated quantity for Product #{product.name} in Leanios order"
               end
             else
-              create_demand_line_item(leanios_order, line, swiver_order)
+              create_demand_line_item(leanios_order, line, swiver_order, currency)
             end
           end
 
@@ -184,8 +206,8 @@ module Integrations
           end
         end
 
-        def create_demand_line_item(leanios_order, line, swiver_order)
-          product = sync_product(line, swiver_order.currency)
+        def create_demand_line_item(leanios_order, line, _swiver_order, currency)
+          product = sync_product(line, currency)
           return unless product
 
           ::DemandLineItem.create!(

@@ -532,10 +532,13 @@ fr:
         machine: Machine / Station
         number: Nombre
       transaction:
-        batch_no: Batch No.
+        batch_no: Lot No.
+        batch_number: Numéro de lot
         created_at: Date d'entrée
         expired_on: Expiré le
+        id: Id
         inbound_quantity: Entrée / Réception
+        next_quality_check_date: Date du prochain contrôle qualité
         note: Note / relié à
         order: Commande / OT
         outbound_quantity: Sortie / Livraison
@@ -2140,8 +2143,8 @@ fr:
           select_transaction: Sélectionner une transaction
           submit_out_of_stock: Soumettre hors stock
           submit_transfer: Soumettre transfert
-          this_batch_is_rejected: Ce lot est rejeté
-          this_batch_is_validated: Ce lot est validé
+          this_transaction_is_rejected: Cette transaction est rejetée
+          this_transaction_is_validated: Cette transaction est validée
           total: Total
           transaction: Transaction
           update_quality_recheck_date: Mettre à jour la date de revérification de la qualité
@@ -2156,12 +2159,16 @@ fr:
           out_of_stock: Sortie de stock
           quantity: quantités
           recheck_date: Date de revérification
+          rejected: Rejeté
           select_product: Choisir l’article
           select_warehouse: Sélectionner l'entrepôt
           submit_btn: Confirmer
+          this_transaction_is_rejected: Cette transaction est rejetée.
+          this_transaction_is_validated: Cette transaction est validée.
           transfer_to_another_stock: Transfert vers un autre entrepôt
           transfert_note: Transfert interne vers
           unit_price: Prix unitaire
+          validated: Validé
       handle_quality_submit:
         quality_control_validated: Contrôle qualité validé
       index:
@@ -2189,13 +2196,15 @@ fr:
         type: Type
         value: Valeur
       quality_report:
-        back: Back
-        batch_number: Batch number
-        batch_quality_report: Batch quality report
-        product_name: Product name
-        recheck_date: Recheck date
-        reference: Reference
-        update: Update
+        back: Retour
+        batch_number: Numéro de lot
+        batch_quality_report: Rapport de qualité du lot
+        product_name: Nom du produit
+        quantity: Quantité
+        recheck_date: Date de revérification
+        reference: Référence
+        transaction_id: Transaction
+        update: Mise à jour
       transaction:
         confirm: Êtes-vous sûre de vouloir supprimer cette transaction?
         delete: Supprimer
@@ -2208,6 +2217,9 @@ fr:
       update:
         alert: Une Erreur a eu lieu
         notice: Le mouvement a été mis à jour avec success
+      update_quality_status:
+        update_failed: Échec de la mise à jour.
+        updated_successfully: Mise à jour réussie.
     users:
       accept:
         user_accept: demande de l'utilisateur accepter
@@ -3941,19 +3953,19 @@ fr:
       weekly_company_mail: Courrier hebdomadaire de l'entreprise
   notify_quality_check_mailer:
     alert:
-      batch_number: Numéro de lot
       cordially: Cordialement
       days_remaining: Jours restants
       dear: Cher/Chère
       if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Si vous avez des questions ou besoin d'aide, veuillez nous
       leanios_team: Équipe Leanios
-      please_review_the_batch_details_and_take_necessary_action_at_your_earliest_convenience: Veuillez vérifier les détails du lot et prendre les mesures nécessaires dès que possible.
+      please_review_the_transaction_details_and_take_necessary_action_at_your_earliest_convenience: Veuillez vérifier les détails de la transaction et prendre les mesures nécessaires dès que possible.
       product_details: Détails du produit
       product_name: Nom du produit
       quality_check_date: Date du contrôle qualité
       quantity: Quantité
       that_the_quality_check_date_for_the_following_product_is_approaching: La date de contrôle qualité du produit suivant approche
-      view_batch_details: Afficher les détails du lot
+      transaction_id: Transaction
+      view_transaction_details: Afficher les détails de la transaction.
       warehouse_name: Nom de l'entrepôt
       we_would_like_to_inform_you: Nous tenons à vous informer
   notify_stock_admin:
@@ -4328,16 +4340,18 @@ fr:
       pending: En attente
     next_quality_checks:
       actions: Actions
-      batch_number: Batch number
-      created_at: Created at
-      created_by: Created by
-      new_quality_check: New quality check
-      next_quality_checks: Next quality checks
-      product_name: Product name
-      qc_stock: Qc stock
-      recheck_date: Recheck date
-      reference: Reference
-      warehouse: Warehouse
+      batch_number: Numéro de lot
+      created_at: Créé le
+      created_by: Créé par
+      new_quality_check: Nouveau contrôle qualité
+      next_quality_checks: Prochains contrôles qualité
+      product_name: Nom du produit
+      qc_stock: Stock Qc
+      quantity: Quantité
+      recheck_date: Date de revérification
+      reference: Référence
+      transaction_id: Transaction
+      warehouse: Entrepôt
     pending_workorder:
       tooltip:
         already_produced: Déjà produit
@@ -4384,8 +4398,8 @@ fr:
       rejected: Rejeté
       select_product: Choisir le produit
       select_transaction: Choisir la transaction
-      this_batch_is_rejected: Ce lot est rejeté
-      this_batch_is_validated: Ce lot est validé
+      this_transaction_is_rejected: Cette transaction est rejetée
+      this_transaction_is_validated: Cette transaction est validée
       total: Total
       transaction: Transaction
       update_quality_recheck_date: Date de nouvelle vérification de la qualité
@@ -4445,6 +4459,7 @@ fr:
     batches:
       index:
         available_batches: Lots disponible
+        partially_validated: Partiellement validé
         rejected_batches: Lots rejetés
         unavailable_batches: Lots indisponible
       print:
@@ -4466,9 +4481,6 @@ fr:
       update_printer:
         failure: Échec imprimante non mise à jour
         success: l'imprimante a été mise à jour avec succès
-      update_quality_status:
-        update_failed: Échec de la mise à jour
-        updated_successfully: Mise à jour réussie
     breadcrumb:
       Home: Accueil
       NewStockPicking: Nouvelle prélèvement de stock
@@ -4726,15 +4738,18 @@ fr:
     warehouses:
       next_quality_check:
         actions: Actions
+        back: Retour
         batch_number: Numéro de lot
         created_at: Créé le
         created_by: Créé par
-        new_quality_check: Nouveau contrôle qualité
         next_quality_checks: Prochains contrôles qualité
         next_quality_controle_checks: Prochains contrôles qualité
         product_name: Nom du produit
+        quality_recheck: Vérification de qualité
+        quantity: Quantité
         recheck_date: Date de revérification
         reference: Référence
+        transaction_id: Transaction
         warehouse: Entrepôt
       overview:
         add_warehouse: ajouter un entrepôt

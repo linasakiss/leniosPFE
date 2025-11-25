@@ -179,8 +179,6 @@ Rails.application.routes.draw do
           get 'print_local'
           get 'history'
           patch 'update_printer'
-          patch 'update_quality_status'
-          get 'quality_report'
           get 'expiration_date'
         end
         collection do
@@ -250,7 +248,11 @@ Rails.application.routes.draw do
         post 'create_warehouse_product', on: :member, to: 'products#create_warehouse_product', as: 'create_product'
 
         resources :transactions do
-          member { get :history }
+          member do
+            get :history
+            patch 'update_quality_status'
+            get 'quality_report'
+          end
           collection do
             post :handle_quality_submit
             get 'new_quality_and_transfer'

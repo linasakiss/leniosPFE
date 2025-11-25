@@ -47,13 +47,16 @@ module Backend
     end
 
     def handle_quality_submit
-      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse)
+      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse.id)
       if params[:checkable].present?
         @transaction = Transaction.find(params[:checkable])
       elsif params[:transaction_id].present?
         @transaction = Transaction.find(params[:transaction_id])
       end
       validate_transaction_quality_check(@transaction)
+
+      visual_qty = @transaction.respond_to?(:visual_quantity) ? @transaction.visual_quantity : @transaction.quantity
+
       case params[:submit_type]
       when 'submit_transfer'
         redirect_to new_in_place_warehouse_transactions_path(
@@ -61,7 +64,7 @@ module Backend
           batch_id: @transaction.batch&.id,
           transaction_id: @transaction.id,
           product_id: @transaction.product.id,
-          quantity: @transaction.batch.quantity,
+          quantity: visual_qty,
           source: 'quality_controle',
           type: 'transfert',
           allow_rejected_batch_transactions: true
@@ -72,13 +75,17 @@ module Backend
           batch_id: @transaction.batch&.id,
           transaction_id: @transaction.id,
           product_id: @transaction.product.id,
-          quantity: @transaction.batch.quantity,
+          quantity: visual_qty,
           source: 'quality_controle',
           type: 'out',
           allow_rejected_batch_transactions: true
         )
       else
-        redirect_to new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id, checkable: @transactions.find(params[:transaction_id])), notice: t('.quality_control_validated')
+        redirect_to new_quality_control_warehouse_transactions_path(
+          warehouse_id: @warehouse.id,
+          checkable: @transactions.find(params[:transaction_id]),
+          notice: t('.quality_control_validated')
+        )
       end
     end
 
@@ -109,11 +116,23 @@ module Backend
       @selected_batch = @batch&.id
       @selected_batch_product = @batch&.product
       @warehouse_batches = @warehouse_batches.where(product_id: @batch&.product)
+
+      return if params[:transaction_id].blank?
+
+      @tx = Transaction.find(params[:transaction_id])
     end
 
     def new_quality_control
+      @warehouse = Warehouse.find(params[:warehouse_id])
       @products = @warehouse.products
-      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse)
+      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse.id)
+      @transactions = @transactions.map do |tx|
+        batch = tx.batch
+        next unless batch
+
+        tx
+      end.compact
+
       if params[:checkable].present?
         @transaction = Transaction.find(params[:checkable])
       elsif params[:transaction_id].present?
@@ -122,7 +141,7 @@ module Backend
 
       @batch = @transaction.batch if @transaction&.batch_id.present?
 
-      Operation.where(product_id: @product, operation_type: 'quality_control').each do |op|
+      Operation.where(product_id: params[:product_id], operation_type: 'quality_control').each do |op|
         @op_quality = op.operation_quality_controls
       end
 
@@ -169,10 +188,14 @@ module Backend
     end
 
     def create
-      @transaction = CustomPropertyDecorator.new(@warehouse.transactions.includes(:product, batch: [:product, :batch_group, { warehouse: :printers }]).new)
-      @transaction.assign_attributes(transaction_params)
+      creation_params = transaction_params.except(:next_quality_check_date, :quality_check_validated)
+
+      @transaction = CustomPropertyDecorator.new(
+        @warehouse.transactions.includes(:product, batch: [:product, :batch_group, { warehouse: :printers }]).new(creation_params)
+      )
       @transaction.transactorable = @transactorable
-      @transaction.date = Time.zone.now if transaction_params[:date].blank?
+      @transaction.date = Time.zone.now if creation_params[:date].blank?
+
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
 
       if @transaction.transaction_type == 'in'
@@ -188,29 +211,33 @@ module Backend
       end
 
       allow_rejected = ActiveModel::Type::Boolean.new.cast(params[:allow_rejected_batch_transactions])
-
-      if !allow_rejected && @transaction.batch&.quality_check_validated == false
+      if !allow_rejected && @warehouse.transactions.where(batch_id: @transaction.batch_id, quality_check_validated: false).exists?
         return redirect_to @warehouse, alert: t('.batch_failed_quality_check')
-      end
-
-      if params[:transaction][:batch_attributes].present?
-        batch_params = params[:transaction][:batch_attributes]
-        if batch_params[:id].present?
-          @batch = Batch.find(batch_params[:id])
-          @batch.update(batch_params.permit(:next_quality_check_date))
-        end
       end
 
       Transaction.transaction do
         if @transaction.save
-          update_destination_warehouse if params[:destination_warehouse_id]
+          in_transaction = update_destination_warehouse if params[:destination_warehouse_id]
 
-          if params[:source] == 'quality_controle'
-            return redirect_to new_quality_control_warehouse_transactions_path(
-              warehouse_id: @warehouse,
-              product_id: @transaction.batch.product.id,
-              transaction_id: @transaction.batch.transactions.first&.id
-            ), notice: t('.created')
+          if params[:source] == 'quality_controle' && params[:transaction][:original_transaction].present?
+            validated = ActiveModel::Type::Boolean.new.cast(params[:transaction][:quality_check_validated])
+            next_date = params[:transaction][:next_quality_check_date]
+            original_type = params[:transaction][:original_transaction_type]
+            original_transaction_id = params[:transaction][:original_transaction].to_i
+            original_transaction = Transaction.find_by(id: original_transaction_id)
+
+            if original_type == 'transfert'
+              in_transaction&.update(quality_check_validated: validated, next_quality_check_date: next_date)
+              if in_transaction && original_transaction
+                in_transaction_out = @transaction
+                in_transaction_out.update(
+                  quality_check_validated: original_transaction.quality_check_validated
+                )
+              end
+            elsif original_type == 'out'
+              @transaction.update(quality_check_validated: validated, next_quality_check_date: next_date)
+            end
+            return redirect_to new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse, product_id: @transaction.product_id, transaction_id: @transaction.id), notice: t('.created')
           end
 
           if @transaction.batch&.batch_group
@@ -277,6 +304,28 @@ module Backend
       end
     end
 
+    def quality_report
+      @transaction = Transaction.find(params[:id])
+      @warehouse = params[:warehouse_id].present? ? Warehouse.find(params[:warehouse_id]) : @transaction.warehouse
+      @batch = @transaction.batch
+
+      render template: 'backend/transactions/quality_report'
+    end
+
+    def update_quality_status
+      @transaction = Transaction.find(params[:id])
+
+      if @transaction.update(transaction_params)
+        redirect_to new_quality_control_warehouse_transactions_path(
+          warehouse_id: @transaction.warehouse_id,
+          product_id: @transaction.product_id,
+          transaction_id: @transaction.id
+        ), notice: t('.updated_successfully')
+      else
+        redirect_back fallback_location: transaction_path(@transaction), alert: t('.update_failed')
+      end
+    end
+
     def destroy
       return redirect_to warehouse_transactions_path(@warehouse), alert: t('.not_admin') unless user_has_role_stock_admin?
 
@@ -306,7 +355,7 @@ module Backend
     end
 
     def transaction_params
-      params.require(:transaction).permit(:id, :product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :batch_id, :transactorable_id, :allow_rejected_batch_transactions, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id unit_price expiration_date production_date product_id batch_group_id next_quality_check_date])
+      params.require(:transaction).permit(:id, :product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :batch_id, :transactorable_id, :allow_rejected_batch_transactions, :next_quality_check_date, :quality_check_validated, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id unit_price expiration_date production_date product_id batch_group_id])
     end
 
     def batch_params

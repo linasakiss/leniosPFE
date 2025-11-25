@@ -119,10 +119,10 @@ module ApplicationHelper
     "#{days} days"
   end
 
-  def alert_duration_days(batch)
-    return 'N/A' if batch.next_quality_check_date.blank?
+  def alert_duration_days(transaction)
+    return 'N/A' if transaction.next_quality_check_date.blank?
 
-    days_diff = (Time.current.to_date - batch.next_quality_check_date.to_date).to_i
+    days_diff = (Time.current.to_date - transaction.next_quality_check_date.to_date).to_i
     color_class = days_diff.negative? ? 'text-green-500' : 'text-red-500'
     sign = days_diff.negative? ? '' : '+'
 

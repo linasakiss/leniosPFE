@@ -7,7 +7,7 @@
   </div>
   <div class="input-field">
     <p><%= label_tag t('.transaction') %></p>
-    <%= f.collection_select :transaction_id, @transactions, :id, :name, { prompt: t('.select_transaction'), selected: params[:transaction_id] }, class: 'select2 browser-default', required: true, onchange: 'this.form.submit();' %>
+    <%= f.collection_select :transaction_id, @transactions, :id,->(tx) { "#{tx.batch&.number.to_s.rjust(7,'0')} - #{tx.transaction_type.upcase} - #{tx.visual_quantity.round(2)} - #{tx.created_at.strftime('%d-%m-%Y %H:%M')}" },{ prompt: t('.select_transaction'), selected: params[:transaction_id] },class: 'select2 browser-default',required: true,onchange: 'this.form.submit();' %>
   </div>
 </div>
 <% end %>
@@ -114,54 +114,51 @@
   <% end %>
   <% end %>
 
-  <% if params[:transaction_id].present? && @batch.present? %>
-    <div class="panel">
-      <div class="panel-heading">
-        <div class="flex">
-          <div class="w-4 h-4 justify-center flex-none rounded-full -ml-2" style="background-color: #10b981;"></div>
-          <h4 class="text-center flex-grow"><%= t('.quality_validation') %></h4>
-          <div class="justify-self-end pr-2">
-            <%= link_to icon('safety_check'),quality_report_batch_path(@batch, warehouse_id: @warehouse.id,source:'transactions'),class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.update_quality_recheck_date')%>
-          </div>
-        </div>
-        <div class="bg-blue-700/25 shadow-md text-slate-950 font-medium py-1 mr-6 rounded text-center mt-2">
-          <%= @batch.number %> — <%= @batch.product.name %>
+  <% if params[:transaction_id].present? && @transaction.present? %>
+  <div class="panel">
+    <div class="panel-heading">
+      <div class="flex">
+        <div class="w-4 h-4 justify-center flex-none rounded-full -ml-2" style="background-color: #10b981;"></div>
+        <h4 class="text-center flex-grow"><%= t('.quality_validation') %></h4>
+        <div class="justify-self-end pr-2">
+          <%= link_to icon('safety_check'),quality_report_warehouse_transaction_path(@transaction, warehouse_id: @warehouse.id,source:'transactions'),class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2 tooltipped",'data-position': 'centre', "data-tooltip": t('.update_quality_recheck_date') %>
         </div>
       </div>
-      <div class="panel-body -mt-10">
-        <% if @batch.quality_check_validated == true %>
-          <div class="flex justify-center mt-4">
-            <%= content_tag(:i, "", class: "material-icons text-green-500 text-4xl tooltipped" , 'data-position': 'centre', "data-tooltip": t('.this_batch_is_validated')) do %>
-              check
-            <% end %>
-          </div>
-        <% else %>
-          <%= form_with(model: @batch, url: update_quality_status_batch_path(@batch), method: :patch, local: true) do |f| %>
-            <%= f.hidden_field :quality_check_validated, value: true %>
-            <div class="flex justify-center mt-4">
-              <%= f.submit t('.validated'),
-                    class: "bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" %>
-            </div>
-          <% end %>
-        <% end %>
-
-        <% if @batch.quality_check_validated == false %>
-          <div class="flex justify-center mt-4">
-            <%= content_tag(:i, "", class: "material-icons text-red-500 text-4xl tooltipped" , 'data-position': 'centre', "data-tooltip": t('.this_batch_is_rejected')) do %>
-              close
-            <% end %>
-          </div>
-        <% else %>
-          <%= form_with(model: @batch, url: update_quality_status_batch_path(@batch), method: :patch, local: true, class: "mt-2") do |f| %>
-            <%= f.hidden_field :quality_check_validated, value: false %>
-            <div class="flex justify-center">
-              <%= f.submit t('.rejected'),
-                    class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
-            </div>
-          <% end %>
-        <% end %>
+      <div class="bg-blue-700/25 shadow-md text-slate-950 font-medium py-1 mr-6 rounded text-center mt-2">
+        <%= @batch.number %> -  <%= @transaction.product.name %> - <%= @transaction.id %>
       </div>
     </div>
+    <div class="panel-body -mt-10">
+      <% if @transaction.quality_check_validated == true %>
+      <div class="flex justify-center mt-4">
+        <%= content_tag(:i, "", class: "material-icons text-green-500 text-4xl tooltipped",'data-position': 'centre',"data-tooltip": t('.this_transaction_is_validated')) do %>
+        check
+        <% end %>
+      </div>
+      <% else %>
+      <%= form_with model: @transaction, url: update_quality_status_warehouse_transaction_path(@warehouse, @transaction),method: :patch,local: true do |f| %>
+      <%= f.hidden_field :quality_check_validated, value: true %>
+      <div class="flex justify-center mt-4">
+        <%= f.submit t('.validated'), class: "bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" %>
+      </div>
+      <% end %>
+      <% end %>
+      <% if @transaction.quality_check_validated == false %>
+      <div class="flex justify-center mt-4">
+        <%= content_tag(:i, "", class: "material-icons text-red-500 text-4xl tooltipped",'data-position': 'centre',"data-tooltip": t('.this_transaction_is_rejected')) do %>
+        close
+        <% end %>
+      </div>
+      <% else %>
+      <%= form_with model: @transaction, url: update_quality_status_warehouse_transaction_path(@warehouse, @transaction),method: :patch,local: true do |f| %>
+      <%= f.hidden_field :quality_check_validated, value: false %>
+      <div class="flex justify-center">
+        <%= f.submit t('.rejected'), class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
+      </div>
+      <% end %>
+      <% end %>
+    </div>
+  </div>
   <% end %>
 </div>
 <% if params[:transaction_id].present? %>
@@ -169,6 +166,8 @@
     <%= hidden_field_tag :warehouse_id, @warehouse.id %>
     <%= hidden_field_tag :transaction_id, @transaction.id %>
     <%= hidden_field_tag :product_id, @product.id %>
+    <%= hidden_field_tag :quantity, @transaction.visual_quantity %>
+
     <div class=" flex  justify-between">
       <%= submit_tag t('.quality_submit'), name: "submit_type", value: "submit", class: "btn test_click" %>
       <div class=" flex justify-end space-x-2">
@@ -198,14 +197,14 @@
     warehouse_path(@warehouse.id)
   elsif params[:source] == 'qc_stock'
     quality_control_next_quality_checks_path
+  elsif params[:source] == 'list'
+    stock_next_quality_checks_path
   else
     stock_warehouses_overview_path
   end
 %>
 
-<%= link_to t('.back'),
-            path,
-            class: "btn bg-green-500 hover:bg-green-700 text-white m-4 rounded-full" %>
+<%= link_to t('.back'),path,class: "btn bg-green-500 hover:bg-green-700 text-white m-4 rounded-full" %>
   </div>
 <% end %>
 
