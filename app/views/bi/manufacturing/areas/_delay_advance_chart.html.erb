@@ -1,7 +1,7 @@
 <div class="panel mt-3">
   <div class="panel-heading">
-    <h4 ><%= t('.delay_days') %></h4>
-  <span class="text-gray-400 text-sm"><%= t(".jours_info") %></span>
+    <h4 ><%= t('.advance_delay_days') %></h4>
+    <span class="text-gray-400 text-sm"><%= t(".jours_info") %></span>
   </div>
   <div class="panel-body">
     <canvas id="dayChart"></canvas>
@@ -9,23 +9,34 @@
 </div>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    
     const ctx = document.getElementById('dayChart').getContext('2d');
     const productions = <%= raw @productions_summary.to_json %>;
-    const labels = productions.map(p => p.wo_name);
-    const days = productions.map(p => p.day);
-    const workorderQuantities = productions.map(p => p.workorder_quantity);
-    const producedQuantities = productions.map(p => p.produced_quantity);
-    const machineNames = productions.map(p => p.machines.join(', '));
-    const minValue = Math.min(...days, 0);
-    const maxValue = Math.max(...days, 0);
+    const sortedProductions = [...productions].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    const labels = sortedProductions.map(p => {
+      if (p.operation_name) {
+        return `${p.workorder} - ${p.operation_name} (${p.date})`;
+      }
+      return `${p.workorder} (${p.date})`;
+    });
+    
+    const delays = sortedProductions.map(p => p.retard);
+    const plannedQuantities = sortedProductions.map(p => p.quantity_planned);
+    const producedQuantities = sortedProductions.map(p => p.produced_quantity);
+    const workorderProgress = sortedProductions.map(p => p.workorder_progress);
+    const machines = sortedProductions.map(p => p.machine);
+    const operationIds = sortedProductions.map(p => p.operation_id || null);
+    const operationNames = sortedProductions.map(p => p.operation_name || null);
+
+    const minValue = Math.min(...delays, 0);
+    const maxValue = Math.max(...delays, 0);
     const absMax = Math.max(Math.abs(minValue), Math.abs(maxValue));
 
     const data = {
       labels: labels,
       datasets: [{
-        label: "<%= t('.delay_days') %>",
-        data: days,
+        label: "<%= t('.advance_delay_days') %>",
+        data: delays,
         backgroundColor: function(ctx) {
           const value = ctx.raw;
           return value >= 0 ? 'rgba(34,197,94,0.7)' : 'rgba(239,68,68,0.7)';
@@ -43,11 +54,13 @@
           beginAtZero: true,
           title: {
             display: true,
-            text: "<%= t('.delay_days') %>"
+            text: "<%= t('.days') %>"
           },
           grid: {
             color: function(context) {
-              return context.tick.value === 0 ? 'rgba(0,0,0,0.8)' : 'rgba(0,0,0,0.05)';
+              return context.tick.value === 0
+                ? 'rgba(0,0,0,0.8)'
+                : 'rgba(0,0,0,0.05)';
             },
             lineWidth: function(context) {
               return context.tick.value === 0 ? 1.5 : 1;
@@ -55,30 +68,45 @@
           }
         },
         x: {
-          title: {
-            display: true,
-            text: "<%= t('.workorder') %>"
-          }
+          title: { display: true, text: "<%= t('.workorder') %>" },
+          ticks: { maxRotation: 50, minRotation: 50 }
         }
       },
+
       plugins: {
         legend: { display: false },
+
         tooltip: {
           callbacks: {
-            title: (ctx) => `${"<%= t('.workorder') %>"}: ${ctx[0].label}`,
-            label: (ctx) => {
-              const index = ctx.dataIndex;
-              const day = days[index];
-              const planned = workorderQuantities[index];
-              const produced = producedQuantities[index];
-              const machines = machineNames[index];
+            title: (ctx) => {
+              const i = ctx[0].dataIndex;
+              const operationName = operationNames[i];
+              if (operationName) {
+                return `${"<%= t('.workorder') %>"}: ${sortedProductions[i].workorder} - ${operationName}`;
+              }
+              return `${"<%= t('.workorder') %>"}: ${ctx[0].label}`;
+            },
 
-              return [
-                `${"<%= t('.delay_days') %>"}: ${day}`,
-                `${"<%= t('.planned_quantity') %>"}: ${planned}`,
-                `${"<%= t('.produced_quantity') %>"}: ${produced}`,
-                `${"<%= t('.machines') %>"}: ${machines}`
+            label: (ctx) => {
+              const i = ctx.dataIndex;
+              const value = delays[i];
+              const dynamicLabel = value >= 0 ? "<%= t('.advance') %>" : "<%= t('.delay') %>";
+              const tooltipLines = [
+                `${dynamicLabel}: ${value}`,
+                `${"<%= t('.planned_quantity') %>"}: ${plannedQuantities[i]}`,
+                `${"<%= t('.produced_quantity') %>"}: ${producedQuantities[i]}`,
+                `${"<%= t('.workorder_progress') %>"}: ${workorderProgress[i]}%`,
+                `${"<%= t('.machines') %>"}: ${machines[i]}`
               ];
+              
+              if (operationNames[i]) {
+                const operationInfo = operationIds[i] 
+                  ? `${operationNames[i]} (ID: ${operationIds[i]})`
+                  : operationNames[i];
+                tooltipLines.splice(1, 0, `${"<%= t('activerecord.attributes.operation.operation_name', default: 'Operation') %>"}: ${operationInfo}`);
+              }
+              
+              return tooltipLines;
             }
           }
         }

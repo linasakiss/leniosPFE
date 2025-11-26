@@ -69,6 +69,8 @@ Lint/Void:
 # Configuration parameters: CountKeywordArgs.
 Metrics/ParameterLists:
   Max: 6
+  Exclude:
+    - 'app/controllers/bi/manufacturing/areas_controller.rb'
 
 # Offense count: 4
 # Configuration parameters: MinNameLength, AllowNamesEndingInNumbers, AllowedNames, ForbiddenNames.

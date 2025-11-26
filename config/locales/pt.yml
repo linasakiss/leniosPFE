@@ -2468,12 +2468,16 @@ pt:
         compute_machine_metrics_by_shift:
           shift: Shift
         delay_advance_chart:
-          delay_days: Atraso (dias)
+          advance: avanço
+          advance_delay_days: Rastreamento do cronograma da ordem de trabalho
+          days: Dias
+          delay: atraso
           jours_info: 'Dia: é o número total de horas da duração dos turnos'
           machines: Máquinas
           planned_quantity: Quantidade planeada
           produced_quantity: Quantidade produzida
           workorder: Ordem de fabrico
+          workorder_progress: avanço da ordem de trabalho
         detailed_downtime_chart:
           cumulatif_label: cumulativo %
           cumulative_percentage: Percentagem cumulativa

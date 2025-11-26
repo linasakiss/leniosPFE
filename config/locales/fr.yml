@@ -269,7 +269,7 @@ fr:
         duration: Durée
         from: De
         function: Fonction
-        operation_name: Nom de l'opération
+        operation_name: Nom de l opération
         operator_name: Nom de l'opérateur
         present: Présent
         product: Produit
@@ -2468,12 +2468,16 @@ fr:
         compute_machine_metrics_by_shift:
           shift: Shift
         delay_advance_chart:
-          delay_days: Retard (jours)
+          advance: avance
+          advance_delay_days: Suivi du planning des ordres de fabrication
+          days: Jours
+          delay: retard
           jours_info: 'Jour : c’est le nombre d’heures total de durée des shifts'
           machines: Machines
           planned_quantity: Quantité planifiée
           produced_quantity: Quantité produite
           workorder: Ordre de fabrication
+          workorder_progress: progression du OF
         detailed_downtime_chart:
           cumulatif_label: Cumulatif %
           cumulative_percentage: Pourcentage cumulatif

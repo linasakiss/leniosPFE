@@ -96,20 +96,38 @@ module Bi
       end
 
       def production_delay(machines, params)
-        shifts_by_id = Shift.all.index_by(&:id)
-        Production.where(machine_id: machines.map(&:id)).filtred_params(params).includes(:machine).group_by(&:workorder_id).map do |wo_id, prods|
+        duration_shifts = calculate_default_duration_shifts
+        since = params[:since].present? ? params[:since].to_date : nil
+        till = params[:till].present? ? params[:till].to_date : nil
+        results = []
+
+        productions = Production.where(machine_id: machines.map(&:id))
+                                .filtred_params(params)
+                                .includes(:machine, :bom, bom: :operations)
+                                .group_by(&:workorder_id)
+
+        productions.each do |wo_id, prods|
           wo = Workorder.find_by(id: wo_id)
           next unless wo
 
-          shift_time = prods.map(&:shift_id).compact.uniq.sum { |id| shifts_by_id[id]&.duration.to_f }.round(2)
-          machines_data = prods.map do |p|
-            op = OperationsMachine.find_by(operation_id: p.operation_id, machine_id: p.machine_id)
-            { machine_name: p.machine&.name || 'Machine_Deleted', machine_capacity: op&.batch_size.to_f || 0, setup_time: op&.batch_duration.to_f || 0 }
+          quantity_planned = wo.quantity.to_f
+          bom = Bom.find_by(id: prods.first&.bom_id) || wo.bom
+          bom_operations = bom&.operations&.where&.not(operation_type: 'quality_control')
+
+          if bom_operations&.size.to_i > 1
+            process_multi_operation_workorder(wo, prods, bom_operations, quantity_planned,
+                                              duration_shifts, since, till, results)
+          else
+            process_single_operation_workorder(wo, prods, quantity_planned,
+                                               duration_shifts, since, till, results)
           end
-          max_capacity = machines_data.map { |m| m[:machine_capacity] }.compact.max.to_f
-          day = shift_time.positive? && max_capacity.positive? ? ((wo.quantity.to_f - wo.produced_quantity.to_f) / (max_capacity * shift_time)).round(2) : 0
-          { wo_name: wo.beautiful_name, workorder_quantity: wo.quantity.to_f, produced_quantity: wo.produced_quantity.to_f, day: day, machines: machines_data.map { |m| m[:machine_name] }.uniq }
-        end.compact
+        end
+
+        final_results = results.group_by { |r| [r[:workorder], r[:operation_id]] }
+                               .values
+                               .map { |rows| rows.max_by { |r| r[:date] } }
+
+        final_results.reject { |r| r[:retard].to_f.abs <= 0.001 }
       end
 
       def area_machine
@@ -528,6 +546,135 @@ module Bi
               [machine[:machine], shift ? shift[:ooe] : 0]
             end.to_h
           }
+        end
+      end
+
+      def calculate_default_duration_shifts
+        Shift.all
+             .select { |s| s.from.to_date == s.to.to_date }
+             .sum(&:duration)
+      end
+
+      def include_day?(day, since, till)
+        return false if since && day < since
+        return false if till && day > till
+
+        true
+      end
+
+      def progress_percentage(produced, planned)
+        return 0.0 if planned.to_f.zero?
+
+        ((produced / planned) * 100).round(2)
+      end
+
+      def sum_quantity_for_day(prods, day)
+        prods.select { |p| p.date.to_date == day }
+             .sum { |p| p.quantity.to_f }
+      end
+
+      def build_machine_stats(prods, quantity_planned, duration_shifts)
+        machines_data = prods.map do |p|
+          op = OperationsMachine.find_by(operation_id: p.operation_id, machine_id: p.machine_id)
+          {
+            machine_name: p.machine&.name || 'Machine_Deleted',
+            machine_capacity: op&.batch_size.to_f,
+            machine_time: op&.batch_duration.to_f
+          }
+        end
+
+        max_machine = machines_data.max_by { |m| m[:machine_capacity] }
+        return nil unless max_machine
+
+        active_duration_shifts = duration_shifts
+        machine_time = max_machine[:machine_time]
+        quantity_attendue = machine_time.nonzero? ? (max_machine[:machine_capacity] * active_duration_shifts) / machine_time : 0
+        prod_nbr_day_attendue = quantity_attendue.nonzero? ? (quantity_planned / quantity_attendue) : 0
+        start_date = prods.min_by(&:date)&.date&.to_date
+        return nil unless start_date
+
+        {
+          machine_name: max_machine[:machine_name],
+          quantity_attendue: quantity_attendue,
+          start_date: start_date,
+          date_end: prod_nbr_day_attendue > 1 ? (start_date + prod_nbr_day_attendue.ceil - 1) : start_date,
+          current_date: Time.zone.today
+        }
+      end
+
+      def process_multi_operation_workorder(work, prods, bom_operations, quantity_planned,
+                                            duration_shifts, since, till, results)
+        prods_by_operation = prods.group_by(&:operation_id)
+        bom_operations.each do |operation|
+          operation_prods = prods_by_operation[operation.id] || []
+          next if operation_prods.empty?
+
+          process_series(operation_prods, work, quantity_planned,
+                         duration_shifts, since, till, results, operation)
+        end
+      end
+
+      def process_single_operation_workorder(work, prods, quantity_planned,
+                                             duration_shifts, since, till, results)
+        process_series(prods, work, quantity_planned,
+                       duration_shifts, since, till, results, nil)
+      end
+
+      def process_series(prods, work, quantity_planned,
+                         duration_shifts, since, till, results, operation)
+        stats = build_machine_stats(prods, quantity_planned, duration_shifts)
+        return unless stats
+
+        retard_cumule = 0.0
+        produced_quantity = 0.0
+
+        base_payload = {
+          workorder: work.beautiful_name,
+          machine: stats[:machine_name]
+        }
+
+        if operation
+          base_payload[:operation_id] = operation.id
+          base_payload[:operation_name] = operation.name
+        end
+
+        extra_payload = base_payload.dup
+
+        (stats[:start_date]..stats[:date_end]).each do |day|
+          sum_quantity_day = sum_quantity_for_day(prods, day)
+          produced_quantity += sum_quantity_day
+          retard_day = if stats[:quantity_attendue].nonzero?
+                         ((sum_quantity_day - stats[:quantity_attendue]) / stats[:quantity_attendue])
+                       else
+                         0
+                       end
+          retard_cumule += retard_day
+          next unless include_day?(day, since, till)
+
+          results << base_payload.merge(
+            date: day,
+            retard: retard_cumule,
+            quantity_planned: quantity_planned,
+            workorder_progress: progress_percentage(produced_quantity, quantity_planned),
+            produced_quantity: produced_quantity
+          )
+        end
+
+        return unless produced_quantity < quantity_planned && stats[:current_date] > stats[:date_end]
+
+        ((stats[:date_end] + 1)..stats[:current_date]).each do |day|
+          break if work.status == 'completed'
+
+          retard_cumule -= 1
+          next unless include_day?(day, since, till)
+
+          results << extra_payload.merge(
+            date: day,
+            retard: retard_cumule,
+            quantity_planned: quantity_planned,
+            workorder_progress: progress_percentage(produced_quantity, quantity_planned),
+            produced_quantity: produced_quantity
+          )
         end
       end
     end

@@ -2468,12 +2468,16 @@ en:
         compute_machine_metrics_by_shift:
           shift: Shift
         delay_advance_chart:
-          delay_days: Delay (days)
+          advance: Advance
+          advance_delay_days: Workorder Schedule Tracking
+          days: Days
+          delay: Delay
           jours_info: 'Day : the total number of hours for all shifts'
           machines: Machines
           planned_quantity: Planned Quantity
           produced_quantity: Produced Quantity
-          workorder: WorkOrder
+          workorder: Workorder
+          workorder_progress: Workorder Progress
         detailed_downtime_chart:
           cumulatif_label: Cumulative %
           cumulative_percentage: Cumulative percentage
