@@ -120,7 +120,8 @@ de:
         locked: gesperrt
         mail_settings: Mail settings
         name: Name
-        operator_view_production_performances: Vue Opérateur des Performances de Production
+        operator_view_production_performances: Operatoransicht der Produktionsleistung
+        operator_view_quality_rate: Operatoransicht der Qualitätsrate für jeden Arbeitsauftrag
         orders_module: Orders module
         phone_number: Telefonnummer
         production_customization: Produktionsform Anpassen

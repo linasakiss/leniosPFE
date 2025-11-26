@@ -120,7 +120,8 @@ pt:
         locked: bloqueado
         mail_settings: Mail settings
         name: Sobrenome
-        operator_view_production_performances: Desempenho de produção do operador
+        operator_view_production_performances: Visão do Operador sobre o Desempenho da Produção
+        operator_view_quality_rate: Visão do Operador sobre a Taxa de Qualidade de cada Ordem de Trabalho
         orders_module: Orders module
         phone_number: Número de telefone
         production_customization: Customização do formulário de produção

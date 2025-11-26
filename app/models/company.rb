@@ -109,6 +109,7 @@ class Company < ApplicationRecord
 
     # operator view production
     operator_view_production_performances Boolean, default: false
+    operator_view_quality_rate Boolean, default: false
 
     # Downtime planned? from DowntimeCategory
     allow_planned_downtime Boolean, default: false

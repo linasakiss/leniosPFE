@@ -356,6 +356,7 @@ module Manufacturing
       @preview_pdf_path = {}
       @bom = {}
       @last_increment = {}
+      @quality_rate = {}
       @conforming_count = Hash.new { |hash, key| hash[key] = {} }
       @non_conforming_count = Hash.new { |hash, key| hash[key] = {} }
       @value_count = Hash.new { |hash, key| hash[key] = {} }
@@ -363,7 +364,7 @@ module Manufacturing
 
     def preload_machine_associations
       @active_downtime = @machine.downtimes.find_by(status: :active)
-      @production_workorders = Workorder.includes(:bom, :user, :order, product: [:picture_attachment, { operations: :document_attachment }, { boms: :operations }]).where(machine_id: @machine.id, status: %w[production stopping])
+      @production_workorders = Workorder.includes(:bom, :user, :order, :productions, product: [:picture_attachment, { operations: :document_attachment }, { boms: :operations }]).where(machine_id: @machine.id, status: %w[production stopping])
       @pending_workorders = Workorder.includes(:user, { order: :customer }, :product, :machine).where(machine_id: @machine.id, status: 'pending')
     end
 
@@ -372,6 +373,7 @@ module Manufacturing
         valid_boms = work.product.boms.select { |bom| bom.deleted == false }
         default_bom = valid_boms.find { |bom| bom.status == 'active_default' } || valid_boms.find { |bom| bom.status == 'active' }
         prepare_workorder_quality_data(work, default_bom)
+        prepare_workorder_quality_rate(work) if @current_company.operator_view_quality_rate
         extract_paths_for_workorder(work, @machine, default_bom)
         prepare_workorder_visuals(work, default_bom)
         prepare_workorder_paths(work)
@@ -471,6 +473,13 @@ module Manufacturing
       }
       @remaining_quantity_alert[work.id] = (@quantity_type[work.id] == 'Packaging' && @last_production[work.id]&.packaging&.quantity.to_f >= work.remaining_quantity.to_f) ||
                                            (@quantity_type[work.id] == 'Piece' && work.remaining_quantity.to_i == 1)
+    end
+
+    def prepare_workorder_quality_rate(work)
+      total_quantity = work.productions.sum(:quality).to_f
+      count_prod = work.productions.count
+
+      @quality_rate[work.id] = total_quantity / count_prod
     end
 
     def prepare_operator_related_data

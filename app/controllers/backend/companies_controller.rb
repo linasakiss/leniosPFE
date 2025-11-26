@@ -79,6 +79,7 @@ module Backend
         :reports_production_non_conformity_quantity,
         :reports_production_non_conformity_weight,
         :operator_view_production_performances,
+        :operator_view_quality_rate,
         :energy_data_unit,
         :energy_kwh_cost,
         :production_auto_sync_sub_productions_products_stock,

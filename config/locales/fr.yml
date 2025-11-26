@@ -121,6 +121,7 @@ fr:
         mail_settings: Mail settings
         name: Nom
         operator_view_production_performances: Vue Opérateur des Performances de Production
+        operator_view_quality_rate: Vue opérateur du taux de qualité par ordre de fabrication
         orders_module: Orders module
         phone_number: Numero de Telephone
         production_customization: Personnalisation Du Formulaire De Production

@@ -47,7 +47,7 @@
   </div>
   <% if @oee %>
     <div class="grid md:grid-cols-6 px-2">
-        <%= render 'performance_kpis', workorder:  workorder %>
+      <%= render 'performance_kpis', workorder:  workorder %>
     </div>
   <% end %>
   <div class="bg-white rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300 p-5 w-full max-w-md mx-auto">
@@ -59,114 +59,111 @@
       <% else %>
         <div class="product-card-image h-32" style="background-image:url('<%= image_path('portal_core/not-found.png') %>')"></div>
       <% end %>
-
       <div class="flex flex-col justify-center space-y-1 sm:space-y-2">
         <h2 class="text-lg font-semibold text-gray-800 leading-tight">
           <%= workorder.product.name %>
         </h2>
-
         <h3 class="text-sm text-gray-500 font-medium">
           <%= workorder.product.reference %>
         </h3>
-
         <p class="text-sm text-gray-700">
           <%= workorder.beautiful_name %>
         </p>
-
         <div class="pt-3">
           <h2 class="text-4xl sm:text-5xl font-bold text-indigo-600 tracking-tight">
             <%= formatted_number @planned_quantity[workorder.id] %>
           </h2>
         </div>
-      </div>
-    </div>
+    <% if @current_company.operator_view_quality_rate %>
+      <div class="flex items-center justify-center">
+        <div class="w-1/2">   
+          <%= component :gauge, value: formatted_number(@quality_rate[workorder.id]&.round(2) || 0), title: t('activerecord.attributes.production.quality'), icon: 'search', size: 'small' %>
+        </div>
+      </div>  
+    <%end%>     
   </div>
   <% if @remaining_quantity_alert[workorder.id] %>
-            <div class="alert alert-danger small white-text" role="alert">
-              <%= icon('warning') %><br>
+    <div class="alert alert-danger small white-text" role="alert">
+      <%= icon('warning') %><br>
               <%= t('.remaining_quantity_alert') %><br><br>
-              <%= t('.verify_production_details') %>
-            </div>
+      <%= t('.verify_production_details') %>
+    </div>
   <% end %>
 
   <% if @current_company.operator_view_increment_feature %> <!-- increment feature -->
     <%= turbo_frame_tag 'new_production_increment', data: { controller: 'navigate' } do %>
-        <% if @last_production[workorder.id] %>
-          <% if @quantity_type[workorder.id] == 'Packaging' %>
-            <div class="flex justify-center items-center">
-              <div class="dark:bg-gray-700 bg-gray-200 w-max p-4 w-full md:w-auto grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded relative">
-                <div class="absolute top-2 left-2 z-20 group">
-                  <span class="border border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400 rounded-full w-8 h-8 flex items-center justify-center text-xl cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
-                    <%= icon('info') %>
-                  </span>
-                  <div class="absolute left-10 top-0 z-50 hidden group-hover:block bg-white dark:bg-gray-800 text-black dark:text-gray-200 text-sm rounded shadow-lg p-3 w-64 border border-gray-200 dark:border-gray-700 transition-opacity duration-200 ease-in-out opacity-0 group-hover:opacity-100">
-                    <% if @last_increment[workorder.id][:packaging]%>
-                      <p><strong><%= t('.last_increment_by') %>:</strong> <%= @last_increment[workorder.id][:packaging].user&.full_name || 'N/A' %></p>
-                      <p><strong><%= t('.date_time') %>:</strong> <%= l(@last_increment[workorder.id][:packaging].created_at, format: :long) %></p>
-                      <p><strong><%= t('.packaging_quantity') %>:</strong> <%= @last_increment[workorder.id][:packaging].packaging_quantity %></p>
-                      <p><strong><%= t('.quantity_produced') %>:</strong> <%= @last_increment[workorder.id][:packaging].quantity %></p>
-                    <% else %>
-                      <p><%= t('.no_previous_increment') %></p>
-                    <% end %>
-                  </div>
+      <% if @last_production[workorder.id] %>
+        <% if @quantity_type[workorder.id] == 'Packaging' %>
+          <div class="flex justify-center items-center">
+            <div class="dark:bg-gray-700 bg-gray-200 w-max p-4 w-full md:w-auto grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded relative">
+              <div class="absolute top-2 left-2 z-20 group">
+                <span class="border border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400 rounded-full w-8 h-8 flex items-center justify-center text-xl cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                  <%= icon('info') %>
+                </span>
+                <div class="absolute left-10 top-0 z-50 hidden group-hover:block bg-white dark:bg-gray-800 text-black dark:text-gray-200 text-sm rounded shadow-lg p-3 w-64 border border-gray-200 dark:border-gray-700 transition-opacity duration-200 ease-in-out opacity-0 group-hover:opacity-100">
+                  <% if @last_increment[workorder.id][:packaging]%>
+                    <p><strong><%= t('.last_increment_by') %>:</strong> <%= @last_increment[workorder.id][:packaging].user&.full_name || 'N/A' %></p>
+                    <p><strong><%= t('.date_time') %>:</strong> <%= l(@last_increment[workorder.id][:packaging].created_at, format: :long) %></p>
+                    <p><strong><%= t('.packaging_quantity') %>:</strong> <%= @last_increment[workorder.id][:packaging].packaging_quantity %></p>
+                    <p><strong><%= t('.quantity_produced') %>:</strong> <%= @last_increment[workorder.id][:packaging].quantity %></p>
+                  <% else %>
+                    <p><%= t('.no_previous_increment') %></p>
+                  <% end %>
                 </div>
-                <%= component :info_caption, attribute: t('packaging_name'), value: @last_production[workorder.id].packaging&.name || 'N/A' %>
-                <%= render 'packaging_icrement', workorder: workorder %>
               </div>
+              <%= component :info_caption, attribute: t('packaging_name'), value: @last_production[workorder.id].packaging&.name || 'N/A' %>
+              <%= render 'packaging_icrement', workorder: workorder %>
             </div>
-          <% elsif @quantity_type[workorder.id] == 'Piece' %>
-            <div class="flex justify-center items-center">
-              <div class="dark:bg-gray-700 bg-gray-200 md:grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded relative">
-                <div class="absolute top-2 left-2 z-20 group">
-                  <span class="border border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400 rounded-full w-8 h-8 flex items-center justify-center text-xl cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
-                    <%= icon('info') %>
-                  </span>
-                  <div class="absolute left-10 top-0 z-50 hidden group-hover:block bg-white dark:bg-gray-800 text-black dark:text-gray-200 text-sm rounded shadow-lg p-3 w-64 border border-gray-200 dark:border-gray-700 transition-opacity duration-200 ease-in-out opacity-0 group-hover:opacity-100">
-                    <% if @last_increment[workorder.id][:piece] %>
-                      <p><strong><%= t('.last_increment_by') %>:</strong> <%= @last_increment[workorder.id][:piece].user&.full_name || 'N/A' %></p>
-                      <p><strong><%= t('.date_time') %>:</strong> <%= l(@last_increment[workorder.id][:piece].created_at, format: :long) %></p>
-                      <p><strong><%= t('.quantity_produced') %>:</strong> <%= @last_increment[workorder.id][:piece].quantity %></p>
-                    <% else %>
-                      <p><%= t('.no_previous_increment') %></p>
-                    <% end %>
-                  </div>
+          </div>
+        <% elsif @quantity_type[workorder.id] == 'Piece' %>
+          <div class="flex justify-center items-center">
+            <div class="dark:bg-gray-700 bg-gray-200 md:grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded relative">
+              <div class="absolute top-2 left-2 z-20 group">
+                <span class="border border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400 rounded-full w-8 h-8 flex items-center justify-center text-xl cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                  <%= icon('info') %>
+                </span>
+                <div class="absolute left-10 top-0 z-50 hidden group-hover:block bg-white dark:bg-gray-800 text-black dark:text-gray-200 text-sm rounded shadow-lg p-3 w-64 border border-gray-200 dark:border-gray-700 transition-opacity duration-200 ease-in-out opacity-0 group-hover:opacity-100">
+                  <% if @last_increment[workorder.id][:piece] %>
+                    <p><strong><%= t('.last_increment_by') %>:</strong> <%= @last_increment[workorder.id][:piece].user&.full_name || 'N/A' %></p>
+                    <p><strong><%= t('.date_time') %>:</strong> <%= l(@last_increment[workorder.id][:piece].created_at, format: :long) %></p>
+                    <p><strong><%= t('.quantity_produced') %>:</strong> <%= @last_increment[workorder.id][:piece].quantity %></p>
+                  <% else %>
+                    <p><%= t('.no_previous_increment') %></p>
+                  <% end %>
                 </div>
-                <span class="text-2xl dark:text-white text-gray-800"><%= t('activerecord.attributes.production.piece') %></span>
-                <%= render 'packaging_icrement', workorder: workorder %>
               </div>
+              <span class="text-2xl dark:text-white text-gray-800"><%= t('activerecord.attributes.production.piece') %></span>
+              <%= render 'packaging_icrement', workorder: workorder %>
             </div>
-          <% end %>
-        <% else %>
-          <%= link_to t('.start_production'), new_production_increment_operator_view_path(@machine, workorder), data: { turbo_frame_tag: 'new_production_increment' }, class: 'btn blue accent-1' %>
-          <% end %>
+          </div>
+        <% end %>
+      <% else %>
+        <%= link_to t('.start_production'), new_production_increment_operator_view_path(@machine, workorder), data: { turbo_frame_tag: 'new_production_increment' }, class: 'btn blue accent-1' %>
+      <% end %>
     <% end %>
   <% end %>
-
   <% if @stopping_status[workorder.id]  %>
     <div class="alert alert-danger small white-text" role="alert">
       <%= icon('warning') %>
       <h4><%= t('.stop_this_production') %></h4>
     </div>
   <% end %>
-      <% if @op_qualities_by_workorder[workorder.id]  %>
+  <% if @op_qualities_by_workorder[workorder.id]  %>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 p-2 ">
       <%= render partial: 'quality_control_workorder', collection: @op_qualities_by_workorder[workorder.id], as: :item, locals: { workorder: workorder } %>
     </div>
   <% end %>
-    <div>
-      <%= link_to icon('keyboard_backspace'), @to_pending_operator_view_path[workorder.id], method: :put, class: 'btn-floating btn-small waves-effect waves-light grey tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.cancel_production') %>
-
-      <% if @machine.add_production %>
-        <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), @new_production_operator_view_path[workorder.id], class: 'ml-1 btn btn-small light-green waves-effect waves-light', id: 'add_production' %>
-      <% end %>
-
-      <% if @workorder_iteration_path[workorder.id] %>
-        <%= link_to icon('assignment'), @workorder_iteration_path[workorder.id], data: { turbo: false }, class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
-      <% end %>
-
-      <% if @add_batches_path[workorder.id] %>
-        <%= link_to icon('add'), @add_batches_path[workorder.id], class: 'btn-floating tooltipped', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
-      <% end %>
+  <div>
+    <%= link_to icon('keyboard_backspace'), @to_pending_operator_view_path[workorder.id], method: :put, class: 'btn-floating btn-small waves-effect waves-light grey tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.cancel_production') %>
+    <% if @machine.add_production %>
+      <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), @new_production_operator_view_path[workorder.id], class: 'ml-1 btn btn-small light-green waves-effect waves-light', id: 'add_production' %>
+    <% end %>
+    <% if @workorder_iteration_path[workorder.id] %>
+      <%= link_to icon('assignment'), @workorder_iteration_path[workorder.id], data: { turbo: false }, class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
+    <% end %>
+    <% if @add_batches_path[workorder.id] %>
+      <%= link_to icon('add'), @add_batches_path[workorder.id], class: 'btn-floating tooltipped', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
+    <% end %>
   </div>
   <% if @preview_pdf_path[workorder.id] %>
     <%= link_to icon('picture_as_pdf'), @preview_pdf_path[workorder.id], remote: true, class: 'btn-floating btn-flat btn text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>

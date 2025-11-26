@@ -1,291 +1,293 @@
 <% content_for :breadcrumb do %>
-	<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-	<%= bc_link t('backend.breadcrumb.company.configuration') + ' ' + @current_company.name %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.company.configuration') + ' ' + @current_company.name %>
 <% end %>
-
 <div class="panel">
-	<%= turbo_frame_tag @current_company do %>
-		<div class="panel-heading">
-				<h4><%= t('.company_info') %></h4>
-				<div class="action-box">
-					<%= link_to icon('edit'), edit_company_path(@current_company), class: "btn-floating" %>
-				</div>
-		</div>
-		<div class="panel-body">
-			<div class="row">
-				<div class="col m6 s12">
-					<dl class="info-caption">
-						<dt><%= @current_company.name %></dt>
-						<dd><%= t('activerecord.attributes.company.name')%></dd>
-					</dl>
-				</div>
-					<div class="col s6 hide-on-small-only">
-						<dl class="info-caption">
-							<dt class="orange-indicator"><%= @current_company.description %></dt>
-							<dd><%= t('activerecord.attributes.company.description')%></dd>
-						</dl>
-					</div>
-			</div>
-			<div class="center-align">
-				<%= render 'backend/companies/logo', company: @current_company %>
-			</div>
-			<div class="row">
-				<div class="col m6 s12">
-					<dl class="info-caption">
-						<dt><%= "#{@current_company.subdomain}.#{Rails.configuration.x.host.name}" %></dt>
-						<dd>url</dd>
-					</dl>
-				</div>
-				<div class="col m6 s12">
-					<dl class="info-caption">
-						<dt><%= @current_company.locale_lang.upcase %></dt>
-						<dd><%= t('activerecord.attributes.company.locale_lang') %></dd>
-					</dl>
-				</div>
-				<div class="col m6 s12">
-						<dl class="info-caption">
-							<dt><%= @current_company.address.presence || 'N/A' %></dt>
-							<dd><%= t('activerecord.attributes.company.address') %></dd>
-						</dl>
-				</div>
-					<div class="col m6 s12">
-						<dl class="info-caption">
-							<dt><%= @current_company.phone_number.presence || 'N/A' %></dt>
-							<dd><%= t('activerecord.attributes.company.phone_number') %></dd>
-						</dl>
-				</div>
-				<div class="col m6 s12">
-					<dl class="info-caption">
-						<dt><%= @current_company.email.presence || 'N/A' %></dt>
-						<dd><%= t('activerecord.attributes.company.email') %></dd>
-					</dl>
-				</div>
-
-				<div class="col m6 s12">
-					<dl class="info-caption">
-						<dt><%= @current_company.default_currency || 'N/A' %></dt>
-						<dd><%= t('activerecord.attributes.company.default_currency') %></dd>
-					</dl>
-				</div>
-			</div>
-
-			<% if @current_company.company_type.name == 'education' %>
-					<div class="action-box center-align">
-							<%= link_to reinitialize_company_path, class: 'waves-effect waves-light btn red accent-2', "data-confirm": t('.confirm_reinitializing') do %>
-									<i class="material-icons left">restart_alt</i>
-									<%= t('.Reset_All_Data')%>
-							<% end %>
-					</div>
-			<% end %>
-		</div>
-	<% end %>
+  <%= turbo_frame_tag @current_company do %>
+    <div class="panel-heading">
+      <h4><%= t('.company_info') %></h4>
+      <div class="action-box">
+        <%= link_to icon('edit'), edit_company_path(@current_company), class: "btn-floating" %>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @current_company.name %></dt>
+            <dd><%= t('activerecord.attributes.company.name')%></dd>
+          </dl>
+        </div>
+        <div class="col s6 hide-on-small-only">
+          <dl class="info-caption">
+            <dt class="orange-indicator"><%= @current_company.description %></dt>
+            <dd><%= t('activerecord.attributes.company.description')%></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="center-align">
+        <%= render 'backend/companies/logo', company: @current_company %>
+      </div>
+      <div class="row">
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= "#{@current_company.subdomain}.#{Rails.configuration.x.host.name}" %></dt>
+            <dd>url</dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @current_company.locale_lang.upcase %></dt>
+            <dd><%= t('activerecord.attributes.company.locale_lang') %></dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @current_company.address.presence || 'N/A' %></dt>
+            <dd><%= t('activerecord.attributes.company.address') %></dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @current_company.phone_number.presence || 'N/A' %></dt>
+            <dd><%= t('activerecord.attributes.company.phone_number') %></dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @current_company.email.presence || 'N/A' %></dt>
+            <dd><%= t('activerecord.attributes.company.email') %></dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @current_company.default_currency || 'N/A' %></dt>
+            <dd><%= t('activerecord.attributes.company.default_currency') %></dd>
+          </dl>
+        </div>
+      </div>
+      <% if @current_company.company_type.name == 'education' %>
+        <div class="action-box center-align">
+          <%= link_to reinitialize_company_path, class: 'waves-effect waves-light btn red accent-2', "data-confirm": t('.confirm_reinitializing') do %>
+            <i class="material-icons left">restart_alt</i>
+            <%= t('.Reset_All_Data')%>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
 </div>
-
 <div class="panel">
-	<div class="panel-heading">
-		<h4><%= t('activerecord.models.subscription') %></h4>
-	</div>
-	<div class="panel-body">
-		<div class="row">
-			<% if @subscriptions.count > 0 %>
-				<div class="col m6 s12">
-					<dl class="info-caption">
-						<dt class="green-indicator"><%= @subscriptions.last.start_date %></dt>
-						<dd><%= t('activerecord.attributes.subscription.start_date')%></dd>
-					</dl>
-				</div>
-				<div class="col m6 s12">
-					<dl class="info-caption">
-						<dt class="red-indicator"><%= @subscriptions.last.end_date %></dt>
-						<dd><%= t('activerecord.attributes.subscription.end_date')%></dd>
-					</dl>
-				</div>
-		<% else %>
-				<div class="col s12 center-align">
-					<dd><%= t('.no_subscription')%></dd>
-				</div>
-			<% end %>
-		</div>
-	</div>
+  <div class="panel-heading">
+    <h4><%= t('activerecord.models.subscription') %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <% if @subscriptions.count > 0 %>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt class="green-indicator"><%= @subscriptions.last.start_date %></dt>
+            <dd><%= t('activerecord.attributes.subscription.start_date')%></dd>
+          </dl>
+        </div>
+        <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt class="red-indicator"><%= @subscriptions.last.end_date %></dt>
+            <dd><%= t('activerecord.attributes.subscription.end_date')%></dd>
+          </dl>
+        </div>
+      <% else %>
+        <div class="col s12 center-align">
+          <dd><%= t('.no_subscription')%></dd>
+        </div>
+      <% end %>
+    </div>
+  </div>
 </div>
-
 <%= form_for(@current_company) do |f| %>
-	<div class="panel">
-		<div class="panel-heading">
-			<h4><%= t('activerecord.attributes.company.production_customization') %></h4>
-		</div>
-		<div class="panel-body">
-			<div class="row">
-				<div>
-					<label>
-						<%= f.check_box :operator_view_production_performances %>
-						<span><b><%= f.label :operator_view_production_performances %> </b></span>
-					</label>
-				</div>
-				<br>
-				<div>
-					<label>
-						<%= f.check_box :allow_planned_downtime %>
-						<span><b><%= f.label :allow_planned_downtime %> </b></span>
-					</label>
-				</div>
-				<hr class="my-3">
-				<div>
-					<label>
-						<%= f.check_box :reports_production_unit_weight %>
-						<span><b><%= f.label :reports_production_unit_weight %> </b></span>
-					</label>
-				</div>
-				<br>
-				<div>
-					<label>
-						<%= f.check_box :reports_production_total_weight %>
-						<span><b><%= f.label :reports_production_total_weight %> </b></span>
-					</label>
-				</div>
-				<br>
-				<div>
-					<label>
-						<%= f.check_box :reports_production_labor_time %>
-						<span><b><%= f.label :reports_production_labor_time %> </b></span>
-					</label>
-				</div>
-				<br>
-				<div>
-					<label>
-						<%= f.check_box :reports_production_consumed_articles %>
-						<span><b><%= f.label :reports_production_consumed_articles %> </b></span>
-					</label>
-				</div>
-				<br>
-				<div>
-					<label>
-						<%= f.check_box :reports_production_global_waste %>
-						<span><b><%= f.label :reports_production_global_waste %> </b></span>
-					</label>
-				</div>
-				<br>
-				<div>
-					<label>
-						<%= f.check_box :reports_production_non_conformity_quantity %>
-						<span><b><%= f.label :reports_production_non_conformity_quantity %> </b></span>
-					</label>
-				</div>
-				<br>
-				<div>
-					<label>
-						<%= f.check_box :reports_production_non_conformity_weight %>
-						<span><b><%= f.label :reports_production_non_conformity_weight %> </b></span>
-					</label>
-				</div>
-				<br>
-				<div id="operator_view_increment_feature">
-					<label>
-						<%= f.check_box :operator_view_increment_feature, id: 'checkbox_id', disabled: false %>
-						<span><b><%= f.label t('.operator_view_increment_feature') %></b></span>
-					</label>
-				</div>
-				<br>
-				<div>
-					<label>
-						<%= f.check_box :workorder_iteration_feature %>
-						<span><b><%= f.label t('.workorder_iteration_feature') %> </b></span>
-					</label>
-				</div>
-				<br>
-				<div>
-					<label>
-						<%= f.check_box :production_report_validation_feature %>
-						<span><b><%= f.label t('.production_report_validation_feature') %> </b></span>
-					</label>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="panel">
-		<div class="panel-heading">
-			<h4><%= t('activerecord.attributes.company.warehouse_configuration') %></h4>
-		</div>
-		<div class="panel-body">
-			<div class="row">
-				<div>
-					<label>
-						<%= f.check_box :email_reception_for_stock_limits %>
-						<span><b><%= f.label t('.email_reception_for_stock_limits') %> </b></span>
-					</label>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="panel">
-		<div class="panel-heading">
-			<h4><%= t('activerecord.attributes.company.StockPicking') %></h4>
-		</div>
-		<div class="panel-body">
-			<div class="row">
-				<div>
-					<label>
-						<%= f.check_box :stock_picking_view_feature %>
-						<span><b><%= f.label t('.stock_picking_view_feature') %></b></span>
-					</label>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="panel">
-		<div class="panel-heading">
-			<h4><%= t('activerecord.attributes.company.energy_meters_configuration') %></h4>
-		</div>
-		<div class="panel-body">
-			<% if @current_company.connected_factory %>
-				<div class="row">
-					<div class="border border-gray-300 rounded p-4">
-						<div class="flex items-center">
-							<div class="relative ml-4">
-								<span><b><%= f.label :energy_data_unit %> </b></span>
-								<%= f.select :energy_data_unit, options_for_select(['kWh', 'Wh'], @current_company.energy_data_unit) %>
-							</div>
-							<div class="relative ml-4">
-							<span><b><%= f.label :energy_kwh_cost, t('activerecord.attributes.company.energy_kwh_cost') %></span></b>
-							<div class="relative">
-								<%= f.number_field :energy_kwh_cost, value: @current_company.settings['energy_kwh_cost'],step: :any, min: 0 %>
-								<span class="absolute inset-y-0 right-3 pr-2 flex items-center text-gray-600">
-								<%= @current_company.settings['default_currency'] || 'TND' %>
-								</span>
-							</div>
-						</div>
-					</div>
-					<div class="actions">
-						<%= f.submit t('.submit_text'), class: 'btn' %>
-					</div>
-				</div>
-			<% else %>
-				<span> <%= t('.company_not_connected') %> </span>
-				<br>
-			<%end%>
-		</div>
-	</div>
-	<div class="panel">
-		<div class="panel-heading">
-			<h4><%= t('.customized_titles') %></h4>
-		</div>
-		<div class="panel-body">
-			<div class="grid grid-cols-3 gap-4">
-				<% @current_company.production_waste_titles.keys.each do |title| %>
-					<div class="border border-gray-300 rounded p-4">
-						<div class="flex items-center">
-							<div class="relative ml-4">
-								<span><b><%= f.label title %> </b></span>
-								<%= f.text_field title.to_sym %>
-							</div>
-						</div>
-					</div>
-				<% end %>
-			</div>
-			<br>
-			<div class="actions flex justify-center">
-				<%= f.submit t('.submit_text'), class: 'btn', id: 'btn_validate' %>
-			</div>
-		</div>
-	</div>
-<% end %>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('activerecord.attributes.company.production_customization') %></h4>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div>
+          <label>
+            <%= f.check_box :operator_view_production_performances %>
+            <span><b><%= f.label :operator_view_production_performances %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :operator_view_quality_rate %>
+            <span><b><%= f.label :operator_view_quality_rate %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :allow_planned_downtime %>
+            <span><b><%= f.label :allow_planned_downtime %> </b></span>
+          </label>
+        </div>
+        <hr class="my-3">
+        <div>
+          <label>
+            <%= f.check_box :reports_production_unit_weight %>
+            <span><b><%= f.label :reports_production_unit_weight %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :reports_production_total_weight %>
+            <span><b><%= f.label :reports_production_total_weight %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :reports_production_labor_time %>
+            <span><b><%= f.label :reports_production_labor_time %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :reports_production_consumed_articles %>
+            <span><b><%= f.label :reports_production_consumed_articles %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :reports_production_global_waste %>
+            <span><b><%= f.label :reports_production_global_waste %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :reports_production_non_conformity_quantity %>
+            <span><b><%= f.label :reports_production_non_conformity_quantity %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :reports_production_non_conformity_weight %>
+            <span><b><%= f.label :reports_production_non_conformity_weight %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div id="operator_view_increment_feature">
+          <label>
+            <%= f.check_box :operator_view_increment_feature, id: 'checkbox_id', disabled: false %>
+            <span><b><%= f.label t('.operator_view_increment_feature') %></b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :workorder_iteration_feature %>
+            <span><b><%= f.label t('.workorder_iteration_feature') %> </b></span>
+          </label>
+        </div>
+        <br>
+        <div>
+          <label>
+            <%= f.check_box :production_report_validation_feature %>
+            <span><b><%= f.label t('.production_report_validation_feature') %> </b></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('activerecord.attributes.company.warehouse_configuration') %></h4>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div>
+          <label>
+            <%= f.check_box :email_reception_for_stock_limits %>
+            <span><b><%= f.label t('.email_reception_for_stock_limits') %> </b></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('activerecord.attributes.company.StockPicking') %></h4>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div>
+          <label>
+            <%= f.check_box :stock_picking_view_feature %>
+            <span><b><%= f.label t('.stock_picking_view_feature') %></b></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('activerecord.attributes.company.energy_meters_configuration') %></h4>
+    </div>
+    <div class="panel-body">
+      <% if @current_company.connected_factory %>
+        <div class="row">
+          <div class="border border-gray-300 rounded p-4">
+            <div class="flex items-center">
+              <div class="relative ml-4">
+                <span><b><%= f.label :energy_data_unit %> </b></span>
+                <%= f.select :energy_data_unit, options_for_select(['kWh', 'Wh'], @current_company.energy_data_unit) %>
+              </div>
+              <div class="relative ml-4">
+                <span><b><%= f.label :energy_kwh_cost, t('activerecord.attributes.company.energy_kwh_cost') %></span></b>
+                <div class="relative">
+                  <%= f.number_field :energy_kwh_cost, value: @current_company.settings['energy_kwh_cost'],step: :any, min: 0 %>
+                  <span class="absolute inset-y-0 right-3 pr-2 flex items-center text-gray-600">
+                    <%= @current_company.settings['default_currency'] || 'TND' %>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="actions">
+              <%= f.submit t('.submit_text'), class: 'btn' %>
+            </div>
+          </div>
+        <% else %>
+          <span> <%= t('.company_not_connected') %> </span>
+          <br>
+        <%end%>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-heading">
+        <h4><%= t('.customized_titles') %></h4>
+      </div>
+      <div class="panel-body">
+        <div class="grid grid-cols-3 gap-4">
+          <% @current_company.production_waste_titles.keys.each do |title| %>
+            <div class="border border-gray-300 rounded p-4">
+              <div class="flex items-center">
+                <div class="relative ml-4">
+                  <span><b><%= f.label title %> </b></span>
+                  <%= f.text_field title.to_sym %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <br>
+        <div class="actions flex justify-center">
+          <%= f.submit t('.submit_text'), class: 'btn', id: 'btn_validate' %>
+        </div>
+      </div>
+    </div>
+  <% end %>
