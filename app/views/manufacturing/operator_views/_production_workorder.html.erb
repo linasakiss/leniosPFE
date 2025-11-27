@@ -74,13 +74,15 @@
             <%= formatted_number @planned_quantity[workorder.id] %>
           </h2>
         </div>
-    <% if @current_company.operator_view_quality_rate %>
-      <div class="flex items-center justify-center">
-        <div class="w-1/2">   
-          <%= component :gauge, value: formatted_number(@quality_rate[workorder.id]&.round(2) || 0), title: t('activerecord.attributes.production.quality'), icon: 'search', size: 'small' %>
-        </div>
-      </div>  
-    <%end%>     
+        <% if @current_company.operator_view_quality_rate %>
+          <div class="flex items-center justify-center">
+            <div class="w-1/2">   
+              <%= component :gauge, value: formatted_number(@quality_rate[workorder.id]&.round(2) || 0), title: t('activerecord.attributes.production.quality'), icon: 'search', size: 'small' %>
+            </div>
+          </div>  
+        <%end%>    
+      </div>
+    </div>
   </div>
   <% if @remaining_quantity_alert[workorder.id] %>
     <div class="alert alert-danger small white-text" role="alert">
