@@ -190,9 +190,8 @@ module Backend
     def create
       creation_params = transaction_params.except(:next_quality_check_date, :quality_check_validated)
 
-      @transaction = CustomPropertyDecorator.new(
-        @warehouse.transactions.includes(:product, batch: [:product, :batch_group, { warehouse: :printers }]).new(creation_params)
-      )
+      @transaction = CustomPropertyDecorator.new(@warehouse.transactions.includes(:product, batch: [:product, :batch_group, { warehouse: :printers }]).new)
+      @transaction.assign_attributes(creation_params)
       @transaction.transactorable = @transactorable
       @transaction.date = Time.zone.now if creation_params[:date].blank?
 
