@@ -43,7 +43,8 @@
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
         type: 'in',
-        product_id: product.id) %>
+        product_id: product.id,
+        source: 'product_transaction') %>
     </li>
   <% end %>
 </ul>
@@ -53,7 +54,8 @@
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
         type: 'out',
-        product_id: product.id)%>
+        product_id: product.id,
+        source: 'product_transaction')%>
     </li>
   <% end %>
 </ul>

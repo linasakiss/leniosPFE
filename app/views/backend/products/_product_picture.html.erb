@@ -7,7 +7,7 @@
 <% end %>
 
 <% unless local_assigns[:hide_btn] == true %>
-  <div class="file-field input-field absolute -left-1 top-1">
+  <div class="file-field input-field absolute -left-1 top-1 z-10">
  
     <%= form_with url: update_picture_product_path(product), method: :patch, scope: :product, id: "edit-picture-form", class: 'absolute left-3 -bottom-4', local: false do |f| %>
       

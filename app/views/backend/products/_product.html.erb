@@ -1,5 +1,5 @@
 <tr>
-  <td><%= link_to product.name, products_navigator_path(product) %></td>
+  <td><%= link_to product.name, products_navigator_path(product), data:{ turbo:false } %></td>
   <td><%= product.reference.presence || 'N/A' %></td>
   <td>
     <%= t('.raw_material') if product.is_component %>
