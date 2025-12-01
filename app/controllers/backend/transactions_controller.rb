@@ -209,6 +209,33 @@ module Backend
         @transaction.batch_id = params[:transaction][:batch_id]
       end
 
+      if @transaction.transaction_type == 'out'
+        batch = @transaction.batch
+        validated_qty = batch.validated_quantity(@warehouse.id)
+        rejected_qty  = batch.rejected_quantity(@warehouse.id)
+
+        if @transaction.quantity.to_f <= validated_qty
+          params[:allow_rejected_batch_transactions] = true
+
+        else
+          @products = if params[:product_id].present?
+                        Product.where(id: params[:product_id])
+                      elsif params[:type] == 'in'
+                        Product.all
+                      else
+                        @warehouse.products
+                      end
+
+          @orders = Order.where(step: %w[stocked production pending delivered]).includes(:customer)
+          @product = Product.find(params[:product_id]) if params[:product_id].present?
+          @warehouse_batches = Batch.includes(:product, :supplier, transactions: :warehouse).joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+          @warehouse_batches = @warehouse_batches.where(product_id: params[:product_id]) if params[:product_id].present?
+          @transaction.errors.add(:quantity, t('.quantity_exceeds_validated', validated: validated_qty, rejected: rejected_qty))
+
+          return render :new_in_place, status: :unprocessable_entity
+        end
+      end
+
       allow_rejected = ActiveModel::Type::Boolean.new.cast(params[:allow_rejected_batch_transactions])
       if !allow_rejected && @warehouse.transactions.where(batch_id: @transaction.batch_id, quality_check_validated: false).exists?
         return redirect_to @warehouse, alert: t('.batch_failed_quality_check')

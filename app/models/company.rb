@@ -131,6 +131,8 @@ class Company < ApplicationRecord
     # email_reception_for_stock_limits for stock max or stock min
     email_reception_for_stock_limits Boolean, default: false
     receive_weekly_mails Boolean, default: false
+    quality_recheck_feature Boolean, default: false
+    expiration_date_delivery_note Boolean, default: false
 
     # mail_preferences
     user_email Array, default: []

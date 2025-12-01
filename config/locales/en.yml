@@ -1424,9 +1424,11 @@ en:
         confirm_reinitializing: Are you sure?
         customized_titles: Customized titles
         email_reception_for_stock_limits: Email reception for stock alerts (limits / DLC / Quality Recheck)
+        expiration_date_delivery_note: Expiration date in delivery note
         no_subscription: No Subscription is active.
         operator_view_increment_feature: Operator view increment feature
         production_report_validation_feature: Production report validation feature
+        quality_recheck_feature: Quality recheck feature
         stock_picking_view_feature: Stock picking feature
         submit_text: Validate
         workorder_iteration_feature: Workorder iteration feature
@@ -2116,6 +2118,7 @@ en:
         created: Stock movement has been successfully created
         intern_transaction_from: internal transfer of
         intern_transaction_to: internal transfer to
+        quantity_exceeds_validated: 'Insufficient validated quantity: only %{validated} available (%{rejected} rejected).'
       destroy:
         not_admin: This action is not allowed. Administrator role is required!
         notice: Transaction deleted successfully

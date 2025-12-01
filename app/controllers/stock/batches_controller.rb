@@ -14,6 +14,7 @@ module Stock
 
     def index
       @batches = Batch.available.filtred_params(params)
+      @quality_recheck_enabled = current_company.quality_recheck_feature
 
       respond_to do |format|
         format.js

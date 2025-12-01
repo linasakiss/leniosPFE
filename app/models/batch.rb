@@ -127,27 +127,69 @@ class Batch < ApplicationRecord
     "#{number} - #{warehouse_name} - #{product.name} - #{supplier&.name} - A.Q: #{unallocated_quantity} - #{humane_date}"
   end
 
+  def preloaded_transactions_for(warehouse_id = nil)
+    scope = transactions.includes(:warehouse)
+    scope = scope.where(warehouse_id: warehouse_id) if warehouse_id
+    scope
+  end
+
   def name_for_warehouse(warehouse_id)
-    preloaded_transactions = transactions.includes(:warehouse)
-    wh_tx = preloaded_transactions.select { |tx| tx.warehouse_id == warehouse_id }
+    wh_tx = preloaded_transactions_for(warehouse_id)
+    if current_company.quality_recheck_feature
+      validated_in  = wh_tx.select { |tx| tx.transaction_type == 'in' && tx.quality_check_validated != false }.sum(&:quantity)
+      validated_out = wh_tx.select { |tx| tx.transaction_type == 'out' && tx.quality_check_validated != false }.sum(&:quantity)
+      available_qty = (validated_in - validated_out).clamp(0, Float::INFINITY)
+      rejected_qty = wh_tx.select { |tx| tx.quality_check_validated == false }.sum(&:quantity)
+    else
+      in_qty  = wh_tx.select { |tx| tx.transaction_type == 'in' }.sum(&:quantity)
+      out_qty = wh_tx.select { |tx| tx.transaction_type == 'out' }.sum(&:quantity)
+      available_qty = (in_qty - out_qty).clamp(0, Float::INFINITY)
+      rejected_qty = nil
+    end
 
-    in_qty  = wh_tx.select { |tx| tx.transaction_type == 'in'  }.sum(&:quantity)
-    out_qty = wh_tx.select { |tx| tx.transaction_type == 'out' }.sum(&:quantity)
-
-    available_qty = (in_qty - out_qty).clamp(0, Float::INFINITY)
     total_qty = unallocated_quantity
+    qty_text = if current_company.quality_recheck_feature
+                 if available_qty == total_qty
+                   "Q: #{available_qty} - R.Q: #{rejected_qty}"
+                 else
+                   "A.Q: #{available_qty} - T.Q: #{total_qty} - R.Q: #{rejected_qty}"
+                 end
+               elsif available_qty == total_qty
+                 "Q: #{available_qty}"
+               else
+                 "A.Q: #{available_qty} - T.Q: #{total_qty}"
+               end
 
-    qty_text =
-      if available_qty == total_qty
-        "Q: #{available_qty}"
-      else
-        "A.Q: #{available_qty} - T.Q: #{total_qty}"
-      end
-
-    inbound_tx = preloaded_transactions.select { |tx| tx.transaction_type == 'in' }.max_by(&:date)
+    inbound_tx = wh_tx.select { |tx| tx.transaction_type == 'in' }.max_by(&:date)
     warehouse_name = inbound_tx&.warehouse&.name
 
     "#{number} - #{warehouse_name} - #{product.name} - #{supplier&.name} - #{qty_text} - #{humane_date}"
+  end
+
+  def validated_quantity(warehouse_id)
+    wh_tx = preloaded_transactions_for(warehouse_id)
+    in_qty  = wh_tx.select { |tx| tx.transaction_type == 'in' && tx.quality_check_validated != false }.sum(&:quantity)
+    out_qty = wh_tx.select { |tx| tx.transaction_type == 'out' && tx.quality_check_validated != false }.sum(&:quantity)
+    (in_qty - out_qty).clamp(0, Float::INFINITY)
+  end
+
+  def rejected_quantity(warehouse_id)
+    wh_tx = preloaded_transactions_for(warehouse_id)
+    in_qty  = wh_tx.select { |tx| tx.transaction_type == 'in' && tx.quality_check_validated == false }.sum(&:quantity)
+    out_qty = wh_tx.select { |tx| tx.transaction_type == 'out' && tx.quality_check_validated == false }.sum(&:quantity)
+    (in_qty - out_qty).clamp(0, Float::INFINITY)
+  end
+
+  def total_validated_quantity
+    wh_tx = preloaded_transactions_for
+    in_qty  = wh_tx.select { |tx| tx.transaction_type == 'in' && tx.quality_check_validated != false }.sum(&:quantity)
+    out_qty = wh_tx.select { |tx| tx.transaction_type == 'out' && tx.quality_check_validated != false }.sum(&:quantity)
+    (in_qty - out_qty).clamp(0, Float::INFINITY)
+  end
+
+  def total_rejected_quantity
+    wh_tx = preloaded_transactions_for
+    wh_tx.select { |tx| tx.quality_check_validated == false }.sum(&:quantity)
   end
 
   def humane_date

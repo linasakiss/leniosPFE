@@ -23,7 +23,9 @@
                 <% end %>
             </div>
         <% end %>
-        <%= link_to icon('fact_check'), stock_next_quality_checks_path, class: "btn-floating tooltipped", 'data-position': 'bottom', "data-tooltip": t('.next_quality_check')  %>
+        <% if current_company.quality_recheck_feature %>
+            <%= link_to icon('fact_check'), stock_next_quality_checks_path, class: "btn-floating tooltipped", 'data-position': 'bottom', "data-tooltip": t('.next_quality_check')  %>
+        <% end %>
         <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
         <%= render 'partials/subnav_link', path: stock_operator_view_path, text: t('.operator_view'), icon_key: 'settings_overscan' %>
         <div class="print:hidden">

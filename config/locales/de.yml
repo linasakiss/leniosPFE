@@ -1424,9 +1424,11 @@ de:
         confirm_reinitializing: Neuinitialisierung bestätigen ?
         customized_titles: Kundenspezifische Titel
         email_reception_for_stock_limits: E-Mail-Empfang für Bestandswarnungen (Limits/DLC/Qualitätskontrolle)
+        expiration_date_delivery_note: Verfallsdatum im Lieferschein
         no_subscription: Es ist kein Abonnement aktiv.
         operator_view_increment_feature: Funktion zur Erhöhung der Bedieneransicht
         production_report_validation_feature: Funktion zur Validierung von Produktionsberichten
+        quality_recheck_feature: Funktion zur Qualitätsüberprüfung
         stock_picking_view_feature: Funktion zur Aktienauswahl
         submit_text: Bestätigen
         workorder_iteration_feature: Iterationsfunktion für Arbeitsaufträge
@@ -2116,6 +2118,7 @@ de:
         created: Die Lagerbewegung wurde erfolgreich angelegt
         intern_transaction_from: Interner Warentransfer von
         intern_transaction_to: Interner Warentransfer an
+        quantity_exceeds_validated: 'Unzureichende validierte Menge: nur %{validated} verfügbar (%{rejected} abgelehnt).'
       destroy:
         not_admin: Diese Aktion ist nicht zulässig. Administratorrolle wird benötigt!
         notice: Die Transaktion wurde erfolgreich gelöscht.

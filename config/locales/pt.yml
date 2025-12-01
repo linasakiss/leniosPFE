@@ -1424,9 +1424,11 @@ pt:
         confirm_reinitializing: Tem certeza?
         customized_titles: Títulos Personalizados
         email_reception_for_stock_limits: Recepção de e-mail para alertas de ações (limites / DLC / Verificação de qualidade)
+        expiration_date_delivery_note: Nota de entrega com data de validade
         no_subscription: Nenhuma assinatura está ativa.
         operator_view_increment_feature: Função de incremento da vista do operador
         production_report_validation_feature: Recurso de validação de relatório de produção
+        quality_recheck_feature: Recurso de verificação de qualidade
         stock_picking_view_feature: Função de seleção de acções
         submit_text: Validar
         workorder_iteration_feature: Funcionalidade de iteração de ordens de trabalho
@@ -2116,6 +2118,7 @@ pt:
         created: O movimento de mercadorias foi criado com sucesso
         intern_transaction_from: transferência interna de
         intern_transaction_to: transferência interna para
+        quantity_exceeds_validated: 'Quantidade validada insuficiente: apenas %{validated} disponível (%{rejected} rejeitado).'
       destroy:
         not_admin: Esta ação não é permitida. A função de administrador é necessária!
         notice: Transação excluída com sucesso

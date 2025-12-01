@@ -88,6 +88,8 @@ module Backend
         :workorder_iteration_feature,
         :production_report_validation_feature,
         :email_reception_for_stock_limits,
+        :quality_recheck_feature,
+        :expiration_date_delivery_note,
         :stock_picking_view_feature,
         *customized_titles,
         *production_waste_titles,

@@ -197,12 +197,12 @@ ActiveRecord::Schema.define(version: 2025_11_16_023436) do
     t.datetime "created_at", precision: 6
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
+    t.datetime "next_quality_check_date"
+    t.boolean "quality_check_validated"
     t.string "foreign_id"
     t.boolean "image_stock_source", default: false
     t.datetime "image_stock_time"
     t.string "currency"
-    t.boolean "quality_check_validated"
-    t.datetime "next_quality_check_date"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
@@ -1082,8 +1082,8 @@ ActiveRecord::Schema.define(version: 2025_11_16_023436) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
-    t.integer "alert_duration", default: 0, null: false
     t.integer "foreign_id"
+    t.integer "alert_duration", default: 0, null: false
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
