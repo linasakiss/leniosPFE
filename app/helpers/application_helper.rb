@@ -80,7 +80,10 @@ module ApplicationHelper
   end
 
   def formatted_number(number)
-    number_with_delimiter(number&.round(5), delimiter: ' ').concat(' ').gsub(',0 ', '').gsub('.0 ', '') if number.present?
+    return if number.blank?
+
+    formatted = number_with_delimiter(number.round(5), delimiter: ' ').gsub(',0', '').gsub('.0', '').split(' ')
+    safe_join(formatted, "\u00A0")
   end
 
   def greatest_of_array?(array, element)
