@@ -119,7 +119,6 @@ module Frontend
         supplier.email = supplier['email'] if supplier['email']
         supplier.telephone = supplier['telephone'] if supplier['telephone']
         supplier.save if supplier.changed?
-        end
       end
       render json: {}, status: :ok
     end
