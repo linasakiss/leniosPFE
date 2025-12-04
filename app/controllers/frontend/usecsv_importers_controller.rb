@@ -274,7 +274,7 @@ module Frontend
     end
 
     def suppliers_params
-      params.require(:usecsv_importer).permit(rows: %i[name contact_name email telephone])
+      params.require(:usecsv_importer).permit(rows: %i[name contact_name email telephone reference foreign_id])
     end
 
     def switch_tenant_and_adminuser_check
