@@ -109,15 +109,18 @@ module Frontend
     end
 
     def import_suppliers
-      suppliers_params['rows'].map do |supplier|
-        supplier = Supplier.find_or_create_by(name: supplier['name'])
+      suppliers_params['rows'].map do |supplier_data|
+        supplier = Supplier.find_by(name: supplier_data['name']) if supplier_data['name'].present?
+        supplier ||= Supplier.find_by(reference: supplier_data['reference']) if supplier_data['reference'].present?
+        supplier ||= Supplier.new
         supplier.created_at = Time.zone.now if supplier.created_at.nil?
         supplier.updated_at = Time.zone.now if supplier.updated_at.nil?
-        supplier.contact_name = supplier['contact_name'] if supplier['contact_name']
-        supplier.reference = supplier['reference'] if supplier['reference']
-        supplier.foreign_id = supplier['foreign_id'] if supplier['foreign_id']
-        supplier.email = supplier['email'] if supplier['email']
-        supplier.telephone = supplier['telephone'] if supplier['telephone']
+        supplier.contact_name = supplier_data['contact_name'] if supplier_data['contact_name'].present?
+        supplier.reference = supplier_data['reference'] if supplier_data['reference'].present?
+        supplier.name = supplier_data['name'] if supplier_data['name'].present?
+        supplier.foreign_id = supplier_data['foreign_id'] if supplier_data['foreign_id'].present?
+        supplier.email = supplier_data['email'] if supplier_data['email'].present?
+        supplier.telephone = supplier_data['telephone'] if supplier_data['telephone'].present?
         supplier.save if supplier.changed?
       end
       render json: {}, status: :ok
