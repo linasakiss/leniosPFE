@@ -521,6 +521,7 @@ fr:
         portal_url: Lien du portail / shop
         product: Produit
         quantity: Quantité
+        reference: Référence
         telephone: téléphone
         warehouse_id: Entrepôt
       team:
@@ -1622,6 +1623,7 @@ fr:
         sync_finished_products_with_bom: Synchroniser les produits finis avec les Process
         sync_manufacturing_orders: Synchroniser les OFs
         sync_products: Synchroniser les produits vers Leanios
+        sync_suppliers: Synchroniser les fournisseurs vers Swiver
         sync_warehouses: Synchroniser les entrepôts vers Leanios
       update:
         notice: Intégration mise à jour avec succés
@@ -4841,6 +4843,7 @@ fr:
         delete_supplier: Supprimer Fournisseur
         panel_heading: Information Fournisseur
         supplier_transaction: Transaction fournisseur
+        swiver_id: Swiver
       update:
         alert: Un problèmee est survenu, le fournisseur n'a pas été modifié
         notice: Fournisseur a été modifié avec succès

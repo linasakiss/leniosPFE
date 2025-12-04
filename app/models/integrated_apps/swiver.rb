@@ -136,6 +136,8 @@ class Swiver < Integration
       Integrations::Swiver::Flows::SyncWarehouse.new(Apartment::Tenant.current).send_to_leanios(Integrations::Swiver::Warehouse.all(api_key))
     when 'sync_products'
       Integrations::Swiver::Flows::SyncProductsToLeanios.new(Apartment::Tenant.current).send_to_leanios(Integrations::Swiver::Product.all(api_key))
+    when 'sync_suppliers'
+      Integrations::Swiver::Flows::SyncSupplier.new(Apartment::Tenant.current).sync_all_suppliers_to_swiver
     else
       false
     end
@@ -246,4 +248,14 @@ class Swiver < Integration
   # def on_order_update_callbacks(order_id)
   #   Integrations::Swiver::Flows::SyncOrder.new(Apartment::Tenant.current).send_to_swiver(order_id)
   # end
+
+  def on_supplier_create_callbacks(supplier)
+    Integrations::Swiver::Flows::SyncSupplier.new(Apartment::Tenant.current).send_supplier_to_swiver(supplier)
+  end
+
+  def on_supplier_update_callbacks(supplier)
+    return if supplier&.foreign_id.blank?
+
+    Integrations::Swiver::Flows::SyncSupplier.new(Apartment::Tenant.current).update_supplier_in_swiver(supplier)
+  end
 end

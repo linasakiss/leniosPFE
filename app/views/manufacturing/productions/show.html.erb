@@ -250,26 +250,44 @@
         <% end %>
       <% end %>
     </div>
+    <% notice_text = @production.notice.to_s %>
+    <% is_long = notice_text.length > 15 %>
+
+    <% short_text = if is_long
+                      "#{notice_text.first(15)}... <a href='#notice-modal' class='modal-trigger text-blue-600 text-base underline'>View more</a>".html_safe
+                    else
+                      notice_text.presence || 'N/A'
+                    end %>
+
     <div class="row grid print:grid-rows-2 print:grid-flow-col grid-cols-1 md:grid-cols-2 gap-4">
-    <%= component :info_caption, attribute: t('activerecord.attributes.production.notice'), value: @production.notice.presence || 'N/A' %>
-     <% if Swiver.active.any? %>   
       <div>
-        <dl class="info-caption mt-1">
-          <dt style="font-size:20px; text-align:center;">
-            <% if @production.foreign_id.present? && @production.reference.present?  %>
-              <%= image_tag "backend/integrations/swiver.png", 
-                            alt: "Swiver", 
-                            style: "height:48px; display:block; margin:0 auto;" %>
-            <% else %>
-              --
-            <% end %>
-          </dt>
-          <dd style="text-align:center;"><%= t('.supplier_delivery_note_id') %>  <%= @production.foreign_id || '' %></dd>
-          <dd style="text-align:center;"><%= t('.delivery_note_id') %>  <%= @production.reference || '' %></dd>
-        </dl>
+        <%= component :info_caption,attribute: t('activerecord.attributes.production.notice'),value: short_text %>
       </div>
-    <% end %>
-  </div>
+      <div id="notice-modal" class="modal large-modal">
+        <div class="modal-content  !p-7 md:!py-36 ">
+          <h5><%= t('activerecord.attributes.production.notice') %></h5>
+          <p><%= notice_text.presence || 'N/A' %></p>
+        </div>
+        <div class="modal-footer">
+          <a href="#!" class="modal-close btn-flat">Close</a>
+        </div>
+      </div>
+      <% if Swiver.active.any? %>   
+        <div>
+          <dl class="info-caption mt-1">
+            <dt style="font-size:20px; text-align:center;">
+              <% if @production.foreign_id.present? && @production.reference.present?  %>
+                <%= image_tag "backend/integrations/swiver.png", alt: "Swiver", style: "height:48px; display:block; margin:0 auto;" %>
+              <% else %>
+                --
+              <% end %>
+            </dt>
+            <dd style="text-align:center;"><%= t('.supplier_delivery_note_id') %>  <%= @production.foreign_id || '' %></dd>
+            <dd style="text-align:center;"><%= t('.delivery_note_id') %>  <%= @production.reference || '' %></dd>
+          </dl>
+        </div>
+      <% end %>
+    </div>
   </div>
 </div>
 <div class="panel">
@@ -461,4 +479,10 @@
           detail.classList.toggle('hidden');
         });
       }
+      document.addEventListener('turbo:load', function() {
+        $('.modal').modal();
+      });
+      document.addEventListener('DOMContentLoaded', function() {
+        $('.modal').modal();
+      });
     </script>

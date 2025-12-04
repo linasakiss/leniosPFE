@@ -54,7 +54,7 @@
                 <% stock_pickings.each do |stock_picking| %>
                   <tr>
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.product.name %></td>
-                    <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.origin_document_type || 'N/A' %> <%= stock_picking.origin_document_id %></td>
+                    <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.origin_document_type || 'N/A' %></td>
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.origin_document_name %></td>
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.quantity.round(3) %></td>
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg">

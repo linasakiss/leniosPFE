@@ -82,8 +82,10 @@ module ApplicationHelper
   def formatted_number(number)
     return if number.blank?
 
-    formatted = number_with_delimiter(number.round(5), delimiter: ' ').gsub(',0', '').gsub('.0', '').split(' ')
-    safe_join(formatted, "\u00A0")
+    formatted = number_with_delimiter(number.round(5), delimiter: ' ')
+    cleaned = formatted.gsub(/([,.])0+$/, '')
+    parts = cleaned.split(' ')
+    safe_join(parts, "\u00A0")
   end
 
   def greatest_of_array?(array, element)

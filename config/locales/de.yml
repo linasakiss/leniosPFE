@@ -521,6 +521,7 @@ de:
         portal_url: Portal / Shop-Link
         product: Produkt
         quantity: Menge
+        reference: Referenz
         telephone: Telefon
         warehouse_id: Lagerhaus
       team:
@@ -1622,6 +1623,7 @@ de:
         sync_finished_products_with_bom: Fertigprodukte mit Stücklisten synchronisieren
         sync_manufacturing_orders: Fertigungsaufträge synchronisieren
         sync_products: Produkte synchronisieren
+        sync_suppliers: Synchronisierungsanbieter
         sync_warehouses: Lagerhäuser synchronisieren
       update:
         notice: Intégration erfolgreich berabeitet
@@ -4841,6 +4843,7 @@ de:
         delete_supplier: Lieferanten löschen
         panel_heading: Lieferanteninformationen
         supplier_transaction: Lieferanten-Transaktion
+        swiver_id: Swiver
       update:
         alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht geändert
         notice: Der Lieferant wurde erfolgreich gewechselt

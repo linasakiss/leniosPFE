@@ -22,7 +22,7 @@
 				<% elsif Swiver.active.any?%>
 							<%= link_to icon('download', 'left') + t('.sync_warehouses'), execute_action_integration_path(Swiver.active.last, view_action_name: 'sync_warehouses'), method: :post, class:" waves-effect waves-light  hide-on-small-only uppercase py-2 px-8 bottom-0 left-0 rounded-lg bg-transparent border-2 border-blue-500 text-blue-500 dark:text-white hover:bg-blue-500 hover:text-white text-md w-full font-semibold ml-4 mr-4" %>
 							<%= link_to icon('download', 'left') + t('.sync_products'), execute_action_integration_path(Swiver.active.last, view_action_name: 'sync_products'), method: :post, class:" waves-effect waves-light  hide-on-small-only uppercase py-2 px-8 bottom-0 left-0 rounded-lg bg-transparent border-2 border-blue-500 text-blue-500 dark:text-white hover:bg-blue-500 hover:text-white text-md w-full font-semibold ml-4 mr-4" %>
-
+ 							<%= link_to icon('upload', 'left') + t('.sync_suppliers'),execute_action_integration_path(Swiver.active.last, view_action_name: 'sync_suppliers'),method: :post,class:"waves-effect waves-light hide-on-small-only uppercase py-2 px-8 bottom-0 left-0 rounded-lg bg-transparent border-2 border-blue-500 text-blue-500 dark:text-white hover:bg-blue-500 hover:text-white text-md w-full font-semibold ml-4 mr-4" %>
 				<% else %>
 					<div class='panel-body'>
 

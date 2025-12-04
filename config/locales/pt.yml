@@ -521,6 +521,7 @@ pt:
         portal_url: Link do portal/loja
         product: Produtos
         quantity: Quantidade
+        reference: Referência
         telephone: Telefone
         warehouse_id: Armazém
       team:
@@ -1622,6 +1623,7 @@ pt:
         sync_finished_products_with_bom: Sincronizar os produtos acabados com as listas técnicas
         sync_manufacturing_orders: Sincronizar as ordens de produção
         sync_products: Sincronizar produtos
+        sync_suppliers: Fornecedores de sincronização
         sync_warehouses: Sincronizar armazéns
       update:
         notice: Integração atualizada com sucesso
@@ -4841,6 +4843,7 @@ pt:
         delete_supplier: Excluir fornecedor
         panel_heading: Informação do fornecedor
         supplier_transaction: Transação de fornecedor
+        swiver_id: Swiver
       update:
         alert: Ocorreu um problema, o fornecedor não foi modificado
         notice: Fornecedor alterado com sucesso

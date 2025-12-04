@@ -1,5 +1,8 @@
 module Supply
   class SuppliersController < SupplyController
+    skip_before_action :check_company_type, only: %i[new_inplace inplace_create]
+    skip_before_action :check_supply_permissions!, only: %i[new_inplace inplace_create]
+
     before_action :set_customer, only: %i[show edit update destroy]
 
     def index
@@ -67,7 +70,7 @@ module Supply
     private
 
     def supplier_params
-      params.require(:supplier).permit(:name, :contact_name, :telephone, :email, :portal_url)
+      params.require(:supplier).permit(:name, :contact_name, :telephone, :email, :portal_url, :reference)
     end
 
     def set_customer
