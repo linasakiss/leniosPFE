@@ -84,13 +84,15 @@
           <% end %>
         <% end %>
       </div>
-      <% if @product && @product.boms.count > 1 %>
+      <% if @product && @product.boms.active_bom.count > 1 %>
         <% unless @production.status == 'open' %>
           <div class="input-field <%= 'hide ' if @boms&.count == 1 %>">
             <p> <%= f.label :bom %></p>
             <%= f.collection_select :bom_id, @boms, :id, :name, { prompt: true, selected: @production.bom&.id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'bom_id' } %>
           </div>
         <% end %>
+      <% else %>
+        <%= f.hidden_field :bom_id %>
       <% end %>
       <div class="input-field">
         <p> <%= f.label :order %></p>
@@ -234,7 +236,7 @@
         <% end %>
       </ul>
     <% end %>
-    <%= f.hidden_field :test_field, value: @production.id %>
+
     <div class="actions">
       <%= link_to "Back", :back %>
       <%= f.submit class: 'btn', id: 'submit-production', data: { turbo: false } %>

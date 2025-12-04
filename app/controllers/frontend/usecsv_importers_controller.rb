@@ -111,11 +111,13 @@ module Frontend
     def import_suppliers
       suppliers_params['rows'].map do |supplier|
         supplier = Supplier.find_or_create_by(name: supplier['name']) do |s|
-          s.created_at = Time.zone.now
-          s.updated_at = Time.zone.now
-          s.contact_name = supplier['contact_name']
-          s.email = supplier['email']
-          s.telephone = supplier['telephone']
+          s.created_at = Time.zone.now if s.created_at.nil?
+          s.updated_at = Time.zone.now if s.updated_at.nil?
+          s.contact_name = supplier['contact_name'] if supplier['contact_name']
+          s.reference = supplier['reference'] if supplier['reference']
+          s.foreign_id = supplier['foreign_id'] if supplier['foreign_id']
+          s.email = supplier['email'] if supplier['email']
+          s.telephone = supplier['telephone'] if supplier['telephone']
           s.save if s.changed?
         end
       end

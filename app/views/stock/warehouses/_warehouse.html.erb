@@ -32,12 +32,12 @@
             <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full"><%= warehouse[:alert_counts][:alert_count] %></span>
           </span>
         <% elsif warehouse[:alert_counts][:alert_count].to_i > 0 %>
-          <a href="<%= stock_alerts_warehouse_path(@warehouse.id) %>" class="relative inline-flex">
+          <%= link_to stock_alerts_warehouse_path(@warehouse.id), data: { turbo: false }, class: "relative inline-flex" do %>
             <span class="relative inline-flex">
               <i class="material-icons tooltipped ml-2" data-position="top" data-tooltip="<%= "#{warehouse[:alert_counts][:alert_count]} " + t('.active alerts') %>">notifications</i>
               <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full"><%= warehouse[:alert_counts][:alert_count] %></span>
             </span>
-          </a>
+          <% end %>
         <% end %>
       </h3>
       <p class="text-center -mt-5 mb-1"><%= @warehouse.description %></p>
