@@ -123,12 +123,13 @@ module Backend
 
     def destroy
       @product = Product.includes(:boms, boms: %i[associations operations], component_associations: :allocated_products, final_product_associations: :allocated_products).find(params[:id])
+      redirect_path = params[:redirect_to] || overview_products_navigator_index_path
       respond_to do |format|
         if @product.destroy
-          format.html { redirect_to products_url, notice: t('.product_destroyed') }
+          format.html { redirect_to redirect_path, notice: t('.product_destroyed') }
           format.json { head :no_content }
         else
-          format.html { redirect_to products_url, alert: @product.errors.full_messages[0] }
+          format.html { redirect_to redirect_path, alert: @product.errors.full_messages.join(" | ") }
         end
       end
     end

@@ -197,9 +197,9 @@ ActiveRecord::Schema.define(version: 2025_11_16_023436) do
     t.datetime "created_at", precision: 6
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
+    t.string "foreign_id"
     t.datetime "next_quality_check_date"
     t.boolean "quality_check_validated"
-    t.string "foreign_id"
     t.boolean "image_stock_source", default: false
     t.datetime "image_stock_time"
     t.string "currency"

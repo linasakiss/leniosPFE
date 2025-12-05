@@ -2483,21 +2483,18 @@ pt:
           produced_quantity: Quantidade produzida
           workorder: Ordem de fabrico
           workorder_progress: avanço da ordem de trabalho
-        detailed_downtime_chart:
-          cumulatif_label: cumulativo %
-          cumulative_percentage: Percentagem cumulativa
-          downtime_label: tempo de paragem %
-          downtime_percentage: Percentagem de tempo de paragem
-          pareto: Pareto
         downtime_chart_by_category:
           downtime_by_category: Tempo de inatividade por categoria
         downtime_chart_by_issue:
           downtime_by_issue: Tempo de inatividade por problema
           no_downtime_data: Sem dados de tempo de inatividade
         downtime_issues_chart:
+          cumulatif_label: Cumulativo %
           cumulative_percentage: Percentual acumulado de paradas (%)
+          downtime_label: Duração da parada %
           downtime_percentage: Percentual de paradas (%)
           no_data: Sem dados
+          pareto: Análise de Pareto
           pareto_of_downtimes: 'Pareto de paradas '
         index:
           all_product_categories: Todas as categorias

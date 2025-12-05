@@ -15,7 +15,7 @@
     <a class='dropdown-trigger btn red accent-2' href='#' data-target='out-product-<%= product.id %>'><i class='material-icons'>indeterminate_check_box</i></a>
   </td>
   <td>
-    <%= link_to icon('delete'), product, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2", id: "delete_button_#{product.id}" %>
+    <%= link_to icon('delete'), product_path(product, redirect_to: products_path), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2", id: "delete_button_#{product.id}" %>
   </td>
   <td>
     <%= link_to icon('history'), history_product_product_path(product.id), class: "btn-floating", id: "history_button_#{product.id}" %>

@@ -2483,21 +2483,18 @@ fr:
           produced_quantity: Quantité produite
           workorder: Ordre de fabrication
           workorder_progress: progression du OF
-        detailed_downtime_chart:
-          cumulatif_label: Cumulatif %
-          cumulative_percentage: Pourcentage cumulatif
-          downtime_label: Durée d’arrêt %
-          downtime_percentage: Pourcentage de durée d’arrêt
-          pareto: Pareto
         downtime_chart_by_category:
           downtime_by_category: Temps d'arrêt par catégorie
         downtime_chart_by_issue:
           downtime_by_issue: Temps d'arrêt par Type / Machine
           no_downtime_data: Aucune donnée de temps d'arrêt
         downtime_issues_chart:
-          cumulative_percentage: Pourcentage cumulatif des arrêts (%)
-          downtime_percentage: Pourcentage des arrêts (%)
+          cumulatif_label: Cumulatif %
+          cumulative_percentage: Pourcentage cumulatif
+          downtime_label: Durée d’arrêt %
+          downtime_percentage: Pourcentage de durée d’arrêt
           no_data: Pas de données
+          pareto: Analyse de Pareto
           pareto_of_downtimes: 'Diagramme Pareto des temps d''arrêt '
         index:
           all_product_categories: Toutes les catégories

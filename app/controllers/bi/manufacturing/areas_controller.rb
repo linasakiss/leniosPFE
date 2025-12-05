@@ -49,22 +49,23 @@ module Bi
         end
         if is_default_filter
           year_start = Time.zone.local(since.year, 1, 1)
-          year_end   = Time.zone.local(since.year, 12, 31).end_of_day
+          current_month = Time.zone.now.beginning_of_month
 
-          months = base_productions
-                   .where(date: year_start..year_end)
-                   .select("DATE_TRUNC('month', productions.date) AS month")
-                   .group("DATE_TRUNC('month', productions.date)")
-                   .order('month ASC')
-                   .map(&:month)
+          months = []
+          month = year_start.beginning_of_month
+          while month <= current_month
+            months << month
+            month = month.next_month
+          end
         else
           months = []
-          current_month = since.beginning_of_month
-          while current_month <= till.beginning_of_month
-            months << current_month
-            current_month = current_month.next_month
+          month = since.beginning_of_month
+          while month <= till.beginning_of_month
+            months << month
+            month = month.next_month
           end
         end
+
         @machine_trs_trg_data = months.map do |month_start|
           month_end = month_start.next_month
 
@@ -83,16 +84,14 @@ module Bi
             trg_values << [metrics[:ooe], 100].min
           end
 
-          next if trs_values.empty? && trg_values.empty?
-
           {
             month: month_start.strftime('%b %Y'),
-            TRS: trs_values.empty? ? nil : (trs_values.sum / trs_values.size).round(2),
-            TRG: trg_values.empty? ? nil : (trg_values.sum / trg_values.size).round(2),
+            TRS: trs_values.empty? ? 0 : (trs_values.sum / trs_values.size).round(2),
+            TRG: trg_values.empty? ? 0 : (trg_values.sum / trg_values.size).round(2),
             TRS_target: (@machines.map(&:oee).compact.sum.to_f / @machines.size),
             TRG_target: (@machines.map(&:ooe).compact.sum.to_f / @machines.size)
           }
-        end.compact
+        end
       end
 
       def production_delay(machines, params)
@@ -639,12 +638,16 @@ module Bi
         end
 
         extra_payload = base_payload.dup
-
+        produced_quantity_wo = work.produced_quantity.to_f
         (stats[:start_date]..stats[:date_end]).each do |day|
           sum_quantity_day = sum_quantity_for_day(prods, day)
           produced_quantity += sum_quantity_day
           retard_day = if stats[:quantity_attendue].nonzero?
-                         ((sum_quantity_day - stats[:quantity_attendue]) / stats[:quantity_attendue])
+                         if produced_quantity >= work.quantity.to_f
+                           (produced_quantity - work.quantity.to_f) / stats[:quantity_attendue]
+                         else
+                           (produced_quantity - stats[:quantity_attendue]) / stats[:quantity_attendue]
+                         end
                        else
                          0
                        end
@@ -655,7 +658,7 @@ module Bi
             date: day,
             retard: retard_cumule,
             quantity_planned: quantity_planned,
-            workorder_progress: progress_percentage(produced_quantity, quantity_planned),
+            workorder_progress: progress_percentage(produced_quantity_wo, quantity_planned),
             produced_quantity: produced_quantity
           )
         end
@@ -672,7 +675,7 @@ module Bi
             date: day,
             retard: retard_cumule,
             quantity_planned: quantity_planned,
-            workorder_progress: progress_percentage(produced_quantity, quantity_planned),
+            workorder_progress: progress_percentage(produced_quantity_wo, quantity_planned),
             produced_quantity: produced_quantity
           )
         end

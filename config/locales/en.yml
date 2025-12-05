@@ -2483,21 +2483,18 @@ en:
           produced_quantity: Produced Quantity
           workorder: Workorder
           workorder_progress: Workorder Progress
-        detailed_downtime_chart:
-          cumulatif_label: Cumulative %
-          cumulative_percentage: Cumulative percentage
-          downtime_label: Downtime %
-          downtime_percentage: Downtime percentage
-          pareto: Pareto
         downtime_chart_by_category:
           downtime_by_category: Downtime by category / Machine
         downtime_chart_by_issue:
           downtime_by_issue: Downtime by issue / Machine
           no_downtime_data: No downtime data
         downtime_issues_chart:
-          cumulative_percentage: Cumulative downtime percentage (%)
+          cumulatif_label: Cumulative %
+          cumulative_percentage: Cumulative percentage
+          downtime_label: Downtime %
           downtime_percentage: Downtime percentage (%)
           no_data: No data
+          pareto: Pareto Analysis
           pareto_of_downtimes: 'Pareto of Downtimes '
         index:
           all_product_categories: All categories
