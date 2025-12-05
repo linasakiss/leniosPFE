@@ -3,7 +3,7 @@
     <td><%= link_to transaction.product.try(:name), products_navigator_path(transaction.product) %></td>
     <td><%= transaction.batch ? (link_to transaction.batch.number, batch_path(transaction.batch)) : 'N/A' %></td>
     <td><%= l(transaction.date, format: :long, default: '--') %></td>
-    <td><%= transaction.batch&.expiration_date.present? ? l(transaction.batch.expiration_date, format: :short, default: '--') : 'N/A' %></td>
+    <td><%= transaction.batch&.expiration_date.present? ? l(transaction.batch.expiration_date, format: :long, default: '--') : 'N/A' %></td>
     <td><%= formatted_number transaction.quantity %></td>
     <td><%= transaction.batch&.unit_price.present? ? transaction.batch.unit_price&.round(3) : 'N/A' %></td>
     <td><%= transaction_type_icon(transaction.transaction_type) %></td>

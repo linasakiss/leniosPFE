@@ -110,8 +110,8 @@ module Frontend
 
     def import_suppliers
       suppliers_params['rows'].map do |supplier_data|
-        supplier = Supplier.find_by(name: supplier_data['name']) if supplier_data['name'].present?
-        supplier ||= Supplier.find_by(reference: supplier_data['reference']) if supplier_data['reference'].present?
+        supplier = Supplier.find_by(reference: supplier_data['reference']) if supplier_data['reference'].present?
+        supplier ||= Supplier.find_by(name: supplier_data['name']) if supplier_data['name'].present?
         supplier ||= Supplier.new
         supplier.created_at = Time.zone.now if supplier.created_at.nil?
         supplier.updated_at = Time.zone.now if supplier.updated_at.nil?

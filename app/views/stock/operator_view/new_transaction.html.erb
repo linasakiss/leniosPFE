@@ -85,11 +85,21 @@
             <%= f.collection_select :warehouse_id, @warehouses, :id, :name, {prompt: t('.select_warehouse'), selected: @transaction.warehouse_id || @product&.default_warehouse_id }, class: 'select2 browser-default', id: 'warehouse-select8', required: true  %>
           </div>
         <% end %>
-        <div class="input-field mt-6" >
-          <%= f.label :quantity %>
-          <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true, autofocus: true, class:'active' %>
+        <div class="row">
+          <div class="col s12 m6">
+            <div class="input-field mt-6" >
+              <%= f.label :quantity %>
+              <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true, autofocus: true, class:'active' %>
+            </div>
+          </div>
+          <div class="col s12 m6">
+            <div class="input-field" >
+              <i class="material-icons prefix">date_range</i>
+              <%= f.label :date,nil ,class: 'active' %>
+              <%= f.text_field :date, class: 'datepicker', autofocus: true, id: 'datetime' %>
+            </div>
+          </div>
         </div>
-
         <%= f.hidden_field :transaction_type, value: params[:transaction_type] , id:'transaction_type' %>
 
         <div class="input-field" >
