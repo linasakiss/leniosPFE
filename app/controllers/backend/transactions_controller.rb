@@ -27,9 +27,9 @@ module Backend
     end
 
     def deleted_transaction
-      @product = Product.find(params[:id])
       version = PaperTrail::Version.find(params[:version_id])
       @transaction = version.reify
+      @product = @transaction.product
       @versions = @transaction.versions.includes(:item)
     end
 
