@@ -142,7 +142,7 @@ module Manufacturing
       @productions = Production.all.includes(:product, operation: :product).order(date: :desc)
       @packagings = @workorder.product.packagings.select(:id, :name)
       @batch_group.number ||= @batch_group.number_from_id
-      @batches = Batch.where(batch_group_id: [nil, @batch_group.id]).includes(:product, :supplier).select(:id, :number, :product_id, :supplier_id, :quantity, :locked_quantity, :production_date, :expiration_date)
+      @batches = Batch.where(batch_group_id: [nil, @batch_group.id]).includes(:product, :supplier).select(:id, :number, :product_id, :supplier_id, :quantity, :locked_quantity, :production_date, :expiration_date, :image_stock_source, :image_stock_time)
       @product_id = @batch_group.product_id || @workorder.product.id
 
       return if params[:production_ids].blank?

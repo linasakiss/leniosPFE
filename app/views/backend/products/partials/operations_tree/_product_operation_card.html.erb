@@ -8,7 +8,7 @@
 
       <span class="text-xs"><%= used_operation&.name %></span>
       <span class="card-title block whitespace-normal break-words"><%= product.name %></span>
-      <%= content_tag :span,"#{formatted_number(local_assigns[:quantity].round(3))} #{local_assigns[:association]&.unit}", class: 'text-2xl block whitespace-normal break-words' %>
+      <%= content_tag :span,"#{(local_assigns[:quantity].display_normal)} #{local_assigns[:association]&.unit}", class: 'text-2xl block whitespace-normal break-words' %>
       <% if used_operation&.operations_machines&.any? && local_assigns[:quantity] %>
       <% used_operation.operations_machines.each do |operation_machine| %>
       <dl class="info-caption d-inline p-1">

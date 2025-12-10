@@ -129,7 +129,7 @@ module Backend
           format.html { redirect_to redirect_path, notice: t('.product_destroyed') }
           format.json { head :no_content }
         else
-          format.html { redirect_to redirect_path, alert: @product.errors.full_messages.join(" | ") }
+          format.html { redirect_to redirect_path, alert: @product.errors.full_messages.join(' | ') }
         end
       end
     end
