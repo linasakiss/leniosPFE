@@ -377,15 +377,15 @@ class Transaction < ApplicationRecord
   end
 
   def visual_quantity
-    return quantity unless transaction_type == 'in' && batch_id.present? && warehouse_id.present?
+    return quantity unless transaction_type == 'in'
 
-    batch_with_tx = Batch.includes(transactions: :warehouse).find(batch_id)
-
-    out_qty = batch_with_tx.transactions.select do |tx|
-      tx.transaction_type == 'out' && tx.warehouse_id == warehouse_id
-    end.sum(&:quantity)
-
-    (quantity - out_qty).clamp(0, Float::INFINITY)
+    in_txs = Transaction.where(batch_id: batch_id, warehouse_id: warehouse_id, transaction_type: 'in').order(:created_at)
+    total_in = 0
+    in_txs.each do |tx|
+      total_in += tx.quantity
+      out_qty = tx.batch.transactions.where(transaction_type: 'out', warehouse_id: warehouse_id).sum(&:quantity)
+      return (total_in - out_qty).clamp(0, Float::INFINITY) if tx.id == id
+    end
   end
 
   private

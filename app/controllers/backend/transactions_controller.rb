@@ -211,28 +211,30 @@ module Backend
 
       if @transaction.transaction_type == 'out'
         batch = @transaction.batch
-        validated_qty = batch.validated_quantity(@warehouse.id)
-        rejected_qty  = batch.rejected_quantity(@warehouse.id)
 
-        if @transaction.quantity.to_f <= validated_qty
-          params[:allow_rejected_batch_transactions] = true
+        validated_qty = batch&.validated_quantity(@warehouse.id) || 0
+        rejected_qty  = batch&.rejected_quantity(@warehouse.id)  || 0
 
-        else
-          @products = if params[:product_id].present?
-                        Product.where(id: params[:product_id])
-                      elsif params[:type] == 'in'
-                        Product.all
-                      else
-                        @warehouse.products
-                      end
+        if current_company.quality_recheck_feature
+          if @transaction.quantity.to_f <= validated_qty
+            params[:allow_rejected_batch_transactions] = true
 
-          @orders = Order.where(step: %w[stocked production pending delivered]).includes(:customer)
-          @product = Product.find(params[:product_id]) if params[:product_id].present?
-          @warehouse_batches = Batch.includes(:product, :supplier, transactions: :warehouse).joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
-          @warehouse_batches = @warehouse_batches.where(product_id: params[:product_id]) if params[:product_id].present?
-          @transaction.errors.add(:quantity, t('.quantity_exceeds_validated', validated: validated_qty, rejected: rejected_qty))
+          else
+            @products = if params[:product_id].present?
+                          Product.where(id: params[:product_id])
+                        elsif params[:type] == 'in'
+                          Product.all
+                        else
+                          @warehouse.products
+                        end
 
-          return render :new_in_place, status: :unprocessable_entity
+            @orders = Order.where(step: %w[stocked production pending delivered]).includes(:customer)
+            @product = Product.find(params[:product_id]) if params[:product_id].present?
+            @warehouse_batches = Batch.includes(:product, :supplier, transactions: :warehouse).joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+            @warehouse_batches = @warehouse_batches.where(product_id: params[:product_id]) if params[:product_id].present?
+            @transaction.errors.add(:quantity, t('.quantity_exceeds_validated', validated: validated_qty, rejected: rejected_qty))
+            return render :new_in_place, status: :unprocessable_entity
+          end
         end
       end
 
