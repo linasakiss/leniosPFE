@@ -18,6 +18,6 @@ class AssociationSerializer < ActiveModel::Serializer
   end
 
   def required_quantity
-    object.bom.product.all_required_qty_component_references_recursion(object.bom, 1).to_json
+    object.bom.product.required_row_materials_first_level(object.bom, 1).to_json
   end
 end

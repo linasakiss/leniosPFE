@@ -274,8 +274,7 @@ module Backend
     end
 
     def export_products_with_boms_excel
-      @products = Product.includes(boms: { associations: :component }).to_a.sort_by { |p| [p.reference.blank? ? 1 : 0, p.reference.to_s] }
-
+      @products = Product.ordered_by_reference.filtred_params(params).includes(default_bom: { associations: :component }, active_bom: { associations: :component })
       respond_to do |format|
         format.xlsx do
           render xlsx: 'export_products_with_boms_excel',

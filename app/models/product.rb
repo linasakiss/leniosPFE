@@ -46,6 +46,8 @@ class Product < ApplicationRecord
 
   belongs_to :foreign_portal, class_name: 'Portal', optional: true
   belongs_to :default_warehouse, class_name: 'Warehouse', optional: true
+  has_one :default_bom, -> { default_bom }, class_name: 'Bom', dependent: :destroy, inverse_of: :product
+  has_one :active_bom, -> { active_bom }, class_name: 'Bom', dependent: :destroy, inverse_of: :product
 
   # Deprecated
   belongs_to :company, optional: true
@@ -87,6 +89,10 @@ class Product < ApplicationRecord
     result = result.where(production_id: params[:production_id]) if params[:production_id]
 
     result
+  end
+
+  def self.ordered_by_reference
+    unscope(:order).order(Arel.sql("CASE WHEN reference IS NULL OR reference = '' THEN 1 ELSE 0 END ASC, reference ASC"))
   end
 
   def generate_uuid
@@ -203,6 +209,15 @@ class Product < ApplicationRecord
     all_required_qty_component_refs_recursion(bom, quantity).flatten.compact.group_by { |ingredient| ingredient.keys.first }.transform_values { |values| values.sum { |hash| hash.values.first.to_f } }
   end
 
+  def required_row_materials_first_level(bom, quantity)
+    return {} if bom.associations.blank?
+
+    bom.associations&.order(:id)&.map do |associ|
+      required_quantity = quantity * associ.proportion.to_f
+      { associ.component.reference => required_quantity }
+    end&.flatten&.compact
+  end
+
   def all_operations_recursion
     default_bom.components.map do |component|
       component.all_operations_recursion << component.default_operation&.name
@@ -268,10 +283,6 @@ class Product < ApplicationRecord
     p = Integrations::Odoo::Models::Product.all.find { |pr| pr.id == reference.to_i } if reference.present?
     p = Integrations::Odoo::Models::Product.archived.find { |pr| pr.id == reference.to_i } if p.blank?
     p
-  end
-
-  def default_bom
-    boms.default_bom&.first || boms.active_bom&.first
   end
 
   def bom_by_id(bom_id)

@@ -31,7 +31,7 @@ class Serverless < Integration
   end
 
   def headers
-    { 'Authorization' => authorization.to_s, 'Content-Type' => 'application/json' }
+    { 'Authorization' => authorization.to_s, 'Content-Type' => 'application/json', tenant_name: Apartment::Tenant.current }
   end
 
   def on_bom_update_callbacks(object)
@@ -52,7 +52,7 @@ class Serverless < Integration
 
   def on_production_create_callbacks(object)
     Faraday.post(production_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if production_created_web_hook_url.present?
-    Faraday.post(operating_time_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if operating_time_created_web_hook_url.present?
+    # Faraday.post(operating_time_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if operating_time_created_web_hook_url.present?
   end
 
   def on_production_update_callbacks(object)
