@@ -165,9 +165,8 @@ class Transaction < ApplicationRecord
     return (current_scope || self) if params.nil?
 
     result = current_scope || self
-
     if params[:search].present?
-      result = result.joins(:warehouse, :product, :user).where('products.name ILIKE :search OR users.firstname ILIKE :search OR warehouses.name ILIKE :search OR transactions.note ILIKE :search', search: "%#{params[:search].strip}%")
+      result = result.left_joins(:warehouse, :product, :user).where('products.name ILIKE :search OR users.firstname ILIKE :search OR warehouses.name ILIKE :search OR transactions.note ILIKE :search', search: "%#{params[:search].strip}%")
     end
 
     result = result.includes(:warehouse, :product, :user)

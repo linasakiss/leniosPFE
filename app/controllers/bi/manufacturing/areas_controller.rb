@@ -640,6 +640,8 @@ module Bi
         extra_payload = base_payload.dup
         produced_quantity_wo = work.produced_quantity.to_f
         (stats[:start_date]..stats[:date_end]).each do |day|
+          break if work.status != 'production'
+
           sum_quantity_day = sum_quantity_for_day(prods, day)
           produced_quantity += sum_quantity_day
           retard_day = if stats[:quantity_attendue].nonzero?
@@ -666,7 +668,7 @@ module Bi
         return unless produced_quantity < quantity_planned && stats[:current_date] > stats[:date_end]
 
         ((stats[:date_end] + 1)..stats[:current_date]).each do |day|
-          break if work.status == 'completed'
+          break if work.status != 'production'
 
           retard_cumule -= 1
           next unless include_day?(day, since, till)
