@@ -3742,6 +3742,12 @@ de:
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
       index:
         export: Exportieren
+      iterations:
+        allocated_products: Zugewiesene Produkte
+        product_name: Produktname
+        product_reference: Produktreferenz
+        quantity: Menge
+        workorder: Arbeitsauftragsnummer
       machine:
         add_downtime: Pause
         add_production: Produktion hinzufügen
@@ -4867,3 +4873,7 @@ de:
       order_notice4: Die Bestellung wurde erfolgreich geändert
       order_notice5: Die Bestellung wurde erfolgreich entfernt
   wastable_quantity: Abbaubare Menge
+  workorders:
+    allocated_products:
+      count: Count
+    iteration: Iteration

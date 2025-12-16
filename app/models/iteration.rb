@@ -10,6 +10,10 @@ class Iteration < ApplicationRecord
     workorder.iterations.where('id > ?', id).order(id: :asc).any? ? false : true
   end
 
+  def number
+    workorder.iterations.pluck(:id).index(id).to_i + 1
+  end
+
   # check allocation for an iteration
   def check_allocation(component_id)
     association = workorder.product.default_bom.associations.where.not(order: nil).find_by(bom_id: workorder.product.default_bom.id, final_product_id: workorder.product.id, component_id: component_id)

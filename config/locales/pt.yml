@@ -3742,6 +3742,12 @@ pt:
         notice: A ordem de produção foi excluída com sucesso
       index:
         export: Exportar
+      iterations:
+        allocated_products: Produtos alocados
+        product_name: Nome do produto
+        product_reference: Referência do produto
+        quantity: Quantidade
+        workorder: Número da ordem de produção
       machine:
         add_downtime: Intervalo
         add_production: Adicionar produção
@@ -4867,3 +4873,7 @@ pt:
       order_notice4: O pedido foi modificado com sucesso
       order_notice5: O pedido foi excluído
   wastable_quantity: Quantidade desperdiçável
+  workorders:
+    allocated_products:
+      count: Count
+    iteration: Iteration

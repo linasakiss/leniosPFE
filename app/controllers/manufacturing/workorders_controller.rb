@@ -1,7 +1,7 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :set_workorder, only: %i[workorder_list_action auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration]
+    before_action :set_workorder, only: %i[workorder_list_action auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration iterations]
 
     before_action :find_production, only: %i[edit_production update_production]
 
@@ -155,6 +155,10 @@ module Manufacturing
       version = PaperTrail::Version.find(params[:version_id])
       @workorder = version.reify
       @versions = @workorder.versions.includes(:item)
+    end
+
+    def iterations
+      @iterations = @workorder.iterations.includes(:allocated_products).order(id: :asc)
     end
 
     def production_board

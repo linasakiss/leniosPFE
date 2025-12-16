@@ -1,0 +1,72 @@
+<div class="panel full-height-scrollable-column p-4">
+  <!-- Workorder Header -->
+  <div class="panel-heading mt-6 mb-4">
+    <h3 class="text-3xl font-bold text-gray-800">
+      <%= t('.allocated_products') %>
+    </h3>
+  </div>
+  <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+    <div>
+      <p class="opacity-70"><%= t('.product_name') %></p>
+      <p class="font-semibold text-lg"><%= @workorder.product.name %></p>
+    </div>
+    <div>
+      <p class="opacity-70"><%= t('.product_reference') %></p>
+      <p class="font-semibold text-lg"><%= @workorder.product.reference %></p>
+    </div>
+    <div>
+      <p class="opacity-70"><%= t('.workorder') %></p>
+      <p class="font-semibold text-lg"><%= @workorder.beautiful_name %></p>
+    </div>
+  </div>
+  <!-- Allocated Products by Iteration -->
+  <div class="space-y-6">
+    <% @workorder.iterations.each_with_index do |iteration, index| %>
+      <%= next if iteration.allocated_products.empty? %>
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+        <!-- Iteration Header -->
+        <div class="bg-gray-50 px-6 py-4 flex items-center justify-between">
+          <h3 class="font-semibold text-gray-700">
+            <%= t('workorders.iteration') %> <%= iteration.number%>
+          </h3>
+          <span class="text-xs text-gray-500">
+            <%= t('workorders.allocated_products.count') %>
+          </span>
+        </div>
+        <!-- Allocated Products Table -->
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-white sticky top-0">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <%= t('.product_name') %>
+                </th>
+                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <%= t('.product_reference') %>
+                </th>
+                <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  <%= t('.quantity') %>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-100">
+              <% iteration.allocated_products.each do |allocated| %>
+                <tr class="hover:bg-indigo-50 transition">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">
+                    <%= allocated.product.name %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <%= allocated.product.reference %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-semibold text-indigo-600">
+                    <%= number_with_precision(allocated.quantity, precision: 3) %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

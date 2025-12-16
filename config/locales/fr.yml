@@ -3742,6 +3742,12 @@ fr:
         notice: L'Ordre de fabrication a été supprimer avec succès
       index:
         export: Exporter
+      iterations:
+        allocated_products: Produits alloués
+        product_name: Nom du produit
+        product_reference: Référence produit
+        quantity: Quantité
+        workorder: Numéro d’ordre de fabrication
       machine:
         add_downtime: Temps d'arret
         add_production: Ajouter une production
@@ -4867,3 +4873,7 @@ fr:
       order_notice4: La Commande a été modifiée avec succèss
       order_notice5: La commande a été supprimée
   wastable_quantity: Quantité Déchet
+  workorders:
+    allocated_products:
+      count: Count
+    iteration: Iteration

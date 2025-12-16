@@ -3742,6 +3742,12 @@ en:
         notice: Production Order has been successfully deleted
       index:
         export: Export
+      iterations:
+        allocated_products: Allocated products
+        product_name: Product name
+        product_reference: Product reference
+        quantity: Quantity
+        workorder: Workorder
       machine:
         add_downtime: Downtime
         add_production: Add production
@@ -4867,3 +4873,7 @@ en:
       order_notice4: The Order has been modified successfully
       order_notice5: The order has been deleted
   wastable_quantity: Qty Wastable
+  workorders:
+    allocated_products:
+      count: Count
+    iteration: Iteration

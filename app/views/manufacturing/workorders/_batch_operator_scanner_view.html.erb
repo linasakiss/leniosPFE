@@ -66,6 +66,7 @@
           <%= link_to icon('add_circle_outline'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: "btn-floating bg-green-500 m-4 pulse" %>      
         </div>
       <% end %>
+      <%= link_to icon('history'), workorder_iterations_path(@workorder), class: "btn-floating bg-blue-500 m-4" %>      
     <% end %>
 
     <div>
@@ -74,7 +75,7 @@
       <%elsif @current_company.features['stock_picking_view_feature']%>
       <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-auto mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
       <% end %>
-      <%= link_to icon('sync'), sync_workorder_required_raw_material_stock_products_path(workorder_id: @workorder.id), data: { confirm: t('.confirmation_message') }, class: "btn-floating  ml-auto mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.sync_raw_marterial_stock') %>
+      <%= link_to icon('sync'), sync_workorder_required_raw_material_stock_products_path(workorder_id: @workorder.id), data: { confirm: t('.confirmation_message') }, class: "btn-floating  ml-auto mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.sync_raw_marterial_stock') if Serverless.active.any? %>
     </div>
   </div>
 

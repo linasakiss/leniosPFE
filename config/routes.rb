@@ -821,6 +821,7 @@ Rails.application.routes.draw do
       put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'
       get 'workorder_components', to: 'workorders#workorder_components', format: :js
       get 'iterations/:id/check_previous_allocations', to: 'iterations#check_previous_allocations', as: :check_previous_allocations
+      get 'workorders/:id/iterations', to: 'workorders#iterations', as: :workorder_iterations
     end
 
     namespace :stock do
