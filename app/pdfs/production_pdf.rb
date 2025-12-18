@@ -43,7 +43,7 @@ class ProductionPdf < Prawn::Document
 
   def details_section(production)
     table_data = [
-      [I18n.t('activerecord.pdfs.production_pdf.workorder'), production.workorder&.number || '-'],
+      [I18n.t('activerecord.pdfs.production_pdf.workorder'), production.beautiful_name || '-'],
       (production.order ? [I18n.t('activerecord.pdfs.production_pdf.order'), production.order.beautiful_number || '-'] : nil),
       [I18n.t('activerecord.pdfs.production_pdf.machine'), production.machine&.name || '-'],
       [I18n.t('activerecord.pdfs.production_pdf.responsible'), production.user&.full_name || '-'],

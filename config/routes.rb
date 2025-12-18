@@ -777,6 +777,7 @@ Rails.application.routes.draw do
           delete 'production_operator_scanner'
           get 'workorder_iteration'
           patch 'assign_next_iteration'
+          patch 'assign_previous_iteration'
         end
 
         collection do

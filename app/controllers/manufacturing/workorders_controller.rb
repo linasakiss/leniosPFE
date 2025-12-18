@@ -1,7 +1,7 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :set_workorder, only: %i[workorder_list_action auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration iterations]
+    before_action :set_workorder, only: %i[workorder_list_action auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration assign_previous_iteration iterations]
 
     before_action :find_production, only: %i[edit_production update_production]
 
@@ -64,6 +64,9 @@ module Manufacturing
       @packaging = Packaging.find_by(product_id: @workorder.product_id)
       @scales = Scale.all
       @machines = Machine.undeleted_machine
+      current_iteration = Iteration.find(@workorder.current_iteration_id)
+      @is_first_iteration = current_iteration.first_iteration?
+      @is_last_iteration = current_iteration.last_iteration?
 
       @machine = @workorder.machine
       @scale = @machine&.scales&.first
@@ -103,6 +106,7 @@ module Manufacturing
 
       @allocated_products = current_iteration.allocated_products
       @is_last_iteration = current_iteration.last_iteration?
+      @is_first_iteration = current_iteration.first_iteration?
     end
 
     def assign_next_iteration
@@ -114,6 +118,19 @@ module Manufacturing
         @is_last_iteration = next_iteration.last_iteration?
       else
         @is_last_iteration = true
+      end
+
+      redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder)
+    end
+
+    def assign_previous_iteration
+      current_iteration = Iteration.find(@workorder.current_iteration_id)
+      previous_iteration = current_iteration.previous_iteration
+      if previous_iteration
+        @workorder.update_column(:current_iteration_id, previous_iteration.id)
+        @is_last_iteration = previous_iteration.last_iteration?
+      else
+        @is_last_iteration = false
       end
 
       redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder)

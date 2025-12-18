@@ -6,8 +6,16 @@ class Iteration < ApplicationRecord
     workorder.iterations.where('id > ?', id).order(id: :asc).first
   end
 
+  def previous_iteration
+    workorder.iterations.where('id < ?', id).order(id: :desc).first
+  end
+
   def last_iteration?
     workorder.iterations.where('id > ?', id).order(id: :asc).any? ? false : true
+  end
+
+  def first_iteration?
+    workorder.iterations.where('id < ?', id).order(id: :desc).any? ? false : true
   end
 
   def number

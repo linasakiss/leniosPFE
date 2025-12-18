@@ -61,10 +61,12 @@
         </div>
       <% end %>
 
+      <% unless @is_first_iteration %>
+        <%= link_to icon('indeterminate_check_box'), assign_previous_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: "btn-floating bg-red-500 m-4 pulse" %>      
+      <% end %>
+
       <% unless @is_last_iteration %>
-        <div class="">
-          <%= link_to icon('add_circle_outline'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: "btn-floating bg-green-500 m-4 pulse" %>      
-        </div>
+        <%= link_to icon('add_circle_outline'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: "btn-floating bg-green-500 m-4 pulse" %>      
       <% end %>
       <%= link_to icon('history'), workorder_iterations_path(@workorder), class: "btn-floating bg-blue-500 m-4" %>      
     <% end %>
