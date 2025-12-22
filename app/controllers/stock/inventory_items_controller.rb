@@ -7,6 +7,9 @@ module Stock
     def new
       @products = Product.all
       @inventory_item = @inventory.inventory_items.new
+      @batches = @warehouse.warehouses_products.map(&:product).flat_map(&:batches).uniq
+      @inventory_item.batch_id = params[:batch_id] if params[:batch_id].present?
+      @inventory_item.product = @inventory_item.batch.product if @inventory_item.batch.present?
     end
 
     def create
@@ -22,6 +25,7 @@ module Stock
 
     def edit
       @inventory_item = InventoryItem.find(params[:id])
+      @batches = @warehouse.warehouses_products.map(&:product).flat_map(&:batches).uniq
     end
 
     def update
@@ -46,7 +50,7 @@ module Stock
     end
 
     def inventory_item_params
-      params.require(:inventory_item).permit(:product_id, :quantity, :comment)
+      params.require(:inventory_item).permit(:product_id, :quantity, :comment, :batch_id)
     end
 
     def set_inventory

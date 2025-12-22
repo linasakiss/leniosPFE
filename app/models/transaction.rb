@@ -32,6 +32,7 @@ class Transaction < ApplicationRecord
   after_commit :on_update_integrations_callbacks, on: %i[update]
   after_save :schedule_quality_check_alert, if: :saved_change_to_next_quality_check_date?
   after_save :schedule_quality_check_reset, if: :saved_change_to_next_quality_check_date?
+
   before_update :update_counts_on_update
 
   before_destroy :reset_counts, :on_destroy_integrations_callbacks
@@ -130,7 +131,6 @@ class Transaction < ApplicationRecord
   end
 
   def system_lock_stock_postive_quantity
-    return true unless new_record?
     return true unless current_company.system_lock_stock_postive_quantity
 
     warehouse_product = WarehousesProduct.find_by(warehouse: warehouse, product: product)
@@ -142,6 +142,19 @@ class Transaction < ApplicationRecord
       return false
     end
     true
+  end
+
+  def system_lock_stock_postive_quantity_for_destroy
+    return unless current_company.system_lock_stock_postive_quantity
+
+    warehouse_product = WarehousesProduct.find_by(warehouse: warehouse, product: product)
+    current_quantity = batch&.unallocated_quantity || warehouse_product&.quantity || 0
+    new_quantity = current_quantity - quantity if transaction_type == 'in'
+    new_quantity = current_quantity + quantity if transaction_type == 'out'
+    return unless new_quantity.negative?
+
+    errors.add(:quantity, I18n.t('activerecord.errors.models.transaction.attributes.quantity.stock_quantity_negative', quantity_available: current_quantity))
+    throw(:abort)
   end
 
   def system_lock_stock_orders_reservation
@@ -270,6 +283,7 @@ class Transaction < ApplicationRecord
   end
 
   def reset_counts
+    system_lock_stock_postive_quantity_for_destroy
     transaction do
       reset_product_count
       reset_warehouse_product_relation

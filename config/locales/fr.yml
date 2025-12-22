@@ -4546,6 +4546,7 @@ fr:
       destroy:
         notice: L'article a été supprimé de cet inventaire
       form:
+        choose_batch: Choisissez le lot
         choose_product: Choisir l'article
       header:
         delete: Supprimer

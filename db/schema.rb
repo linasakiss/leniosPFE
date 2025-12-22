@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_11_16_023436) do
+ActiveRecord::Schema.define(version: 2025_12_19_183105) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -587,6 +587,8 @@ ActiveRecord::Schema.define(version: 2025_11_16_023436) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "comment"
+    t.bigint "batch_id"
+    t.index ["batch_id"], name: "index_inventory_items_on_batch_id"
     t.index ["inventory_id"], name: "index_inventory_items_on_inventory_id"
     t.index ["product_id"], name: "index_inventory_items_on_product_id"
   end
@@ -1549,6 +1551,7 @@ ActiveRecord::Schema.define(version: 2025_11_16_023436) do
   add_foreign_key "downtimes_workorders", "workorders"
   add_foreign_key "inventories", "users"
   add_foreign_key "inventories", "warehouses"
+  add_foreign_key "inventory_items", "batches"
   add_foreign_key "inventory_items", "inventories"
   add_foreign_key "inventory_items", "products"
   add_foreign_key "iterations", "workorders"

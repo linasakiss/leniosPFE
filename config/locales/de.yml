@@ -4546,6 +4546,7 @@ de:
       destroy:
         notice: Der Artikel wurde aus diesem Inventar entfernt
       form:
+        choose_batch: Stapel auswählen
         choose_product: Wählen Sie den Artikel
       header:
         delete: Entfernen

@@ -4546,6 +4546,7 @@ en:
       destroy:
         notice: Item has been removed from this inventory
       form:
+        choose_batch: Choose batch
         choose_product: Choose item
       header:
         delete: Delete

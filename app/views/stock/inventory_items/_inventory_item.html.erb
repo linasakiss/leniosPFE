@@ -3,6 +3,13 @@
     <%= inventory_item.product.name %><br>
     <small class="text-gray-400"><%= inventory_item.product.reference.presence %></small>
   </td>
+  <td>
+    <% if inventory_item.batch.present? %>
+      <%= link_to inventory_item.batch.number, inventory_item.batch %>
+    <% else %>
+      <span class="text-gray-400">N/A</span>
+    <% end %>
+  </td>
   <td><%= formatted_number(inventory_item.quantity) %></td>
   <td><%= formatted_number(inventory_item.theoretical_stock)%></td>
   <td><%= inventory_item.difference %></td>

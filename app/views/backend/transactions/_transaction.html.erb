@@ -5,11 +5,13 @@
     <td><%= l(transaction.date, format: :long, default: '--') %></td>
     <td><%= transaction.batch&.expiration_date.present? ? l(transaction.batch.expiration_date, format: :long, default: '--') : 'N/A' %></td>
     <td><%= formatted_number transaction.quantity %></td>
-    <td><%= transaction.batch&.unit_price.present? ? transaction.batch.unit_price&.round(3) : 'N/A' %></td>
+    <% if current_user.has_role?(:administrator) %>
+      <td><%= transaction.batch&.unit_price.present? ? transaction.batch.unit_price&.round(3) : 'N/A' %></td>
+    <% end %>
     <td><%= transaction_type_icon(transaction.transaction_type) %></td>
     <td><%= transaction.transactorable_type == 'User'? "#{transaction.transactorable.try(:firstname) } #{transaction.transactorable.try(:lastname) }": "#{transaction.transactorable.try(:name) }"%></td>
     <td><%= link_to t('.order') +  transaction.order.customized_number, order_path(transaction.order) if transaction.order %> <%= transaction.note %></td>
-    <td><%= transaction.delivery_note.try(:beautiful_number) ||  ( link_to("#{t("activerecord.models.#{transaction.transactionable_type.underscore }")} #  #{transaction.transactionable_id}", polymorphic_url(transaction.transactionable_type.tableize.singularize, :id => transaction.transactionable_id)) if transaction.transactionable_id) %>
+    <td><%= transactionable_link(transaction) if transaction.transactionable_id %>
     <td> <%= formatted_number transaction.remaining_quantity %> </td>
     <% if show_warehouse %>
       <td> <%= transaction.warehouse.try(:name) %> </td>

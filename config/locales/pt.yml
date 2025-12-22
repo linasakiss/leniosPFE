@@ -4546,6 +4546,7 @@ pt:
       destroy:
         notice: O item foi removido deste inventário
       form:
+        choose_batch: Selecione o lote
         choose_product: Escolher item
       header:
         delete: Deletar

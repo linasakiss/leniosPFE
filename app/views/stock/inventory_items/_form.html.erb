@@ -10,20 +10,28 @@
     </div>
   <% end %>
 
-  <div class="input-field">
-    <div class="row" >
-      <div class="col m7 s12">
-        <%= f.label :article %>
-        <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'select2 browser-default' %>
-        <br><br>
-      </div>
+  <%= turbo_frame_tag "inventory_item", data: { controller: 'navigate' } do %>
+    <div class="input-field">
+      <div class="row" >
+      <% m_size = @current_company.tracaebility_feature? ? '4' : '7' %>
+        <% if @current_company.tracaebility_feature? %>
+          <div class="col m<%= m_size %> s12">
+            <%= f.label :batch %>
+            <%= f.collection_select :batch_id, @batches, :id, :number, { prompt: t('.choose_batch') }, class: 'select2 browser-default', data: { action: 'change->navigate#to', url: new_warehouse_inventory_inventory_item_path(@warehouse, @inventory), param_key: 'batch_id' } %>
+          </div>
+        <% end %>
 
-      <div class="col m4 s12">
-        <%= f.label :quantity %>
-        <%= f.number_field :quantity %>
-      </div>
-    </div>
+        <div class="col m<%= m_size %> s12">
+          <%= f.label :article %>
+          <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'select2 browser-default' %>
+        </div>
 
+        <div class="col m4 s12">
+          <%= f.label :quantity %>
+          <%= f.number_field :quantity, required: true %>
+        </div>
+      </div>
+    <% end %>
     <div class="actions">
       <%= f.submit class: 'btn' %>
     </div>

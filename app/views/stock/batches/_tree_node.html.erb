@@ -11,6 +11,7 @@
           <!-- Transactions -->
           <div class="transactions mt-2">
             <% batch.transactions.each do |transaction| %>
+              <%= next if transaction.transactionable_type == 'InventoryItem' %>
               <% tr = transaction.transaction_type.upcase %>
               <% if transaction.transactionable_type == 'Production' %>
                 <div class="bg-green-200 text-green-800 rounded px-2 py-1 inline-block">

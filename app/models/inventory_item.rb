@@ -1,6 +1,10 @@
 class InventoryItem < ApplicationRecord
   belongs_to :product
   belongs_to :inventory
+  belongs_to :batch, optional: true
+
+  has_many :transactions, as: :transactionable, inverse_of: :transactionable, dependent: :nullify
+
   validates :quantity, presence: true
   validates :product, uniqueness: { scope: :inventory }
 
@@ -40,7 +44,7 @@ class InventoryItem < ApplicationRecord
   end
 
   def actual_warehouse_qauntity
-    @actual_warehouse_qauntity ||= inventory.warehouse.warehouses_products.where(product_id: product_id).sum(:quantity)
+    @actual_warehouse_qauntity ||= batch&.quantity || inventory.warehouse.warehouses_products.where(product_id: product_id).sum(:quantity)
   end
 
   def create_transaction
@@ -51,7 +55,7 @@ class InventoryItem < ApplicationRecord
 
     transaction_type = transaction_quantity.negative? ? 'out' : 'in'
 
-    inventory.warehouse.transactions.create(
+    inventory.warehouse.transactions.create!(
       product: product,
       quantity: transaction_quantity.abs,
       transaction_type: transaction_type,
@@ -60,7 +64,9 @@ class InventoryItem < ApplicationRecord
       date: inventory.date,
       inventory: inventory,
       transactorable_type: 'User',
-      transactorable_id: inventory.user.id
+      transactorable_id: inventory.user.id,
+      batch_id: batch_id,
+      transactionable: self
     )
   end
 end

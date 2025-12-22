@@ -141,6 +141,7 @@ class ConsumedArticle < ApplicationRecord
 
     batch.transactions.inbound.each do |transaction|
       next unless transaction.transactionable
+      next if transaction.transactionable_type == 'InventoryItem'
 
       transaction.transactionable.consumed_articles.map(&:batches).each do |btch|
         btch.each do |btch_id, qty|
