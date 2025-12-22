@@ -197,6 +197,7 @@ Rails.application.routes.draw do
       get 'operator_view', to: 'operator_view#index'
       get 'operator_view/new_transaction', to: 'operator_view#new_transaction'
       post 'operator_view/transactions', to: 'operator_view#create_transaction'
+      get 'operator_view/return_transaction', to: 'operator_view#return_transaction'
       get 'find_by_code', to: 'operator_view#find_by_code'
       get 'find_batch_by_number', to: 'operator_view#find_batch_by_number'
       get 'available_batch_quantity_and_warehouse_id', to: 'operator_view#available_batch_quantity_and_warehouse_id'

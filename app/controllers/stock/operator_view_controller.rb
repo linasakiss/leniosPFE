@@ -19,6 +19,48 @@ module Stock
       @batches = @product.batches.available.includes(:product, :supplier, transactions: :warehouse)
     end
 
+    def return_transaction
+      @transaction = Transaction.new
+      @products   = Product.select(:id, :code, :name)
+      @warehouses = Warehouse.undeleted_warehouse.without_parent
+
+      @selected_product_id     = params[:product_id]
+      @selected_batch_id       = params[:batch_id]
+      @selected_transaction_id = params[:return_transaction_id]
+
+      if @selected_product_id.present?
+        @product = Product.find(@selected_product_id)
+        @transaction.product = @product
+      end
+
+      @batches = if @product.present?
+                   @product.batches.available.includes(:supplier, transactions: :warehouse)
+                 else
+                   Batch.available.includes(:supplier, transactions: :warehouse)
+                 end
+
+      @transactions = if @selected_batch_id.present?
+                        Transaction.where(batch_id: @selected_batch_id).includes(:warehouse, :product)
+                      else
+                        []
+                      end
+
+      if @selected_transaction_id.present?
+        selected_tx = Transaction.find_by(id: @selected_transaction_id)
+
+        if selected_tx
+          @transaction.warehouse_id             = selected_tx.warehouse_id
+          @transaction.next_quality_check_date  = selected_tx.next_quality_check_date
+          @transaction.quality_check_validated  = selected_tx.quality_check_validated
+        end
+      end
+
+      respond_to do |format|
+        format.html
+        format.turbo_stream
+      end
+    end
+
     def smart_scan
       res = SmartScanService.new(params[:value]).call
 
@@ -45,6 +87,19 @@ module Stock
       else
         @transaction = current_user.transactions.new(transaction_params)
         @transaction.batch.product = @transaction.product if @transaction.batch
+      end
+
+      if params[:transaction][:batch_id].present?
+        batch = Batch.find(params[:transaction][:batch_id])
+        @transaction.batch = batch
+      end
+
+      if params[:transaction_return].present? && params[:transaction][:return_transaction_id].present?
+        selected_tx = Transaction.find_by(id: params[:transaction][:return_transaction_id])
+        if selected_tx
+          @transaction.next_quality_check_date = selected_tx.next_quality_check_date
+          @transaction.quality_check_validated = selected_tx.quality_check_validated
+        end
       end
 
       @transaction.batch&.printer_id = @transaction.warehouse.printer_id if @transaction.warehouse&.printer&.present?
@@ -146,7 +201,7 @@ module Stock
     private
 
     def transaction_params
-      params.require(:transaction).permit(:product_id, :warehouse_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :batch_id, batch_attributes: %i[id number supplier_id expiration_date production_date product_id foreign_number])
+      params.require(:transaction).permit(:product_id, :warehouse_id, :quantity, :transaction_type, :note, :order_id, :date, :next_quality_check_date, :quality_check_validated, batch_attributes: %i[id number supplier_id expiration_date production_date product_id foreign_number])
     end
   end
 end

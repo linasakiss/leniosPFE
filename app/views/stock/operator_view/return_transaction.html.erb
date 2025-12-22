@@ -1,0 +1,87 @@
+<%= content_for :container_fluid, true %>
+<div class="panel pb-1">
+  <div class="flex flex-col h-screen overflow-hidden">
+    <div class="flex items-center justify-center bg-gray-100">
+      <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectProduct', preload: true %>
+    </div>
+
+    <div class="panel-body">
+      <% if @transaction.errors.any? %>
+        <div id="error_explanation">
+          <ul>
+            <% @transaction.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= form_with model: [:stock_operator_view, @transaction] do |f| %>
+
+          <%= f.hidden_field :transaction_type, value: 'in' %>
+          <%= hidden_field_tag :transaction_return, true if params[:transaction_return].present? %>
+          <%= hidden_field_tag :return_transaction_id, true if params[:return_transaction_id].present? %>
+
+        <div id="smart-scanner" class="input-field my-1 hidden">
+          <%= f.label :smart_scan %>
+          <%= f.text_field :smart_scan, autofocus: true, id: 'smart-scan-field' %>
+        </div>
+
+        <%= turbo_frame_tag "new_transaction_fields", data: { controller: 'navigate' } do %>
+          <div class="input-field my-0">
+            <p><%= f.label :product %></p>
+            <%= f.collection_select :product_id, @products, :id, :display_name, { prompt: t('.select_product'), selected: @selected_product_id }, class: 'select2 product-select browser-default', data: { turbo_frame: "new_transaction_fields", action: "change->navigate#to", url: stock_operator_view_return_transaction_path(transaction_type: 'in'), param_key: "product_id" } %>
+          </div>
+
+          <div class="input-field my-0 mt-4">
+            <p><%= f.label :batch %></p>
+            <%= f.collection_select :batch_id, @batches, :id, :name, { prompt: t('.select_batch'), selected: @selected_batch_id }, class: 'select2 browser-default', data: { turbo_frame: "new_transaction_fields", action: "change->navigate#to", url: stock_operator_view_return_transaction_path(transaction_type: 'in', product_id: @selected_product_id), param_key: "batch_id" } %>
+          </div>
+
+          <div class="input-field my-0 mt-4">
+            <p><%= f.label :return_transaction_id, t('.transaction') %></p>
+            <%= f.collection_select :return_transaction_id, @transactions, :id, :name, { prompt: t('.select_transaction'), selected: @selected_transaction_id }, class: 'select2 browser-default', data: { turbo_frame: "new_transaction_fields", action: "change->navigate#to", url: stock_operator_view_return_transaction_path(transaction_type: 'in', product_id: @selected_product_id, batch_id: @selected_batch_id), param_key: "return_transaction_id" } %>
+          </div>
+
+          <div class="input-field my-0 mt-4">
+            <p><%= f.label :warehouse %></p>
+            <%= f.collection_select :warehouse_id, @warehouses, :id, :name,{ prompt: t('.select_warehouse'), selected: @transaction.warehouse_id }, class: 'select2 browser-default' %>
+          </div>
+
+          <% if @selected_transaction_id.present? && @transaction.next_quality_check_date.present? %>
+            <div class="p-2 mt-4 rounded bg-gray-100 border">
+              <p><strong><%= t('.next_quality_check_date') %>:</strong> <%= @transaction.next_quality_check_date %></p>
+              <p><strong><%= t('.quality_check_validated') %>:</strong>
+                <%= @transaction.quality_check_validated.nil? ? t('.nil') : (@transaction.quality_check_validated ? t('.yes') : t('.no')) %>
+              </p>
+            </div>
+          <% end %>
+
+        <div class="row">
+          <div class="col s12 m6">
+            <div class="input-field mt-6" >
+              <%= f.label :quantity %>
+              <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true, autofocus: true, class:'active' %>
+            </div>
+          </div>
+          <div class="col s12 m6">
+            <div class="input-field" >
+              <i class="material-icons prefix">date_range</i>
+              <%= f.label :date,nil ,class: 'active' %>
+              <%= f.text_field :date, class: 'datepicker', autofocus: true, id: 'datetime' %>
+            </div>
+          </div>
+        </div>
+
+          <div class="input-field mt-4">
+            <%= f.submit t('.transaction_return'), class: 'btn btn-large right rounded-full !bg-none bg-yellow-500 text-white' %>
+          </div>
+
+          <div class="dark:text-gray-300 mt-4">
+            <%= link_to t('.back'), stock_operator_view_path %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

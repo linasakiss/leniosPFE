@@ -4356,6 +4356,8 @@ en:
       batch_number: Batch number
       created_at: Created at
       created_by: Created by
+      filter: Filter
+      'filter_by_months:': 'Filter by months:'
       new_quality_check: New quality check
       next_quality_checks: Next quality checks
       product_name: Product name
@@ -4575,6 +4577,7 @@ en:
         status: Status
         transaction_in: " IN"
         transaction_out: " OUT"
+        transaction_return: Transaction return
         user_transaction: User transaction
       new_transaction:
         back: Back
@@ -4585,6 +4588,19 @@ en:
         select_warehouse: Choose Warehouse / area
         transaction_in: " IN"
         transaction_out: " OUT"
+      return_transaction:
+        back: Back
+        next_quality_check_date: Next quality check date
+        nil: Nil
+        'no': 'No'
+        quality_check_validated: Quality check validated
+        select_batch: Select batch
+        select_product: Select product
+        select_transaction: Select transaction
+        select_warehouse: Select warehouse
+        transaction: Transaction
+        transaction_return: Transaction return
+        'yes': 'Yes'
     products:
       overview:
         add_product: Add An Item
@@ -4756,6 +4772,8 @@ en:
         batch_number: Batch number
         created_at: Created at
         created_by: Created by
+        filter: Filter
+        'filter_by_month:': 'Filter by month:'
         next_quality_checks: Next quality checks
         next_quality_controle_checks: Next quality controle checks
         product_name: Product name

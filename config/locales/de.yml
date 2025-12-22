@@ -4356,6 +4356,8 @@ de:
       batch_number: Chargennummer
       created_at: Erstellt am
       created_by: Erstellt von
+      filter: filtern
+      'filter_by_months:': 'Nach Monaten filtern:'
       new_quality_check: Neue Qualitätsprüfung
       next_quality_checks: Nächste Qualitätsprüfungen
       product_name: Produktname
@@ -4575,6 +4577,7 @@ de:
         status: Estado
         transaction_in: " Anlasser"
         transaction_out: " Ausgang"
+        transaction_return: Transaktionsrückgabe
         user_transaction: Benutzer-Transaktion
       new_transaction:
         back: Zurück
@@ -4585,6 +4588,19 @@ de:
         select_warehouse: Wählen Sie Lager / Bereich
         transaction_in: " Anlasser"
         transaction_out: " Ausgang"
+      return_transaction:
+        back: Zurück
+        next_quality_check_date: Nächstes Datum der Qualitätsprüfung
+        nil: Nil
+        'no': Nein
+        quality_check_validated: Qualitätsprüfung validiert
+        select_batch: Charge auswählen
+        select_product: Produkt auswählen
+        select_transaction: Transaktion auswählen
+        select_warehouse: Lager auswählen
+        transaction: Transaktion
+        transaction_return: Transaktionsrückgabe
+        'yes': Ja
     products:
       overview:
         add_product: Artikel hinzufügen
@@ -4756,6 +4772,8 @@ de:
         batch_number: Stapelnummer
         created_at: Erstellt am
         created_by: Erstellt von
+        filter: Filtern
+        'filter_by_month:': 'Nach Monat filtern:'
         next_quality_checks: Nächste Qualitätsprüfungen
         next_quality_controle_checks: Nächste Qualitätskontrollen
         product_name: Produktname

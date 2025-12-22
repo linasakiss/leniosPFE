@@ -4356,8 +4356,10 @@ fr:
       batch_number: Numéro de lot
       created_at: Créé le
       created_by: Créé par
+      filter: Filtre
+      'filter_by_months:': 'Filtrer par mois:'
       new_quality_check: Nouveau contrôle qualité
-      next_quality_checks: Prochains contrôles qualité
+      next_quality_checks: liste de Prochains rrvérifications
       product_name: Nom du produit
       qc_stock: Stock Qc
       quantity: Quantité
@@ -4425,7 +4427,7 @@ fr:
       back: Retour
       panel_heading: Rapport de contrôle de qualité
     tabs_header:
-      next_quality_check: Prochain contrôle qualité
+      next_quality_check: liste de Prochains revérifications
       quality_production: Qualité de la production
       quality_stock: Qualité des stocks
       report: Rapport
@@ -4575,6 +4577,7 @@ fr:
         status: Statut
         transaction_in: " Entrée"
         transaction_out: " Sortie"
+        transaction_return: Retour de transaction
         user_transaction: Transaction de l'utilisateur
       new_transaction:
         back: Retour
@@ -4585,6 +4588,19 @@ fr:
         select_warehouse: Chosir Entrepôt / Zone
         transaction_in: " Entrée "
         transaction_out: " Sortie "
+      return_transaction:
+        back: Retour
+        next_quality_check_date: Prochaine date de contrôle qualité
+        nil: Nil
+        'no': Non
+        quality_check_validated: Contrôle qualité validé
+        select_batch: Sélectionner le lot
+        select_product: Sélectionner le produit
+        select_transaction: Sélectionner la transaction
+        select_warehouse: Sélectionner l'entrepôt
+        transaction: Transaction
+        transaction_return: Retour de transaction
+        'yes': Oui
     products:
       overview:
         add_product: Ajouter un Article
@@ -4756,7 +4772,9 @@ fr:
         batch_number: Numéro de lot
         created_at: Créé le
         created_by: Créé par
-        next_quality_checks: Prochains contrôles qualité
+        filter: Filtre
+        'filter_by_month:': 'Filtrer par mois:'
+        next_quality_checks: liste de Prochains revérifications
         next_quality_controle_checks: Prochains contrôles qualité
         product_name: Nom du produit
         quality_recheck: Vérification de qualité
@@ -4768,7 +4786,7 @@ fr:
       overview:
         add_warehouse: ajouter un entrepôt
         export: Exporter
-        next_quality_check: Prochain contrôle qualité
+        next_quality_check: liste de Prochains revérifications
         open: Ouvert
         operator_view: Terminal Opérateur
         pending_stock_pickings: Prélèvements des stocks en attente

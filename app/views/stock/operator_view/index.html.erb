@@ -29,6 +29,9 @@
       </table>
     </div>
     <div class=" mt-4 mb-4 flex items-center justify-center gap-12">
+      <% if current_company.quality_recheck_feature %>
+        <%= link_to icon('undo', 'vertical-mid-align') + t('.transaction_return'),stock_operator_view_return_transaction_path(transaction_return: true, transaction_type: 'in'),class: 'btn btn-large rounded-full !bg-none bg-yellow-500 text-white' %>
+      <% end %>
       <%= link_to icon('add', 'vertical-mid-align') + t('.transaction_in'), stock_operator_view_new_transaction_path(transaction_type: 'in'), class: 'btn btn-large rounded-full !bg-none !bg-green-600 text-white' %>
       <%= link_to icon('do_not_disturb_on', 'vertical-mid-align')  +  t('.transaction_out'), stock_operator_view_new_transaction_path(transaction_type: 'out'), class: 'btn btn-large rounded-full !bg-none  bg-red-600 text-white' %>
     </div>

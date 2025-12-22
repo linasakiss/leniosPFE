@@ -1,11 +1,36 @@
 <% content_for :breadcrumb do %>
-  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-  <%= bc_link t('.qc_stock') %>
+<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+<%= bc_link t('.qc_stock') %>
+<% end %>
+<% content_for :subnav do %>
+<div class="mb-6">
+  <%= form_with url: quality_control_next_quality_checks_path, method: :get, local: true do %>
+    <% months = (1..12).map do |m|
+      date = Date.new(Date.today.year, m, 1)
+      OpenStruct.new(value: m, label: date.strftime("%B"))
+    end %>
+
+    <div class="flex gap-4 items-center">
+      <label class="block font-bold mt-3">
+        <%= t('.filter_by_months:') %>
+      </label>
+      <%= collection_select(:filter,:months,months,:value,:label,{ selected: params[:months] },{multiple: true,size: 6,name: "months[]", class: "select2 browser-default border p-4 rounded !w-[520px]"}) %>
+      <div>
+        <%= submit_tag t('.filter'),class: "btn bg-blue-600 text-white centered rounded-full px-4" %>
+      </div>
+      <% if params[:months].present? %>
+        <div>
+          <%= link_to icon('close', 'suffix'), quality_control_next_quality_checks_path, class: "btn-floating waves-effect waves-light red accent-2" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
 <% end %>
 <%= render 'tabs_header' %>
 <div class="panel">
   <h2 class="text-xl center text-blue-600 font-bold mb-4"><%= t('.next_quality_checks') %></h2>
-
   <table class="table w-full border-collapse border border-gray-300">
     <thead>
       <tr>
@@ -24,21 +49,21 @@
 
     <tbody>
       <% @transactions.each do |tx| %>
-        <% info = @transaction_info[tx.id] %>
-        <tr>
-          <td class="border border-gray-300 px-4 py-2"><%= tx.batch&.number || "N/A" %></td>
-          <td class="border border-gray-300 px-4 py-2"><%= tx.id %></td>
-          <td class="border border-gray-300 px-4 py-2"><%= tx.quantity %></td>
-          <td class="border border-gray-300 px-4 py-2"><%= tx.product.name %></td>
-          <td class="border border-gray-300 px-4 py-2"><%= tx.batch&.reference || "N/A" %></td>
-          <td class="border border-gray-300 px-4 py-2"><%= info[:warehouse]&.name || "N/A" %></td>
-          <td class="border border-gray-300 px-4 py-2"><%= tx.next_quality_check_date&.strftime('%Y-%m-%d') %></td>
-          <td class="border border-gray-300 px-4 py-2"><%= tx.created_at&.strftime('%Y-%m-%d') %></td>
-          <td class="border border-gray-300 px-4 py-2"><%= [info[:user]&.firstname, info[:user]&.lastname].compact.join(" ").presence || "N/A" %></td>
-          <td class="border border-gray-300 px-4 py-2">
-            <%= link_to t('.new_quality_check'),new_quality_control_warehouse_transactions_path(warehouse_id: tx.warehouse_id,product_id: tx.product_id,transaction_id: tx.id,source:'qc_stock'),class: "btn orange accent-3 text-white px-2 rounded-full"%>
-          </td>
-        </tr>
+      <% info = @transaction_info[tx.id] %>
+      <tr>
+        <td class="border border-gray-300 px-4 py-2"><%= tx.batch&.number || "N/A" %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= tx.id %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= tx.quantity %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= tx.product.name %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= tx.batch&.reference || "N/A" %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= info[:warehouse]&.name || "N/A" %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= tx.next_quality_check_date&.strftime('%Y-%m-%d') %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= tx.created_at&.strftime('%Y-%m-%d') %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= [info[:user]&.firstname, info[:user]&.lastname].compact.join(" ").presence || "N/A" %></td>
+        <td class="border border-gray-300 px-4 py-2">
+          <%= link_to t('.new_quality_check'),new_quality_control_warehouse_transactions_path(warehouse_id: tx.warehouse_id,product_id: tx.product_id,transaction_id: tx.id,source:'qc_stock'),class: "btn orange accent-3 text-white px-2 rounded-full"%>
+        </td>
+      </tr>
       <% end %>
     </tbody>
   </table>

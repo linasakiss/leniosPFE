@@ -7,7 +7,7 @@
       </div>
       <div class="input-field">
         <p><%= label_tag t('.transaction') %></p>
-        <%= f.collection_select :transaction_id, @transactions, :id, :name, { prompt: t('.select_transaction'), selected: params[:transaction_id] }, class: 'select2 browser-default', required: true, onchange: 'this.form.submit();' %>
+        <%= f.collection_select :transaction_id, @transactions, :id,->(tx) { "#{tx.batch&.number.to_s.rjust(7,'0')} - #{tx.transaction_type.upcase} - #{tx.visual_quantity.round(2)} - #{tx.created_at.strftime('%d-%m-%Y %H:%M')}" },{ prompt: t('.select_transaction'), selected: params[:transaction_id] },class: 'select2 browser-default',required: true,onchange: 'this.form.submit();' %>
       </div>
     </div>
   <% end %>

@@ -96,32 +96,31 @@
             </tr>
           </thead>
           <tbody>
-<% @batches.each do |batch| %>
-  <tr>
-    <td><%= link_to batch.number, batch %></td>
-    <td><%= batch.product.name %></td>
-    <td>
-      <% if @quality_recheck_enabled %>
-        <%= formatted_number batch.total_validated_quantity %>
-      <% else %>
-        <%= formatted_number batch.quantity %>
-      <% end %>
-    </td>
+            <% @batches.each do |batch| %>
+              <tr>
+                <td><%= link_to batch.number, batch %></td>
+                <td><%= batch.product.name %></td>
+                <td>
+                  <% if @quality_recheck_enabled %>
+                    <%= formatted_number batch.total_validated_quantity %>
+                  <% else %>
+                    <%= formatted_number batch.quantity %>
+                  <% end %>
+                </td>
 
-    <td>
-      <% if batch.partially_validated? %>
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-yellow-400 text-black shadow-sm">
-          <%= icon('check_circle', 'tiny') %>
-          <%= t('.partially_validated') %>
-        </span>
-      <% end %>
-    </td>
+                <td>
+                  <% if batch.partially_validated? %>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-yellow-400 text-black shadow-sm">
+                      <%= icon('check_circle', 'tiny') %>
+                      <%= t('.partially_validated') %>
+                    </span>
+                  <% end %>
+                </td>
 
-    <td><%= formatted_number batch.unit_price %><%= batch.currency %></td>
-    <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
-  </tr>
-<% end %>
-
+                <td><%= formatted_number batch.unit_price %><%= batch.currency %></td>
+                <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
+              </tr>
+            <% end %>
           </tbody>
         </table>
         <div class="row align center"><%= will_paginate @batches %></div>
@@ -181,33 +180,29 @@
             </tr>
           </thead>
           <tbody>
-<% @rejected_batches.each do |batch| %>
-  <tr>
-    <td><%= link_to batch.number, batch %></td>
-    <td><%= batch.product.name %></td>
-
-    <td>
-      <% if @quality_recheck_enabled %>
-        <%= formatted_number batch.total_rejected_quantity %>
-      <% else %>
-        <%= formatted_number batch.quantity %>
-      <% end %>
-    </td>
-
-    <td>
-      <% if batch.partially_validated? %>
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-yellow-400 text-black shadow-sm">
-          <%= icon('check_circle', 'tiny') %>
-          <%= t('.partially_validated') %>
-        </span>
-      <% end %>
-    </td>
-
-    <td><%= formatted_number batch.unit_price %><%= batch.currency %></td>
-    <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
-  </tr>
-<% end %>
-
+            <% @rejected_batches.each do |batch| %>
+              <tr>
+                <td><%= link_to batch.number, batch %></td>
+                <td><%= batch.product.name %></td>
+                <td>
+                  <% if @quality_recheck_enabled %>
+                    <%= formatted_number batch.total_rejected_quantity %>
+                  <% else %>
+                    <%= formatted_number batch.quantity %>
+                  <% end %>
+                </td>
+                <td>
+                  <% if batch.partially_validated? %>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-yellow-400 text-black shadow-sm">
+                      <%= icon('check_circle', 'tiny') %>
+                      <%= t('.partially_validated') %>
+                    </span>
+                  <% end %>
+                </td>
+                <td><%= formatted_number batch.unit_price %><%= batch.currency %></td>
+                <td><%= link_to icon('history'), history_batch_path(batch.id), class: "btn-floating", id: "history_button_#{batch.id}" %></td>
+              </tr>
+            <% end %>
           </tbody>
         </table>
         <div class="row align center"><%= will_paginate @rejected_batches %></div>

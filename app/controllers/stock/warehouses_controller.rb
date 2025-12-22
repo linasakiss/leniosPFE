@@ -81,10 +81,22 @@ module Stock
     end
 
     def next_quality_check
-      @transactions = Transaction.includes(:product, :batch, :warehouse).where.not(next_quality_check_date: nil).order(:next_quality_check_date)
+      @selected_months = Array(params[:months]).reject(&:blank?).map(&:to_i).select { |m| m.between?(1, 12) }
+
+      @transactions = Transaction.includes(:product, :batch, :warehouse, :transactorable).where.not(next_quality_check_date: nil).order(:next_quality_check_date)
+      if @selected_months.any?
+        year = Time.zone.today.year
+        date_ranges = @selected_months.map do |month|
+          start_date = Date.new(year, month, 1)
+          start_date..start_date.end_of_month
+        end
+        @transactions = @transactions.where(next_quality_check_date: date_ranges)
+      end
+      @transactions = @transactions.where.not('(next_quality_check_date < :today AND quality_check_validated IS NOT NULL) OR next_quality_check_date IS NULL', today: Time.zone.today)
+
       @transaction_info = {}
       @transactions.each do |tx|
-        user = tx.transactorable_type == 'User' ? User.find_by(id: tx.transactorable_id) : nil
+        user = tx.transactorable_type == 'User' ? tx.transactorable : nil
         @transaction_info[tx.id] = {
           user: user,
           warehouse: tx.warehouse,

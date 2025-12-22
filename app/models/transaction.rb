@@ -401,6 +401,30 @@ class Transaction < ApplicationRecord
     end
   end
 
+  def self.filter_by_batch(transactions)
+    grouped = transactions.group_by(&:batch_id)
+
+    filtered_batches = grouped.select do |_batch_id, batch_transactions|
+      batch = batch_transactions.first.batch
+      next false unless batch
+
+      inbound_transactions = batch.transactions.select do |t|
+        t.transaction_type == 'in' && t.warehouse_id == batch_transactions.first.warehouse_id
+      end
+      next false if inbound_transactions.empty?
+
+      visual_quantities = inbound_transactions.map(&:visual_quantity)
+
+      if inbound_transactions.count == 1
+        visual_quantities.first.positive?
+      else
+        visual_quantities.any?(&:positive?)
+      end
+    end
+
+    filtered_batches.values.flatten
+  end
+
   private
 
   def batch_product_matches_transaction

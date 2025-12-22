@@ -4356,6 +4356,8 @@ pt:
       batch_number: Número do lote
       created_at: Criado em
       created_by: Criado por
+      filter: Filtro
+      'filter_by_months:': 'Filtrar por meses:'
       new_quality_check: Nova verificação de qualidade
       next_quality_checks: Próximas verificações de qualidade
       product_name: Nome do produto
@@ -4575,6 +4577,7 @@ pt:
         status: Estado
         transaction_in: " Iniciante"
         transaction_out: " Saída"
+        transaction_return: Devolução da transação
         user_transaction: Transação do utilizador
       new_transaction:
         back: Voltar
@@ -4585,6 +4588,19 @@ pt:
         select_warehouse: Escolha Armazém / área
         transaction_in: " Iniciante"
         transaction_out: " Saída"
+      return_transaction:
+        back: Voltar
+        next_quality_check_date: Próxima data de verificação de qualidade
+        nil: Nulo
+        'no': Não
+        quality_check_validated: Verificação de qualidade validada
+        select_batch: Selecionar lote
+        select_product: Selecionar produto
+        select_transaction: Selecionar transação
+        select_warehouse: Selecionar armazém
+        transaction: Transação
+        transaction_return: Devolução da transação
+        'yes': Sim
     products:
       overview:
         add_product: Adicionar Item
@@ -4756,6 +4772,8 @@ pt:
         batch_number: Número do lote
         created_at: Criado em
         created_by: Criado por
+        filter: Filtro
+        'filter_by_month:': 'Filtrar por mês:'
         next_quality_checks: Próximas verificações de qualidade
         next_quality_controle_checks: Próximas verificações de controle de qualidade
         product_name: Nome do produto

@@ -125,14 +125,8 @@ module Backend
     def new_quality_control
       @warehouse = Warehouse.find(params[:warehouse_id])
       @products = @warehouse.products
-      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse.id)
-      @transactions = @transactions.map do |tx|
-        batch = tx.batch
-        next unless batch
-
-        tx
-      end.compact
-
+      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse.id).includes(:batch)
+      @transactions = Transaction.filter_by_batch(@transactions)
       if params[:checkable].present?
         @transaction = Transaction.find(params[:checkable])
       elsif params[:transaction_id].present?

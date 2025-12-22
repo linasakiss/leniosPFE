@@ -14,14 +14,19 @@ module QualityManagment
     end
 
     def next_quality_checks
-      @transactions = Transaction.includes(:product, :batch, :warehouse)
-                                 .where.not(next_quality_check_date: nil)
-                                 .order(:next_quality_check_date)
+      @transactions = Transaction.includes(:product, :batch, :warehouse, :transactorable).where.not(next_quality_check_date: nil)
+
+      if params[:months].present?
+        months = Array(params[:months]).map(&:to_i).select { |m| m.between?(1, 12) }
+        @transactions = @transactions.where('EXTRACT(MONTH FROM next_quality_check_date) IN (?)', months)
+      end
+
+      @transactions = @transactions.where.not('(next_quality_check_date < :today AND quality_check_validated IS NOT NULL) OR next_quality_check_date IS NULL', today: Time.zone.today)
+      @transactions = @transactions.order(:next_quality_check_date)
 
       @transaction_info = {}
-
       @transactions.each do |tx|
-        user = tx.transactorable_type == 'User' ? User.find_by(id: tx.transactorable_id) : nil
+        user = tx.transactorable_type == 'User' ? tx.transactorable : nil
         @transaction_info[tx.id] = {
           user: user,
           warehouse: tx.warehouse
@@ -212,9 +217,15 @@ module QualityManagment
         @product = Product.find([params[:product_id]])
       end
       @products = Product.all
-      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse)
-      @transaction = Transaction.find(params[:checkable]) if params[:checkable].present?
-      @transaction = Transaction.find(params[:transaction_id]) if params[:transaction_id].present?
+
+      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse.id).includes(:batch)
+      @transactions = Transaction.filter_by_batch(@transactions)
+      if params[:checkable].present?
+        @transaction = Transaction.find(params[:checkable])
+      elsif params[:transaction_id].present?
+        @transaction = Transaction.find(params[:transaction_id])
+      end
+
       @batch = @transaction&.batch
       Operation.where(product_id: @product, operation_type: 'quality_control').each do |op|
         @op_quality = op.operation_quality_controls
