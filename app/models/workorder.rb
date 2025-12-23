@@ -421,7 +421,7 @@ class Workorder < ApplicationRecord
       update_column(:produced_quantity, completed_produced_quantity) if completed_produced_quantity != produced_quantity
     else
       all_operations_completed = false
-      product.default_bom.operations.where.not(operation_type: 'quality_control').find_each do |operation|
+      product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.find_each do |operation|
         produced_quantity_per_operation = 0
         produced_quantity_per_operation = produced_operations[operation.id.to_s].to_f if produced_operations[operation.id.to_s]
         if produced_quantity_per_operation < quantity

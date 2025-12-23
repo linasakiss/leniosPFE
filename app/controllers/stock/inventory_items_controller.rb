@@ -19,6 +19,7 @@ module Stock
         redirect_to warehouse_inventory_path(@warehouse, @inventory), notice: t('.notice')
       else
         @products = Product.all
+        @batches = @warehouse.warehouses_products.map(&:product).flat_map(&:batches).uniq
         render :new, alert: t('.alert')
       end
     end
@@ -33,6 +34,8 @@ module Stock
       if @inventory_item.update(inventory_item_params)
         redirect_to warehouse_inventory_path, notice: t('.item_updated_successfully.')
       else
+        @batches = @warehouse.warehouses_products.map(&:product).flat_map(&:batches).uniq
+        @products = Product.all
         render :edit
       end
     end

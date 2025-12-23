@@ -6,7 +6,7 @@ class InventoryItem < ApplicationRecord
   has_many :transactions, as: :transactionable, inverse_of: :transactionable, dependent: :nullify
 
   validates :quantity, presence: true
-  validates :product, uniqueness: { scope: :inventory }
+  validates :product, uniqueness: { scope: :inventory }, if: -> { batch.nil? }
 
   def calculate_accuracy_and_create_transaction
     calculate_accuracy
