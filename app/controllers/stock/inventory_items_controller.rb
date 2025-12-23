@@ -7,7 +7,7 @@ module Stock
     def new
       @products = Product.all
       @inventory_item = @inventory.inventory_items.new
-      @batches = @warehouse.warehouses_products.map(&:product).flat_map(&:batches).uniq
+      @batches = Batch.all
       @inventory_item.batch_id = params[:batch_id] if params[:batch_id].present?
       @inventory_item.product = @inventory_item.batch.product if @inventory_item.batch.present?
     end
@@ -19,14 +19,14 @@ module Stock
         redirect_to warehouse_inventory_path(@warehouse, @inventory), notice: t('.notice')
       else
         @products = Product.all
-        @batches = @warehouse.warehouses_products.map(&:product).flat_map(&:batches).uniq
+        @batches = Batch.all
         render :new, alert: t('.alert')
       end
     end
 
     def edit
       @inventory_item = InventoryItem.find(params[:id])
-      @batches = @warehouse.warehouses_products.map(&:product).flat_map(&:batches).uniq
+      @batches = Batch.all
     end
 
     def update
@@ -34,7 +34,7 @@ module Stock
       if @inventory_item.update(inventory_item_params)
         redirect_to warehouse_inventory_path, notice: t('.item_updated_successfully.')
       else
-        @batches = @warehouse.warehouses_products.map(&:product).flat_map(&:batches).uniq
+        @batches = Batch.all
         @products = Product.all
         render :edit
       end
