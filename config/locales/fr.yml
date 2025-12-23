@@ -4591,8 +4591,8 @@ fr:
       return_transaction:
         back: Retour
         next_quality_check_date: Prochaine date de contrôle qualité
-        nil: Nil
         'no': Non
+        not_identified: pas encore
         quality_check_validated: Contrôle qualité validé
         select_batch: Sélectionner le lot
         select_product: Sélectionner le produit

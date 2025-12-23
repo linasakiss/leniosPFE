@@ -52,7 +52,7 @@
             <div class="p-2 mt-4 rounded bg-gray-100 border">
               <p><strong><%= t('.next_quality_check_date') %>:</strong> <%= @transaction.next_quality_check_date %></p>
               <p><strong><%= t('.quality_check_validated') %>:</strong>
-                <%= @transaction.quality_check_validated.nil? ? t('.nil') : (@transaction.quality_check_validated ? t('.yes') : t('.no')) %>
+                <%= @transaction.quality_check_validated.nil? ? t('.not_identified') : (@transaction.quality_check_validated ? t('.yes') : t('.no')) %>
               </p>
             </div>
           <% end %>

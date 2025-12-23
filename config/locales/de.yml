@@ -4591,8 +4591,8 @@ de:
       return_transaction:
         back: Zurück
         next_quality_check_date: Nächstes Datum der Qualitätsprüfung
-        nil: Nil
         'no': Nein
+        not_identified: noch nicht
         quality_check_validated: Qualitätsprüfung validiert
         select_batch: Charge auswählen
         select_product: Produkt auswählen

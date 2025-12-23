@@ -73,7 +73,7 @@ module Stock
       batch = Batch.find_by(number: transaction_params.dig('batch_attributes', 'number'))
       @transaction = current_user.transactions.new(transaction_params)
       if batch && batch.product != @transaction.product
-        @products = Product.select(:id, :code, :name)
+        @products = Product.select(:id, :code, :name, :reference)
         @warehouses = Warehouse.undeleted_warehouse.select(:id, :name)
         @orders = Order.where(step: %w[pending production stocked])
         params[:transaction_type] = transaction_params[:transaction_type]
@@ -114,7 +114,7 @@ module Stock
             redirect_to stock_operator_view_path, notice: t('.success')
           end
         else
-          @products = Product.select(:id, :code, :name)
+          @products = Product.select(:id, :code, :name, :reference)
           @warehouses = Warehouse.undeleted_warehouse.select(:id, :name)
           @orders = Order.where(step: %w[pending production stocked])
           params[:transaction_type] = @transaction.transaction_type

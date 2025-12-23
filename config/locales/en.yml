@@ -4591,8 +4591,8 @@ en:
       return_transaction:
         back: Back
         next_quality_check_date: Next quality check date
-        nil: Nil
         'no': 'No'
+        not_identified: Not yet
         quality_check_validated: Quality check validated
         select_batch: Select batch
         select_product: Select product
