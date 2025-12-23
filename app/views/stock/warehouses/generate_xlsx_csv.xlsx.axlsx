@@ -1,0 +1,132 @@
+require 'axlsx'
+
+wb = xlsx_package.workbook
+
+# --------------------------
+# Styles
+# --------------------------
+styles = wb.styles
+
+title_style = styles.add_style(
+  b: true,
+  sz: 16,
+  alignment: { horizontal: :center, vertical: :center }
+)
+
+header_style = styles.add_style(
+  bg_color: '4F81BD',
+  fg_color: 'FFFFFF',
+  b: true,
+  sz: 12,
+  alignment: { horizontal: :center, vertical: :center },
+  border: { style: :thin, color: 'FFFFFF' }
+)
+
+centered_style = styles.add_style(
+  alignment: { horizontal: :center, vertical: :center },
+  border: { style: :thin, color: 'DDDDDD' }
+)
+
+left_style = styles.add_style(
+  alignment: { horizontal: :left, vertical: :center },
+  border: { style: :thin, color: 'DDDDDD' }
+)
+
+centered_alt_style = styles.add_style(
+  bg_color: 'F2F2F2',
+  alignment: { horizontal: :center, vertical: :center },
+  border: { style: :thin, color: 'DDDDDD' }
+)
+
+left_alt_style = styles.add_style(
+  bg_color: 'F2F2F2',
+  alignment: { horizontal: :left, vertical: :center },
+  border: { style: :thin, color: 'DDDDDD' }
+)
+
+# --------------------------
+# Worksheet
+# --------------------------
+wb.add_worksheet(name: 'Warehouse Inventory') do |sheet|
+  # --------------------------
+  # Logo
+  # --------------------------
+  logo_path = Rails.root.join('app/assets/images/leanios-logo.png')
+  if File.exist?(logo_path)
+    sheet.add_image(image_src: logo_path.to_s, noSelect: true, noMove: true) do |image|
+      image.width  = 180
+      image.height = 50
+      image.start_at 0, 0
+    end
+  end
+
+  customer_logo = nil
+
+  if current_company&.logo&.attached?
+    customer_logo = ActiveStorage::Blob.service.send(:path_for, current_company.logo.key)
+  end
+  if customer_logo && File.exist?(customer_logo)
+    sheet.add_image(image_src: customer_logo.to_s, noSelect: true, noMove: true) do |image|
+      image.width  = 180
+      image.height = 50
+      image.start_at 5, 0
+    end
+  end
+
+  sheet.add_row [], height: 60
+
+  # --------------------------
+  # Title
+  # --------------------------
+  sheet.add_row [t('activerecord.pdfs.warehouse_products_pdf.warehouses_overview')], style: title_style, height: 28
+  sheet.merge_cells('A2:F2')
+
+  # Spacer
+  sheet.add_row []
+
+  # --------------------------
+  # Header
+  # --------------------------
+  sheet.add_row [
+    t('activerecord.pdfs.warehouse_products_pdf.warehouse_name'),
+    t('activerecord.pdfs.warehouse_products_pdf.product_reference'),
+    t('activerecord.pdfs.warehouse_products_pdf.product_name'),
+    t('activerecord.pdfs.warehouse_products_pdf.quantity'),
+    t('activerecord.attributes.product.unit'),
+    t('activerecord.models.product_category')
+  ], style: header_style
+
+  # --------------------------
+  # Data rows
+  # --------------------------
+  use_alt_color = false
+  last_warehouse_id = nil
+
+  @warehouses_products.each do |wp|
+    # Change color when warehouse changes (better grouping)
+    if wp.warehouse_id != last_warehouse_id
+      use_alt_color = !use_alt_color
+      last_warehouse_id = wp.warehouse_id
+    end
+
+    row_style = if use_alt_color
+                  [left_alt_style, centered_alt_style, left_alt_style, centered_alt_style, centered_alt_style, left_alt_style]
+                else
+                  [left_style, centered_style, left_style, centered_style, centered_style, left_style]
+                end
+
+    sheet.add_row [
+      wp.warehouse&.name,
+      wp.product&.reference,
+      wp.product&.name,
+      wp.quantity,
+      wp.product&.unit,
+      wp.product&.product_category&.name
+    ], style: row_style
+  end
+
+  # --------------------------
+  # Column widths
+  # --------------------------
+  sheet.column_widths 30, 22, 40, 15, 15, 25
+end

@@ -118,8 +118,8 @@ module Stock
       @warehouses_products = WarehousesProduct.includes(:product, :warehouse).where('quantity > 0').order(warehouse_id: :asc).all
 
       respond_to do |format|
-        format.xlsx { render xlsx: @warehouses_products, filename: "Inventory-#{Time.zone.now}" }
-        format.csv { render csv: @warehouses_products, filename: "Inventory-#{Time.zone.now}" }
+        format.xlsx { render xlsx: 'generate_xlsx_csv', filename: "Inventory-#{Time.zone.now.strftime('%Y-%m-%d_%H-%M')}" }
+        format.csv { render csv: @warehouses_products, filename: "Inventory-#{Time.zone.now.strftime('%Y-%m-%d_%H-%M')}" }
       end
     end
 
