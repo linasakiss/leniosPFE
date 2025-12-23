@@ -104,7 +104,17 @@ class Product < ApplicationRecord
   end
 
   def display_name
-    "#{name}#{" (#{code})" unless code.to_s.empty?}"
+    first_line = name.dup
+    first_line << " (#{code})" if code.present?
+
+    second_line = reference.presence
+    second_line = " #{second_line}" if second_line.present?
+
+    [first_line, second_line].compact.join("\n")
+  end
+
+  def name_with_reference
+    [name, reference].compact.join(' ')
   end
 
   def reserved_quantities_for_orders
@@ -133,7 +143,16 @@ class Product < ApplicationRecord
   end
 
   def product_name_with_min_sell_price
-    "#{name} (min: #{min_sell_price(order_time)})"
+    min_price = min_sell_price(order_time)
+
+    "<div class='leading-tight'>
+        <div class='font-medium text-gray-900'>
+          #{name} (min: #{min_price})
+        </div>
+        <div class='text-xs text-gray-800'>
+          #{reference}
+        </div>
+     </div>"
   end
 
   def latest_buy_price

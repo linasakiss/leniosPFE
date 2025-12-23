@@ -6,7 +6,7 @@ module Stock
 
     def new_transaction
       @transaction = Transaction.new
-      @products = Product.select(:id, :code, :name)
+      @products = Product.select(:id, :code, :name, :reference)
       @warehouses = Warehouse.undeleted_warehouse.without_parent
       @orders = Order.where(step: %w[pending production stocked])
       @batches = Batch.available.includes(:product, :supplier, transactions: :warehouse)
@@ -21,7 +21,7 @@ module Stock
 
     def return_transaction
       @transaction = Transaction.new
-      @products   = Product.select(:id, :code, :name)
+      @products   = Product.select(:id, :code, :name, :reference)
       @warehouses = Warehouse.undeleted_warehouse.without_parent
 
       @selected_product_id     = params[:product_id]

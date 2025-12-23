@@ -4577,7 +4577,7 @@ fr:
         status: Statut
         transaction_in: " Entrée"
         transaction_out: " Sortie"
-        transaction_return: Retour de transaction
+        transaction_return: Retour de stock
         user_transaction: Transaction de l'utilisateur
       new_transaction:
         back: Retour

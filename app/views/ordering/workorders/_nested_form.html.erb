@@ -4,7 +4,7 @@
       <div class="row">
         <div class="col s7">
           <%= workorder_field.label :article %>
-          <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, { class: 'head-select browser-default' } %>
+          <%= workorder_field.collection_select :product_id, @products, :id, :name_with_reference, { prompt: 'Choisissez un Article' }, { class: 'head-select product-select browser-default' } %>
         </div>
         <div class="col s4">
           <%= workorder_field.label :quantite %>
@@ -27,7 +27,7 @@
           <div class="row">
             <div class="col s7" >
               <%= workorder_field.label :article %> <%= link_to t('activerecord.attributes.product.new'), new_inplace_products_path(turbo_frame: workorder_field, redirect_path: new_internal_manufacturing_workorders_path), class: 'text-xs right' %>
-              <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_article') }, class: 'browser-default select2' %>
+              <%= workorder_field.collection_select :product_id, @products, :id, :name_with_reference, { prompt: t('.choose_article') }, class: 'browser-default product-select select2' %>
             </div>
 
             <div class="col s4" >
@@ -53,20 +53,39 @@
  <br><br>
 
 <script type="text/javascript">
-  $(document).ready(function(){
+  $(document).ready(function () {
     Numerous.init({
-      'workorders' : {
-        'add' : function(form){
-          $('.head-select').select2();
-          // $(form).find('input').first().css('display', 'contents');
+      'workorders': {
+        'add': function (form) {
+
+          $('.head-select', form).each(function () {
+            const $el = $(this);
+
+            $(form).find('.select2-container').remove();
+
+            $(form).find('input.select2-hidden-accessible').each(function () {
+              $(this).removeClass('select2-hidden-accessible');
+              $(this).removeAttr('data-select2-id');
+            });
+
+            if ($el.data('select2')) {
+              $el.select2('destroy');
+            }
+
+            $el.select2();
+          });
+
+          if (window.ProductSelectInstance && window.ProductSelectInstance.initSelect) {
+            window.ProductSelectInstance.initSelect(form);
+          }
         },
-        'remove' : function(form){
-            $(form).find('input').remove();
-            $('.numerous-remove-field').remove();
+
+        'remove': function (form) {
+          $(form).find('input').remove();
+          $('.numerous-remove-field').remove();
         }
       }
     });
-
 
     $( ".num-remove" ).on( "click", function(e) {
       // console.log($(this).closest(".input-field").find('input:checkbox:first').val('1'));

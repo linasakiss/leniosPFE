@@ -7,7 +7,7 @@
           <div class="col s5">
             <%= demand_line_item_field.label :product %>
             <%= link_to t('activerecord.attributes.product.new'), new_inplace_products_path(turbo_frame: order_form, redirect_path: new_order_path), class: 'text-xs right' %>
-            <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
+            <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, { class: 'head-select product-select browser-default' } %>
           </div>
           <div class="col s3">
             <%= demand_line_item_field.label :unit_sell_price %>
@@ -34,7 +34,7 @@
           <div class="col s5 ">
             <%= demand_line_item_field.label :product, class: ("red-text" if demand_line_item_field.object.errors[:product_id].any?) %>
             <%= link_to t('activerecord.attributes.product.new'), new_inplace_products_path(turbo_frame: order_form, redirect_path: new_order_path), class: 'text-xs right' %>
-            <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, class: 'browser-default select2' %>
+            <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, class: ' product-select browser-default select2' %>
           </div>
           <div class="col s3">
             <%= demand_line_item_field.label :unit_sell_price %>
@@ -60,16 +60,36 @@
 <br>
 <br>
 <script type="text/javascript">
-  $(document).ready(function(){
+  $(document).ready(function () {
     Numerous.init({
-      'demand_line_items' : {
-        'add' : function(form){
-          $('.head-select').select2();
-          // $(form).find('input').first().css('display', 'contents');
+      'demand_line_items': {
+        'add': function (form) {
+
+          $('.head-select', form).each(function () {
+            const $el = $(this);
+
+            $(form).find('.select2-container').remove();
+
+            $(form).find('input.select2-hidden-accessible').each(function () {
+              $(this).removeClass('select2-hidden-accessible');
+              $(this).removeAttr('data-select2-id');
+            });
+
+            if ($el.data('select2')) {
+              $el.select2('destroy');
+            }
+
+            $el.select2();
+          });
+
+          if (window.ProductSelectInstance && window.ProductSelectInstance.initSelect) {
+            window.ProductSelectInstance.initSelect(form);
+          }
         },
-        'remove' : function(form){
-            $(form).find('input').remove();
-            $('.numerous-remove-field').remove();
+
+        'remove': function (form) {
+          $(form).find('input').remove();
+          $('.numerous-remove-field').remove();
         }
       }
     });

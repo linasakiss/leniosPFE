@@ -89,7 +89,7 @@
     <% end %>
     <div class="input-field">
       <p><%= f.label :article %></p>
-      <%= f.collection_select :product_id, (@selected_batch_product ? [@selected_batch_product] : @products), :id, :name, { prompt: t('.select_product'), selected: @selected_batch_product ? @selected_batch_product.id : (params[:product_id] || @transaction.product_id) }, class: 'select2 browser-default', required: true,  id: 'product_select_id'%>
+      <%= f.collection_select :product_id, (@selected_batch_product ? [@selected_batch_product] : @products), :id, :name_with_reference, { prompt: t('.select_product'),  selected: @selected_batch_product ? @selected_batch_product.id : (params[:product_id] || @transaction.product_id)},class: 'select2 product-select browser-default', required: true,  id: 'product_select_id'%>
     </div>
   <% end %>
   <div class="input-field" >
@@ -238,7 +238,7 @@
     </div>
   <% end %>
   <%= link_to t('.back'), request.referer %>
-  <script type="text/javascript">
+    <script type="text/javascript">
     $(document).ready(function(){
       $('.collapsible').collapsible({accordion: false});
       $('.datepicker').datepicker();
