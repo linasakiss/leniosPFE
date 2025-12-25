@@ -60,19 +60,6 @@ wb.add_worksheet(name: 'Warehouse Inventory') do |sheet|
     end
   end
 
-  customer_logo = nil
-
-  if current_company&.logo&.attached?
-    customer_logo = ActiveStorage::Blob.service.send(:path_for, current_company.logo.key)
-  end
-  if customer_logo && File.exist?(customer_logo)
-    sheet.add_image(image_src: customer_logo.to_s, noSelect: true, noMove: true) do |image|
-      image.width  = 180
-      image.height = 50
-      image.start_at 5, 0
-    end
-  end
-
   sheet.add_row [], height: 60
 
   # --------------------------
