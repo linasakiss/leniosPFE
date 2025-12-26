@@ -103,7 +103,7 @@ fr:
         product: Produit
         quantity: Quantité
         total_quantity: Quantité totale
-        waste_rate: Taux de gaspillage
+        waste_rate: Taux de déchet
       company:
         StockPicking: Prélèvement de stock
         address: Address

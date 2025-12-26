@@ -4,6 +4,15 @@ class Warehouse < ApplicationRecord
   include WarehouseBarcodeHelper
 
   has_many :transactions, dependent: :destroy
+  has_many :batches, lambda {
+    joins(:transactions)
+      .group('batches.id')
+      .having(
+        'COALESCE(SUM(CASE WHEN transactions.transaction_type = 0 THEN transactions.quantity ELSE 0 END), 0) != ' \
+        'COALESCE(SUM(CASE WHEN transactions.transaction_type = 1 THEN transactions.quantity ELSE 0 END), 0)'
+      )
+      .distinct
+  }, through: :transactions
   has_many :delivery_notes, dependent: :destroy
   has_many :warehouses_products, dependent: :destroy
   has_many :inventories, dependent: :destroy

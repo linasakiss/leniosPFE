@@ -145,6 +145,16 @@
           </dl>
         </div>
       <% end %>
+      <% @batch.total_per_warehouses&.each do |warehouse|%>
+        <%= next if warehouse.available_batch_quantity.zero? %>
+        <div class="col m6 s6">
+          <dl class="info-caption">
+            <i class="material-icons small">home</i><br>
+            <dt><%= formatted_number warehouse.available_batch_quantity %></dt>
+            <dd><%= warehouse.name %></dd>
+          </dl>
+        </div>
+      <% end %> 
     </div>
   </div>
 </div>

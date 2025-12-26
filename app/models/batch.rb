@@ -207,6 +207,17 @@ class Batch < ApplicationRecord
     warehouses.sort_by(&:available_batch_quantity).reverse
   end
 
+  def total_per_warehouses
+    warehouses = []
+    Warehouse.undeleted_warehouse.find_each do |warehouse|
+      quantity_in = warehouse.transactions.inbound.where(batch: self).sum(:quantity)
+      quantity_out = warehouse.transactions.outbound.where(batch: self).sum(:quantity)
+      warehouse.available_batch_quantity = quantity_in - quantity_out
+      warehouses << warehouse
+    end
+    warehouses.sort_by(&:available_batch_quantity).reverse
+  end
+
   def handle_expiration_date_update
     product.handle_lead_time_update
   end

@@ -12,7 +12,7 @@ module Stock
       @warehouses = Warehouse.undeleted_warehouse
       @production = @product.productions.new
       @bom = Bom.find(params[:bom_id]) if params[:bom_id].present?
-      @transactions = @product.transactions.last(20).reverse
+      @transactions = @product.transactions.order(date: :desc).first(20)
       @productions = @product.productions.last(20)
     end
 

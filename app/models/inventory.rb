@@ -28,12 +28,19 @@ class Inventory < ApplicationRecord
   def confirm!
     return errors.add(:status, :already_confirmed, message: 'Inventory already confirmed') if confirmed?
 
+    process_inventory_items
+  end
+
+  def process_inventory_items
     transaction do
       inventory_items.each(&:calculate_accuracy_and_create_transaction)
       update_inventory_accuracy
       reset_non_present_articles_to_zero if sync_stock
+      reset_non_existent_batches_to_zero if sync_stock
       update_column(:status, 'confirmed')
     end
+
+    cleanup_warehouses_products
   end
 
   def confirmed?
@@ -44,13 +51,67 @@ class Inventory < ApplicationRecord
     status == 'draft'
   end
 
+  def cleanup_warehouses_products
+    grouped_warehouses_products = warehouse.warehouses_products.where.not(quantity: 0).pluck(:product_id, :quantity).to_h
+    grouped_inventory_items = inventory_items.group(:product_id).sum(:quantity)
+
+    grouped_warehouses_products.each do |product_id, quantity|
+      transaction_quantity = grouped_inventory_items[product_id].to_f - quantity
+      next if transaction_quantity.zero?
+
+      transaction_type = transaction_quantity.negative? ? 'out' : 'in'
+
+      warehouse.transactions.create!(
+        product_id: product_id,
+        quantity: transaction_quantity.abs,
+        transaction_type: transaction_type,
+        user: user,
+        note: number,
+        date: Time.zone.now,
+        inventory: self,
+        transactorable_type: 'User',
+        transactorable_id: user.id,
+        transactionable: inventory_items.find_by(product_id: product_id)
+      )
+    end
+  end
+
   private
 
+  # resets products absent from inventory.
   def reset_non_present_articles_to_zero
+    product_quantity_per_batch = Hash.new(0)
     inventory_articles_ids = inventory_items.map(&:product_id)
     unused_warehouse_products = warehouse.warehouses_products.where.not(product_id: inventory_articles_ids)
+    unused_product_ids = unused_warehouse_products.pluck(:product_id)
+    warehouse.batches.where(product_id: unused_product_ids).find_each do |batch|
+      remaining_quantity = batch.total_per_warehouses.find { |available_batch| available_batch.id == warehouse.id }&.available_batch_quantity
+
+      next unless remaining_quantity
+
+      transaction_quantity = product_quantity_per_batch[batch.product_id] += remaining_quantity
+
+      next if transaction_quantity.zero?
+
+      transaction_type = remaining_quantity.negative? ? 'in' : 'out'
+      warehouse.transactions.create(
+        product_id: batch.product_id,
+        quantity: remaining_quantity.abs,
+        transaction_type: transaction_type,
+        transactorable: user,
+        note: number,
+        date: Time.zone.now,
+        inventory: self,
+        batch_id: batch.id,
+        transactionable: inventory_items.find { |item| item.batch_id == batch.id } # to check
+      )
+    end
+
     unused_warehouse_products.each do |warehouse_product|
-      transaction_type = warehouse_product.quantity.negative? ? 'in' : 'out'
+      transaction_quantity = warehouse_product.quantity - product_quantity_per_batch[warehouse_product.product_id]
+      next if transaction_quantity.zero?
+
+      transaction_type = transaction_quantity.negative? ? 'in' : 'out'
       warehouse.transactions.create(
         product_id: warehouse_product.product_id,
         quantity: warehouse_product.quantity.abs,
@@ -59,6 +120,32 @@ class Inventory < ApplicationRecord
         note: number,
         date: date,
         inventory: self
+      )
+    end
+  end
+
+  # Reset batches not included in inventory items to zero quantity.
+  # Unlike reset_non_present_articles_to_zero (which resets products absent from inventory),
+  # this method resets batches whose product exists in inventory but the batch itself doesn't.
+  def reset_non_existent_batches_to_zero
+    inventory_batch_ids = inventory_items.where.not(batch_id: nil).map(&:batch_id)
+    inventory_product_ids = inventory_items.where.not(batch_id: nil).map(&:product_id)
+    unused_batches = warehouse.batches.where(product_id: inventory_product_ids).where.not(id: inventory_batch_ids)
+    unused_batches.each do |batch|
+      remaining_quantity = batch.total_per_warehouses.find { |available_batch| available_batch.id == warehouse.id }&.available_batch_quantity
+      next unless remaining_quantity
+
+      transaction_type = remaining_quantity.negative? ? 'in' : 'out'
+      warehouse.transactions.create(
+        product_id: batch.product_id,
+        quantity: remaining_quantity,
+        transaction_type: transaction_type,
+        transactorable: user,
+        note: number,
+        date: Time.zone.now,
+        inventory: self,
+        batch_id: batch.id,
+        transactionable: inventory_items.find { |item| item.batch_id == batch.id }
       )
     end
   end

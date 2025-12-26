@@ -6,7 +6,9 @@ class InventoryItem < ApplicationRecord
   has_many :transactions, as: :transactionable, inverse_of: :transactionable, dependent: :nullify
 
   validates :quantity, presence: true
-  validates :product, uniqueness: { scope: :inventory }, if: -> { batch.nil? }
+  validates :batch_id, uniqueness: true, allow_nil: true
+
+  validate :only_one_nil_batch_per_product_inventory
 
   def calculate_accuracy_and_create_transaction
     calculate_accuracy
@@ -44,7 +46,25 @@ class InventoryItem < ApplicationRecord
   end
 
   def actual_warehouse_qauntity
-    @actual_warehouse_qauntity ||= batch&.quantity || inventory.warehouse.warehouses_products.where(product_id: product_id).sum(:quantity)
+    @actual_warehouse_qauntity = if batch.present?
+                                   batch.total_per_warehouses.find { |available_batch| available_batch.id == inventory.warehouse.id }&.available_batch_quantity
+                                 else
+                                   inventory.warehouse.warehouses_products.where(product_id: product_id).sum(:quantity)
+                                 end
+  end
+
+  def only_one_nil_batch_per_product_inventory
+    return unless batch_id.nil?
+
+    exists = InventoryItem.where(
+      inventory_id: inventory_id,
+      product_id: product_id,
+      batch_id: nil
+    ).where.not(id: id).exists?
+
+    return unless exists
+
+    errors.add(:batch_id, I18n.t('activerecord.errors.models.inventory_item.attributes.batch.only_one_unbatched'))
   end
 
   def create_transaction
