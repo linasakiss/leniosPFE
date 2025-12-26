@@ -11,9 +11,11 @@
     <% end %>
   </td>
   <td><%= formatted_number(inventory_item.quantity) %></td>
-  <td><%= formatted_number(inventory_item.theoretical_stock)%></td>
-  <td><%= inventory_item.difference %></td>
-  <td><%= inventory_item.balance_accuracy %> %</td>
+  <% if false %>
+    <td><%= formatted_number(inventory_item.theoretical_stock)%></td>
+    <td><%= inventory_item.difference %></td>
+    <td><%= inventory_item.balance_accuracy %> %</td>
+  <% end %>
   <td>
     <% if @inventory.confirmed? %>
       <%= form_for inventory_item, url: warehouse_inventory_inventory_item_path(@warehouse, @inventory, inventory_item_id: inventory_item.id), method: :patch, local: true do |form| %>
