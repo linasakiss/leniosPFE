@@ -671,6 +671,10 @@ de:
           attributes:
             name:
               exists_already: Existiert bereits
+        inventory_item:
+          attributes:
+            batch:
+              only_one_inventory_item_unbatched: Pro Produkt und Lagerbestand ist nur ein Inventarposten ohne Charge erlaubt.
         make:
           attributes:
             username:

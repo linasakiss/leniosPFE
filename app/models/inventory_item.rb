@@ -64,7 +64,7 @@ class InventoryItem < ApplicationRecord
 
     return unless exists
 
-    errors.add(:batch_id, I18n.t('activerecord.errors.models.inventory_item.attributes.batch.only_one_unbatched'))
+    errors.add(:batch_id, I18n.t('activerecord.errors.models.inventory_item.attributes.batch.only_one_inventory_item_unbatched'))
   end
 
   def create_transaction

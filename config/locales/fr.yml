@@ -671,6 +671,10 @@ fr:
           attributes:
             name:
               exists_already: éxiste déjà
+        inventory_item:
+          attributes:
+            batch:
+              only_one_inventory_item_unbatched: Un seul article d’inventaire sans lot est autorisé par produit et par inventaire.
         make:
           attributes:
             username:

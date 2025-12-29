@@ -671,6 +671,10 @@ en:
           attributes:
             name:
               exists_already: Already exists
+        inventory_item:
+          attributes:
+            batch:
+              only_one_inventory_item_unbatched: Only one inventory item without a batch is allowed per product and inventory.
         make:
           attributes:
             username:
