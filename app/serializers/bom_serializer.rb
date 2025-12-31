@@ -10,6 +10,6 @@ class BomSerializer < ActiveModel::Serializer
   end
 
   def required_quantity
-    object.product.all_required_qty_component_references_recursion(object, 1).to_json
+    object.product.required_row_materials_first_level(object, 1).to_json
   end
 end

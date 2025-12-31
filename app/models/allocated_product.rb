@@ -11,7 +11,7 @@ class AllocatedProduct < ApplicationRecord
 
   scope :for_product, ->(product_id) { where(product_id: product_id) }
 
-  after_commit :update_batch_locked_quantity, on: %i[create update]
+  after_commit :update_batch_locked_quantity, :assign_used_batch, on: %i[create update]
   after_destroy :update_batch_locked_quantity
 
   def allocated_quantity_exceeds_required_quantity?
@@ -30,6 +30,12 @@ class AllocatedProduct < ApplicationRecord
     return unless batch.unallocated_quantity < quantity
 
     errors.add(:quantity, :unsuficient_batch_quantity)
+  end
+
+  def assign_used_batch
+    workorder_used_batches = workorder.data.merge(used_batches: workorder.used_batches.merge(product_id => batch_id))
+
+    workorder.update_column(:data, workorder_used_batches)
   end
 
   def update_batch_locked_quantity

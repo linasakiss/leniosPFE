@@ -232,7 +232,7 @@ class Product < ApplicationRecord
     return {} if bom.associations.blank?
 
     bom.associations&.order(:id)&.map do |associ|
-      required_quantity = quantity * associ.proportion.to_f
+      required_quantity = quantity * associ.proportion.to_s
       { associ.component.reference => required_quantity }
     end&.flatten&.compact
   end

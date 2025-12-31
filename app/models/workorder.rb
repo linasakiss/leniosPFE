@@ -116,6 +116,7 @@ class Workorder < ApplicationRecord
     produced_operations Hash, default: {}
     remaining_quantity Float, default: 0
     scale_id Integer, default: nil
+    used_batches Hash, default: {}
   end
 
   def update_remaining_quantity

@@ -26,7 +26,7 @@ class Iteration < ApplicationRecord
   def check_allocation(component_id)
     association = workorder.product.default_bom.associations.where.not(order: nil).find_by(bom_id: workorder.product.default_bom.id, final_product_id: workorder.product.id, component_id: component_id)
 
-    return true if association.first_order?
+    return true if association.nil? || association.first_order?
 
     association.previous_order.all? do |comp_id|
       allocated_products.where(product_id: comp_id).any?

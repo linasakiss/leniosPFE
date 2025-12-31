@@ -1,4 +1,4 @@
-<div class="relative p-2 border-b dark:border-darkborder">
+<div class="relative p-2 border-b dark:border-darkborder" data-controller="toggle">
   <div class="flex justify-between items-start">
       <% if @scale %>
         <% unless  @workorder&.current_iteration&.allocated_products&.where(product_id: local_assigns[:association]&.component&.id).present? %>
@@ -8,7 +8,11 @@
               <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(local_assigns[:association]&.component&.quantity, @required_quantity) %>"><%= @required_quantity.round(2) %></span>
               <span class="inline-flex px-2 truncate" id="product_name"><%= local_assigns[:association]&.component&.name %></span>
             </div>
-          </div>
+            <% if @workorder.used_batches[association.component.id.to_s].present? %>
+              <button type="button" data-action="click->toggle#show" class="btn-floating font-medium text-white bg-blue-600 transition">
+                <%= icon('visibility') %>
+              </button>
+          <% end %>
           </div>
         <% end %>
       <% else %>
@@ -59,8 +63,9 @@
       <% component_remaining_quantity = association.proportion.to_f * parent_workorder.remaining.to_f %>
       <div class="">
         <%= component :edit_me do %>
-
-          <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'inline-block text-purple-500 bg-transparent border border-solid border-purple-500 hover:bg-purple-500 hover:text-white active:bg-purple-600 font-bold uppercase text-xs px-4 py-2 rounded-full outline-none focus:outline-none mr-1 mb-2 ease-linear transition-all duration-150 edit-me-activator w-full print:hidden' %>
+          <% unless @workorder&.current_iteration&.allocated_products&.where(product_id: local_assigns[:association]&.component&.id).present? %>
+            <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'inline-block text-purple-500 bg-transparent border border-solid border-purple-500 hover:bg-purple-500 hover:text-white active:bg-purple-600 font-bold uppercase text-xs px-4 py-2 rounded-full outline-none focus:outline-none mr-1 mb-2 ease-linear transition-all duration-150 edit-me-activator w-full print:hidden' %>
+          <% end %>
 
           <%= form_for Workorder.new, url: manufacturing_workorders_path(id: @workorder.id), method: :post, remote: true do |f| %>
             <%= f.hidden_field :internal, value: true %>
