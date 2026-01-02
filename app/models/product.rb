@@ -231,10 +231,14 @@ class Product < ApplicationRecord
   def required_row_materials_first_level(bom, quantity)
     return {} if bom.associations.blank?
 
-    bom.associations&.order(:id)&.map do |associ|
+    result = {}
+    bom.associations&.order(:id)&.each do |associ|
+      next unless associ.component.reference
+
       required_quantity = quantity * associ.proportion
-      { associ.component.reference => required_quantity.to_s }
-    end&.flatten&.compact
+      result[associ.component.reference] = required_quantity.to_s
+    end
+    result
   end
 
   def all_operations_recursion
