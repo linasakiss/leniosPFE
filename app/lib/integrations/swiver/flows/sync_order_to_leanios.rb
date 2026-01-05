@@ -24,7 +24,7 @@ module Integrations
               customer_id: customer&.id,
               reference: swiver_order.reference,
               foreign_id: swiver_order.id,
-              duedate: swiver_order.date,
+              duedate: swiver_order.delivery_date.presence || swiver_order.date,
               step: 'pending',
               note: ActionView::Base.full_sanitizer.sanitize(swiver_order.notes.to_s) || '',
               priority: nil

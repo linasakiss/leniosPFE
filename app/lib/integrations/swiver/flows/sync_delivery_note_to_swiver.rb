@@ -83,7 +83,7 @@ module Integrations
             warehouse: (leanios_delivery_note.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
             document_lines: payload[:document_lines],
             document_links: build_document_links(leanios_delivery_note),
-            notes: generate_notes_html(out_transactions),
+            notes: leanios_delivery_note.note&.presence,
             integrationData: payload[:integrationData]
           }
 
@@ -124,12 +124,25 @@ module Integrations
             product = transaction.product
             next unless product&.foreign_id
 
-            leanios_demand_line_item = if leanios_delivery_note.order.present?
-                                         leanios_delivery_note.order&.demand_line_items&.find { |dli| dli.product_id == product.id }
-                                       end
+            batch = transaction.batch
+            batch_number = batch&.number || 'N/A'
+            expiration = batch&.expiration_date&.strftime('%d/%m/%Y') || 'N/A'
+
+            product_description = <<~HTML
+              <p>
+                <strong>Batch:</strong> #{batch_number} |
+                <strong>Expiration date:</strong> #{expiration}
+              </p>
+            HTML
+
+            leanios_demand_line_item =
+              leanios_delivery_note.order&.demand_line_items&.find do |dli|
+                dli.product_id == product.id
+              end
 
             unit_price = leanios_demand_line_item&.unit_sell_price || 0
             formatted_unit_price = format('%.3f', unit_price)
+
             swiver_product = Integrations::Swiver::Product.find(api_key, product.foreign_id.to_i)
             vat_value = swiver_product&.vat&.dig('vat')&.to_i || 0
             vat_value = swiver_integration.connection_warehouse['default_vat'] || 0 if vat_value.zero?
@@ -138,8 +151,8 @@ module Integrations
               type: 0,
               id: nil,
               inventory_qty: 0,
-              product_description: nil,
-              is_description_show: false,
+              product_description: product_description,
+              is_description_show: true,
               label: '',
               product_label: product.name,
               product: swiver_product.id,
@@ -165,7 +178,7 @@ module Integrations
             warehouse: (leanios_delivery_note.warehouse&.foreign_id.presence || swiver_integration.default_warehouse_id.to_s),
             document_lines: document_lines,
             document_links: build_document_links(leanios_delivery_note),
-            notes: generate_notes_html(out_transactions),
+            notes: leanios_delivery_note.note&.presence,
             integrationData: [
               {
                 id: leanios_delivery_note.id,
@@ -176,26 +189,6 @@ module Integrations
               }
             ]
           }
-        end
-
-        def generate_notes_html(out_transactions)
-          return nil if out_transactions.blank?
-
-          html = "<ul style='list-style-type: disc; padding-left: 20px; font-size: 12px;'>"
-          out_transactions.each do |transaction|
-            product = transaction.product
-            next unless product
-
-            batch = transaction.batch
-            batch_number = batch&.number || 'N/A'
-            expiration = batch&.expiration_date&.strftime('%d/%m/%Y') || 'N/A'
-
-            html += "<li><strong>Product:</strong> #{product.name} | " \
-                    "<strong>Batch:</strong> #{batch_number} | " \
-                    "<strong>Expiration date:</strong> #{expiration}</li>"
-          end
-          html += '</ul>'
-          html
         end
 
         def format_date(value)
