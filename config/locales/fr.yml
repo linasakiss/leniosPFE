@@ -4789,7 +4789,10 @@ fr:
         warehouse: Entrepôt
       overview:
         add_warehouse: ajouter un entrepôt
+        all_categories: Toutes les catégories
+        all_products: Tous les produits
         export: Exporter
+        filter: Filtrer
         next_quality_check: liste de Prochains revérifications
         open: Ouvert
         operator_view: Terminal Opérateur

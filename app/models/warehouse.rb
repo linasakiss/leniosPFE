@@ -88,6 +88,17 @@ class Warehouse < ApplicationRecord
       result = result.where('name ILIKE :search OR description ILIKE :search', search: "%#{params[:search].strip}%")
     end
 
+    if params[:product_id].present?
+      warehouse_ids = WarehousesProduct.where(product_id: params[:product_id]).pluck(:warehouse_id)
+      result = result.where(id: warehouse_ids)
+    end
+
+    if params[:product_category_id].present?
+      product_uuids = ProductsCategory.where(product_category_uuid: params[:product_category_id]).pluck(:product_uuid)
+      warehouse_ids = WarehousesProduct.joins(:product).where(products: { uuid: product_uuids }).pluck(:warehouse_id)
+      result = result.where(id: warehouse_ids)
+    end
+
     result
   end
 

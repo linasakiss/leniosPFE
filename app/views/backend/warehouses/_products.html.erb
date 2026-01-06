@@ -5,86 +5,85 @@
       <%= link_to icon('add_circle_outline'),'#modal-new-product', class: "btn-floating modal-trigger #{ 'pulse' unless Product.any? }"  %>
     </div>
   </div>
-  <div class="input-field w-50 ml-2">
+  <%= form_with url: warehouse_path(@warehouse), method: :get, data: { turbo_frame: "products_table" }, id: "search_form", local: false do |f| %>
+    <div class="input-field w-50 ml-2">
       <i class="material-icons prefix">search</i>
-      <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'warehouses-products', 'warehouse-product')", autocomplete: "off" } %>
-      <%= label_tag :search, t('.search') %>
+      <%= f.text_field :search, value: params[:search], autocomplete: "off", onkeyup: "setTimeout(() => { if (this.value.length >= 2 || this.value.length == 0) { this.form.requestSubmit(); } }, 500)" %>
+      <%= f.label :search, t('.search') %>
     </div>
-  <div class="panel-body">
-    <% if @warehouses_products.any? %>
-      <div class="row align center" >
-        <%= will_paginate @warehouses_products %>
-      </div>
-      <table class="highlight responsive-table">
-        <%= render 'product_header' %>
-        <tbody>
-          <%= render @warehouses_products.order(quantity: :desc) %>
-        </tbody>
-      </table>
-      <br>
-      <br>
-      <div class="row align center" >
-        <%= will_paginate @warehouses_products %>
-      </div>
-    <% else %>
-      <div class="col s12 center-align">
-        <%= t('.no_products') %>
-      </div>
-    <% end %>
-  </div>
+  <% end %>
+  <%= turbo_frame_tag "products_table" do %>
+    <div class="panel-body">
+      <% if @warehouses_products.any? %>
+        <div class="row align center">
+          <%= will_paginate @warehouses_products %>
+        </div>
+        <table class="highlight responsive-table">
+          <%= render 'product_header' %>
+          <tbody>
+            <%= render @warehouses_products.order(quantity: :desc) %>
+          </tbody>
+        </table>
+        <br>
+        <br>
+        <div class="row align center">
+          <%= will_paginate @warehouses_products %>
+        </div>
+      <% else %>
+        <div class="col s12 center-align">
+          <%= t('.no_products') %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
 </div>
-
 <!-- Modal for new Product -->
-
 <div id="modal-new-product" class="modal">
   <div class="modal-content">
-      <div class="container center-align">
-          <h6><%= t('.add_article') %> </h6><b><%= @warehouse.name %></b><br><br>
-          <%= form_for Product.new,url: create_product_warehouse_path(@warehouse.id) do |f| %>
-            <div class="input-field " >
-                <i class="material-icons prefix">bookmark_border</i>
-                <%= f.label :name, t('.name') %>
-                <%= f.text_field :name %>
-            </div>
-
-            <div class="input-field" >
-              <i class="material-icons prefix">home</i>
-
-              <%= f.label :wording, t('.wording') %>
-              <%= f.text_field :tag_name , class: 'autocomplete', id: 'autocomplete-input' %>
-            </div>
-            <br>
-            <div class="row input-field" >
-                <div class="col s12 m6">
-                  <label>
-                    <%= f.check_box :is_component %>
-                    <span> <b>   <%= f.label :raw_material,  t('.is_component') %> </b>   </span>
-                   </label>
-                 </div>
-                 <div class="col s12 m6">
-                   <label>
-                     <%= f.check_box :is_final_product %>
-                     <span> <b>  <%= f.label :final_product, t('.is_final') %> </b>   </span>
-                    </label>
-                </div>
-            </div>
-            <br>
-            <div class="actions">
-                <%= f.submit class: 'btn', id: 'submit-warehouse-product' %>
-            </div>
-
-          <br>
-        <% end %>
-      </div>
+    <div class="container center-align">
+      <h6><%= t('.add_article') %> </h6>
+      <b><%= @warehouse.name %></b><br>
+      <br>
+      <%= form_for Product.new,url: create_product_warehouse_path(@warehouse.id) do |f| %>
+        <div class="input-field " >
+          <i class="material-icons prefix">bookmark_border</i>
+          <%= f.label :name, t('.name') %>
+          <%= f.text_field :name %>
+        </div>
+        <div class="input-field" >
+          <i class="material-icons prefix">home</i>
+          <%= f.label :wording, t('.wording') %>
+          <%= f.text_field :tag_name , class: 'autocomplete', id: 'autocomplete-input' %>
+        </div>
+        <br>
+        <div class="row input-field" >
+          <div class="col s12 m6">
+            <label>
+              <%= f.check_box :is_component %>
+              <span> <b>   <%= f.label :raw_material,  t('.is_component') %> </b>   </span>
+            </label>
+          </div>
+          <div class="col s12 m6">
+            <label>
+              <%= f.check_box :is_final_product %>
+              <span> <b>  <%= f.label :final_product, t('.is_final') %> </b>   </span>
+            </label>
+          </div>
+        </div>
+        <br>
+        <div class="actions">
+          <%= f.submit class: 'btn', id: 'submit-warehouse-product' %>
+        </div>
+        <br>
+      <% end %>
+    </div>
   </div>
   <div class="modal-footer">
-      <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+    <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
   </div>
 </div>
-
-
 <script type="text/javascript">
-    $(document).ready(function(){
-        $('.modal').modal();
-    });
+  $(document).ready(function(){
+      $('.modal').modal();
+  });
 </script>

@@ -4789,7 +4789,10 @@ en:
         warehouse: Warehouse
       overview:
         add_warehouse: add warehouse
+        all_categories: All categories
+        all_products: All products
         export: Export
+        filter: Filter
         next_quality_check: Next quality check
         open: Open
         operator_view: Terminal Operator

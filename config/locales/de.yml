@@ -4789,7 +4789,10 @@ de:
         warehouse: Lager
       overview:
         add_warehouse: Lager hinzufügen
+        all_categories: Alle Kategorien
+        all_products: Alle Produkte
         export: Exportieren
+        filter: Filtern
         next_quality_check: Nächste Qualitätsprüfung
         open: Offen
         operator_view: Terminalbetreiber

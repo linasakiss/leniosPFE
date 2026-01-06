@@ -7,6 +7,8 @@ module Stock
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
       workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(machine_id: nil)
       @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.where.not(status: 4).where(status: 0)
+      @product_categories_for_filter = ProductCategory.joins(products_categories: :product).joins('INNER JOIN warehouses_products wp ON wp.product_id = products.id').distinct.order(:name)
+      @products_for_filter = Product.joins(:warehouses_products).where('warehouses_products.quantity > 0').distinct.order(:name)
     end
 
     def generate_warehouse_data

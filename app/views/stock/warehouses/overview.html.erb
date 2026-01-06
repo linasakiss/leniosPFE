@@ -1,85 +1,124 @@
 <% content_for :breadcrumb do %>
-<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-<%= bc_link t('backend.breadcrumb.warehouses.stock_management') %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.warehouses.stock_management') %>
 <% end %>
-
 <% content_for :subnav do %>
-
-<div class="grid grid-cols-1 lg:grid-cols-5 lg:contents">
+  <div class="grid grid-cols-1 lg:grid-cols-5 lg:contents">
     <%= render 'partials/subnav_search', path: stock_warehouses_overview_path, class: 'col-span-2' %>
     <div class=" gap-x-6 flex flex-wrap gap-y-3" >
-        <% if @current_company.features['stock_picking_view_feature']%>
-            <% unread_open = StockPicking.where(status: 'open').count %>
-            <% tooltip_text = "#{t('.pending_stock_pickings')}<br> #{t('.open')}: #{unread_open}" %>
-            <div class="action-box relative">
-                <%= link_to warehouse_notification_notifications_path, class: "mx-1 relative text-blue-500 hover:text-blue-700 tooltipped", 'data-position': 'bottom', "data-tooltip": tooltip_text do %>
-                <i class="material-icons text-4xl">notifications</i>
-                <% end %>
-                <% unread_count = StockPicking.where(status: 'open').count %>
-                <% if unread_count.positive? %>
-                <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-1 ">
-                    <%= unread_count %>
-                </span>
-                <% end %>
-            </div>
-        <% end %>
-        <% if current_company.quality_recheck_feature %>
-            <%= link_to icon('fact_check'), stock_next_quality_checks_path, class: "btn-floating tooltipped", 'data-position': 'bottom', "data-tooltip": t('.next_quality_check')  %>
-        <% end %>
-        <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
-        <%= render 'partials/subnav_link', path: stock_operator_view_path, text: t('.operator_view'), icon_key: 'settings_overscan' %>
-        <div class="print:hidden">
-            <%= render 'partials/subnav_link', path: '#', text: t('.export'), icon_key: 'filter_list', class_name: 'filter-icon' %>
+      <% if @current_company.features['stock_picking_view_feature']%>
+        <% unread_open = StockPicking.where(status: 'open').count %>
+        <% tooltip_text = "#{t('.pending_stock_pickings')}<br> #{t('.open')}: #{unread_open}" %>
+        <div class="action-box relative">
+          <%= link_to warehouse_notification_notifications_path, class: "mx-1 relative text-blue-500 hover:text-blue-700 tooltipped", 'data-position': 'bottom', "data-tooltip": tooltip_text do %>
+            <i class="material-icons text-4xl">notifications</i>
+          <% end %>
+          <% unread_count = StockPicking.where(status: 'open').count %>
+          <% if unread_count.positive? %>
+            <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-1 ">
+              <%= unread_count %>
+            </span>
+          <% end %>
         </div>
-        <div class="action-box">
-            <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @open_workorders.pluck(:id), page_param: "warehouse_overview"), class: 'btn-floating bg-amber-400 tooltipped', "data-tooltip": "MRP", "data-position": "top" %>
+      <% end %>
+      <% if current_company.quality_recheck_feature %>
+        <%= link_to icon('fact_check'), stock_next_quality_checks_path, class: "btn-floating tooltipped", 'data-position': 'bottom', "data-tooltip": t('.next_quality_check')  %>
+      <% end %>
+      <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
+      <%= render 'partials/subnav_link', path: stock_operator_view_path, text: t('.operator_view'), icon_key: 'settings_overscan' %>
+      <%= render 'partials/subnav_link', path: '#', text: t('.filter'), icon_key: 'filter_list', class_name: 'filter-icon' %>
+      <div class="leanios-dropdown">
+        <%= render 'partials/subnav_link', path: '#', text: t('.export'), icon_key: 'upload' %>
+        <div class="leanios-dropdown-content absolute left-6 top-14 lg:top-12 p-2 text-white bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg">
+          <div class="flex flex-col gap-2">
+            <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :xlsx) do %>
+              <div class='flex items-center justify-center  rounded-xl h-10 w-full bg-gradient-to-r from-blue-400 to-blue-500' href='#'>
+                XLSX
+              </div>
+            <% end %>
+            <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :csv) do %>
+              <div class='flex items-center justify-center  rounded-xl h-10 w-full bg-gradient-to-r from-blue-400 to-blue-500' href='#'>
+                CSV
+              </div>
+            <% end %>
+            <%= link_to stock_generate_warehouse_products_pdf_path do %>
+              <div class='flex items-center justify-center  rounded-xl h-10 w-full bg-gradient-to-r from-blue-400 to-blue-500'>
+                PDF
+              </div>
+            <% end %>
+          </div>
         </div>
+      </div>
+      <div class="action-box">
+        <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @open_workorders.pluck(:id), page_param: "warehouse_overview"), class: 'btn-floating bg-amber-400 tooltipped', "data-tooltip": "MRP", "data-position": "top" %>
+      </div>
     </div>
-</div>
+  </div>
 <% end %>
-
 <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
-
-    <!-- Order Type Filter -->
-    <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :xlsx) do %>
-    <div class='btn' href='#'>
-        <%=t('.export')%> XLSX
+  <% permitted_filter_params = params.permit(:search, :product_id, :product_category_id) %>
+  <div class="flex flex-wrap mt-4 items-center space-x-4 print:hidden mb-4">
+    <div>
+      <a class='dropdown-trigger btn' href='#' data-target='category-dropdown'>
+        <% if params['product_category_id'].present? %>
+          <%= ProductCategory.find_by(uuid: params[:product_category_id])&.name %>
+        <% else %>
+          <%= t('.all_categories') %>
+        <% end %>
+      </a>
+      <ul id="category-dropdown" class="dropdown-content">
+        <li>
+          <%= link_to t('.all_categories'),stock_warehouses_overview_path(permitted_filter_params.except(:product_category_id)) %>
+        </li>
+        <% @product_categories_for_filter.each do |category| %>
+          <li>
+            <%= link_to category.name,stock_warehouses_overview_path(permitted_filter_params.merge(product_category_id: category.uuid)) %>
+          </li>
+        <% end %>
+      </ul>
     </div>
-    <%end%>
-
-    <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :csv) do %>
-    <div class='btn' href='#'>
-        <%=t('.export')%> CSV
+    <div>
+      <a class='dropdown-trigger btn' href='#' data-target='product-dropdown'>
+        <% if params['product_id'].present? %>
+          <%= Product.find(params[:product_id])&.display_name %>
+        <% else %>
+          <%= t('.all_products') %>
+        <% end %>
+      </a>
+      <ul id='product-dropdown' class='dropdown-content'>
+        <li>
+          <%= link_to t('.all_products'),stock_warehouses_overview_path(permitted_filter_params.except(:product_id)) %>
+        </li>
+        <% @products_for_filter.each do |product| %>
+          <li>
+            <%= link_to product.display_name,stock_warehouses_overview_path(permitted_filter_params.merge(product_id: product.id)) %>
+          </li>
+        <% end %>
+      </ul>
     </div>
-    <%end%>
-
-    <%= link_to stock_generate_warehouse_products_pdf_path do %>
-    <div class='btn' href='#'>
-        <%=t('.export')%> PDF
+    <div>
+      <a class="btn-floating waves-effect waves-light red accent-2" href="<%= stock_warehouses_overview_path %>">
+        <i class="material-icons">close</i>
+      </a>
     </div>
-    <%end%>
-    <a class="btn-floating waves-effect waves-light red accent-2" href="/stock/warehouses/overview"><i class="material-icons">close</i></a>
+  </div>
 </div>
-
 <%= turbo_frame_tag "new_in_place" do %>
-
-<%= render 'warehouses_panel' %>
-
+  <%= render 'warehouses_panel' %>
 <% end %>
-
-
 <!-- ADD this for (remote) modal transaction forms -->
 <div id="modal-transaction" class="modal remote-modal">
-    <%= render 'shared/modal_loading' %>
+  <%= render 'shared/modal_loading' %>
 </div>
 <!--  -->
-
 <script>
-    $(document).ready(function() {
-        $('.remote-modal').modal({
-            onCloseEnd: function() {
-                $('.modal').html("<%= j render 'shared/modal_loading' %>");
-            }
-        });
-    });
+  $(document).ready(function() {
+      $('.remote-modal').modal({
+          onCloseEnd: function() {
+              $('.modal').html("<%= j render 'shared/modal_loading' %>");
+          }
+      });
+
+
+  });
 </script>

@@ -5,10 +5,21 @@ class WarehousesProduct < ApplicationRecord
   belongs_to :product
 
   after_commit :reset_and_calculate_global_stock, on: :destroy
-
   def reset_and_calculate_global_stock
     product.reset_and_calculate_global_stock
     product.save!
+  end
+
+  def self.filtred_params(params)
+    return (current_scope || self) if params.nil?
+
+    result = current_scope || self
+
+    if params[:search].present?
+      result = result.joins(:product).where('products.name ILIKE :q OR products.reference ILIKE :q', q: "%#{params[:search].strip}%")
+    end
+
+    result
   end
 
   def safe_destroy(user)

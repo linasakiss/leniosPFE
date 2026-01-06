@@ -4789,7 +4789,10 @@ pt:
         warehouse: Armazém
       overview:
         add_warehouse: adicionar armazém
+        all_categories: Todas as categorias
+        all_products: Todos os produtos
         export: Exportação
+        filter: Filtrar
         next_quality_check: Próxima verificação de qualidade
         open: Aberto
         operator_view: Operador de Terminal
