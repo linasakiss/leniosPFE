@@ -28,7 +28,9 @@ class Inventory < ApplicationRecord
   def confirm!
     return errors.add(:status, :already_confirmed, message: 'Inventory already confirmed') if confirmed?
 
-    process_inventory_items
+    update!(processing: true)
+
+    Delayed::Job.enqueue(Inventories::ProcessInventoryItemsJob.new(Apartment::Tenant.current, id))
   end
 
   def process_inventory_items
@@ -37,7 +39,7 @@ class Inventory < ApplicationRecord
       update_inventory_accuracy
       reset_non_present_articles_to_zero if sync_stock
       reset_non_existent_batches_to_zero if sync_stock
-      update_column(:status, 'confirmed')
+      update_columns(status: 'confirmed', processing: false)
     end
 
     cleanup_warehouses_products

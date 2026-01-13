@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_12_19_183105) do
+ActiveRecord::Schema.define(version: 2026_01_13_214347) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -572,6 +572,8 @@ ActiveRecord::Schema.define(version: 2025_12_19_183105) do
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "processing"
+    t.index ["processing"], name: "index_inventories_on_processing"
     t.index ["status"], name: "index_inventories_on_status"
     t.index ["sync_stock"], name: "index_inventories_on_sync_stock"
     t.index ["user_id"], name: "index_inventories_on_user_id"

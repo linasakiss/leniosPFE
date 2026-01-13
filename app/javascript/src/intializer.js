@@ -12,9 +12,13 @@ document.addEventListener("turbo:frame-render", function (e) {
   if ($('#datetime').length) {
     MaterialDateTimePicker.create($('#datetime'));
   }
-  
- 
+  $('.flash').fadeIn();
 
+  setTimeout(function(){
+    $('.flash').fadeOut();
+    $('.new-feature').removeClass('pulse');
+  }, 8000);
+ 
   $('.tooltipped').tooltip();
   jQuery(".best_in_place").best_in_place();
   $('.dropdown-trigger-stock').dropdown({
@@ -171,6 +175,12 @@ document.addEventListener("turbo:render", function(event) {
   M.Sidenav.init(elems, {});
   console.log('Turbooooooooo!')
   $('.modal').modal();
+      $('.flash').fadeIn();
+
+  setTimeout(function(){
+    $('.flash').fadeOut();
+    $('.new-feature').removeClass('pulse');
+  }, 8000);
 });
 
 document.addEventListener("turbo:frame-load", function (e) {

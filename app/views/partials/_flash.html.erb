@@ -1,20 +1,25 @@
 
 <% if flash %>
-<div class= "flash col m5 l7 s12  bg-white rounded-md shadow-md overflow-hidden">
-        <div class="bg-<%= flash == t('backend.integrations.execute_action.notice') ? 'green' : 'red' %>-500 px-4 py-2">
-            <h1 class="text-white text-lg font-semibold"><%= flash %></h1>
-        </div>
-        <!-- Content -->
-        <div class="p-4">
-            <p class="text-gray-700"><%= msg if msg %></p>
-        </div>
+  <div class= "flash col m5 l7 s12  bg-white rounded-md shadow-md overflow-hidden mb-4">
+    <div class="bg-<%= flash == t('backend.integrations.execute_action.notice') ? 'green' : 'red' %>-500 px-4 py-2">
+      <h1 class="text-white text-lg font-semibold"><%= flash %></h1>
     </div>
-<br>  
+      <!-- Content -->
+    <div class="p-4">
+      <p class="text-gray-700"><%= msg if msg %></p>
+    </div>
+  </div>
+
+<% elsif inventory.processing? %>
+  <div id="loading-bar" class="progress" style="width:80%; margin-left:auto;margin-right:auto;">
+    <div class="indeterminate"></div>
+  </div>
+<% end %>
+
 <script>
 $(document).ready(function(){
   $('#loading-bar').addClass('hide');
   $('#dropdown').addClass('hide');
 });
   </script>
-<% end %>
 

@@ -4509,7 +4509,6 @@ pt:
       confirm:
         alert: Ocorreu um problema!
         already_confirmed_alert: Você não pode confirmar um inventário que já foi confirmado!
-        notice: o inventário foi confirmado com sucesso
       create:
         alert: Ocorreu um erro.
         notice: Inventário adicionado com sucesso!

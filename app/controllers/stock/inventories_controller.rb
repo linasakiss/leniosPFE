@@ -28,7 +28,7 @@ module Stock
       @inventory.update_column(:sync_stock, true) if params[:sync_stock] == '1'
       @inventory.update_column(:sync_stock, false) if params[:sync_stock] == '0'
       if @inventory.confirm!
-        redirect_to warehouse_inventory_path(@warehouse, @inventory), notice: t('.notice')
+        redirect_to warehouse_inventory_path(@warehouse, @inventory)
       else
         redirect_to warehouse_inventory_path(@warehouse, @inventory), notice: t('.alert')
       end
