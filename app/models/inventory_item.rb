@@ -75,7 +75,7 @@ class InventoryItem < ApplicationRecord
 
     transaction_type = transaction_quantity.negative? ? 'out' : 'in'
 
-    inventory.warehouse.transactions.create!(
+    inventory.warehouse.transactions.create(
       product: product,
       quantity: transaction_quantity.abs,
       transaction_type: transaction_type,
