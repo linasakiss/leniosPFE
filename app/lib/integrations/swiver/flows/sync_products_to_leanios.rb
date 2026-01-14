@@ -50,7 +50,9 @@ module Integrations
               updates[:customer_reference] = internal_ref
             end
 
-            leanios_product.update!(updates) if updates.any?
+            PaperTrail.request(whodunnit: 'swiver integration (sync product)') do
+              leanios_product.update!(updates) if updates.any?
+            end
             Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
             [leanios_product, false]
           else

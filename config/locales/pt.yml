@@ -1930,6 +1930,7 @@ pt:
           code: Código de barras/código QR
           confirmation_message: Tem certeza de que deseja excluir este artigo? todos os relatórios de produção, transações de estoque e entregas serão excluídos!
           customer_reference: Referência do cliente
+          foreign_id: Foreign ID
           lead_time: dlc quase
           material_cost: Custo Total de Materiais (Preço de Compra)
           min_sell_price: Preço mínimo de venda
@@ -4449,7 +4450,6 @@ pt:
       qc_production: Controle de Qualidade da Produção
       qc_production_report: Relatório de Controle de Qualidade da Produção
   quantity_cannot_exceed_batch_quantity: A quantidade não pode exceder a quantidade do lote (%{batch_quantity})
-  quantity_cannot_exceed_remaining_quantity: A quantidade não pode exceder a quantidade restante (%{remaining_quantity})
   required_quantity: Quantidade requerida
   reusable_quantity: Quantidade reutilizável
   roles:
@@ -4658,11 +4658,9 @@ pt:
       create_transaction:
         batch_not_found_with_scanned_batch_id: Lote não encontrado com lote digitalizado
         product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: O produto não corresponde ao produto de recolha de stock selecionado, verifique as suas entradas
-        quantity_cannot_exceed_batch_quantity: A quantidade não pode exceder a quantidade do lote (%{batch_quantity})
         scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: O produto digitalizado não corresponde ao produto de picking de estoque selecionado, verifique suas entradas
         stock_picking_quantity_already_completed_cannot_create_more_transactions: A quantidade de picking de estoque já concluída não pode criar mais transações
         transaction_created_successfully: Transação criada com êxito
-        transaction_quantity_cannot_exceed_the_stock_picking_remaining_quantity: A quantidade da transação não pode exceder a quantidade restante de picking de estoque (%{remaining_quantity})
       create_transaction_from_scan:
         no_user_logged_in_transaction_creation_failed: Falha na criação da transação por nenhum utilizador registado
         transaction_successfully_created: A transação foi criada com êxito

@@ -69,8 +69,7 @@ module Integrations
           prioritized_reference = manufacturer_ref.presence || internal_ref.presence || swiver_ref.presence
 
           leanios_product = ::Product.find_by(reference: prioritized_reference) ||
-                            ::Product.find_by(foreign_id: swiver_id) ||
-                            ::Product.find_by(name: product_data['name'])
+                            ::Product.find_by(foreign_id: swiver_id)
 
           if leanios_product
             updates = {}
@@ -79,7 +78,9 @@ module Integrations
             if manufacturer_ref.present? && internal_ref.present? && (leanios_product.customer_reference.blank? || leanios_product.customer_reference != internal_ref)
               updates[:customer_reference] = internal_ref
             end
-            leanios_product.update!(updates) if updates.any?
+            PaperTrail.request(whodunnit: 'swiver integration (sync supplier_order)') do
+              leanios_product.update!(updates) if updates.any?
+            end
             Rails.logger.info "Product already exists in Leanios: #{leanios_product.name}"
 
             create_sell_price(leanios_product, line_unit_price, currency) if line_unit_price.positive?

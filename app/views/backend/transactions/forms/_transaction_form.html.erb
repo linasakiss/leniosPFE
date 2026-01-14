@@ -223,11 +223,12 @@
   </div>
   <br>
   <div class="actions">
-    <% if transaction_type == 'in' %>
+   <% type = @transaction.transaction_type || @transaction_type || params.dig(:transaction, :transaction_type) %>
+    <% if type == 'in' %>
       <%= button_tag icon('add_box', 'left') + t('.entry_in_stock'), class: 'btn' %>
-    <% elsif transaction_type == 'out' %>
+    <% elsif type == 'out' %>
       <%= button_tag icon('indeterminate_check_box', 'left') + t('.out_of_stock'), class: 'btn red accent-2' %>
-    <% elsif transaction_type == 'transfert' %>
+    <% elsif type == 'transfert' %>
       <%= button_tag icon('swap_horiz', 'left') + t('.transfer_to_another_stock'), class: 'btn amber lighten-2' %>
     <% end %>
   </div>

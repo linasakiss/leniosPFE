@@ -103,47 +103,53 @@ module Stock
       @warehouses = Warehouse.undeleted_warehouse.without_parent
       @transaction = current_user.transactions.new(transaction_params)
 
-      if @stock_picking.status == 'completed'
-        return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.stock_picking_quantity_already_completed_cannot_create_more_transactions')
+      redirect_back = lambda do |message|
+        redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
+          stock_picking_id: @stock_picking.id,
+          transaction_type: params.dig(:transaction, :transaction_type),
+          source: params[:source],
+
+          product_id: params.dig(:transaction, :product_id),
+          batch_id: params.dig(:transaction, :batch_id),
+          warehouse_id: params.dig(:transaction, :warehouse_id),
+
+          origin_location_type: params.dig(:transaction, :origin_location_type),
+          origin_location_id: params.dig(:transaction, :origin_location_id),
+          destination_location_type: params.dig(:transaction, :destination_location_type),
+          destination_location_id: params.dig(:transaction, :destination_location_id)
+        ), alert: message
       end
 
-      if params[:scanned_product_id].present?
-        scanned_product_id = params[:scanned_product_id].to_s
-        if scanned_product_id != @stock_picking.product_id.to_s
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs')
-        end
+      if @stock_picking.status == 'completed'
+        return redirect_back.call(t('.stock_picking_quantity_already_completed_cannot_create_more_transactions'))
+      end
+
+      if params[:scanned_product_id].present? &&
+         params[:scanned_product_id].to_s != @stock_picking.product_id.to_s
+        return redirect_back.call(t('.scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs'))
       end
 
       if params[:scanned_batch_id].present?
         batch = Batch.find_by(id: params[:scanned_batch_id])
-        if batch && transaction_params[:quantity].to_f > @stock_picking.remaining_quantity
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.quantity_cannot_exceed_batch_quantity', batch_quantity: batch.quantity)
-        elsif batch
-          @transaction.batch = batch
-        else
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.batch_not_found_with_scanned_batch_id.')
-        end
+        return redirect_back.call(t('.batch_not_found_with_scanned_batch_id.')) unless batch
+
+        @transaction.batch = batch
       end
 
       if params[:transaction][:product_id].present?
         product_id = params[:transaction][:product_id].to_s
         if product_id != @stock_picking.product_id.to_s
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs')
+          return redirect_back.call(t('.product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs'))
         end
       end
       if params[:transaction][:transaction_type] == 'in'
-        if params[:transaction][:quantity].to_f > @stock_picking.remaining_quantity
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
-            stock_picking_id: @stock_picking.id,
-            transaction_type: params[:transaction][:transaction_type]
-          ), alert: t('.transaction_quantity_cannot_exceed_the_stock_picking_remaining_quantity', remaining_quantity: @stock_picking.remaining_quantity)
-        end
-        batch_attributes = transaction_params[:batch_attributes]
-        batch = Batch.new(batch_attributes)
+        batch = Batch.new(transaction_params[:batch_attributes])
         batch.product_id = @transaction.product_id
-        batch.quantity = @transaction.quantity
+        batch.quantity   = @transaction.quantity
 
-        return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('batch_creation_failed', errors: batch.errors.full_messages.join(', ')) unless batch.valid?
+        unless batch.valid?
+          return redirect_back.call(t('batch_creation_failed', errors: batch.errors.full_messages.join(', ')))
+        end
 
         batch.save!
         @transaction.batch = batch
@@ -155,17 +161,11 @@ module Stock
 
       if params[:transaction][:transaction_type] == 'out'
         batch = Batch.find_by(id: params[:transaction][:batch_id])
-
-        if batch.nil?
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('batch_not_found_with_batch_id')
-        end
+        return redirect_back.call(t('batch_not_found_with_batch_id')) unless batch
 
         requested_quantity = transaction_params[:quantity].to_f
-        remaining_quantity = @stock_picking.remaining_quantity.to_f
         if requested_quantity > batch.quantity
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('quantity_cannot_exceed_batch_quantity', batch_quantity: batch.quantity)
-        elsif requested_quantity > remaining_quantity
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('quantity_cannot_exceed_remaining_quantity', remaining_quantity: @stock_picking.remaining_quantity)
+          return redirect_back.call(t('quantity_cannot_exceed_batch_quantity', batch_quantity: batch.quantity))
         end
 
         @transaction.batch = batch
@@ -192,7 +192,7 @@ module Stock
           @products = Product.select(:id, :code, :name)
           @warehouses = Warehouse.undeleted_warehouse.without_parent
           @batches = Batch.available
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: @transaction.errors.full_messages.join(', ')
+          redirect_back.call(@transaction.errors.full_messages.join(', '))
         end
       end
     end

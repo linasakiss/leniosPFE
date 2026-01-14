@@ -174,7 +174,9 @@ module Integrations
               updates[:customer_reference] = internal_ref
             end
 
-            leanios_product.update!(updates) if updates.any?
+            PaperTrail.request(whodunnit: 'swiver integration (sync deliverynote)') do
+              leanios_product.update!(updates) if updates.any?
+            end
 
             create_sell_price(leanios_product, line_unit_price, currency) if line_unit_price.positive?
 

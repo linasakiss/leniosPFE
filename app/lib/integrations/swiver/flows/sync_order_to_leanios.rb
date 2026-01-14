@@ -120,8 +120,7 @@ module Integrations
           prioritized_reference = manufacturer_ref || internal_ref || swiver_ref
 
           leanios_product = ::Product.find_by(reference: prioritized_reference) ||
-                            ::Product.find_by(foreign_id: swiver_id) ||
-                            ::Product.find_by(name: product_data['name'])
+                            ::Product.find_by(foreign_id: swiver_id)
 
           if leanios_product
             updates = {}
@@ -129,7 +128,9 @@ module Integrations
             updates[:reference]  = prioritized_reference if leanios_product.reference.blank? || leanios_product.reference != prioritized_reference
             updates[:customer_reference] = internal_ref if manufacturer_ref.present? && internal_ref.present? &&
                                                            (leanios_product.customer_reference.blank? || leanios_product.customer_reference != internal_ref)
-            leanios_product.update!(updates) if updates.any?
+            PaperTrail.request(whodunnit: 'swiver integration (sync order)') do
+              leanios_product.update!(updates) if updates.any?
+            end
             Rails.logger.info "🔄 Updated Product #{leanios_product.name} with #{updates.inspect}" if updates.any?
 
             update_price_currency(leanios_product, resolved_unit_price, currency) if resolved_unit_price.present?

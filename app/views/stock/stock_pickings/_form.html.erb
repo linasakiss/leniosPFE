@@ -41,7 +41,7 @@
                 <!-- Quantity Field -->
                 <div class="input-field mb-4">
                     <p><%= f.label :quantity, t('.quantity') %></p>
-                    <%= f.number_field :quantity, id: 'stockquantity', value: @stock_picking.quantity, required: true, step: 0.001, min: 1, max: @available_quantity %>
+                    <%= f.number_field :quantity, id: 'stockquantity', value: @stock_picking.quantity, required: true, step: :any, min: 0.001, max: @available_quantity %>
                     <!-- Allow float precision -->
                     <p class="helper-text">Available in warehouse: <%= @available_quantity %></p>
                 </div>

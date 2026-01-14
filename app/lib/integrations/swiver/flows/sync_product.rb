@@ -22,21 +22,43 @@ module Integrations
           end
 
           if existing_product
+            updates = {}
+
             if leanios_product.foreign_id.blank?
-              leanios_product.update(foreign_id: existing_product.id)
-            elsif leanios_product.reference.blank?
-              leanios_product.update(reference: existing_product.manufacturer_ref.presence || existing_product.internal_ref.presence || existing_product.reference)
+              updates[:foreign_id] = existing_product.id
             end
+
+            if leanios_product.reference.blank?
+              updates[:reference] =
+                existing_product.manufacturer_ref.presence ||
+                existing_product.internal_ref.presence ||
+                existing_product.reference
+            end
+
             if existing_product.manufacturer_ref.present?
               internal_ref = existing_product.internal_ref.presence
               if internal_ref.present? &&
                  (leanios_product.customer_reference.blank? ||
                   leanios_product.customer_reference != internal_ref)
-                leanios_product.update(customer_reference: internal_ref)
+                updates[:customer_reference] = internal_ref
               end
             end
 
-            Rails.logger.info "Product already exists in Swiver: #{existing_product.manufacturer_ref.presence || existing_product.internal_ref.presence || existing_product.reference}"
+            if updates.any?
+              PaperTrail.request(whodunnit: 'swiver integration (sync product)') do
+                leanios_product.update!(updates)
+              end
+
+              Rails.logger.info " Updated Product #{leanios_product.name} with #{updates.inspect}"
+            end
+
+            product_ref =
+              existing_product.manufacturer_ref.presence ||
+              existing_product.internal_ref.presence ||
+              existing_product.reference
+
+            Rails.logger.info "Product already exists in Swiver: #{product_ref}"
+
             existing_product
           else
             swiver_payload = build_swiver_payload(leanios_product)

@@ -61,6 +61,11 @@
             <div class="col s6 m4">
                 <%= component :info_caption, format: 'small', attribute: t('.recheck_alert_duration'), value: format_alert_duration(@product.alert_duration) %>
             </div>
+            <% if Swiver.active.any? %>   
+                <div class="col s6 m4">
+                    <%= component :info_caption, format: 'small', attribute: t('.foreign_id'), value: (@product.foreign_id.presence || 'N/A') %>
+                </div>
+            <% end %>   
         </div>
 
         <% if @product.prices.any? %>

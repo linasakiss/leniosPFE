@@ -264,9 +264,8 @@ module Backend
 
           if @transaction.batch&.batch_group
             redirect_to @transaction.batch.batch_group, notice: t('.created')
-          elsif params[:source] == 'product_transaction'
-            @product = @transaction.product
-            redirect_to products_navigator_path(@product)
+          elsif params[:source] == 'product_transaction' && @transaction.product.present?
+            redirect_to products_navigator_path(@transaction.product)
           else
             redirect_to warehouse_path(@warehouse), notice: t('.created')
           end

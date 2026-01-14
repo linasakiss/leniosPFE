@@ -84,7 +84,19 @@ class Product < ApplicationRecord
 
     result = result.where(is_semi_finished: true) if params[:semi_finished].present?
 
-    result = result.where('name ilike :search', search: "%#{params[:search].strip}%") if params[:search].present?
+    if params[:search].present?
+      search = "%#{params[:search].strip}%"
+
+      result = result.where(
+        <<~SQL,
+          products.name ILIKE :search
+          OR products.reference ILIKE :search
+          OR products.customer_reference ILIKE :search
+          OR products.foreign_id::text ILIKE :search
+        SQL
+        search: search
+      )
+    end
 
     result = result.where(production_id: params[:production_id]) if params[:production_id]
 

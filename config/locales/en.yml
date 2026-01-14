@@ -1930,6 +1930,7 @@ en:
           code: Bar code / QR code
           confirmation_message: Are you sure to delete this article? all production reports, stock movements and deliveries will be deleted!
           customer_reference: Client reference
+          foreign_id: Foreign ID
           lead_time: DLC near
           material_cost: Total Material Cost (Purchase Price)
           min_sell_price: Min Sell Price
@@ -4449,7 +4450,6 @@ en:
       qc_production: Production Quality Control
       qc_production_report: Production Quality Control Report
   quantity_cannot_exceed_batch_quantity: Quantity cannot exceed batch quantity (%{batch_quantity})
-  quantity_cannot_exceed_remaining_quantity: Quantity cannot exceed remaining quantity (%{remaining_quantity})
   required_quantity: Required quantity
   reusable_quantity: Qty Reusable
   roles:
@@ -4658,11 +4658,9 @@ en:
       create_transaction:
         batch_not_found_with_scanned_batch_id: Batch not found with scanned batch
         product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Product does not match the selected stock picking product please check your inputs
-        quantity_cannot_exceed_batch_quantity: Quantity cannot exceed batch quantity (%{batch_quantity})
         scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Scanned product does not match the selected stock picking product please check your inputs
         stock_picking_quantity_already_completed_cannot_create_more_transactions: Stock picking quantity already completed cannot create more transactions
         transaction_created_successfully: Transaction created successfully
-        transaction_quantity_cannot_exceed_the_stock_picking_remaining_quantity: Transaction quantity cannot exceed the stock picking remaining quantity (%{remaining_quantity})
       create_transaction_from_scan:
         no_user_logged_in_transaction_creation_failed: No user logged in transaction creation failed
         transaction_successfully_created: Transaction successfully created
