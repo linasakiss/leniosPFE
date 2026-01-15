@@ -71,6 +71,7 @@ wb.add_worksheet(name: 'Products with BOMs') do |sheet|
   # Header
   sheet.add_row [
     t('activerecord.attributes.product.reference'),
+    t('backend.products.partials.details.foreign_id'),
     t('activerecord.attributes.product.name'),
     t('activerecord.attributes.component.reference'),
     t('activerecord.attributes.component.name'),
@@ -109,6 +110,7 @@ wb.add_worksheet(name: 'Products with BOMs') do |sheet|
       # Product without BOM: just display the product with empty BOM columns
       sheet.add_row [
         product.reference,
+        product.foreign_id,
         product.name,
         nil,
         nil,
