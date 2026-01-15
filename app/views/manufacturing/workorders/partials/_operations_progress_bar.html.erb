@@ -9,7 +9,7 @@
         <div class="w-full flex items-center">
           <div class="w-full bg-gray-200 rounded items-center">
             <div class="bg-<%= workorder_status_to_color(workorder.status) %>-500 text-xs leading-none py-1 text-center text-grey-darkest rounded"
-                 style="width: <%= workorder.produced_operations.fetch(operation.id.to_s, 0).percent_of(workorder.quantity) %>%">
+                 style="width: <%= [workorder.produced_operations.fetch(operation.id.to_s, 0).percent_of(workorder.quantity),100].min %>%">
             </div>
           </div>
           <div class="w-10 h-10 ml-2 rounded-full text-lg text-white flex items-center bg-<%= workorder_status_to_color(workorder.status) %>-400">
@@ -24,7 +24,7 @@
             <div class="w-full bg-gray-200 rounded items-center align-middle align-center">
               <div
                 class="bg-<%= workorder_status_to_color(workorder.status) %>-500 dark:bg-<%= workorder_status_to_color(workorder.status) %>-500 text-xs leading-none py-1 text-center text-grey-darkest rounded"
-                style="width: <%= workorder.produced_operations.fetch(operation.id.to_s, 0).percent_of(workorder.quantity) %>%">
+                style="width: <%= [workorder.produced_operations.fetch(operation.id.to_s, 0).percent_of(workorder.quantity),100].min %>%">
               </div>
             </div>
           </div>
