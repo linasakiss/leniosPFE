@@ -377,7 +377,6 @@ pt:
         raw_material: Matéria-prima
       production:
         Notice: Aviso
-        Operator: Operador
         allocated_time: tempo alocado
         area: Área
         availability: Disponibilidade
@@ -400,6 +399,7 @@ pt:
         notice: Produktionshinweis
         number: Lote N º.
         operation: Operação
+        operator: Operador
         order: Encomendado
         packaging: Embalagem
         packaging_quantity: Quantidade de embalagem
@@ -450,13 +450,13 @@ pt:
       quality:
         Machine: Máquina
         Notice: Notice
-        Operator: Operador
         conform_quantity: Quantidade conforme
         control_operations: Operações de controle
         control_type: Tipo de controlo
         duration: Duração
         non_conform_quantity: Quantidade não conforme
         non_conformity_rate: Taxa de não conformidade
+        operator: Operador
         product: Produto
         product_warehouse: Produto | Armazém
         quantity_controlled: Quantidade controlada

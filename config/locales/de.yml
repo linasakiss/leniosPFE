@@ -377,7 +377,6 @@ de:
         raw_material: Rohmaterial
       production:
         Notice: Hinweis
-        Operator: Betreiber
         allocated_time: Zugeteilte Zeit
         area: Area
         availability: Verfügbarkeit
@@ -400,6 +399,7 @@ de:
         notice: Aviso de produção
         number: Losnummer
         operation: Betrieb
+        operator: Betreiber
         order: Bestellung
         packaging: Verpackung
         packaging_quantity: Verpackungsmenge
@@ -450,13 +450,13 @@ de:
       quality:
         Machine: Maschine
         Notice: Notice
-        Operator: Operator
         conform_quantity: Konforme Menge
         control_operations: Kontrolloperationen
         control_type: Arten der Kontrolle
         duration: Dauer
         non_conform_quantity: nicht konforme Menge
         non_conformity_rate: Nichtkonformitätsrate
+        operator: Betreiber
         product: Produkt
         product_warehouse: Produkt | Lager
         quantity_controlled: Mengengesteuert

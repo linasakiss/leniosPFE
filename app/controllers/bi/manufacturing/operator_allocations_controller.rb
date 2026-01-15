@@ -62,8 +62,6 @@ module Bi
           end
         end
 
-        @current_company = Company.first # or current_user.company
-
         pdf = OperatorsPdf.new(machines_with_allocations, view_context, @current_company)
 
         filename = "#{[
@@ -107,8 +105,6 @@ module Bi
             machine_data
           end
         end
-
-        @current_company = Company.first # or current_user.company
 
         xlsx = OperatorsXlsx.new(machines_with_allocations, @current_company)
 

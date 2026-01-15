@@ -1,10 +1,10 @@
 <thead>
   <tr>
-    <th><%= t('activerecord.attributes.production.number') %></th>
+    <th><%=@current_company.batch_number.presence || t('activerecord.attributes.production.number') %></th>
     <th><%= t('activerecord.attributes.production.product') %></th>
     <th><%= t('activerecord.attributes.production.start_date') %></th>
     <th><%= t('activerecord.attributes.production.date') %></th>
-    <th><%= t('activerecord.attributes.production.quantity') %></th>
+    <th><%= @current_company.quantity.presence || t('activerecord.attributes.production.quantity') %></th>
     <th><%= t('activerecord.attributes.production.total_weight') %></th>
     <th><%= t('activerecord.attributes.production.duration') %></th>
     <th><%= t('activerecord.attributes.production.user') %></th>

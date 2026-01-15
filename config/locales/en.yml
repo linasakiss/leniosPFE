@@ -377,7 +377,6 @@ en:
         raw_material: Raw material
       production:
         Notice: Notice
-        Operator: Team Leader
         allocated_time: Allocated time
         area: Area
         availability: Availability
@@ -400,6 +399,7 @@ en:
         notice: Production notice
         number: Prod. No.
         operation: Operation
+        operator: Team Leader
         order: Ordered
         packaging: Packaging
         packaging_quantity: Packaging quantity
@@ -450,13 +450,13 @@ en:
       quality:
         Machine: Machine
         Notice: Notice
-        Operator: Team Leader
         conform_quantity: Conform quantity
         control_operations: Control operations
         control_type: Control type
         duration: Duration
         non_conform_quantity: Non conform quantity
         non_conformity_rate: Non conformity rate
+        operator: Team Leader
         product: Product
         product_warehouse: Product | Warehouse
         quantity_controlled: Quantity controlled

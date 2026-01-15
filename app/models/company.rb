@@ -169,9 +169,13 @@ class Company < ApplicationRecord
   end
 
   store_attributes :production_waste_titles do
+    # Production Customized Titles
     defective_quantity String, default: ''
     defective_weight_kg String, default: ''
     global_waste String, default: ''
+    quantity String, default: ''
+    batch_number String, default: ''
+
     areas String, default: ''
     batch String, default: ''
     expiration_date String, default: ''

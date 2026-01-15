@@ -32,8 +32,6 @@ module Manufacturing
       internal_workorders = workorders.internal.filtred_params(filters)
       external_workorders = workorders.external.filtred_params(filters)
 
-      @current_company = current_user.company || Company.first
-
       pdf = WorkordersPdf.new(internal_workorders, external_workorders, view_context, @current_company, filters)
 
       filename = "#{[@current_company.name.parameterize, 'workorders', ("since-#{filters[:since]}" if filters[:since].present?), ("till-#{filters[:till]}" if filters[:till].present?)].compact.join('_')}.pdf"
@@ -47,8 +45,6 @@ module Manufacturing
 
       internal_workorders = workorders.internal.filtred_params(filters)
       external_workorders = workorders.external.filtred_params(filters)
-
-      current_company = current_user.company || Company.first
 
       package = WorkordersXlsx.new(internal_workorders, external_workorders, current_company, filters).generate
 
@@ -592,6 +588,7 @@ module Manufacturing
     def edit_production
       @machine = @production.machine
       @workorder = @production.workorder
+      @custom_properties = CustomProperty.where(related_model: 'Production')
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       updated_wastes = @production.wastes.map do |waste|
         assoc = @production.product.default_bom.associations.find_by(component_id: waste.product_id)

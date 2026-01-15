@@ -16,7 +16,7 @@
             <div class="input-field col s6 m6" style="margin-bottom: 0px;">
               <i class="material-icons prefix">add_box</i>
               <%= f.number_field :quantity, step: 'any', required: true %>
-              <%= f.label :quantity, class: 'active'%>
+              <%= f.label :quantity, @current_company&.quantity.presence || t('activerecord.attributes.production.quantity'), class: 'active'%>
             </div>
           <% end %>
 

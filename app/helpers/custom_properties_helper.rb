@@ -18,7 +18,7 @@ module CustomPropertiesHelper
                         content_tag(:label) do
                           concat(form.check_box(custom_property.internal_name.to_sym, checked_value: true, unchecked_value: false))
                           concat(content_tag(:span) do
-                            content_tag(:b, custom_property.internal_name)
+                            content_tag(:b, custom_property.internal_name, style: 'white-space: normal; word-break: break-word; overflow-wrap: anywhere;')
                           end)
                         end
                       end

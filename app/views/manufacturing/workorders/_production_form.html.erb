@@ -17,7 +17,7 @@
         <div class="input-field col s6 xl3">
           <i class="material-icons prefix grey-text">confirmation_number</i>
           <%= f.text_field :number,  value: @production.number_from_id %>
-          <%= f.label :number, class: 'active' %>
+          <%= f.label :number, @current_company.batch_number.presence || t('activerecord.attributes.production.number'), class: 'active' %>
         </div>
       </div>
       <%= turbo_frame_tag 'new_production_operator_view', data: { controller: 'navigate' } do %>
@@ -49,16 +49,16 @@
         <div class="row mb-0">
           <% if @reference.reports_production_quantity == true %>
             <% unless Formula.where(formula_type: 'Quantity').any? && ((@area&.reports_production_total_weight == true && @workorder.product&.weight) || (CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 }) || (@area&.settings&.include?(:compteur_debut) && @area&.settings&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1)) %> 
-              <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+              <div class="input-field col s6 m4" style="margin-bottom: 0px;">
                 <i class="material-icons prefix">add_box</i>
                 <%= f.number_field :quantity, step: 'any'%>
-                <%= f.label :quantity %>
+                <%= f.label :quantity, @current_company.quantity.presence || t('activerecord.attributes.production.quantity'), class: 'active'%>
               </div>
             <% end %>
           <% end %>
             
           <% if @workorder.product.packagings.any? %>
-            <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+            <div class="input-field col s6 m4" style="margin-bottom: 0px;">
               <i class="material-icons prefix">inventory_2</i>
               <%= f.number_field :packaging_quantity  , step: 'any', required: true, value: @production.packaging_quantity %>
               <%= f.label :packaging_quantity, class: 'active'%>

@@ -87,7 +87,7 @@ class ProductionPdf < Prawn::Document
 
   def production_details_section(production)
     table_data = [
-      [I18n.t('activerecord.pdfs.production_pdf.quantity'), production.total_quantity || '0'],
+      [@current_company.quantity.presence || I18n.t('activerecord.pdfs.production_pdf.quantity'), production.total_quantity || '0'],
       [I18n.t('activerecord.pdfs.production_pdf.quantity_conforme'), production.quantity || '0'],
       [I18n.t('activerecord.pdfs.production_pdf.non_conforme_quantity'), production.defective_quantity || '0'],
       [I18n.t('activerecord.pdfs.production_pdf.quantity_pallets'), production.packaging_quantity || 'N/A'],
@@ -163,7 +163,7 @@ class ProductionPdf < Prawn::Document
 
     previous_productions.each do |prod|
       rows = [
-        [I18n.t('activerecord.pdfs.production_pdf.batch_number'), prod.batch_number],
+        [@current_company.batch_number.presence || I18n.t('activerecord.pdfs.production_pdf.batch_number'), prod.batch_number],
         [I18n.t('activerecord.pdfs.production_pdf.product_name'), "#{prod.product&.name || prod.operation&.product&.name} - #{prod.operation&.name}"],
         [I18n.t('activerecord.pdfs.production_pdf.started_at'), I18n.l(prod.started_at, format: :short)],
         [I18n.t('activerecord.pdfs.production_pdf.translated_date'), prod.translated_date],
