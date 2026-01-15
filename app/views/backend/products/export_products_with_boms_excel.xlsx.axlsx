@@ -99,6 +99,7 @@ wb.add_worksheet(name: 'Products with BOMs') do |sheet|
         component = assoc.component
         sheet.add_row [
           product.reference,
+          product.foreign_id,
           product.name,
           component&.reference,
           component&.name,
