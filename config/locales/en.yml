@@ -4512,6 +4512,7 @@ en:
       confirm:
         alert: A Problem Occurred!
         already_confirmed_alert: You cannot confirm an inventory that has already been confirmed!
+        notice: The inventory has been successfully confirmed
       create:
         alert: An error has occurred.
         notice: Inventory added successfully!

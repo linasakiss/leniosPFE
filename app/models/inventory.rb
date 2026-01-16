@@ -28,7 +28,7 @@ class Inventory < ApplicationRecord
   def confirm!
     return errors.add(:status, :already_confirmed, message: 'Inventory already confirmed') if confirmed?
 
-    update!(processing: true)
+    update(processing: true) if sync_stock
 
     Delayed::Job.enqueue(Inventories::ProcessInventoryItemsJob.new(Apartment::Tenant.current, id))
   end

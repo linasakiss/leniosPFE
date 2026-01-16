@@ -7,9 +7,9 @@ class SyncManufacturingOrdersJob
   def perform
     Apartment::Tenant.switch(@subdomain) do
       if Integrations::Odoo::Flows::SyncManufacturingOrders.new(@company).call
-        Turbo::StreamsChannel.broadcast_update_to('sync_manfacturing_orders', target: 'flash', partial: 'partials/flash', locals: { msg: I18n.t('backend.integrations.execute_action.notice_sync'), flash: I18n.t('backend.integrations.execute_action.notice') })
+        Turbo::StreamsChannel.broadcast_update_to('sync_manfacturing_orders', target: 'flash', partial: 'partials/flash', locals: { flash_message: I18n.t('backend.integrations.execute_action.notice_sync'), flash_type: I18n.t('backend.integrations.execute_action.notice') })
       else
-        Turbo::StreamsChannel.broadcast_update_to('sync_manfacturing_orders', target: 'flash', partial: 'partials/flash', locals: { msg: I18n.t('backend.integrations.execute_action.alert'), flash: I18n.t('backend.integrations.execute_action.alert') })
+        Turbo::StreamsChannel.broadcast_update_to('sync_manfacturing_orders', target: 'flash', partial: 'partials/flash', locals: { flash_message: I18n.t('backend.integrations.execute_action.alert'), flash_type: I18n.t('backend.integrations.execute_action.alert') })
       end
     end
   end

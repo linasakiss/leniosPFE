@@ -4512,6 +4512,7 @@ de:
       confirm:
         alert: Ein Problem ist aufgetreten!
         already_confirmed_alert: Sie können bereits bestätigtes Inventar nicht noch einmal bestätigen!
+        notice: Das Inventar wurde erfolgreich bestätigt
       create:
         alert: Ein Fehler ist aufgetreten.
         notice: Das Inventar wurde erfolgreich hinzugefügt!

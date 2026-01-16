@@ -5,74 +5,9 @@
     <%= bc_link @inventory.number %>
 <% end %>
 
-<div class="panel">
-  <div class="panel-heading">
-    <h4><%= t('activerecord.models.inventory') %> N: <%= @inventory.number %> <%= t('.draft') if @inventory.draft? %></h4>
-  </div>
-  <div class="panel-body">
-    <div class="row">
-        <div class="col m4 s12">
-            <dl class="info-caption">
-                <dt><%= @inventory.number %></dt>
-                <dd><%= t('activerecord.attributes.inventory.number') %></dd>
-            </dl>
-        </div>
-        <div class="col m4 s12">
-            <dl class="info-caption">
-                <dt class="orange-indicator"><%= link_to @inventory.warehouse.name, warehouse_path(@inventory.warehouse) %></dt>
-                <dd><%= t('activerecord.attributes.inventory.warehouse') %></dd>
-            </dl>
-        </div>
-        <div class="col m4 s12">
-          <dl class="info-caption">
-            <dt><%= @inventory.date.strftime('%F - %T') %></dt>
-            <dd><%= t('activerecord.attributes.inventory.date') %></dd>
-          </dl>
-        </div>
-        <% if @inventory.draft? %>
-          <div class="col m6 s12">
-            <dl class="info-caption">
-              <%= link_to t('.confirm_and_sync'), confirm_warehouse_inventory_path(@warehouse, @inventory, sync_stock: 1), method: :put, data: { confirm: t('.confirmation_message') }, class: 'btn waves-effect waves-light pulse tooltipped', "data-position": "bottom", "data-tooltip": t('.sync_stock_description') %>
-            </dl>
-          </div>
-          <div class="col m6 s12">
-            <dl class="info-caption">
-              <%= link_to t('.confirm_only'), confirm_warehouse_inventory_path(@warehouse, @inventory, sync_stock: 0), method: :put, class: 'btn waves-effect grey waves-light' %>
-            </dl>
-          </div>
-        <% end %>
-      </div>
-
-    <% if @inventory.confirmed? %>
-      <div class="row center-align">
-        <div class="col m4 s12">
-          <dl class="info-caption">
-            <dt><%= bool_to_icon(@inventory.sync_stock) %></dt>
-            <dd><%= t('activerecord.attributes.inventory.sync_stock') %></dd>
-          </dl>
-        </div>
-        <div class="col m4 s12">
-          <dl class="info-caption">
-            <dt class="orange-indicator"><%= @inventory&.balance_accuracy&.round(2) || 'N/A' %> %</dt>
-            <dd><%= t('activerecord.attributes.inventory.balance_accuracy') %></dd>
-          </dl>
-        </div>
-        <div class="col m4 s12">
-          <dl class="info-caption">
-          <dt class=""><%#= link_to icon('picture_as_pdf', 'pdf_image_size'), generate_inventory_pdf_warehouse_inventory_path(id: @inventory.id, format: "pdf"), target: '_blank' %>
-
-          <!-- Button trigger modal -->  
-        <div class="action-box">
-          <%= link_to icon('picture_as_pdf'), form_pdf_download_warehouse_inventory_path(@warehouse, @inventory), class: "btn-floating"%>
-        </div>
-        
-          </dt>
-              <dd><%= t('.download') %></dd>
-          </dl>
-        </div>
-      </div>
-    <% end %>
-  </div>
+<%= turbo_stream_from "#{current_company.subdomain}/inventory_#{@inventory.id}_processing" %>
+<div id='flash'>
+  <%= render partial: 'stock/inventories/inventory_details', locals: { inventory: @inventory, flash_type: nil, flash_message: nil } %>
 </div>
 
 <div class="panel">
@@ -101,6 +36,8 @@
         <%= t('.no_inventory_items') %>
       </div>
     <% end %>
+  </div>
+</div>
   </div>
 </div>
 

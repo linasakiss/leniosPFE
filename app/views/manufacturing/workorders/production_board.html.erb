@@ -61,7 +61,7 @@
 <% end %>
 <%= turbo_stream_from 'sync_manfacturing_orders' %>
 <div id="flash">
-  <%= render partial: "partials/flash", locals: {flash: nil} %>
+  <%= render partial: "partials/flash", locals: { flash_type: nil, flash_message: nil } %>
 </div>
 <%= content_for :container_fluid do %> use container fluid <% end %>
 <div class="row">

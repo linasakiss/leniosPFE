@@ -7,7 +7,7 @@
   <%= turbo_stream_from 'sync_finished_products_with_boms' %>
 
 	<div id='flash'>
-		<%= render partial: 'partials/flash', locals: {flash: nil} %>
+		<%= render partial: 'partials/flash', locals: { flash_type: nil, flash_message: nil } %>
 	</div>
 	<div class='p-full max-w-full bg-white rounded-xl border border-blue-200 shadow-md dark:bg-darkelement dark:border-darkborder justify-center gap-8'>
 		<div class='panel-heading h-auto w-full mx-auto flex flex-wrap justify-center mb-4 shadow-3xl font-bold text-4xl text-blue-500 mt-8 '>

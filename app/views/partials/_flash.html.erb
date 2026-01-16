@@ -1,16 +1,16 @@
 
-<% if flash %>
+<% if local_assigns[:flash_type] %>
   <div class= "flash col m5 l7 s12  bg-white rounded-md shadow-md overflow-hidden mb-4">
-    <div class="bg-<%= flash == t('backend.integrations.execute_action.notice') ? 'green' : 'red' %>-500 px-4 py-2">
-      <h1 class="text-white text-lg font-semibold"><%= flash %></h1>
+    <div class="bg-<%= flash_type == t('backend.integrations.execute_action.notice') ? 'green' : 'red' %>-500 px-4 py-2">
+      <h1 class="text-white text-lg font-semibold"><%= flash_type %></h1>
     </div>
       <!-- Content -->
     <div class="p-4">
-      <p class="text-gray-700"><%= msg if msg %></p>
+      <p class="text-gray-700"><%= flash_message %></p>
     </div>
   </div>
 
-<% elsif try(:inventory) && inventory.processing? %>
+<% elsif local_assigns[:inventory] && inventory.processing? %>
   <div id="loading-bar" class="progress" style="width:80%; margin-left:auto;margin-right:auto;">
     <div class="indeterminate"></div>
   </div>
