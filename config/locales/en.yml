@@ -375,6 +375,7 @@ en:
         name: Name
         products: Items
         raw_material: Raw material
+        reference: Reference
       production:
         Notice: Notice
         allocated_time: Allocated time
@@ -1624,9 +1625,11 @@ en:
       new:
         back: Return
       show:
+        sync_categories: Sync categories to leanios
         sync_finished_products_with_bom: Synchronize finished products with BOMs
         sync_manufacturing_orders: Synchronise Workorders
         sync_products: Synchronise products to leanios
+        sync_products_to_swiver: Sync products to swiver
         sync_suppliers: Synchronise suppliers to Swiver
         sync_warehouses: Synchronise warehouses to leanios
       update:

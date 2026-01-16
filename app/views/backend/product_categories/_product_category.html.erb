@@ -8,6 +8,7 @@
       <%= product_category.name %>
     </div>
   </td>
+  <td><%=  product_category.reference.presence || 'N/A' %></td>
   <td><%= bool_to_icon(product_category.final_product) %></td>
   <td><%= bool_to_icon(product_category.raw_material) %></td>
   <td>

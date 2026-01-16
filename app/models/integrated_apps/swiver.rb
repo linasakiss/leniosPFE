@@ -138,6 +138,10 @@ class Swiver < Integration
       Integrations::Swiver::Flows::SyncProductsToLeanios.new(Apartment::Tenant.current).send_to_leanios(Integrations::Swiver::Product.all(api_key))
     when 'sync_suppliers'
       Integrations::Swiver::Flows::SyncSupplier.new(Apartment::Tenant.current).sync_all_suppliers_to_swiver
+    when 'sync_category'
+      Integrations::Swiver::Flows::SyncCategoryToLeanios.new(Apartment::Tenant.current).call
+    when 'sync_products_to_swiver'
+      Integrations::Swiver::Flows::SyncProduct.new(Apartment::Tenant.current).call
     else
       false
     end

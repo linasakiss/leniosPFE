@@ -375,6 +375,7 @@ fr:
         name: Name
         products: Articles
         raw_material: Matière première
+        reference: Référence
       production:
         Notice: Notice
         allocated_time: Temps alloué
@@ -1624,9 +1625,11 @@ fr:
       new:
         back: Retour
       show:
+        sync_categories: Synchroniser les catégories vers leanios
         sync_finished_products_with_bom: Synchroniser les produits finis avec les Process
         sync_manufacturing_orders: Synchroniser les OFs
         sync_products: Synchroniser les produits vers Leanios
+        sync_products_to_swiver: Synchroniser les produits vers Swiver
         sync_suppliers: Synchroniser les fournisseurs vers Swiver
         sync_warehouses: Synchroniser les entrepôts vers Leanios
       update:

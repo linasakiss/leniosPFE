@@ -375,6 +375,7 @@ de:
         name: Bezeichnung
         products: Artikel
         raw_material: Rohmaterial
+        reference: Referenz
       production:
         Notice: Hinweis
         allocated_time: Zugeteilte Zeit
@@ -1624,9 +1625,11 @@ de:
       new:
         back: Zurück
       show:
+        sync_categories: Kategorien synchronisieren
         sync_finished_products_with_bom: Fertigprodukte mit Stücklisten synchronisieren
         sync_manufacturing_orders: Fertigungsaufträge synchronisieren
         sync_products: Produkte synchronisieren
+        sync_products_to_swiver: Produkte mit Swiver synchronisieren
         sync_suppliers: Synchronisierungsanbieter
         sync_warehouses: Lagerhäuser synchronisieren
       update:

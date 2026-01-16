@@ -2,6 +2,13 @@ module Integrations
   module Swiver
     module Flows
       class SyncProduct < Base
+        def call
+          ::Product.where(foreign_id: nil).find_each do |leanios_product|
+            send_to_swiver(leanios_product)
+          end
+          true
+        end
+
         def send_to_swiver(leanios_product)
           existing_product = nil
 
@@ -120,6 +127,16 @@ module Integrations
               }
             ]
           }
+
+          if leanios_product.reference.present? && leanios_product.customer_reference.present?
+            payload[:manufacturer_ref] = leanios_product.reference
+            payload[:internal_ref]     = leanios_product.customer_reference
+          elsif leanios_product.reference.present?
+            payload[:internal_ref] = leanios_product.reference
+          end
+          category = leanios_product.product_categories.first
+          payload[:category] = category.reference if category&.reference.present?
+
           payload[:unit_price] = sell_price.amount if sell_price.present?
           payload
         end

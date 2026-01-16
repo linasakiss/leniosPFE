@@ -375,6 +375,7 @@ pt:
         name: Nome
         products: Itens
         raw_material: Matéria-prima
+        reference: Referência
       production:
         Notice: Aviso
         allocated_time: tempo alocado
@@ -1624,9 +1625,11 @@ pt:
       new:
         back: Retornar
       show:
+        sync_categories: Sincronizar categorias
         sync_finished_products_with_bom: Sincronizar os produtos acabados com as listas técnicas
         sync_manufacturing_orders: Sincronizar as ordens de produção
         sync_products: Sincronizar produtos
+        sync_products_to_swiver: Sincronizar produtos com o swiver
         sync_suppliers: Fornecedores de sincronização
         sync_warehouses: Sincronizar armazéns
       update:

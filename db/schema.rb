@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_01_13_214347) do
+ActiveRecord::Schema.define(version: 2026_01_14_192805) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -996,6 +996,8 @@ ActiveRecord::Schema.define(version: 2026_01_13_214347) do
     t.string "color"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.integer "sort"
+    t.string "reference"
+    t.index ["reference"], name: "index_product_categories_on_reference", unique: true
   end
 
   create_table "productions", force: :cascade do |t|
