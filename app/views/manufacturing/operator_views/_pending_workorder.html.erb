@@ -3,7 +3,7 @@
     <span class="left"><%= workorder.product.name %></span>
     <span class="right"><b><%= formatted_number workorder.remaining  %></b></span>
     <div class="progress" style="margin:0.5rem 0 0.2rem 0">
-        <div class="determinate" style="width: <%= workorder.produced_quantity.percent_of(workorder.quantity) %>%"></div>
+        <div class="determinate" style="width: <%= [workorder.produced_quantity.percent_of(workorder.quantity), 100].min %>%"></div>
     </div>
     <div class="right">
       <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= formatted_number workorder.produced_quantity %></span> /

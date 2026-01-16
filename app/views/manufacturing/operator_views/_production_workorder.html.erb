@@ -38,7 +38,7 @@
       </div>
       <div class="grid grid-cols-7">
         <div class="overflow-hidden h-3 col-start-3 col-span-3 text-xs flex rounded bg-<%= @workorder_color_class[workorder.id] %>-200 dark:bg-<%= @workorder_color_class[workorder.id] %>-200">
-          <div style="width: <%= @produced_percentage[workorder.id] %>%" class="shadow-none flex flex-col text-center whitespace-nowrap justify-center bg-<%= @workorder_color_class[workorder.id] %>-500 !text-black">
+          <div style="width: <%= [@produced_percentage[workorder.id], 100].min %>%" class="shadow-none flex flex-col text-center whitespace-nowrap justify-center bg-<%= @workorder_color_class[workorder.id] %>-500 !text-black">
             <span class="ml-2"><%= @produced_percentage[workorder.id] %>%</span>
           </div>
         </div>

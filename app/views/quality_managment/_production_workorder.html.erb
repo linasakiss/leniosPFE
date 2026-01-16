@@ -23,7 +23,7 @@
       </div>
       <div class="grid grid-cols-7 ">
         <div class="overflow-hidden h-3 col-start-3 col-span-3 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
-          <div style="width: <%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500 !text-black"> <span class="ml-2"><%= formatted_number workorder.produced_quantity.percent_of(workorder.quantity)&.round %>% </span></div>
+          <div style="width: <%= [workorder.produced_quantity.percent_of(workorder.quantity), 100].min %>%" class="shadow-none flex flex-col text-center whitespace-nowrap justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500 !text-black"> <span class="ml-2"><%= formatted_number workorder.produced_quantity.percent_of(workorder.quantity)&.round %>% </span></div>
         </div>
       </div>
     <% else %>
