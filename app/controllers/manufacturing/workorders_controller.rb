@@ -60,10 +60,11 @@ module Manufacturing
       @packaging = Packaging.find_by(product_id: @workorder.product_id)
       @scales = Scale.all
       @machines = Machine.undeleted_machine
-      current_iteration = Iteration.find(@workorder.current_iteration_id)
-      @is_first_iteration = current_iteration.first_iteration?
-      @is_last_iteration = current_iteration.last_iteration?
-
+      if current_company.workorder_iteration_feature?
+        current_iteration = Iteration.find_by(id: @workorder.current_iteration_id)
+        @is_first_iteration = current_iteration.first_iteration?
+        @is_last_iteration = current_iteration.last_iteration?
+      end
       @machine = @workorder.machine
       @scale = @machine&.scales&.first
 
