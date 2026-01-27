@@ -21,10 +21,7 @@
           <%= f.text_field :smart_scan, autofocus: true, id: 'smart-scan-field' %>
         </div>
         <%= turbo_frame_tag 'new_transaction_fields', data: { controller: 'navigate' } do %>
-          <div class="input-field my-0" >
-            <p> <%= f.label :product %></p>
-            <%= f.collection_select :product_id, @products, :id, :display_name, { prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 product-select browser-default', id: 'scanner-product-select', required: true, data: { action: 'change->navigate#to', url: stock_operator_view_new_transaction_path(transaction_type: params[:transaction_type]), param_key: 'product_id' } %>
-          </div>
+          <%= f.select :product_id,options_for_select(@products.map { |p| [p.display_name,p.id,{   'data-name': p.code.present? ? "#{p.name} (#{p.code})" : p.name,  'data-reference': p.reference}] }, selected: @transaction.product_id),{ prompt: t('.select_product') },class: 'select2 product-select browser-default',required: true,id: 'scanner-product-select',data: { action: 'change->navigate#to',url: stock_operator_view_new_transaction_path(transaction_type: params[:transaction_type]),param_key: 'product_id'}%>
           <% if @current_company.tracaebility_feature %>
             <br>
             <%= f.fields_for :batch, @transaction.batch || Batch.new do |batch_fields| %>

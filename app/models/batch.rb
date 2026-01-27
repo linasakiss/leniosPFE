@@ -19,6 +19,19 @@ class Batch < ApplicationRecord
   scope :available, -> { joins(:transactions).includes(:product, :supplier).where('batches.quantity > ?', 0).where(transactions: { quality_check_validated: [true, nil] }).distinct.order(id: :desc) }
   scope :unavailable, -> { includes(:product, :supplier).where('batches.quantity <= ?', 0).order(id: :desc) }
   scope :rejected, -> { joins(:transactions).includes(:product, :supplier).where(transactions: { quality_check_validated: false }).where('batches.quantity > ?', 0).distinct.order(id: :desc) }
+  scope :recent_unavailable_or_available, lambda {
+    three_weeks_ago = 3.weeks.ago
+
+    left_joins(:transactions).includes(:product, :supplier)
+                             .where(
+                               <<~SQL,
+                                 (batches.quantity <= 0 AND batches.updated_at >= :three_weeks_ago)
+                                 OR
+                                 (batches.quantity > 0 AND (transactions.quality_check_validated = TRUE OR transactions.quality_check_validated IS NULL))
+                               SQL
+                               three_weeks_ago: three_weeks_ago
+                             ).distinct.order(id: :desc)
+  }
   store :details, coder: JSON
 
   has_one_attached :qr_code

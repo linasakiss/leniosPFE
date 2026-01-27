@@ -99,10 +99,26 @@ module Integrations
 
           currency ||= Company.find_by(subdomain: Apartment::Tenant.current)&.settings&.dig('default_currency') || 'TND'
 
-          unless float_equal?(line_unit_price, product_unit_price)
+          if product_unit_price.positive? && !float_equal?(line_unit_price, product_unit_price)
             create_sell_price(leanios_product, product_unit_price, currency)
           end
-          create_sell_price(leanios_product, line_unit_price, currency)
+
+          if product_data['category'].present?
+            category_ref = product_data['category']['id'].to_s
+
+            category = ProductCategory.find_by(reference: category_ref)
+
+            category ||= Integrations::Swiver::Flows::SyncCategoryToLeanios
+                         .new(Apartment::Tenant.current)
+                         .send(:sync_category, product_data['category'])
+
+            if category && !leanios_product.product_categories.exists?(uuid: category.uuid)
+              leanios_product.product_categories << category
+              Rails.logger.info "Category #{category.name} linked to product #{leanios_product.name}"
+            end
+          end
+
+          create_sell_price(leanios_product, line_unit_price, currency) if line_unit_price.positive?
 
           leanios_product
         end

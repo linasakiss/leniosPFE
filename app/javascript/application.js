@@ -17,19 +17,20 @@ class ProductSelect {
 
   formatProduct(product) {
     if (!product.id) return product.text;
-
-    const parts = product.text.split(' ');
-    const reference = parts.pop();
-    const name = parts.join(' ');
-
+  
+    // Get name and reference from data attributes
+    const name = $(product.element).data('name') || '';
+    const reference = $(product.element).data('reference') || '';
+  
     return $(`
       <div class="leading-tight">
         <div class="font-medium text-gray-900">${name}</div>
-        <div class="text-xs text-gray-800">${reference}</div>
+        ${reference ? `<div class="text-xs text-gray-800">${reference}</div>` : ''}
       </div>
     `);
   }
-
+  
+  
   initSelect(context = document) {
     const $elements = $(context).find(this.selector);
     if (!$elements.length) return;

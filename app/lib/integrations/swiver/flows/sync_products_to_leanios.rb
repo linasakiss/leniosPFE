@@ -68,6 +68,21 @@ module Integrations
               new_product.update(customer_reference: internal_ref)
             end
 
+            if product_data['category'].present?
+              category_ref = product_data['category']['id'].to_s
+
+              category = ProductCategory.find_by(reference: category_ref)
+
+              category ||= Integrations::Swiver::Flows::SyncCategoryToLeanios
+                           .new(Apartment::Tenant.current)
+                           .send(:sync_category, product_data['category'])
+
+              if category && !new_product.product_categories.exists?(uuid: category.uuid)
+                new_product.product_categories << category
+                Rails.logger.info "Category #{category.name} linked to product #{new_product.name}"
+              end
+            end
+
             Rails.logger.info "Product created in Leanios: #{new_product.name}"
             [new_product, true]
           end

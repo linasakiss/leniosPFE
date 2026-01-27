@@ -4,7 +4,7 @@
       <div class="row">
         <div class="col s7">
           <%= workorder_field.label :article %>
-          <%= workorder_field.collection_select :product_id, @products, :id, :name_with_reference, { prompt: 'Choisissez un Article' }, { class: 'head-select product-select browser-default' } %>
+          <%= workorder_field.select :product_id,options_for_select(@products.map { |p|[p.name_with_reference,p.id,{ 'data-name': p.name, 'data-reference': p.reference }]}),{ prompt: t('.choose_article') },class: 'head-select product-select browser-default'%>
         </div>
         <div class="col s4">
           <%= workorder_field.label :quantite %>
@@ -27,7 +27,7 @@
           <div class="row">
             <div class="col s7" >
               <%= workorder_field.label :article %> <%= link_to t('activerecord.attributes.product.new'), new_inplace_products_path(turbo_frame: workorder_field, redirect_path: new_internal_manufacturing_workorders_path), class: 'text-xs right' %>
-              <%= workorder_field.collection_select :product_id, @products, :id, :name_with_reference, { prompt: t('.choose_article') }, class: 'browser-default product-select select2' %>
+              <%= workorder_field.select :product_id,options_for_select(@products.map { |p|[p.name_with_reference,p.id,{ 'data-name': p.name, 'data-reference': p.reference }]}),{ prompt: t('.choose_article') },class: 'select2 product-select browser-default'%>
             </div>
 
             <div class="col s4" >

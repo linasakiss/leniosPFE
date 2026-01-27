@@ -146,6 +146,20 @@ module Integrations
               customer_reference: (internal_ref if manufacturer_ref.present?)
             ).tap do |p|
               Rails.logger.info "✅ Product created in Leanios: #{p.name}"
+
+              if product_data['category'].present?
+                category_ref = product_data['category']['id'].to_s
+
+                category = ProductCategory.find_by(reference: category_ref)
+
+                category ||= Integrations::Swiver::Flows::SyncCategoryToLeanios.new(Apartment::Tenant.current).send(:sync_category, product_data['category'])
+
+                if category && !p.product_categories.exists?(uuid: category.uuid)
+                  p.product_categories << category
+                  Rails.logger.info "Category #{category.name} linked to product #{p.name}"
+                end
+              end
+
               update_price_currency(p, resolved_unit_price, currency) if resolved_unit_price.present?
             end
           end

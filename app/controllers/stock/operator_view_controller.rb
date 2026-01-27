@@ -34,9 +34,9 @@ module Stock
       end
 
       @batches = if @product.present?
-                   @product.batches.available.includes(:supplier, transactions: :warehouse)
+                   @product.batches.recent_unavailable_or_available.includes(:supplier, transactions: :warehouse)
                  else
-                   Batch.available.includes(:supplier, transactions: :warehouse)
+                   Batch.recent_unavailable_or_available.includes(:supplier, transactions: :warehouse)
                  end
 
       @transactions = if @selected_batch_id.present?

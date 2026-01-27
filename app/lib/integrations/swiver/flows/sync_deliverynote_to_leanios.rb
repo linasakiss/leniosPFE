@@ -197,6 +197,19 @@ module Integrations
           new_product = ::Product.create!(product_params)
           Rails.logger.info "✅ Product created in Leanios: #{new_product.name}"
 
+          if product_data['category'].present?
+            category_ref = product_data['category']['id'].to_s
+
+            category = ProductCategory.find_by(reference: category_ref)
+
+            category ||= Integrations::Swiver::Flows::SyncCategoryToLeanios.new(Apartment::Tenant.current).send(:sync_category, product_data['category'])
+
+            if category && !new_product.product_categories.exists?(uuid: category.uuid)
+              new_product.product_categories << category
+              Rails.logger.info "Category #{category.name} linked to product #{new_product.name}"
+            end
+          end
+
           unless float_equal?(line_unit_price, product_unit_price)
             create_sell_price(new_product, product_unit_price, currency)
           end
