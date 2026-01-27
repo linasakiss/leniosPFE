@@ -67,7 +67,7 @@
   <% else %>
     <% default_bom = association.component.default_bom %>
     <% if user_has_role_admin? && !local_assigns[:without_component] %>
-      <div class="relative flex flex-wrap gap-1 w-fit my-2 mx-auto z-auto">
+      <div class="relative flex justify-center gap-2 w-fit my-2 mx-auto z-auto">
         <div class="absolute -top-4 h-4 left-1/2 w-px bg-gray-400 z-auto"></div>
         <% unless association.component.operations.any?  %>
           <%= link_to new_product_association_path( association.component.id, bom_id: default_bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview),
