@@ -8,7 +8,9 @@ module Stock
       workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(machine_id: nil)
       @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.where.not(status: 4).where(status: 0)
       @product_categories_for_filter = ProductCategory.joins(products_categories: :product).joins('INNER JOIN warehouses_products wp ON wp.product_id = products.id').distinct.order(:name)
-      @products_for_filter = Product.joins(:warehouses_products).where('warehouses_products.quantity > 0').distinct.order(:name)
+      @products_for_filter = Product.joins(:warehouses_products).where('warehouses_products.quantity > 0')
+      @products_for_filter = @products_for_filter.joins(:products_categories).where(products_categories: { product_category_uuid: params[:product_category_id] }) if params[:product_category_id].present?
+      @products_for_filter = @products_for_filter.distinct.order(:name)
     end
 
     def generate_warehouse_data
@@ -28,7 +30,7 @@ module Stock
       if warehouse.warehouse_areas.any?
         warehouse.warehouse_areas.flat_map(&:warehouses_products)
       else
-        warehouse.warehouses_products
+        warehouse.warehouses_products.filtred_params(params)
       end
     end
 

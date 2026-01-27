@@ -14,7 +14,12 @@ class WarehousesProduct < ApplicationRecord
     return (current_scope || self) if params.nil?
 
     result = current_scope || self
-
+    if params[:product_id].present?
+      result = result.where(product_id: params[:product_id])
+    end
+    if params[:product_category_id].present?
+      result = result.joins(product: :products_categories).where(products_categories: { product_category_uuid: params[:product_category_id] })
+    end
     if params[:search].present?
       result = result.joins(:product).where('products.name ILIKE :q OR products.reference ILIKE :q', q: "%#{params[:search].strip}%")
     end
