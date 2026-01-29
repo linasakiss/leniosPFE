@@ -49,7 +49,7 @@ class Serverless < Integration
   end
 
   def on_association_destroy_callbacks(object)
-    Faraday.post(association_destroyed_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: AssociationSerializer }).to_json, headers) if association_destroyed_web_hook_url.present?
+    Faraday.post(association_destroyed_web_hook_url, object, headers) if association_destroyed_web_hook_url.present?
   end
 
   def on_operation_create_callbacks(object)
