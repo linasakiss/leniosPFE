@@ -12,6 +12,7 @@ class Association < ApplicationRecord
 
   after_commit :on_create_integrations_callbacks, on: [:create]
   after_commit :on_update_integrations_callbacks, on: [:update]
+  after_commit :on_destroy_integrations_callbacks, on: [:destroy]
 
   validates :proportion, presence: true
   # validates :proportion, numericality: { greater_than: 0 }
@@ -57,9 +58,15 @@ class Association < ApplicationRecord
   end
 
   def on_create_integrations_callbacks
-    return unless Make.active.exists? || Serverless.active.exists?
+    return unless Make.active.exists? || Serverless.active.exists? && !bom.draft?
 
     Integration.on_create_callbacks(self)
+  end
+
+  def on_destroy_integrations_callbacks
+    return unless Make.active.exists? || Serverless.active.exists? && !bom.draft?
+
+    Integration.on_destroy_callbacks(self)
   end
 
   def check_and_update_type
