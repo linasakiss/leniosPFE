@@ -162,10 +162,36 @@ class Order < ApplicationRecord
     generator.create_hex
   end
 
-  def partially_delivered?
-    return true if transactions.includes(:product).where(transaction_type: 'out', products: { is_final_product: true }).any?
+  def delivery_status
+    return nil if demand_line_items.empty?
 
-    false
+    quantity_delivered_map = Hash.new(0)
+
+    delivery_notes.each do |delivery_note|
+      delivery_note.transactions.each do |transaction|
+        quantity_delivered_map[transaction.product_id] += transaction.quantity
+      end
+    end
+
+    nothing_delivered = true
+    all_totally_delivered = true
+
+    demand_line_items.group_by(&:product_id).each do |product_id, line_items|
+      ordered_quantity   = line_items.sum(&:quantity)
+      delivered_quantity = quantity_delivered_map[product_id]
+
+      if delivered_quantity.positive?
+        nothing_delivered = false
+        all_totally_delivered &&= (delivered_quantity >= ordered_quantity)
+      else
+        all_totally_delivered = false
+      end
+    end
+
+    return nil if nothing_delivered
+    return 'totally_delivered' if all_totally_delivered
+
+    'partially_delivered'
   end
 
   def partially_produced?

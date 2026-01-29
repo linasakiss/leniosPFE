@@ -2,13 +2,19 @@
 
   <%= link_to order_path(order), class: "modal-trigger extend-order-#{ order.id }", remote: true, "data-target": "order-modal" do %>
   <div class="card-content grey-text">
-    <% partially_delivered = order.partially_delivered? %>
-    <% if partially_delivered && order.step != 'delivered' %>
-    <div class="right-align"><%= render 'partially_delivered' %></div>
+    <% delivery_status = order.delivery_status %>
+    <% if delivery_status && order.step != 'delivered' %>
+    <div class="right-align">
+      <% if delivery_status == 'partially_delivered' %>
+        <%= render 'partially_delivered' %>
+      <% elsif delivery_status == 'totally_delivered' %>
+        <%= render 'totally_delivered' %>
+      <% end %>
+    </div>
     <% end %>
 
     <% if order.partially_produced? && order.step != 'delivered' && order.step != 'stocked' %>
-    <div class="left-align" style="margin-top: -24px;<%= 'padding-top: 22px' unless order.partially_delivered? %>">
+    <div class="left-align" style="margin-top: -24px;<%= 'padding-top: 22px' if order.delivery_status.nil? %>">
       <%= render 'partially_produced' %>
     </div>
     <% end %>

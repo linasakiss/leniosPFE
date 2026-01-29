@@ -4188,6 +4188,8 @@ de:
         message: Teilweise geliefert.
       partially_produced:
         message: Teilweise hergestellt.
+      totally_delivered:
+        message: Vollständig geliefert
     orders_imports:
       create:
         notice: Importierte Befehle mit succées

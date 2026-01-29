@@ -4,11 +4,16 @@
   <% if @current_company.features['stock_picking_view_feature'] && order.step =="stocked"  %>
   <%= link_to icon('precision_manufacturing'), create_automatic_stock_stock_pickings_path(order_id: order.id), class: "btn-floating green tooltipped", 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), style: 'float:right; margin-right: 10px;', method: :post %>
   <% end %>
-  <% if order.partially_delivered? %>
-  <div class="right-align">
-    <%= render 'partially_delivered' %>
-  </div>
-  <% end %>
+   <% delivery_status = order.delivery_status %>
+    <% if delivery_status %>
+    <div class="right-align">
+      <% if delivery_status == 'partially_delivered' %>
+        <%= render 'partially_delivered' %>
+      <% elsif delivery_status == 'totally_delivered' %>
+        <%= render 'totally_delivered' %>
+      <% end %>
+    </div>
+    <% end %>
   <% if order.partially_produced? %>
 
   <div class="left-align" style="position: absolute;left: 66px;top: 20px;">
@@ -318,7 +323,7 @@
       <li class="active">
         <div class="collapsible-header"><%= icon('local_shipping') %> <%= t('.delivered_products') %></div>
         <div class="collapsible-body">
-          <% if order.partially_delivered? %>
+          <% if order.delivery_status %>
           <table class="responsive-table">
             <%= render 'backend/transactions/header', show_warehouse: true %>
 

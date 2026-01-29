@@ -4188,6 +4188,8 @@ en:
         message: Partiel. livery
       partially_produced:
         message: Partiel. produced
+      totally_delivered:
+        message: Totally delivered
     orders_imports:
       create:
         notice: Orders imported successfully

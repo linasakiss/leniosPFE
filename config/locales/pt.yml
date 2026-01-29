@@ -4188,6 +4188,8 @@ pt:
         message: Partiel. libré
       partially_produced:
         message: Partiel. produzido
+      totally_delivered:
+        message: Totalmente entregue
     orders_imports:
       create:
         notice: Encomendas importadas com sucesso

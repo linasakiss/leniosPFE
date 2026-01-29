@@ -73,6 +73,10 @@ class Workorder < ApplicationRecord
   def update_order_step
     return unless order
 
+    if quantity_delivered_exceeds_order_quantity(order)
+      order.update_column(:step, 3)
+      return
+    end
     workorders_statuses = order.workorders.pluck(:status).map { |v| Workorder.statuses[v] }
     if workorders_statuses.any? { |status| [1, 2, 3].include?(status) }
       order.update_column(:step, 1)

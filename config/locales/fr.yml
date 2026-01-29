@@ -4188,6 +4188,8 @@ fr:
         message: Partiel. livrée
       partially_produced:
         message: Partiel. produite
+      totally_delivered:
+        message: Totalement livrée
     orders_imports:
       create:
         notice: Commandes importées avec succées
