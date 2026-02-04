@@ -88,8 +88,6 @@ class Serverless < Integration
 
   def on_bom_create_callbacks(object); end
 
-  def on_association_create_callbacks(object); end
-
   def on_workorder_create_callbacks(object); end
 
   def on_workorder_update_callbacks(object); end
