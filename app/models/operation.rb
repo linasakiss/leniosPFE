@@ -1,4 +1,7 @@
 class Operation < ApplicationRecord
+  include Storext.model
+  store :settings, coder: JSON
+
   belongs_to :product
   belongs_to :bom, optional: true
   belongs_to :production_operation, class_name: 'Operation', optional: true
@@ -29,6 +32,10 @@ class Operation < ApplicationRecord
 
   enum operation_type: { associative: 0, dissociative: 1, quality_control: 2 }
   enum control_types: { auto_control: 0, quality_agent: 1 }
+
+  store_attributes :settings do
+    custom_properties Array, default: []
+  end
 
   def find_operation_machine(machine = nil)
     machine ? operations_machines.where(machine: machine)&.first : operations_machines.first

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_01_14_192805) do
+ActiveRecord::Schema.define(version: 2026_02_04_163534) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -198,11 +198,11 @@ ActiveRecord::Schema.define(version: 2026_01_14_192805) do
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
     t.string "foreign_id"
-    t.datetime "next_quality_check_date"
-    t.boolean "quality_check_validated"
     t.boolean "image_stock_source", default: false
     t.datetime "image_stock_time"
     t.string "currency"
+    t.boolean "quality_check_validated"
+    t.datetime "next_quality_check_date"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
@@ -738,6 +738,7 @@ ActiveRecord::Schema.define(version: 2026_01_14_192805) do
     t.string "control_type"
     t.integer "production_operation_id"
     t.integer "production_quality_id"
+    t.jsonb "settings", default: []
     t.index ["bom_id"], name: "index_operations_on_bom_id"
     t.index ["product_id"], name: "index_operations_on_product_id"
     t.index ["production_operation_id"], name: "index_operations_on_production_operation_id"
@@ -1088,8 +1089,8 @@ ActiveRecord::Schema.define(version: 2026_01_14_192805) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
-    t.integer "foreign_id"
     t.integer "alert_duration", default: 0, null: false
+    t.integer "foreign_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"

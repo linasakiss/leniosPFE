@@ -63,7 +63,16 @@
           </li>
         <% end %>
 
-        <% if @area && @custom_properties.any? {|field| @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 } || @custom_properties.present? && @reference == @current_company %>
+        <% if @operation_custom_properties.present? %>
+          <div class="grid grid-cols-3 gap-4 p-4">
+            <% @custom_properties.each do |field| %>
+              <%= next unless @operation_custom_properties.include?(field.internal_name) %>
+              <div class="input-field">
+                <%= custom_field_input(f, field) %>
+              </div>
+            <% end%>
+          </div>
+        <% elsif @area && @custom_properties.any? {|field| @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 } || @custom_properties.present? && @reference == @current_company %>
           <li class="active">
             <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
               <div class="collapsible-body p-4">

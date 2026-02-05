@@ -605,6 +605,7 @@ module Manufacturing
         waste
       end
       @production.wastes = updated_wastes
+      @operation_custom_properties = @production.operation.custom_properties if @production.operation
     end
 
     def update_production

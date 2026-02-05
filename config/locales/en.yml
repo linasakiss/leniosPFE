@@ -1666,9 +1666,11 @@ en:
         notice: Operation association was successfully deleted
       form:
         back: Back
+        custom_properties: Custom Fields
         instructions: Instructions
         machine: Machine / Station / Production line
         name: Name
+        select_custom_properties: Select the custom fields related to this operation.
         upload_file: Upload Instructions as PDF file
       form_quality_control:
         Quality: Quality

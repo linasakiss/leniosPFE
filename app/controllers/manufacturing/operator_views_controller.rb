@@ -116,6 +116,7 @@ module Manufacturing
         waste
       end
       @production.wastes = updated_wastes
+      @operation_custom_properties = @production.operation.custom_properties if @production.operation
     end
 
     def update_production
@@ -188,6 +189,7 @@ module Manufacturing
         @current_operation&.operation_associations&.each { |operation_association| @production.sub_productions << SubProduction.new(product_id: operation_association.product_id, quantity: 0, operation_id: operation_association.operation_id, unit: operation_association.unit) }
         @sub_production_products = @current_operation.operation_associations.map(&:product)
         @sub_production_units = @current_operation.operation_associations.map(&:unit)
+        @operation_custom_properties = @current_operation.custom_properties
       end
       if params[:next_operation_id].present?
         @operation = Operation.find(params[:next_operation_id])

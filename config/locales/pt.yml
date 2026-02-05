@@ -1666,9 +1666,11 @@ pt:
         notice: A associação da operação foi excluída com sucesso
       form:
         back: Retornar
+        custom_properties: Campos personalizados
         instructions: Instruções
         machine: Máquina / Estação / Linha de Produção
         name: Nome
+        select_custom_properties: Selecione os campos personalizados relacionados com esta operação.
         upload_file: Carregar instruções como arquivo PDF
       form_quality_control:
         Quality: Qualidade

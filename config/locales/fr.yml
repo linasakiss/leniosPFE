@@ -1666,9 +1666,11 @@ fr:
         notice: L'association d'opération a été supprimée avec succès
       form:
         back: Retour
+        custom_properties: Champs personnalisés
         instructions: Instructions
         machine: Machine / Station / Ligne de production
         name: Nom
+        select_custom_properties: Sélectionnez Les Champs personnalisés relative a cette operation
         upload_file: Charger les Instructions comme fichier PDF
       form_quality_control:
         Quality: Qualité

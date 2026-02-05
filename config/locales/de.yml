@@ -1666,9 +1666,11 @@ de:
         notice: Die Betriebszuordnung wurde erfolgreich gelöscht
       form:
         back: Zurück
+        custom_properties: Benutzerdefinierte Felder
         instructions: Anweisungen
         machine: Maschine / Arbeitstation / Produktionsline
         name: Name
+        select_custom_properties: Wählen Sie die benutzerdefinierten Felder aus, die zu diesem Vorgang gehören.
         upload_file: Hochladen als PDF hochladen
       form_quality_control:
         Quality: Qualität

@@ -71,9 +71,12 @@ module Backend
 
     def new
       @operation = @bom.operations.new
+      @production_custom_properties = production_custom_properties
     end
 
-    def edit; end
+    def edit
+      @production_custom_properties = production_custom_properties
+    end
 
     def preview_pdf; end
 
@@ -180,9 +183,9 @@ module Backend
 
     def operation_params
       params.require(:operation).permit(
-        :name, :document, :operation_type, :product_id, :step,
-        operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy, :reference],
-        operation_quality_controls_attributes: [:id, :type, :v_min, :v_max, :quality_defect_id, :control_value, :frequency_type, :duration, :quantity, :sample_quantity, :unit, :_destroy, { control_type: [] }]
+        :name, :document, :operation_type, :product_id, :step, custom_properties: [],
+                                                               operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy, :reference],
+                                                               operation_quality_controls_attributes: [:id, :type, :v_min, :v_max, :quality_defect_id, :control_value, :frequency_type, :duration, :quantity, :sample_quantity, :unit, :_destroy, { control_type: [] }]
       )
     end
 
@@ -192,6 +195,10 @@ module Backend
 
     def custom_properties
       CustomProperty.where(related_model: 'OperationsMachine').pluck(:internal_name)
+    end
+
+    def production_custom_properties
+      CustomProperty.where(related_model: 'Production').pluck(:internal_name)
     end
   end
 end

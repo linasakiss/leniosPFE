@@ -59,26 +59,35 @@
         </div>
       </li>
       <% end %>
-      <% if @custom_properties.any? %>
-      <li class="active">
-        <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
-        <div class="collapsible-body p-4">
+      <% if @operation_custom_properties.present? %>
+        <div class="grid grid-cols-3 gap-4 p-4">
           <% @custom_properties.each do |field| %>
-          <% if @reference.settings[field.internal_name] %>
-          <% if @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name].to_i == 1 %>
-          <div class="input-field">
-            <%= custom_field_input(f, field) %>
-          </div>
-          <% end %>
-          <% else %>
-          <div class="input-field">
-            <%= f.label field.label %>
-            <%= custom_field_input(f, field) %>
-          </div>
-          <% end %>
-          <% end %>
+            <%= next unless @operation_custom_properties.include?(field.internal_name) %>
+            <div class="input-field">
+              <%= custom_field_input(f, field) %>
+            </div>
+          <% end%>
         </div>
-      </li>
+      <% elsif @custom_properties.any? %>
+        <li class="active">
+          <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
+          <div class="collapsible-body p-4">
+            <% @custom_properties.each do |field| %>
+              <% if @reference.settings[field.internal_name] %>
+                <% if @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name].to_i == 1 %>
+                  <div class="input-field">
+                    <%= custom_field_input(f, field) %>
+                  </div>
+                <% end %>
+              <% else %>
+                <div class="input-field">
+                  <%= f.label field.label %>
+                  <%= custom_field_input(f, field) %>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        </li>
       <% end %>
       <% if @production.wastes.any? || @reference.reports_production_global_waste == true%>
       <li class="<%= 'active' %>">
