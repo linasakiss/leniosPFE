@@ -421,6 +421,7 @@ module Manufacturing
         @sub_production_products = @current_operation.operation_associations.includes(:product).map(&:product)
         @sub_production_units = @current_operation.operation_associations.map(&:unit)
       end
+      @operation_custom_properties = @current_operation.custom_properties
 
       if params[:next_operation_id].present?
         @operation = Operation.find(params[:next_operation_id])
