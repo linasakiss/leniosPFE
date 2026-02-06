@@ -26,7 +26,7 @@
       <% end %>
       <br>
       <br>
-        <%= component :duration_fields, object: @production unless CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
+        <%= component :duration_fields, object: @production %>
         <div class="row mb-0">
           <% @workorders.each do | wo | %>
             <%= f.fields_for :sub_productions, @production.sub_productions.new do |sub_production_fields| %>

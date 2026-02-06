@@ -420,8 +420,8 @@ module Manufacturing
         @current_operation&.operation_associations&.each { |operation_association| @production.sub_productions << SubProduction.new(product_id: operation_association.product_id, quantity: 0, operation_id: operation_association.operation_id, unit: operation_association.unit) }
         @sub_production_products = @current_operation.operation_associations.includes(:product).map(&:product)
         @sub_production_units = @current_operation.operation_associations.map(&:unit)
+        @operation_custom_properties = @current_operation.custom_properties
       end
-      @operation_custom_properties = @current_operation.custom_properties
 
       if params[:next_operation_id].present?
         @operation = Operation.find(params[:next_operation_id])

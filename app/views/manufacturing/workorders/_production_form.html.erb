@@ -45,7 +45,7 @@
           <%= f.collection_select :packaging_id, @workorder.product.packagings, :id, :name, { prompt: t('.choose_packaging'), selected: @production.packaging_id }, required: false, class: 'select2 browser-default' %>
         <% end %>
         <br>
-        <%= component :duration_fields, object: @production unless CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
+        <%= component :duration_fields, object: @production %>
         <div class="row mb-0">
           <% if @reference.reports_production_quantity == true %>
             <% unless Formula.where(formula_type: 'Quantity').any? && ((@area&.reports_production_total_weight == true && @workorder.product&.weight) || (CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 }) || (@area&.settings&.include?(:compteur_debut) && @area&.settings&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1)) %> 
