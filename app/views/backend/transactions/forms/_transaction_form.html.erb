@@ -222,7 +222,6 @@
     <% end %>
   </div>
   <br>
-  <%= f.hidden_field :transaction_type,value: @transaction.transaction_type ||@transaction_type ||params[:type] ||params.dig(:transaction, :transaction_type) %>
   <div class="actions">
    <% type = @transaction.transaction_type || @transaction_type || params.dig(:transaction, :transaction_type) %>
     <% if type == 'in' %>

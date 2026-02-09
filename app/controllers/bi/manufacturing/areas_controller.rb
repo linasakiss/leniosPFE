@@ -112,7 +112,6 @@ module Bi
           quantity_planned = wo.quantity.to_f
           bom = Bom.find_by(id: prods.first&.bom_id) || wo.bom
           bom_operations = bom&.operations&.where&.not(operation_type: 'quality_control')
-
           if bom_operations&.size.to_i > 1
             process_multi_operation_workorder(wo, prods, bom_operations, quantity_planned,
                                               duration_shifts, since, till, results)
@@ -149,7 +148,7 @@ module Bi
       end
 
       def load_machines
-        @machines = @area.present? ? Machine.undeleted_machine.where(area: @area).order(:name) : []
+        @machines = @area.present? ? Machine.undeleted_machine.where(area: @area).order(:name) : Machine.none
       end
 
       def initialize_metrics
@@ -639,16 +638,19 @@ module Bi
 
         extra_payload = base_payload.dup
         produced_quantity_wo = work.produced_quantity.to_f
+        day_index = 0
         (stats[:start_date]..stats[:date_end]).each do |day|
           break if work.status != 'production'
 
+          day_index += 1
           sum_quantity_day = sum_quantity_for_day(prods, day)
           produced_quantity += sum_quantity_day
+          expected_cumulative = stats[:quantity_attendue].to_f * day_index
           retard_day = if stats[:quantity_attendue].nonzero?
                          if produced_quantity >= work.quantity.to_f
-                           (produced_quantity - work.quantity.to_f) / stats[:quantity_attendue]
+                           (produced_quantity - work.quantity.to_f) / stats[:quantity_attendue].to_f
                          else
-                           (produced_quantity - stats[:quantity_attendue]) / stats[:quantity_attendue]
+                           (produced_quantity - expected_cumulative) / stats[:quantity_attendue].to_f
                          end
                        else
                          0
@@ -664,7 +666,6 @@ module Bi
             produced_quantity: produced_quantity
           )
         end
-
         return unless produced_quantity < quantity_planned && stats[:current_date] > stats[:date_end]
 
         ((stats[:date_end] + 1)..stats[:current_date]).each do |day|
