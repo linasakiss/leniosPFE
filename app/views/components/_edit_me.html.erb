@@ -10,23 +10,53 @@
 
 
 <script>
-  $(document).ready(function(){
-    $('.edit-me').find('form').addClass('hide');
-    $('.exit-form').addClass('hide');
+  (function () {
+    function getSiblingForm(el) {
+      var parent = el && el.parentElement;
+      return parent && parent.querySelector('form');
+    }
 
-    $('.edit-me-activator').click(function(){
-      $(this).addClass('hide');
-      $(this).siblings('form').removeClass('hide');
-      $(this).parent().parent().find('.exit-form').removeClass('hide');
-      $(this).parent().parent().find('.edit-me-content').addClass('s10');
+    function setState(editMe, isOpen) {
+      if (!editMe) return;
+      var activator = editMe.querySelector('.edit-me-activator');
+      var form = editMe.querySelector('form');
+      var exitForm = editMe.querySelector('.exit-form');
+      var content = editMe.querySelector('.edit-me-content');
+
+      if (activator) activator.classList.toggle('hide', isOpen);
+      if (form) form.classList.toggle('hide', !isOpen);
+      if (exitForm) exitForm.classList.toggle('hide', !isOpen);
+      if (content) content.classList.toggle('s10', isOpen);
+    }
+
+    function initEditMeStates() {
+      var editMes = document.querySelectorAll('.edit-me');
+      editMes.forEach(function (editMe) {
+        var content = editMe.querySelector('.edit-me-content');
+        var isOpen = content && content.classList.contains('s10');
+        setState(editMe, isOpen);
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      var activator = e.target.closest('.edit-me-activator');
+      if (activator) {
+        e.preventDefault();
+        var editMe = activator.closest('.edit-me');
+        if (!editMe || !getSiblingForm(activator)) return;
+        setState(editMe, true);
+        return;
+      }
+
+      var exitForm = e.target.closest('.exit-form');
+      if (exitForm) {
+        e.preventDefault();
+        setState(exitForm.closest('.edit-me'), false);
+      }
     });
 
-    $('.exit-form').click(function(){
-      $(this).addClass('hide');
-      $(this).parent().parent().find('form').addClass('hide');
-      $(this).parent().parent().find('.edit-me-activator').removeClass('hide');
-      $(this).parent().parent().find('.edit-me-content').removeClass('s10');
-    })
-  })
-
+    document.addEventListener('DOMContentLoaded', initEditMeStates);
+    document.addEventListener('turbo:load', initEditMeStates);
+    initEditMeStates();
+  })();
 </script>
