@@ -230,6 +230,8 @@ module Manufacturing
       @boms = @production.product&.boms&.active_bom
       @boms = @production.operation.product.boms.active_bom if @production.operation
       @machines = Machine.undeleted_machine.order(:name)
+      @operation_custom_properties = @production.operation&.custom_properties
+
       if params[:product_id]
         product = Product.find(params[:product_id])
         @production.product = product

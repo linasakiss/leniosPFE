@@ -1108,6 +1108,7 @@ en:
       update:
         alert_association_unlogical: Alert not logical association
         association_updated: The association has been updated
+        notice_product_alert: Whoops. There was a problem. To try again.
     automation_settings:
       manufacturing:
         title: Production

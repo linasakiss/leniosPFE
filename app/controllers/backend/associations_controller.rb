@@ -72,8 +72,8 @@ module Backend
           format.html { redirect_to products_navigator_path(params[:association][:parent_product_id], bom_id: params[:association][:parent_bom_id]), notice: t('.association_updated') }
           format.json { render :show, status: :ok, location: @association.final_product }
         else
-          @operations = @bom.operations.production_operations.order(:step, :id)
-          format.html { render :edit }
+          @bom = @association.bom
+          format.html { redirect_to products_navigator_path(@association.final_product, bom_id: @association.bom.id, anchor: 'product-structure'), alert: t('.notice_product_alert') }
           format.json { render json: @association.errors, status: :unprocessable_entity }
         end
       end

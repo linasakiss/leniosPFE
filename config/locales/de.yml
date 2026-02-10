@@ -1108,6 +1108,7 @@ de:
       update:
         alert_association_unlogical: 'Hinweis: diese Zuordnung ist nicht logisch.'
         association_updated: Produktzuordnung wurde aktualisiert
+        notice_product_alert: Oops. Es gab ein Problem. Versuchen Sie es noch einmal.
     automation_settings:
       manufacturing:
         title: Produktion

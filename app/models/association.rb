@@ -8,7 +8,7 @@ class Association < ApplicationRecord
 
   has_paper_trail
 
-  validates :component_id, uniqueness: { scope: :bom_id }
+  validates :component_id, uniqueness: { scope: %i[bom_id operation_id] }
 
   after_commit :on_create_integrations_callbacks, on: [:create]
   after_commit :on_update_integrations_callbacks, on: [:update]

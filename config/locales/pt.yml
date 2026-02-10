@@ -1108,6 +1108,7 @@ pt:
       update:
         alert_association_unlogical: Alerta não associação lógica
         association_updated: A associação foi atualizada
+        notice_product_alert: Opa. Havia um problema. Tentar novamente.
     automation_settings:
       manufacturing:
         title: Produção
