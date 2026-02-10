@@ -1,5 +1,5 @@
-<div class="col s12 m6 warehouse-product">
-  <div class="flex flex-col items-center justify-center max-w-s px-4 mx-auto my-8 relative" id="<%= dom_id area %>">
+<div class="col s12 m6 warehouse-product" id="<%= area.sortable_id %>">
+  <div class="flex flex-col items-center justify-center max-w-s px-4 mx-auto my-8 relative">
     <div class="flex flex-row absolute -top-8">
       <%= link_to icon('edit'), edit_area_path(area), class: "btn-floating" %>
       <%= link_to icon('delete'), area_path(area), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>

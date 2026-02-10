@@ -1,5 +1,7 @@
 class Area < ApplicationRecord
+  include RailsSortable::Model
   include Storext.model
+  set_sortable :sort, without_updating_timestamps: true
   store :settings, coder: JSON
   has_many :machines, dependent: :nullify
   has_many :area_downtime_categories, dependent: :nullify
