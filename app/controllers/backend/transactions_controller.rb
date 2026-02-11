@@ -227,6 +227,8 @@ module Backend
             @warehouse_batches = Batch.includes(:product, :supplier, transactions: :warehouse).joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
             @warehouse_batches = @warehouse_batches.where(product_id: params[:product_id]) if params[:product_id].present?
             @transaction.errors.add(:quantity, t('.quantity_exceeds_validated', validated: validated_qty, rejected: rejected_qty))
+            @transaction_type = params[:type] || (params[:destination_warehouse_id].present? ? 'transfert' : @transaction.transaction_type)
+            @destination_warehouse_id = params[:destination_warehouse_id]
             return render :new_in_place, status: :unprocessable_entity
           end
         end

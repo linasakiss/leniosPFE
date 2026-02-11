@@ -141,27 +141,50 @@ class Batch < ApplicationRecord
   end
 
   def preloaded_transactions_for(warehouse_id = nil)
-    scope = transactions.includes(:warehouse)
-    scope = scope.where(warehouse_id: warehouse_id) if warehouse_id
-    scope
+    tx = transactions.load
+
+    return tx unless warehouse_id
+
+    transactions_by_warehouse[warehouse_id] || []
   end
 
-  def name_for_warehouse(warehouse_id)
+  def transactions_by_warehouse
+    @transactions_by_warehouse ||= transactions.group_by(&:warehouse_id)
+  end
+
+  def name_for_warehouse(warehouse_id, company)
     wh_tx = preloaded_transactions_for(warehouse_id)
-    if current_company.quality_recheck_feature
-      validated_in  = wh_tx.select { |tx| tx.transaction_type == 'in' && tx.quality_check_validated != false }.sum(&:quantity)
-      validated_out = wh_tx.select { |tx| tx.transaction_type == 'out' && tx.quality_check_validated != false }.sum(&:quantity)
+
+    if company.quality_recheck_feature
+      validated_in  = 0
+      validated_out = 0
+      rejected_qty  = 0
+
+      wh_tx.each do |tx|
+        if tx.quality_check_validated == false
+          rejected_qty += tx.quantity
+        elsif tx.transaction_type == 'in'
+          validated_in += tx.quantity
+        elsif tx.transaction_type == 'out'
+          validated_out += tx.quantity
+        end
+      end
+
       available_qty = (validated_in - validated_out).clamp(0, Float::INFINITY)
-      rejected_qty = wh_tx.select { |tx| tx.quality_check_validated == false }.sum(&:quantity)
     else
-      in_qty  = wh_tx.select { |tx| tx.transaction_type == 'in' }.sum(&:quantity)
-      out_qty = wh_tx.select { |tx| tx.transaction_type == 'out' }.sum(&:quantity)
+      in_qty  = 0
+      out_qty = 0
+
+      wh_tx.each do |tx|
+        tx.transaction_type == 'in' ? in_qty += tx.quantity : out_qty += tx.quantity
+      end
+
       available_qty = (in_qty - out_qty).clamp(0, Float::INFINITY)
       rejected_qty = nil
     end
 
     total_qty = unallocated_quantity
-    qty_text = if current_company.quality_recheck_feature
+    qty_text = if company.quality_recheck_feature
                  if available_qty == total_qty
                    "Q: #{available_qty} - R.Q: #{rejected_qty}"
                  else
@@ -237,10 +260,6 @@ class Batch < ApplicationRecord
 
   def last_warehouse
     transactions.last&.warehouse
-  end
-
-  def current_company
-    @current_company ||= Company.find_by(subdomain: Apartment::Tenant.current)
   end
 
   def partially_validated?

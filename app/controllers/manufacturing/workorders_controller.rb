@@ -216,7 +216,7 @@ module Manufacturing
       @machines = Machine.undeleted_machine.order(:sort)
       @operation_machines = @machines
       @users = User.undeleted_user.with_any_role(:production, :production_admin)
-      @areas = Area.all
+      @areas = Area.all.order(:sort)
       @unassigned_machines = Machine.undeleted_machine.where(area_id: nil).order(:sort)
 
       @manufacturing_smart_planner_feature = @current_company.manufacturing_smart_planner_feature

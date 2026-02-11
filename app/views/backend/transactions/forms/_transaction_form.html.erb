@@ -80,7 +80,8 @@
           <% else %>
             <div id="batch-select">
               <div class="input-field px-8">
-                <%= collection_select :transaction, :batch_id, @warehouse_batches,:id,Proc.new { |batch| batch.name_for_warehouse(@warehouse.id) },{ prompt: t('.select_batch'), selected: @selected_batch || @transaction.batch_id },class: 'select2 browser-default w-full',data: { action: 'change->navigate#to',  url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),  param_key: 'batch_id' },id: 'batches-select2' if @warehouse_batches %>
+              <% company = current_company %>
+                <%= collection_select :transaction, :batch_id, @warehouse_batches,:id,Proc.new { |batch| batch.name_for_warehouse(@warehouse.id,company) },{ prompt: t('.select_batch'), selected: @selected_batch || @transaction.batch_id },class: 'select2 browser-default w-full',data: { action: 'change->navigate#to',  url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),  param_key: 'batch_id' },id: 'batches-select2' if @warehouse_batches %>
               </div>
             </div>
           <% end %>
@@ -223,7 +224,7 @@
   </div>
   <br>
   <div class="actions">
-   <% type = @transaction.transaction_type || @transaction_type || params.dig(:transaction, :transaction_type) %>
+   <% type = @transaction_type || params[:type] || @transaction.transaction_type %>
     <% if type == 'in' %>
       <%= button_tag icon('add_box', 'left') + t('.entry_in_stock'), class: 'btn' %>
     <% elsif type == 'out' %>
