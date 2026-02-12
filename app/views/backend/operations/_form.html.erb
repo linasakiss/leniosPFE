@@ -19,8 +19,7 @@
         <label class="block mb-2 font-semibold text-gray-700">
           <%= icon('tune', 'align-middle') + t('.custom_properties') %>
         </label>
-
-        <%= f.select :custom_properties, @production_custom_properties, {}, multiple: true, include_hidden: false, class: 'select2 browser-default w-full rounded-lg', data: { placeholder: t('.select_custom_properties') } %>
+        <%= f.collection_select :custom_properties, @production_custom_properties, :to_s, :to_s, { include_blank: false, include_hidden: false }, { multiple: true, class: 'select2 browser-default w-full rounded-lg' } %>
       </div>
     <% end %>
     <ul class="collapsible">
