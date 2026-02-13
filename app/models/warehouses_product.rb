@@ -14,6 +14,7 @@ class WarehousesProduct < ApplicationRecord
     return (current_scope || self) if params.nil?
 
     result = current_scope || self
+    result = result.includes(:product)
     if params[:product_id].present?
       result = result.where(product_id: params[:product_id])
     end
