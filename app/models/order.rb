@@ -82,19 +82,46 @@ class Order < ApplicationRecord
   end
 
   def self.filtred_params(params)
-    return (current_scope || self) if params.nil?
-
     result = current_scope || self
+    return result if params.blank?
 
     result = result.where(step: params[:step]) if params[:step].present?
     result = result.where(customer_id: params[:customer]) if params[:customer].present?
-    result = result.joins(:customer).where('customers.name ILIKE :search OR orders.note ILIKE :search OR CAST (number AS VARCHAR) ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
-    if params[:since].present? && params[:till].present?
-      result = result.where(duedate: params[:since]..params[:till])
+    if params[:product].present? || params[:search].present?
+      result = result.left_joins(:customer)
+                     .left_joins(demand_line_items: :product)
     end
 
-    result
+    if params[:product].present?
+      result = result.where(products: { id: params[:product] })
+    end
+
+    if params[:search].present?
+      search_value = "%#{params[:search].strip}%"
+
+      result = result.where(
+        <<~SQL,
+          orders.reference ILIKE :search
+          OR customers.name ILIKE :search
+          OR orders.note ILIKE :search
+          OR CAST(orders.number AS VARCHAR) ILIKE :search
+          OR products.name ILIKE :search
+          OR products.reference ILIKE :search
+        SQL
+        search: search_value
+      )
+    end
+
+    if params[:since].present? && params[:till].present?
+      result = result.where(orders: { duedate: params[:since]..params[:till] })
+    elsif params[:since].present?
+      result = result.where('orders.duedate >= ?', params[:since])
+    elsif params[:till].present?
+      result = result.where('orders.duedate <= ?', params[:till])
+    end
+
+    result.distinct
   end
 
   def clean_workorders

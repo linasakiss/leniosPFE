@@ -384,18 +384,18 @@ en:
         average_consumed_electricity: "%{unit} / %{reference}"
         bom: BoM
         capacity: Capacity (pcs/h)
-        consommation_variables: Consumption
+        consommation_variables: CONSUMPTION
         consumed_quantity: Consumed Quantity
         created_at: Beginning Date
         date: End Date
         defective_quantity: Qty Non-Conforming
-        defective_quantity_or_weight: Qty / Weight Non-Conforming
+        defective_quantity_or_weight: QTY / WEIGHT NON-CONFORMING
         defective_weight: Non-conforming Weight
         defective_weight_kg: Non-conforming Weight (in kg)
         duration: Machine Duration
         global_waste: Product / Machine Waste  (in kg)
         labor_productivity_rate: labor productivity rate
-        labor_time: Labor Time
+        labor_time: LABOR TIME
         machine: Machine / Line
         notice: Production notice
         number: Prod. No.
@@ -429,7 +429,7 @@ en:
         user: Team Leader
         waste_quantity: Waste Quantity
         waste_rate: Waste Rate
-        wastes: Design / Global / Machine waste
+        wastes: DESIGN / GLOBAL / MACHINE WASTE
       production_quality_check:
         conform: Conform Qty
         machine: Machine
@@ -1671,7 +1671,6 @@ en:
         instructions: Instructions
         machine: Machine / Station / Production line
         name: Name
-        select_custom_properties: Select the custom fields related to this operation.
         upload_file: Upload Instructions as PDF file
       form_quality_control:
         Quality: Quality
@@ -4135,6 +4134,7 @@ en:
         no_orders: No order found. Add a new order first.
         orders_list: List of Orders
         pending: Pending
+        product: Product
         production: In Production
         since: Since
         steps: Step

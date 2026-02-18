@@ -1671,7 +1671,6 @@ de:
         instructions: Anweisungen
         machine: Maschine / Arbeitstation / Produktionsline
         name: Name
-        select_custom_properties: Wählen Sie die benutzerdefinierten Felder aus, die zu diesem Vorgang gehören.
         upload_file: Hochladen als PDF hochladen
       form_quality_control:
         Quality: Qualität
@@ -4135,6 +4134,7 @@ de:
         no_orders: Keine Bestellungen gefunden. Fügen Sie zuerst eine Bestellung hinzu.
         orders_list: Liste der Bestellungen
         pending: Ausstehend
+        product: Produkt
         production: In Produktion
         since: Seit
         steps: Schritt

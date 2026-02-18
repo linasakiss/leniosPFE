@@ -1671,7 +1671,6 @@ pt:
         instructions: Instruções
         machine: Máquina / Estação / Linha de Produção
         name: Nome
-        select_custom_properties: Selecione os campos personalizados relacionados com esta operação.
         upload_file: Carregar instruções como arquivo PDF
       form_quality_control:
         Quality: Qualidade
@@ -4135,6 +4134,7 @@ pt:
         no_orders: Nenhum comando encontrado. Adicione comandos primeiro.
         orders_list: Lista de Comandos
         pending: Pendente
+        product: Produto
         production: Em produção
         since: desde
         steps: Etapa

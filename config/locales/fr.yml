@@ -384,18 +384,18 @@ fr:
         average_consumed_electricity: "%{unit} / %{reference}"
         bom: Process
         capacity: Capacité (pcs/h)
-        consommation_variables: Consommation
+        consommation_variables: CONSOMMATION
         consumed_quantity: Quantité consommée
         created_at: Date de creation
         date: Date Fin
         defective_quantity: Qté. Non Conforme
-        defective_quantity_or_weight: Qté. / Poids Non Conforme
+        defective_quantity_or_weight: QTÉ. / POIDS NON CONFORME
         defective_weight: Poids Non Conforme
         defective_weight_kg: Poids Non Conforme (en kg)
         duration: Durée Machine
         global_waste: Déchets ou Rebut Produit / Machine (en kg)
         labor_productivity_rate: Taux de productivité de la MOD
-        labor_time: Durée Main D'oeuvre
+        labor_time: DURÉE MAIN D'OEUVRE
         machine: Machine / Ligne
         notice: Avis de production
         number: N° Lot
@@ -429,7 +429,7 @@ fr:
         user: Opérateur
         waste_quantity: Quantité de déchets
         waste_rate: Taux de déchets
-        wastes: Déchets
+        wastes: DÉCHETS
       production_quality_check:
         conform: Qté conforme
         machine: Machine
@@ -1671,7 +1671,6 @@ fr:
         instructions: Instructions
         machine: Machine / Station / Ligne de production
         name: Nom
-        select_custom_properties: Sélectionnez Les Champs personnalisés relative a cette operation
         upload_file: Charger les Instructions comme fichier PDF
       form_quality_control:
         Quality: Qualité
@@ -4135,6 +4134,7 @@ fr:
         no_orders: Aucune commande trouvée. Ajouter les commandes en premier.
         orders_list: Liste des Commandes
         pending: En attente
+        product: Produit
         production: En production
         since: Depuis
         steps: Étape

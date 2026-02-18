@@ -10,7 +10,7 @@
       <%= render 'partials/subnav_link', path: '#', text: t('.filter'), icon_key: 'filter_list', class_name: 'filter-icon' %>
     </div>
     <div class="action-box">
-      <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @orders.where(step: 'pending').flat_map(&:workorder_ids).compact, page_param: 'orders_path'), class: 'btn-floating bg-amber-400 tooltipped', "data-tooltip": t('mrp_for_pending_orders'), "data-position": "top" %>
+      <%= link_to icon('assignment'),mrp_aps_path(workorder_ids: @pending_workorder_ids, page_param: 'orders_path'), class: 'btn-floating bg-amber-400 tooltipped', "data-tooltip": t('mrp_for_pending_orders'), "data-position": "top" %>
     </div>
     <div class="center-align print:hidden flex">
       <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add_circle_outline' %>
@@ -21,19 +21,20 @@
 <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
   <div class="flex flex-wrap mt-4 items-center space-x-4 print:hidden mb-4">
     <%= form_tag orders_path, method: :get , autocomplete: 'off', id: 'filters-form', class: 'mb-0' do %>
+    <%= hidden_field_tag :search, params[:search] if params[:search].present? %>
       <div class="grid grid-cols-2 gap-2">
     <div class="relative">
       <%= text_field_tag :since, @since_val, id: 'since_date', class: "datepicker pl-8 pr-8 py-2 border rounded" %>
       <label for="since_date" class="absolute -top-2 left-2 text-xs text-gray-500"><%= t('.since') %></label>
       <% if params[:since].present? %>
-        <%= link_to icon('close', 'suffix'), orders_path(till: params[:till], customer: params[:customer], step: params[:step]), class: 'absolute right-2 top-2 text-gray-400' %>
+        <%= link_to icon('close', 'suffix'), orders_path(till: params[:till], customer: params[:customer], step: params[:step], search: params[:search]), class: 'absolute right-2 top-2 text-gray-400' %>
       <% end %>
     </div>
     <div class="relative">
       <%= text_field_tag :till, @till_val, id: 'till_date', class: "datepicker pl-8 pr-8 py-2 border rounded" %>
       <label for="till_date" class="absolute -top-2 left-2 text-xs text-gray-500"><%= t('.till') %></label>
       <% if params[:till].present? %>
-        <%= link_to icon('close', 'suffix'), orders_path(since: params[:since], customer: params[:customer], step: params[:step]), class: 'absolute right-2 top-2 text-gray-400' %>
+        <%= link_to icon('close', 'suffix'), orders_path(since: params[:since], customer: params[:customer], step: params[:step], search: params[:search]), class: 'absolute right-2 top-2 text-gray-400' %>
       <% end %>
     </div>
 
@@ -47,11 +48,11 @@
         <%= t('.steps') %> 
       <% end %>
     </a>
-    <ul id='dropdown1' class='dropdown-content'>
-      <li><a href="<%= orders_path(customer: params[:customer], since: params[:since], till: params[:till]) %>"><%= t('.all') %></a></li>
+    <ul id='dropdown1' class='dropdown-content !min-w-[200px]'>
+      <li><a href="<%= orders_path(customer: params[:customer], since: params[:since], till: params[:till], search: params[:search]) %>"><%= t('.all') %></a></li>
       <% Order.steps.keys.each do |step| %>
         <li>
-          <a href="<%= orders_path(step: step, customer: params[:customer], since: params[:since], till: params[:till]) %>">
+          <a href="<%= orders_path(step: step, customer: params[:customer], since: params[:since], till: params[:till], search: params[:search]) %>">
             <%= t(".#{step}") %>
           </a>
         </li>
@@ -66,12 +67,37 @@
         <%= t('.client') %> 
       <% end %>
     </a>
-    <ul id='dropdown2' class='dropdown-content'>
-      <li><a href="<%= orders_path(step: params[:step], since: params[:since], till: params[:till]) %>"><%= t('.all') %></a></li>
+    <ul id='dropdown2' class='dropdown-content !min-w-[200px]'>
+      <li><a href="<%= orders_path(step: params[:step], since: params[:since], till: params[:till], search: params[:search]) %>"><%= t('.all') %></a></li>
       <% @customers.each do |customer| %>
         <li>
-          <a href="<%= orders_path(step: params[:step], customer: customer.id, since: params[:since], till: params[:till]) %>">
+          <a href="<%= orders_path(step: params[:step], customer: customer.id, since: params[:since], till: params[:till], search: params[:search]) %>">
             <%= customer.name %>
+          </a>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <div>
+    <a class='dropdown-trigger btn' href='#' data-target='dropdown-product'>
+      <% if params[:product].present? %>
+        <%= Product.find(params[:product]).name rescue t('.product') %>
+      <% else %>
+        <%= t('.product') %>
+      <% end %>
+    </a>
+
+    <ul id='dropdown-product' class='dropdown-content !min-w-[200px]'>
+      <li>
+        <a href="<%= orders_path(request.query_parameters.except(:product)) %>">
+          <%= t('.all') %>
+        </a>
+      </li>
+
+      <% @products_for_orders.each do |product| %>
+        <li>
+          <a href="<%= orders_path(request.query_parameters.merge(product: product.id)) %>">
+            <%= product.name %>
           </a>
         </li>
       <% end %>
@@ -106,7 +132,7 @@
         <br>
         <br>
         <div class="row center-align">
-          <%= will_paginate @orders %>
+          <%= will_paginate @orders, params: request.query_parameters %>
         </div>
       <% else %>
         <div class="col s12 center-align">

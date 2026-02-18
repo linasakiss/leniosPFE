@@ -35,39 +35,45 @@ module Ordering
       @customers = Customer.all
       since, till = parse_date_filters(params)
 
-      @since_val = since.strftime('%Y-%m-%d')
-      @till_val  = till.strftime('%Y-%m-%d')
-      @orders = orders.includes(:customer).order(id: :desc).filtred_params(params.merge(since: since, till: till)).paginate(page: params[:page], per_page: 100)
-      @customer = Customer.find(params[:customer]) if params[:customer].present?
+      @since_val = since&.strftime('%Y-%m-%d')
+      @till_val  = till&.strftime('%Y-%m-%d')
+      @orders = orders.includes(:customer, :workorders, demand_line_items: :product).order(id: :desc).filtred_params(params.merge(since: since, till: till)).paginate(page: params[:page], per_page: 100)
       @order_totals = extract_orders_totals(@orders)
+      @products_for_orders = Product.joins(demand_line_items: :order).merge(@orders.except(:limit, :offset, :order)).distinct.order(:name)
+      @pending_workorder_ids =
+        @orders.flat_map do |order|
+          order.workorders.select(&:pending?).map(&:id)
+        end
     end
 
     def parse_date_filters(params)
-      since = if params[:since].present?
-                DateTime.parse(params[:since]).beginning_of_day rescue Time.zone.now.beginning_of_month
-              else
-                Time.zone.now.beginning_of_month
-              end
+      since =
+        if params[:since].present?
+          DateTime.parse(params[:since]).beginning_of_day rescue nil
+        end
 
-      till = if params[:current].present?
-               Time.zone.today.end_of_day
-             elsif params[:till].present?
-               DateTime.parse(params[:till]).end_of_day rescue Time.zone.today.end_of_day
-             else
-               Time.zone.today.end_of_day
-             end
+      till =
+        if params[:current].present?
+          Time.zone.today.end_of_day
+        elsif params[:till].present?
+          DateTime.parse(params[:till]).end_of_day rescue nil
+        end
 
       [since, till]
     end
 
     def board
-      @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
-      @stock_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'stocked')
+      @orders = orders.includes(:customer, :workorders).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
+      @stock_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).where(step: 'stocked').order(sort: :asc)
       @order_totals = extract_orders_totals(@orders)
-      @pending_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc, duedate: :asc).where(step: 'pending')
+      @pending_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).where(step: 'pending').order(sort: :asc, duedate: :asc)
       @pending_orders_total = sum_cached_totals(@pending_orders)
-      @production_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'production')
+      @production_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).where(step: 'production').order(sort: :asc)
       @production_orders_total = sum_cached_totals(@production_orders)
+      @pending_workorder_ids =
+        @orders.flat_map do |order|
+          order.workorders.select(&:pending?).map(&:id)
+        end
     end
 
     def show

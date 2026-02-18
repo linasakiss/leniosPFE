@@ -1,5 +1,8 @@
 <div class="<%= local_assigns[:class] %>">
   <%= form_tag local_assigns[:path], method: :get , autocomplete: 'off', id: 'search-form' do %>
+    <% request.query_parameters.except(:search, :page).each do |key, value| %>
+      <%= hidden_field_tag key, value %>
+    <% end %>
   <div class="print:hidden">
       <div class="subnav-search input-field">
             <i class="material-icons prefix">search</i>

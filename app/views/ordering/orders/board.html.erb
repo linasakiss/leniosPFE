@@ -9,7 +9,7 @@
 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
   <div class="flex justify-center">
         <div class="action-box">
-    <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @orders.where(step: 'pending').flat_map(&:workorder_ids).compact, page_param: 'orders_path'), class: 'btn-floating bg-amber-400 tooltipped', data: { tooltip: t('mrp_for_pending_internal_orders'), position: "top" } %>
+    <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @pending_workorder_ids, page_param: 'orders_path'), class: 'btn-floating bg-amber-400 tooltipped', data: { tooltip: t('mrp_for_pending_internal_orders'), position: "top" } %>
   </div>
   </div>
   <div class="grid grid-cols-2 gap-4 justify-center">
