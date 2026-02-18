@@ -99,7 +99,7 @@
         <% end %>
       </div>
     <% end %>
-    <div class="relative product-operations grid grid-cols-1">
+    <div class="relative product-operations grid grid-cols-1 gap-4">
       <div class="absolute -top-2 h-full left-1/2 w-px bg-gray-400"></div>
       <% if association.component.operations.any? %>
         <% association.component.operations.includes(:operations_machines, :document_attachment, :bom, :operation_quality_controls).where(bom_id: default_bom.id).order(step: :asc).each do |operation| %>
