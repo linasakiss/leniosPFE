@@ -217,15 +217,9 @@ module QualityManagment
         @product = Product.find([params[:product_id]])
       end
       @products = Product.all
-
-      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse.id).includes(:batch)
-      @transactions = Transaction.filter_by_batch(@transactions)
-      if params[:checkable].present?
-        @transaction = Transaction.find(params[:checkable])
-      elsif params[:transaction_id].present?
-        @transaction = Transaction.find(params[:transaction_id])
-      end
-
+      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse)
+      @transaction = Transaction.find(params[:checkable]) if params[:checkable].present?
+      @transaction = Transaction.find(params[:transaction_id]) if params[:transaction_id].present?
       @batch = @transaction&.batch
       Operation.where(product_id: @product, operation_type: 'quality_control').each do |op|
         @op_quality = op.operation_quality_controls
