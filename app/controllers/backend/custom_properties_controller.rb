@@ -4,7 +4,7 @@ module Backend
     before_action :set_custom_property, only: %i[edit update destroy]
 
     def index
-      @custom_properties = CustomProperty.all
+      @custom_properties = CustomProperty.ordered_by_position
     end
 
     def new
@@ -43,7 +43,7 @@ module Backend
     end
 
     def custom_property_params
-      params.require(:custom_property).permit(:label, :related_model, :required, :field_type)
+      params.require(:custom_property).permit(:label, :related_model, :required, :field_type, :sort)
     end
   end
 end

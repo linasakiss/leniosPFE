@@ -21,7 +21,7 @@
       <% if @custom_properties.any? %>
         <table class="highlight centered responsive-table">
           <%= render 'header' %>
-          <tbody>
+          <tbody class="sortable">
             <%= render @custom_properties %>
           </tbody>
         </table>
@@ -34,3 +34,7 @@
     </div>
 </div>
 <br>
+
+<script type="text/javascript">
+  sorting("sortable");
+</script>

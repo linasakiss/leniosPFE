@@ -1,9 +1,15 @@
 class CustomProperty < ApplicationRecord
+  include RailsSortable::Model
+
+  set_sortable :sort, without_updating_timestamps: true
+
   validates :label, :field_type, :related_model, presence: true
   validates :label, uniqueness: true
 
   CUSTOM_PROPERTY_TYPES = [nil, 'integer', 'float', 'string', 'text_area', 'datetime', 'boolean'].freeze
   RELATED_MODELS = %w[Order Product Production OperationsMachine Operator_Allocation Transaction Batch Association ConsumedArticle].freeze
+
+  scope :ordered_by_position, -> { order(:sort, :created_at) }
 
   before_create :update_internal_name
   after_save :update_area_settings, if: :related_to_production?
