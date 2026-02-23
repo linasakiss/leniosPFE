@@ -3852,6 +3852,7 @@ fr:
         stock_preview: Aperçu sur les stocks
         tooltip:
           add_downtime: Ajouter un arrêt
+          add_production_area: Ajouter une production de zone
           operator_view: Vers la vue Opérateur/Machine
         update_notice: Modifier Avis
       production_form:

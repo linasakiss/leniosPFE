@@ -90,7 +90,7 @@
                   <div class="max-w  bg-white rounded-lg shadow-lg text-center  dark:bg-gray-900 z-10">
                     <div class="px-4 py-2 flex justify-between">
                       <div class="">
-                        <%= link_to icon('add_circle_outline'),new_production_path(area_id: area.id, board_source: 'true'),class: "btn-small btn-floating", data: { turbo_frame: "new_production_form" } %>
+                        <%= link_to icon('add_circle_outline'), new_production_path(area_id: area.id, board_source: 'true'), class: "btn-small btn-floating tooltipped", "data-position": "top", "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_production_area'), data: { turbo_frame: "new_production_form" } %>
                       </div>
                       <h3 class="font-bold tracking-wide text-gray-900 dark:text-white text-lg">
                         <%= area.name %>

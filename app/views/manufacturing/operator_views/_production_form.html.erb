@@ -32,7 +32,7 @@
         <% if packagings.any? %>
           <div class="flex gap-4 items-center m-4">
             <%= f.collection_select :quantity_type, [['Packaging', t('.packaging')], ['Piece', t('.piece')]], :first, :last, { prompt: t('.choose_quantity_unit'), selected: @production.quantity_type }, class: 'select2 browser-default' %>
-            <%= f.collection_select :packaging_id, packagings, :id, :name, { prompt: t('.choose_packaging'), selected: @production.packaging_id }, required: false, class: 'select2 browser-default' %>
+            <%= f.collection_select :packaging_id, packagings, :id, :name, { prompt: t('.choose_packaging'), selected: @production.packaging_id.presence || packagings.one? && packagings.first.id }, required: false, class: 'select2 browser-default' %>
           </div>
           <% end %>
         <br>

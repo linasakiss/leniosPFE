@@ -3852,6 +3852,7 @@ pt:
         stock_preview: Visão geral do inventário
         tooltip:
           add_downtime: Adicionar uma parada
+          add_production_area: Adicionar area de producao
           operator_view: Para o Operador/Visão da Máquina
         update_notice: Editar aviso
       production_form:

@@ -111,7 +111,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
       click_on 'delete'
     end
 
-    click_on 'Destroyed order'
+    click_on 'Commande supprimée'
     expect(page).to have_text('destroy')
 
     click_on 'history'

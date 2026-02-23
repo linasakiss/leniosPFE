@@ -3852,6 +3852,7 @@ de:
         stock_preview: Bestandsvorschau
         tooltip:
           add_downtime: Ausfallzeit hinzufügen
+          add_production_area: Produktionsbereich hinzufügen
           operator_view: Zur Bediener-/Maschinenansicht
         update_notice: Notiz bearbeiten
       production_form:

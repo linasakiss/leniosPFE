@@ -11,7 +11,7 @@
     <br><br>
     <% if controller_name == 'productions' %>
       <% @sorted_energy_consumptions_datapoints&.values&.each do |energy| %>
-        <% energy.each do |name, datapoints| %>
+        <% energy&.each do |name, datapoints| %>
           <span class="text-2xl">
             <%= formatted_number(datapoints&.sum { |datapoint| datapoint[1] }.round(3)) %>
           </span>

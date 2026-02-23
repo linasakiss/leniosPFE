@@ -3852,6 +3852,7 @@ en:
         stock_preview: Inventory Overview
         tooltip:
           add_downtime: Add a Downtime
+          add_production_area: Add production area
           operator_view: To Operator/Machine View
         update_notice: Edit Notice
       production_form:
