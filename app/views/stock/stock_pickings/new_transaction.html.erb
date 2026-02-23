@@ -199,7 +199,7 @@
               <!-- Quantity Field -->
               <div class="input-field mb-4">
                 <p><%= f.label :quantity %></p>
-                <%= f.number_field :quantity, id: 'stockquantity', value: @stock_picking.quantity, required: true, step: 0.001, min: 1, max: @available_quantity %> 
+                <%= f.number_field :quantity, id: 'stockquantity', value: (@stock_picking.remaining_quantity || 0.0), required: true, step: 0.001, min: 1, max: @available_quantity %>
               </div>
               <!-- Action Buttons -->
               <div class="actions mt-6">

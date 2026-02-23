@@ -37,7 +37,7 @@
           </div>
           <div class="flex justify-between">
             <div class="input-field m-0">
-              <%= f.number_field :quantity, value: component_remaining_quantity, step: 0.001 %>
+              <%= f.number_field :quantity, value: component_remaining_quantity, step: :any %>
               <%= f.label :quantity, class: 'active' %>
             </div>
             <div>
