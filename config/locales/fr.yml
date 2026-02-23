@@ -4373,7 +4373,7 @@ fr:
       filter: Filtre
       'filter_by_months:': 'Filtrer par mois:'
       new_quality_check: Nouveau contrôle qualité
-      next_quality_checks: liste de Prochains rrvérifications
+      next_quality_checks: Liste de Prochains re-vérifications
       product_name: Nom du produit
       qc_stock: Stock Qc
       quantity: Quantité

@@ -198,7 +198,7 @@ module Backend
     end
 
     def production_custom_properties
-      CustomProperty.where(related_model: 'Production').pluck(:internal_name)
+      CustomProperty.where(related_model: 'Production').pluck(:label)
     end
   end
 end

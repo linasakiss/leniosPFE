@@ -29,7 +29,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
   it 'enables me to search a product' do
     visit '/articles/overview'
-    fill_in id: 'icon_prefix',	with: @product.name
+    fill_in id: 'search_input',	with: @product.name
     expect(page).to have_text(@product.name, count: 1)
     expect(page).to_not have_text(@product_2.name)
     expect(page).to_not have_text(@product_3.name)
@@ -37,7 +37,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     expect(page).to have_text(@product.name)
     find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product.quantity))
-    fill_in id: 'icon_prefix',	with: @product_2.name
+    fill_in id: 'search_input',	with: @product_2.name
     expect(page).to have_text(@product_2.name, count: 1)
     click_on @product_2.name
     expect(page).to have_text(@product_2.name)

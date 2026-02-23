@@ -594,7 +594,7 @@ module Manufacturing
     end
 
     def production_custom_properties
-      @custom_properties = CustomProperty.where(related_model: 'Production').order(created_at: :asc)
+      @custom_properties = CustomProperty.where(related_model: 'Production')
     end
 
     def find_production
