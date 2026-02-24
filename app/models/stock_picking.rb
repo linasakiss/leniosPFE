@@ -25,10 +25,11 @@ class StockPicking < ApplicationRecord
   def origin_document_name
     value =
       case origin_document_type
-      when 'Product'   then origin_document&.reference
-      when 'Workorder' then origin_document&.beautiful_name
-      when 'User'      then origin_document&.full_name
-      when 'Order'     then origin_document&.beautiful_number
+      when 'Production'   then origin_document&.number
+      when 'Workorder'    then origin_document&.beautiful_name
+      when 'User'         then origin_document&.full_name
+      when 'Order'        then origin_document&.beautiful_number
+      when 'DeliveryNote' then origin_document&.beautiful_number
       end
     value.presence || "#{origin_document_type} #{origin_document_id}"
   end

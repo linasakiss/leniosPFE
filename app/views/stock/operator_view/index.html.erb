@@ -17,7 +17,7 @@
               </td>
               <td><%= transaction.product.name %></td>
               <td><%= transaction.warehouse.name %></td>
-              <td><%= transaction.date.strftime('%Y-%m-%d') %></td>
+              <td><%= transaction.date&.strftime('%Y-%m-%d') %></td>
             </tr>
           <% end %>
         <% else %>

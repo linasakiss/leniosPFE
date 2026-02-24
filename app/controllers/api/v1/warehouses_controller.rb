@@ -88,9 +88,6 @@ module Api
             { product: %i[
               reference
               name
-              is_component
-              is_semi_finished
-              is_final_product
               weight
               code
             ] }
