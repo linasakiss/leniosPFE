@@ -1,5 +1,9 @@
 <header class="page-header text-center !mt-2" role="banner">
-  <%= image_tag 'leanios-logo.png', class: 'mb-6 mx-auto', width: 200  %>
+  <% if Apartment::Tenant.current == 'ipt' %>
+    <%= image_tag 'pharmelios.png', class: 'mb-6 mx-auto', width: 200  %>
+  <% else %>
+    <%= image_tag 'leanios-logo.png', class: 'mb-6 mx-auto', width: 200  %>
+  <% end %>
   <h1 class="!text-2xl !font-bold"><%= t('.title') %></h1>
 </header>
 

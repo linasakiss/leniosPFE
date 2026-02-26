@@ -51,7 +51,12 @@ wb.add_worksheet(name: 'Warehouse Inventory') do |sheet|
   # --------------------------
   # Logo
   # --------------------------
-  logo_path = Rails.root.join('app/assets/images/leanios-logo.png')
+  logo_file_name = if Apartment::Tenant.current == 'ipt'
+                     'app/assets/images/pharmelios.png'
+                   else
+                     'app/assets/images/leanios-logo.png'
+                   end
+  logo_path = Rails.root.join(logo_file_name)
   if File.exist?(logo_path)
     sheet.add_image(image_src: logo_path.to_s, noSelect: true, noMove: true) do |image|
       image.width  = 180

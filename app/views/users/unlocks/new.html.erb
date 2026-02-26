@@ -30,7 +30,11 @@
     <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
 
 
-    <a class="brand-logo" href="/"><%= image_tag 'Leanios-Small.png' %> Leanios</a>
+    <% if Apartment::Tenant.current == 'ipt' %>
+      <a class="absolute top-4 left-4" href="/"><%= image_tag 'pharmelios.png', class: "h-8" %></a>
+      <% else %>
+      <a class="brand-logo" href="/"><%= image_tag 'Leanios-Small.png' %> Leanios</a>
+    <% end %>
     <%= image_tag company_logo(@current_company), style: 'max-height:22px', class: 'absolute top-4 right-4' %>
     <% if content_for? :breadcrumb %>
       <div class="breadcrumb-wrapper hide-on-small-only">
