@@ -87,7 +87,7 @@ class SemiFinishedPdf < Prawn::Document
       table_headers = [
         I18n.t('activerecord.attributes.production.product'),
         I18n.t('activerecord.attributes.production.reference', default: 'Reference'),
-        I18n.t('activerecord.attributes.production.quantity'),
+        (@current_company.quantity.presence || t('activerecord.attributes.production.quantity')),
         I18n.t('activerecord.attributes.production.duration'),
         I18n.t('activerecord.attributes.production.capacity', default: 'Capacity')
       ]

@@ -73,11 +73,11 @@ class ProductionsListPdf < Prawn::Document
 
   def body
     table_headers = [
-      I18n.t('activerecord.pdfs.production_pdf.batch_number'),
+      [@current_company.batch_number.presence || I18n.t('activerecord.pdfs.production_pdf.batch_number')],
       I18n.t('activerecord.pdfs.production_pdf.product_name'),
       I18n.t('activerecord.pdfs.production_pdf.start_date'),
       I18n.t('activerecord.pdfs.production_pdf.end_date'),
-      I18n.t('activerecord.pdfs.production_pdf.quantity'),
+      @current_company.quantity.presence || I18n.t('activerecord.pdfs.production_pdf.quantity'),
       I18n.t('activerecord.pdfs.production_pdf.commande'),
       I18n.t('activerecord.pdfs.production_pdf.machine_name'),
       I18n.t('activerecord.pdfs.productions_list_pdf.raw_materials')

@@ -86,16 +86,17 @@ class ProductionPdf < Prawn::Document
   end
 
   def production_details_section(production)
+    unit = production.product.unit
     table_data = [
-      [@current_company.quantity.presence || I18n.t('activerecord.pdfs.production_pdf.quantity'), production.total_quantity || '0'],
-      [I18n.t('activerecord.pdfs.production_pdf.quantity_conforme'), production.quantity || '0'],
-      [I18n.t('activerecord.pdfs.production_pdf.non_conforme_quantity'), production.defective_quantity || '0'],
-      [I18n.t('activerecord.pdfs.production_pdf.quantity_pallets'), production.packaging_quantity || 'N/A'],
-      [I18n.t('activerecord.pdfs.production_pdf.total_weight'), production.total_weight&.round(3) || 'N/A'],
-      [I18n.t('activerecord.pdfs.production_pdf.unit_weight'), production.unit_weight&.round(3) || '0'],
-      [I18n.t('activerecord.pdfs.production_pdf.non_conforme_weight'), production.defective_weight || 'N/A'],
-      [I18n.t('activerecord.pdfs.production_pdf.quantity_per_pallet'), production.packaging&.quantity || '0'],
-      [I18n.t('activerecord.pdfs.production_pdf.scrap'), production.global_waste || 'N/A']
+      [@current_company.quantity.presence || I18n.t('activerecord.pdfs.production_pdf.quantity_conforme'), value_with_unit(production.quantity || '0', unit)],
+      [@current_company.defective_quantity.presence || I18n.t('activerecord.pdfs.production_pdf.non_conforme_quantity'), value_with_unit(production.defective_quantity || '0', unit)],
+      [I18n.t('activerecord.attributes.production.total_qty'), value_with_unit(production.total_quantity || '0', unit)],
+      [I18n.t('activerecord.pdfs.production_pdf.quantity_pallets'), value_with_unit(production.packaging_quantity || 'N/A', I18n.t('activerecord.pdfs.production_pdf.pallet_unit'))],
+      [I18n.t('activerecord.pdfs.production_pdf.quantity_per_pallet'), value_with_unit(production.packaging&.quantity || '0', unit)],
+      [I18n.t('activerecord.pdfs.production_pdf.total_weight'), value_with_unit(production.total_weight&.round(3) || 'N/A', 'kg')],
+      [I18n.t('activerecord.pdfs.production_pdf.unit_weight'), value_with_unit(production.unit_weight&.round(3) || '0', 'g')],
+      [I18n.t('activerecord.pdfs.production_pdf.non_conforme_weight'), value_with_unit(production.defective_weight || 'N/A', unit)],
+      [@current_company.global_waste.presence || I18n.t('activerecord.pdfs.production_pdf.scrap'), value_with_unit(production.global_waste || 'N/A', unit)]
     ]
 
     text I18n.t('activerecord.pdfs.production_pdf.production_details'), size: @header_size, style: :bold
@@ -167,7 +168,7 @@ class ProductionPdf < Prawn::Document
         [I18n.t('activerecord.pdfs.production_pdf.product_name'), "#{prod.product&.name || prod.operation&.product&.name} - #{prod.operation&.name}"],
         [I18n.t('activerecord.pdfs.production_pdf.started_at'), I18n.l(prod.started_at, format: :short)],
         [I18n.t('activerecord.pdfs.production_pdf.translated_date'), prod.translated_date],
-        [I18n.t('activerecord.pdfs.production_pdf.quantity'), prod.quantity],
+        [@current_company.quantity.presence || I18n.t('activerecord.pdfs.production_pdf.quantity'), prod.quantity],
         [I18n.t('activerecord.pdfs.production_pdf.total_weight'), prod.total_weight&.round(4)],
         [I18n.t('activerecord.pdfs.production_pdf.duration'), prod.human_readable_duration],
         [I18n.t('activerecord.pdfs.production_pdf.operator'), prod.user&.full_name],
@@ -335,8 +336,8 @@ class ProductionPdf < Prawn::Document
       [
         category_consumed_article.product_category&.name || '-',
         category_consumed_article.quantity&.round(5),
-        "#{number_to_percentage(category_consumed_article.waste_rate&.round(2) || 0, precision: 0)} #{category_consumed_article.unit}",
-        number_to_percentage(category_consumed_article.loss_rate&.round(2) || 0, precision: 0)
+        "#{number_to_percentage(category_consumed_article.waste_rate&.round(2) || 0)} #{category_consumed_article.unit}",
+        number_to_percentage(category_consumed_article.loss_rate&.round(2) || 0)
       ]
     end
 
@@ -454,5 +455,11 @@ class ProductionPdf < Prawn::Document
   def footer
     stroke_horizontal_rule
     move_down 10
+  end
+
+  def value_with_unit(value, unit, default: 'N/A')
+    return default if value.blank?
+
+    "#{value} #{unit}"
   end
 end

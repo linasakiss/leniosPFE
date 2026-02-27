@@ -75,12 +75,11 @@ class MachinesPdf < Prawn::Document
     box_width = (bounds.width - 40) / 5
     box_height = 50
     y_start = cursor
-
-    [["Total\nQty Compliant", compliant_total],
-     ["Total\nMachine Duration", format_duration(duration_total)],
-     ["Total\nLabor Productivity Rate", productivity_rate],
-     ["Total\nLabor Productivity + Allocated", "#{format_duration(labor_time_total)} + #{format_duration(allocated_total)}"],
-     ["Total\nDowntime", format_duration(downtime_total)]].each_with_index do |(label, value), i|
+    [[@current_company.quantity.presence || t('activerecord.attributes.production.quantity'), compliant_total],
+     [I18n.t('activerecord.attributes.production.duration'), format_duration(duration_total)],
+     [I18n.t('activerecord.attributes.production.productivity'), productivity_rate],
+     ["#{I18n.t('activerecord.attributes.production.labor_time')} + #{I18n.t('activerecord.attributes.production.allocated_time')}", "#{format_duration(labor_time_total)} + #{format_duration(allocated_total)}"],
+     [I18n.t('activerecord.pdfs.production_pdf.downtimes'), format_duration(downtime_total)]].each_with_index do |(label, value), i|
       bounding_box([i * (box_width + 10), y_start], width: box_width, height: box_height) do
         stroke_bounds
         pad(6) do
@@ -108,7 +107,7 @@ class MachinesPdf < Prawn::Document
       move_down 5
       table_headers = [
         I18n.t('activerecord.attributes.production.product'),
-        I18n.t('activerecord.attributes.production.quantity'),
+        (@current_company.quantity.presence || t('activerecord.attributes.production.quantity')),
         I18n.t('activerecord.attributes.production.duration'),
         I18n.t('activerecord.attributes.production.labor_time')
       ]

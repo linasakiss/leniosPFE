@@ -6,7 +6,7 @@
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @production.name  %> </b></small><br>
     <small><%= t('activerecord.attributes.production.bom') %> : <b> <%= @production&.bom&.name %> </b></small><br>
 
-    <small><%= t('activerecord.attributes.production.quantity') %> : <b> <%= formatted_number @production&.quantity %> </b></small><br>
+    <small><%= (@current_company.quantity.presence || t('activerecord.attributes.production.quantity')) %> : <b> <%= formatted_number @production&.quantity %> </b></small><br>
     <div class="flex m-4 p-8">
       <div class="flex-none center-align">
         <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto">
@@ -33,7 +33,7 @@
       <div class="input-field w-1/2 mx-auto" style="margin-bottom: 0px;">
         <i class="material-icons prefix">add_box</i>
         <%= f.number_field :quantity, step: 'any', required: true %>
-        <%= f.label :quantity, @current_company&.quantity.presence || t('activerecord.attributes.production.quantity'), class: 'active'%>
+        <%= f.label :quantity, @current_company&.quantity.presence || (@current_company.quantity.presence || t('activerecord.attributes.production.quantity')), class: 'active'%>
       </div>
     <% end %> 
     <ul class="collapsible expandable">
@@ -157,7 +157,7 @@
               <%= consumed_article.hidden_field :product_id %>
             </div>
             <div class="col s4 m4  left-align">
-              <%= f.label :quantity, @current_company&.quantity.presence || t('activerecord.attributes.production.quantity'), class: 'active'%>
+              <%= f.label :quantity, @current_company&.quantity.presence || (@current_company.quantity.presence || t('activerecord.attributes.production.quantity')), class: 'active'%>
               <%= consumed_article.number_field :quantity, step: :any %>
             </div>
             <div class="col s4 m4 left-align">
@@ -188,7 +188,7 @@
           <div class="input-field">
             <i class="material-icons prefix">monitor_weight</i>
             <%= f.number_field :defective_weight, step: :any %>
-            <%= f.label :defective_weight_kg, class: 'active' %>
+            <%= f.label :defective_weight_kg, @current_company.defective_weight_kg.presence || t('activerecord.attributes.production.defective_weight_kg'), class: 'active' %>
           </div>
           <% end %>
       </li>

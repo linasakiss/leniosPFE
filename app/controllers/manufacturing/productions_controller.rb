@@ -302,7 +302,7 @@ module Manufacturing
     end
 
     def generate_pdf
-      file_name = "Production-#{Time.zone.now}.pdf"
+      file_name = "Production - #{@production.batch_number} - #{@production.date.strftime('%Y-%m-%d %H:%M')}.pdf"
       pdf = ProductionPdf.new(@current_company, @production, @previous_productions)
       send_data pdf.render,
                 filename: file_name,
@@ -322,7 +322,7 @@ module Manufacturing
     end
 
     def generate_excel
-      xlsx_data = ::ProductionXlsx.new(@production).generate
+      xlsx_data = ::ProductionXlsx.new(@production, current_company).generate
       send_data xlsx_data,
                 filename: "Production-#{Time.zone.now}.xlsx",
                 type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'

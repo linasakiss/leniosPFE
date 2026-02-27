@@ -862,6 +862,7 @@ pt:
         operator: Operador
         operator_allocations: Atribuições de operadores
         order: Encomenda
+        pallet_unit: Paleta
         planned: Planejado
         planned_downtime: Tempo de inatividade planeado
         previous_operations: operações anteriores

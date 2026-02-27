@@ -96,8 +96,8 @@ class CategoriesProductsPdf < Prawn::Document
       if product_quantities.present? && product_quantities.any?
         table_headers = [
           I18n.t('activerecord.attributes.production.product'),
-          I18n.t('activerecord.attributes.production.quantity'),
-          I18n.t('activerecord.attributes.production.defective_quantity'),
+          (@current_company.quantity.presence || I18n.t('activerecord.attributes.production.quantity')),
+          @current_company.defective_quantity.presence || I18n.t('activerecord.attributes.production.defective_quantity'),
           I18n.t('activerecord.attributes.product_categories.non_conformity_rate')
         ]
 

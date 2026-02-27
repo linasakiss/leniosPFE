@@ -1,8 +1,9 @@
 class ProductionXlsx
   include SpreadsheetArchitect
 
-  def initialize(production)
+  def initialize(production, current_company)
     @production = production
+    @current_company = current_company
   end
 
   def generate
@@ -34,7 +35,7 @@ class ProductionXlsx
     [
       current_company.batch_number.presence || I18n.t('activerecord.attributes.production.number'), I18n.t('activerecord.models.workorder'), I18n.t('activerecord.attributes.production.order'), I18n.t('activerecord.attributes.production.machine'), I18n.t('activerecord.attributes.production.operator'),
       I18n.t('manufacturing.productions.show.machine_cost'), I18n.t('manufacturing.productions.show.labor_cost'), I18n.t('manufacturing.productions.show.energy_cost'), I18n.t('manufacturing.productions.show.downtime_machine_cost'),
-      current_company.quantity.presence || I18n.t('activerecord.attributes.production.quantity'), I18n.t('activerecord.attributes.production.quantity'), I18n.t('activerecord.attributes.production.defective_quantity')
+      current_company.quantity.presence || I18n.t('activerecord.attributes.production.quantity'), @current_company.defective_quantity.presence || I18n.t('activerecord.attributes.production.defective_quantity')
     ]
   end
 

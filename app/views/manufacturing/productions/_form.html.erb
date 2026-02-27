@@ -66,7 +66,7 @@
               </span>
               <span>
                 <% if sub_production_fields&.object&.workorder.present? %>
-                  <%= sub_production_fields&.label :defective_quantity %>
+                  <%= sub_production_fields&.label :defective_quantity, @current_company.defective_quantity.presence || t('activerecord.attributes.production.defective_quantity') %>
                   <%= sub_production_fields&.number_field :defective_quantity, value: sub_production_fields&.object&.defective_quantity %>
                 <% end %>
               </span>
@@ -231,14 +231,14 @@
                   <div class="input-field" style="margin-bottom: 0px;">
                     <i class="material-icons prefix">delete_forever</i>
                     <%= f.number_field :defective_quantity, step: 0.1 %>
-                    <%= f.label :defective_quantity, class: 'active' %>
+                    <%= f.label :defective_quantity, @current_company.defective_quantity.presence || t('activerecord.attributes.production.defective_quantity'), class: 'active' %>
                   </div>
                 <% end %>
                 <% if @current_company.reports_production_non_conformity_weight == true %>
                   <div class="input-field" style="margin-bottom: 0px;">
                     <i class="material-icons prefix">monitor_weight</i>
                     <%= f.number_field :defective_weight, step: :any %>
-                    <%= f.label :defective_weight_kg, class: 'active' %>
+                    <%= f.label :defective_weight_kg, @current_company.defective_weight_kg.presence || t('activerecord.attributes.production.defective_weight_kg'), class: 'active' %>
                   </div>
                 <% end %>
               </div>

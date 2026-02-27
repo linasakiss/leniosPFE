@@ -101,7 +101,7 @@ class FinishedProductsPdf < Prawn::Document
       pad(8) do
         text '<b>Total</b>', inline_format: true, align: :center, size: @text_size
         move_down 5
-        text I18n.t('activerecord.attributes.production.quantity'), align: :center, size: @text_size
+        text (@current_company.quantity.presence || I18n.t('activerecord.attributes.production.quantity')), align: :center, size: @text_size
         move_down 5
         text total_quantity.to_s, align: :center, size: @text_size + 1, style: :bold
       end
@@ -127,7 +127,7 @@ class FinishedProductsPdf < Prawn::Document
     if @product_quantities.any?
       table_headers = [
         I18n.t('activerecord.attributes.production.product'),
-        I18n.t('activerecord.attributes.production.quantity'),
+        (@current_company.quantity.presence || I18n.t('activerecord.attributes.production.quantity')),
         I18n.t('activerecord.attributes.production.duration'),
         I18n.t('activerecord.attributes.production.capacity')
       ]

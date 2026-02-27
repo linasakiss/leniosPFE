@@ -862,6 +862,7 @@ fr:
         operator: Opérateur
         operator_allocations: Allocations des opérateurs
         order: Commande
+        pallet_unit: Palette
         planned: Planifié
         planned_downtime: Arrêt planifié
         previous_operations: Opérations précédentes

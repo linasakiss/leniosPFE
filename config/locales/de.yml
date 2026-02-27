@@ -862,6 +862,7 @@ de:
         operator: Bediener
         operator_allocations: Bedienerzuweisungen
         order: Auftrag
+        pallet_unit: Palette
         planned: Geplant
         planned_downtime: Geplanter Stillstand
         previous_operations: Vorherige operationen

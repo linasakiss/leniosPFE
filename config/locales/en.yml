@@ -862,6 +862,7 @@ en:
         operator: Team Leader
         operator_allocations: Team Leader allocations
         order: Order
+        pallet_unit: Pallet
         planned: Planned
         planned_downtime: Planned downtime
         previous_operations: previous operations

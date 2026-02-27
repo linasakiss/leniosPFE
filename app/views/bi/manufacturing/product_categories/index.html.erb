@@ -61,8 +61,8 @@
                   <thead>
                     <tr>
                       <th><%= t('activerecord.attributes.production.product') %></th>
-                      <th><%= t('activerecord.attributes.production.quantity') %></th>
-                      <th><%= t('activerecord.attributes.production.defective_quantity') %> </th>
+                      <th><%= (@current_company.quantity.presence || t('activerecord.attributes.production.quantity')) %></th>
+                      <th><%= @current_company.defective_quantity.presence || t('activerecord.attributes.production.defective_quantity') %> </th>
                       <th><%= t('activerecord.attributes.product_categories.non_conformity_rate') %> </th>
 
                     </tr>

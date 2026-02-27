@@ -13,7 +13,7 @@
                 class="text-3xl text-white">
             </span>
         </div>
-        <%= t('activerecord.attributes.production.quantity') %> 
+        <%= (@current_company.quantity.presence || t('activerecord.attributes.production.quantity')) %> 
     </div>
     <div class="center-align col-span-2">
         <div data-target="countup.dashboardDefectiveQuantity" 

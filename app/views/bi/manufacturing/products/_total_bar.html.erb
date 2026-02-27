@@ -3,7 +3,7 @@
     <div class="panel-body center-align  ">
       <strong> Total</strong>
       <br>
-      <%= t('activerecord.attributes.production.quantity') %>
+      <%= (@current_company.quantity.presence || t('activerecord.attributes.production.quantity')) %>
       <br>
       <%= bi_compare(@product_quantities.values.sum.round(0), @compared_product_quantities.values.sum.round(0)) %>
     </div>

@@ -305,10 +305,10 @@
       </div>
     </div>
     <div class="grid grid-cols-4 my-2 bg-gray-100 jumbotron">
-      <%= component :info_caption, attribute: t('activerecord.attributes.production.defective_quantity'), value: formatted_number(@production&.defective_quantity) || 'N/A', format: :small %>
-      <%= component :info_caption, attribute: t('activerecord.attributes.production.defective_weight'), value: formatted_number(@production&.defective_weight) || 'N/A', format: :small, unit: 'kg' %>
+      <%= component :info_caption, attribute: @current_company.defective_quantity.presence || t('activerecord.attributes.production.defective_quantity'), value: formatted_number(@production&.defective_quantity) || 'N/A', format: :small %>
+      <%= component :info_caption, attribute: @current_company.defective_quantity.presence || t('activerecord.attributes.production.defective_weight'), value: formatted_number(@production&.defective_weight) || 'N/A', format: :small, unit: 'kg' %>
       <%= component :info_caption, attribute: t('activerecord.attributes.production.packaging_quantity'), value: @production.packaging&.quantity || 'N/A' %>
-      <%= component :info_caption, attribute: t('activerecord.attributes.production.global_waste'), value: formatted_number(@production&.global_waste) || 'N/A', format: :small %>
+      <%= component :info_caption, attribute: @current_company.global_waste.presence || t('activerecord.attributes.production.global_waste'), value: formatted_number(@production&.global_waste) || 'N/A', format: :small %>
     </div>
   </div>
 </div>
