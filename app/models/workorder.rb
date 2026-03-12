@@ -105,7 +105,7 @@ class Workorder < ApplicationRecord
                             last_remaining_quantity: attribute_before_last_save(:data)['remaining_quantity'],
                             last_produced_quantity: attribute_before_last_save(:produced_quantity)
                           })
-      broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/partials/workorder', target: "workorder-#{id}", locals: { workorder: self, last_produced_quantity: attribute_before_last_save(:produced_quantity) })
+      broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/partials/workorder', target: "workorder-#{id}", locals: { workorder: self, last_produced_quantity: attribute_before_last_save(:produced_quantity), current_company: current_company })
     end
   end
 

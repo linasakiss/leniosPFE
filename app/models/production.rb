@@ -100,7 +100,8 @@ class Production < ApplicationRecord
     broadcast_update_to("#{current_company.subdomain}/productions/#{id}", partial: 'manufacturing/machines/partials/production_details', target: "prod-#{id}", locals: {
                           last_production: self,
                           last_produced_quantity: attribute_before_last_save(:quantity),
-                          last_defective_quantity: attribute_before_last_save(:defective_quantity)
+                          last_defective_quantity: attribute_before_last_save(:defective_quantity),
+                          current_company: current_company
                         })
   end
 
