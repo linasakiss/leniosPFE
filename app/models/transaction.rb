@@ -28,7 +28,7 @@ class Transaction < ApplicationRecord
   after_commit :generate_batch_codes, :calculate_quantity, on: %i[create update]
   after_commit :calculate_goals_current_achievement, on: %i[create update destroy]
   after_commit :check_alert_existence, on: %i[create update]
-  after_commit :update_counts, :on_create_integrations_callbacks, on: %i[create]
+  after_commit :update_counts, :on_create_integrations_callbacks, :create_workorder_allocated_products, on: %i[create]
   after_commit :on_update_integrations_callbacks, on: %i[update]
   after_save :schedule_quality_check_alert, if: :saved_change_to_next_quality_check_date?
   after_save :schedule_quality_check_reset, if: :saved_change_to_next_quality_check_date?
@@ -399,6 +399,12 @@ class Transaction < ApplicationRecord
       out_qty = tx.batch.transactions.where(transaction_type: 'out', warehouse_id: warehouse_id).sum(&:quantity)
       return (total_in - out_qty).clamp(0, Float::INFINITY) if tx.id == id
     end
+  end
+
+  def create_workorder_allocated_products
+    return unless stock_picking&.origin_document_type == 'Workorder'
+
+    stock_picking.origin_document.allocated_products.create!(product: product, batch: batch, association_id: stock_picking.origin_document.product.default_bom.associations.find_by(component: product).id, quantity: quantity)
   end
 
   def self.filter_by_batch(transactions)

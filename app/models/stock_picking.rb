@@ -10,7 +10,8 @@ class StockPicking < ApplicationRecord
 
   enum status: { open: 0, partial: 1, completed: 2 }
 
-  after_create :notify_users
+  after_commit :notify_users, on: :create
+
   def self.filtered_params(params)
     result = current_scope || self
 

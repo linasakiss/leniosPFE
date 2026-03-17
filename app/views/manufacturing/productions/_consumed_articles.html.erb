@@ -30,20 +30,46 @@
           <% @production.consumed_articles.includes(:product).each do |consumed_article| %>
             <tr>
               <td>
-                <%= link_to consumed_article.product.try(:name), products_navigator_path(consumed_article.product) %>
+                <div class="font-medium text-gray-800 mb-2">
+                  <%= link_to consumed_article.product.try(:name), products_navigator_path(consumed_article.product), class: "hover:underline" %>
+                </div>
 
-                <% @production.warehouse_transactions.where(product: consumed_article.product).each do |transaction| %>
-                  <br>
-                  <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
-                    <span class="inline-flex bg-gray-700 text-white rounded-full h-6 px-3 justify-center items-center"><%= formatted_number(transaction.quantity) %></span>
-                    <span class="inline-flex px-2"><%= transaction.warehouse.name %> |
-                    <% if transaction.batch %>
-                      <%= link_to "Lot # #{ transaction&.batch&.number }", batch_path(transaction&.batch), class: 'ml-1' %> </span>
-                      <%= link_to "Traceability Lot # #{ transaction&.batch&.number }", traceability_production_path(@production, batch_id: transaction.batch.id, consumed_article_id: consumed_article.id), class: 'ml-1' %> </span>
-                    <% else %>
-                      N/A
+                <% consumed_article_batches = consumed_article.consumed_article_batches.includes(:batch) %>
+
+                <% if consumed_article_batches.any? %>
+                  <div>
+                    <% consumed_article_batches.each do |consumed_article_batche| %>
+                      <% batch = consumed_article_batche.batch %>
+
+                      <div class="inline-flex items-center bg-indigo-50 rounded-full p-2 m-1 shadow-sm text-sm border border-indigo-100">
+
+                        <span class="inline-flex bg-indigo-600 text-white rounded-full h-6 px-3 items-center">
+                          <%= formatted_number(consumed_article_batche.quantity) %>
+                        </span>
+
+                        <span class="px-2 text-indigo-800">
+                          Lot #
+                          <%= link_to batch.number,
+                                      batch_path(batch),
+                                      class: "ml-1 hover:underline" %>
+                        </span>
+                      </div>
                     <% end %>
                   </div>
+                <% else %>
+                  <% @production.warehouse_transactions.where(product: consumed_article.product).each do |transaction| %>
+                    <br>
+                    <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
+                      <span class="inline-flex bg-gray-700 text-white rounded-full h-6 px-3 justify-center items-center"><%= formatted_number(transaction.quantity) %></span>
+                      <span class="inline-flex px-2"><%= transaction.warehouse.name %> |
+                      <% if transaction.batch %>
+                        <%= link_to "Lot # #{ transaction&.batch&.number }", batch_path(transaction&.batch), class: 'ml-1' %> </span>
+                        <%= link_to "Traceability Lot # #{ transaction&.batch&.number }", traceability_production_path(@production, batch_id: transaction.batch.id, consumed_article_id: consumed_article.id), class: 'ml-1' %> </span>
+                      <% else %>
+                        N/A
+                      <% end %>
+                    </div>
+                  <% end %>
                 <% end %>
               </td>
               <td><%= formatted_number(consumed_article.quantity&.round(5)) %></td>

@@ -1,6 +1,6 @@
 <header class="page-header text-center !mt-2" role="banner">
   <% if Apartment::Tenant.current == 'ipt' %>
-    <%= image_tag 'pharmelios.png', class: 'mb-6 mx-auto', width: 200  %>
+    <a class="absolute top-4 left-11" href="/"><%= image_tag 'pharmelios.png', class: "h-8" %></a>
   <% else %>
     <%= image_tag 'leanios-logo.png', class: 'mb-6 mx-auto', width: 200  %>
   <% end %>

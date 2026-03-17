@@ -8,6 +8,8 @@ class Batch < ApplicationRecord
   has_many :transactions, dependent: :nullify
   has_many :allocated_products, dependent: :destroy
   has_many :productions, dependent: :nullify
+  has_many :consumed_article_batches, dependent: :destroy
+  has_many :consumed_articles, through: :consumed_article_batches
 
   has_paper_trail
 

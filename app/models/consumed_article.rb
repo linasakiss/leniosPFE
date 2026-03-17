@@ -2,6 +2,9 @@ class ConsumedArticle < ApplicationRecord
   belongs_to :production
   belongs_to :product
 
+  has_many :consumed_article_batches, dependent: :destroy
+  has_many :batches, through: :consumed_article_batches
+
   validates :product_id, uniqueness: { scope: :production_id }
   # validates :quantity, presence: true # it is disabled for to assurate the logic of the unknown association proportion (variable_consumption) but is it still validates at the bottom
 
@@ -67,33 +70,53 @@ class ConsumedArticle < ApplicationRecord
     allocated_products = production.workorder&.allocated_products&.for_product(product.id)
     return unless production.current_company.production_auto_sync_raw_material_stock || allocated_products&.any?
 
-    transaction_quantity_created = 0
+    transactions = production.workorder.stock_pickings.find_by(product: product)&.transactions&.order(:created_at)
 
-    # Create transactions for allocated products
+    if transactions&.any?
+      transactions.each do |transaction|
+        batch = transaction.batch
+        consumed_quantity = consumed_article_batches.sum(:quantity) || 0
 
-    allocated_products&.order(id: :asc)&.each do |allocated_product|
-      break if transaction_quantity_created >= quantity.to_f
+        break if consumed_quantity >= quantity
 
-      transaction_quantity = quantity > allocated_product.quantity ? allocated_product.quantity : quantity
+        required_quantity = quantity - consumed_quantity
 
-      allocated_product.batch.available_on_warehouses.each do |warehouse| # Find avialable Batches on warehouses
+        batch_available_quantity = transaction.quantity - batch.consumed_article_batches.where(consumed_article_id: production.workorder.productions.flat_map(&:consumed_article_ids)).sum(:quantity)
+        next if batch_available_quantity.negative?
+
+        transaction_quantity = required_quantity > batch_available_quantity ? batch_available_quantity : required_quantity
+
+        consumed_article_batches.create!(batch: batch, quantity: transaction_quantity)
+      end
+    else
+      transaction_quantity_created = 0
+
+      # Create transactions for allocated products
+
+      allocated_products&.order(id: :asc)&.each do |allocated_product|
         break if transaction_quantity_created >= quantity.to_f
 
-        transaction_quantity = transaction_quantity > warehouse.available_batch_quantity ? warehouse.available_batch_quantity : transaction_quantity
-        Transaction.create(batch_id: allocated_product.batch.id, transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: warehouse.id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now, transactorable_type: 'User', transactorable_id: production.user.id)
-        transaction_quantity_created += transaction_quantity
+        transaction_quantity = quantity > allocated_product.quantity ? allocated_product.quantity : quantity
+
+        allocated_product.batch.available_on_warehouses.each do |warehouse| # Find avialable Batches on warehouses
+          break if transaction_quantity_created >= quantity.to_f
+
+          transaction_quantity = transaction_quantity > warehouse.available_batch_quantity ? warehouse.available_batch_quantity : transaction_quantity
+          Transaction.create(batch_id: allocated_product.batch.id, transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: warehouse.id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now, transactorable_type: 'User', transactorable_id: production.user.id)
+          transaction_quantity_created += transaction_quantity
+        end
+
+        transaction_quantity >= allocated_product.quantity ? allocated_product.destroy : allocated_product.update(quantity: allocated_product.quantity - transaction_quantity)
       end
 
-      transaction_quantity >= allocated_product.quantity ? allocated_product.destroy : allocated_product.update(quantity: allocated_product.quantity - transaction_quantity)
+      return unless production.current_company.production_auto_sync_raw_material_stock
+
+      transaction_quantity = quantity.to_f - transaction_quantity_created
+      return if transaction_quantity.zero?
+
+      target_warehouse_id = product.default_warehouse_id || production.current_company.production_auto_sync_raw_material_default_warehouse_id
+      Transaction.create(transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now, transactorable_type: 'User', transactorable_id: production.user.id)
     end
-
-    return unless production.current_company.production_auto_sync_raw_material_stock
-
-    transaction_quantity = quantity.to_f - transaction_quantity_created
-    return if transaction_quantity.zero?
-
-    target_warehouse_id = product.default_warehouse_id || production.current_company.production_auto_sync_raw_material_default_warehouse_id
-    Transaction.create(transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now, transactorable_type: 'User', transactorable_id: production.user.id)
   end
 
   def costs

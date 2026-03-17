@@ -282,6 +282,17 @@ ActiveRecord::Schema.define(version: 2026_02_18_110000) do
     t.index ["user_id"], name: "index_company_users_on_user_id"
   end
 
+  create_table "consumed_article_batches", force: :cascade do |t|
+    t.bigint "consumed_article_id", null: false
+    t.bigint "batch_id", null: false
+    t.float "quantity"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["batch_id"], name: "index_consumed_article_batches_on_batch_id"
+    t.index ["consumed_article_id", "batch_id"], name: "index_consumed_article_batches_unique", unique: true
+    t.index ["consumed_article_id"], name: "index_consumed_article_batches_on_consumed_article_id"
+  end
+
   create_table "consumed_articles", force: :cascade do |t|
     t.bigint "production_id"
     t.float "quantity"
@@ -1542,6 +1553,8 @@ ActiveRecord::Schema.define(version: 2026_02_18_110000) do
   add_foreign_key "category_consumed_articles", "product_categories"
   add_foreign_key "category_consumed_articles", "productions"
   add_foreign_key "companies", "company_types"
+  add_foreign_key "consumed_article_batches", "batches"
+  add_foreign_key "consumed_article_batches", "consumed_articles"
   add_foreign_key "consumed_articles", "productions"
   add_foreign_key "consumed_articles", "products"
   add_foreign_key "customers", "companies"
