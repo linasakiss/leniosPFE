@@ -193,7 +193,7 @@ module Manufacturing
         :machine,
         :user,
         :bom,
-        { product: [:boms, { picture_attachment: :blob }] }
+        { product: [{ picture_attachment: :blob }, :default_bom] }
       ).where(machine_id: nil, status: 'pending')
 
       # Filter workorders at the database level
@@ -208,7 +208,12 @@ module Manufacturing
                                   .order(duedate: :asc)
 
       # Fetch the closed workorders with filtering and ordering
-      @closed_workorders = Workorder.where(status: 4)
+      @closed_workorders = Workorder.includes(
+        { order: :customer },
+        :machine,
+        :user,
+        { product: [:default_bom, { picture_attachment: :blob }] }
+      ).where(status: 4)
                                     .where(updated_at: 2.weeks.ago..Time.current)
                                     .order(updated_at: :desc)
                                     .limit(15)
@@ -233,7 +238,7 @@ module Manufacturing
     end
 
     def machine
-      @machine = Machine.includes(:area, workorders: [{ product: [:picture_attachment] }, { order: :customer }, :bom, :user]).find(params[:id])
+      @machine = Machine.includes(:area, workorders: [{ product: %i[picture_attachment default_bom] }, { order: :customer }, :bom, :user]).find(params[:id])
       @workorders = @machine.workorders
       @productions = @machine.productions
       @downtimes = @machine.downtimes

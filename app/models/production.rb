@@ -128,6 +128,7 @@ class Production < ApplicationRecord
 
   def quantity_from_total_weight
     return if total_weight.blank? || machine.area&.reports_production_quantity
+    return if quantity.present?
 
     self.quantity = total_weight
   end
@@ -273,11 +274,16 @@ class Production < ApplicationRecord
   def calculate_weight
     return unless saved_changes.include?(:unit_weight) || saved_changes.include?(:total_weight) || saved_changes.include?(:quantity)
 
-    if user_weight.blank?
+    if saved_changes.key?('unit_weight')
+      update_column(:total_weight, unit_weight.to_f * quantity / 1000)
+      update_column(:user_weight, 'unit_weight')
+
+    elsif saved_changes.key?('total_weight')
+      update_column(:unit_weight, total_weight.to_f / quantity * 1000)
+      update_column(:user_weight, 'total_weight')
+
+    elsif user_weight.blank?
       calculate_unit_weight_or_total_weight
-    else
-      update_column(:total_weight, unit_weight.to_f * quantity / 1000) if user_weight == 'unit_weight'
-      update_column(:unit_weight, total_weight.to_f / quantity * 1000) if user_weight == 'total_weight'
     end
   end
 

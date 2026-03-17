@@ -105,8 +105,11 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     click_on 'ok'
     expect(page).to have_text('Edited_Property')
 
-    click_on 'delete'
-    page.driver.browser.switch_to.alert.accept
+    within('#characteristic-panel') do
+      accept_confirm do
+        first('a', text: 'delete', exact_text: true).click
+      end
+    end
 
     expect(page).to_not have_text('Edited_Property')
     expect(page).to_not have_text('Property1')
@@ -143,6 +146,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     find('#setup_time').fill_in(with: '0.3')
 
     click_on 'Créer un(e) Operation'
+    find('#product-structure-trigger').click
     expect(page).to have_text('operation 1')
 
     Apartment::Tenant.switch! @current_company.subdomain
@@ -239,6 +243,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     fill_in 'setup_time', with: '0.3'
 
     click_on 'Créer un(e) Operation'
+    find('#product-structure-trigger').click
     scroll_to find('body')
     expect(page).to have_text('operation 1')
 

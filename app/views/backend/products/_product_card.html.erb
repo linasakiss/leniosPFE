@@ -51,7 +51,7 @@
   <% unless local_assigns[:without_component] %>
     <div class="product-operations grid grid-cols-1">
       <% if @bom.operations&.any? %>
-        <%@bom.operations.where(product_id: product.id).order(id: :asc).each do |operation| %>
+         <% @bom.operations.includes(operation_associations: :product).where(product_id: product.id).order(id: :asc).each do |operation| %>
           <% if operation.operation_associations.any? %>
             <div class="grid grid-cols-2 gap-4 panel">
               <div class="overflow-y-auto max-h-96">
@@ -66,7 +66,7 @@
                   </thead>
                   <tbody>
                     <% operation.operation_associations.each do |op_association| %>
-                      <% operation_product = Product.find(op_association.product_id) %>
+                      <% operation_product = op_association.product %>
                       <tr id="product-<%= operation_product.id %>" class="text-center">
                         <td class="p-2 border">
                           <%= link_to operation_product.name, products_navigator_path(operation_product) %>

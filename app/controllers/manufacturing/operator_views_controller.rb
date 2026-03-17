@@ -370,7 +370,7 @@ module Manufacturing
 
     def preload_machine_associations
       @active_downtime = @machine.downtimes.find_by(status: :active)
-      @production_workorders = Workorder.includes(:bom, :user, :order, :productions, product: [:picture_attachment, { operations: :document_attachment }, { boms: :operations }]).where(machine_id: @machine.id, status: %w[production stopping])
+      @production_workorders = Workorder.includes(:bom, :user, :productions, { order: :customer }, product: [:picture_attachment, { operations: :document_attachment }, { boms: :operations }]).where(machine_id: @machine.id, status: %w[production stopping])
       @pending_workorders = Workorder.includes(:user, { order: :customer }, :product, :machine).where(machine_id: @machine.id, status: 'pending')
     end
 
@@ -637,12 +637,27 @@ module Manufacturing
 
     def process_multiple_quality_checks
       quantity = params[:quality_check][:quantity].to_i
-      quantity.times do
-        @quality_check = QualityCheck.new(quality_check_params)
-        set_conform_status
-        @quality_check.dateTime = Time.zone.now
-        @quality_check.save
+      return if quantity <= 0
+
+      now = Time.zone.now
+
+      conform_value =
+        if params[:conform_button]
+          true
+        elsif params[:nonconform_button]
+          false
+        end
+
+      records = Array.new(quantity) do
+        quality_check_params.merge(
+          conform: conform_value,
+          dateTime: now,
+          created_at: now,
+          updated_at: now
+        )
       end
+
+      QualityCheck.insert_all(records)        # Refactor this method if callbacks are needed in the future.
     end
 
     def process_single_quality_check
