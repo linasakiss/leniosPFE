@@ -1931,6 +1931,7 @@ en:
         custom_properties:
           create_custom_property: Create Custom Property
           custom_properties: Custom fields
+          no_filled_properties: No additional specifications defined for this product.
         details:
           add_sell_purchase_price: Add a buy price or a sell price
           code: Bar code / QR code
@@ -3939,6 +3940,7 @@ en:
         non_conform: Non Conform
         non_conformity_percentage: Non Conformity %
         nothing_consumed: Nothing Consumed
+        product_specifications: Product Specifications
         production_cost: Production cost
         productions: Productions
         raw_material_cost: Raw material cost

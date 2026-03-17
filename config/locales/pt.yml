@@ -1931,6 +1931,7 @@ pt:
         custom_properties:
           create_custom_property: Criar Propriedade Personalizada
           custom_properties: Os campos personalizados
+          no_filled_properties: Nenhuma especificação adicional definida para este produto.
         details:
           add_sell_purchase_price: Adicione um preço de compra ou um preço de venda
           code: Código de barras/código QR
@@ -3939,6 +3940,7 @@ pt:
         non_conform: Não Conforme
         non_conformity_percentage: "% de Não Conformidade"
         nothing_consumed: Nada consumido
+        product_specifications: Especificações do produto
         production_cost: Custo de produção
         productions: Produções
         raw_material_cost: Custo das matérias-primas

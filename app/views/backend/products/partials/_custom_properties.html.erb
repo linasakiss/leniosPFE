@@ -1,21 +1,47 @@
-<div class="panel">
-  <div class="panel-heading">
-      <h4><%= t('.custom_properties') %></h4>
+<div class="panel overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm rounded-2xl">
+  <div class="panel-heading bg-white dark:bg-gray-900 px-6 py-4 border-b border-gray-50 dark:border-gray-800">
+      <h4 class="flex items-center text-sm font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">
+        <span class="material-icons mr-2 text-indigo-500">tune</span>
+        <%= t('.custom_properties') %>
+      </h4>
   </div>
   
-  <div class="panel-body center-align">
-    <div class="grid-grid-cols-1">
-      <% if CustomProperty.where(related_model: 'Product').any? %>
-
-        <% CustomProperty.where(related_model: 'Product').each do |custom_property| %>
-          <dl>
-              <%= component :info_caption, attribute: custom_property.label, value: product.custom_properties[custom_property.internal_name]&.presence || 'N/A' %>
-          </dl>
-        <% end %>
-      <% else %>
-        <%= link_to t('.create_custom_property'), custom_properties_path %>
-      <% end %>
+  <div class="panel-body p-6">
+    <div class="grid grid-cols-1 gap-4">
+      <% product_custom_properties = CustomProperty.where(related_model: 'Product').ordered_by_position %>
+      <% filled_custom_properties = product_custom_properties.select { |cp| product.custom_properties[cp.internal_name].present? } %>
       
+      <% if filled_custom_properties.any? %>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <% filled_custom_properties.each do |custom_property| %>
+            <div class="flex flex-col p-4 bg-gray-50 dark:bg-gray-800/20 rounded-xl border border-transparent hover:border-indigo-100 dark:hover:border-indigo-900/30 hover:bg-white dark:hover:bg-gray-800 transition-all duration-300">
+              <span class="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">
+                <%= custom_property.label %>
+              </span>
+              <span class="text-sm font-bold text-gray-800 dark:text-gray-100">
+                <% value = product.custom_properties[custom_property.internal_name] %>
+                <% if value.to_s.downcase.in?(['1', 'true']) %>
+                  <%= icon('check_circle', 'text-green-500 scale-110') %>
+                <% elsif value.to_s.downcase.in?(['0', 'false']) %>
+                  <%= icon('cancel', 'text-red-500 scale-110') %>
+                <% else %>
+                  <%= value %>
+                <% end %>
+              </span>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="flex flex-col items-center py-8 text-center bg-gray-50/50 dark:bg-gray-800/10 rounded-2xl border-2 border-dashed border-gray-100 dark:border-gray-800">
+          <span class="material-icons text-gray-300 dark:text-gray-700 text-4xl mb-3">analytics</span>
+          <p class="text-xs text-gray-400 dark:text-gray-600 font-medium italic">
+            <%= t('.no_filled_properties', default: 'No additional specifications defined for this product.') %>
+          </p>
+          <% if CustomProperty.where(related_model: 'Product').empty? %>
+            <%= link_to t('.create_custom_property'), custom_properties_path, class: "mt-4 text-xs bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-4 py-2 rounded-full font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors" %>
+          <% end %>
+        </div>
+      <% end %>
     </div>
   </div>
 </div>

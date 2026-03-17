@@ -62,8 +62,9 @@ module Manufacturing
       @machines = Machine.undeleted_machine
       if current_company.workorder_iteration_feature?
         current_iteration = Iteration.find_by(id: @workorder.current_iteration_id)
-        @is_first_iteration = current_iteration.first_iteration?
-        @is_last_iteration = current_iteration.last_iteration?
+        
+        @is_first_iteration = current_iteration&.first_iteration?
+        @is_last_iteration = current_iteration&.last_iteration?
       end
       @machine = @workorder.machine
       @scale = @machine&.scales&.first
@@ -527,6 +528,13 @@ module Manufacturing
       @downtime_costs_by_production = @downtimes_by_production.transform_values do |dts|
         dts.sum { |dt| dt.duration * dt.machine_share_per_hour.to_f }
       end
+
+      @product_custom_properties = CustomProperty.where(related_model: 'Product').ordered_by_position
+      @filled_custom_properties = if @workorder.product.present?
+                                    @product_custom_properties.select { |cp| @workorder.product.custom_properties[cp.internal_name].present? }
+                                  else
+                                    []
+                                  end
 
       respond_to do |format|
         format.turbo_stream

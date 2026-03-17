@@ -7,6 +7,7 @@
       <br>
       <br>
       <span class="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg p-2"> <%=  @workorder.status%> </span>
+
     </div>
     <div class="modal-body">
       <% unless params[:origin] == 'bi_production_cost' %>
@@ -14,6 +15,38 @@
           <%= label_tag :smart_scan %>
           <%= text_field_tag :smart_scan, '', id: 'smart-scan' %>
         </div>
+      <% end %>
+
+      <% if @workorder.product.present? %>
+        <% if @filled_custom_properties.any? %>
+            <div class="mt-8 px-4 py-8 bg-gradient-to-br from-indigo-50/50 to-blue-50/50 dark:from-indigo-900/10 dark:to-blue-900/10 rounded-3xl border border-indigo-100/50 dark:border-indigo-800/30">
+              <h5 class="flex items-center justify-center text-[11px] font-black uppercase tracking-[0.25em] text-indigo-400 dark:text-indigo-500 mb-8">
+                <%= icon('verified') + t('.product_specifications', default: 'Product Specifications') %>
+              </h5>
+            <div class="grid grid-cols-2 sm:grid-cols-3 <%= @filled_custom_properties.count <= 8 ? 'lg:grid-cols-4' : 'lg:grid-cols-6' %> gap-6">
+              <% @filled_custom_properties.each do |cp| %>
+                <div class="group relative flex flex-col items-center justify-center p-5 bg-white/70 dark:bg-darkprimary/50 backdrop-blur-md rounded-2xl shadow-sm border border-white dark:border-gray-800 hover:shadow-xl hover:border-indigo-200 dark:hover:border-indigo-500/50 hover:-translate-y-1 transition-all duration-500">
+                  <div class="absolute -top-3 -right-3 w-8 h-8 flex items-center justify-center bg-indigo-50 dark:bg-indigo-950 rounded-full scale-0 group-hover:scale-100 transition-transform duration-500">
+                    <span class="material-icons text-xs text-indigo-500">settings</span>
+                  </div>
+                  <span class="text-[9px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2 group-hover:text-indigo-400 transition-colors">
+                    <%= cp.label %>
+                  </span>
+                  <span class="text-sm font-bold text-indigo-900 dark:text-gray-100 group-hover:scale-110 transition-transform duration-500">
+                    <% value = @workorder.product.custom_properties[cp.internal_name] %>
+                    <% if value.to_s.downcase.in?(['1', 'true']) %>
+                      <%= icon('check_circle', 'text-green-500') %>
+                    <% elsif value.to_s.downcase.in?(['0', 'false']) %>
+                      <%= icon('cancel', 'text-red-500') %>
+                    <% else %>
+                      <%= value %>
+                    <% end %>
+                  </span>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
       <% end %>
       <% bom = workorder.bom || workorder.product.default_bom %>
 
