@@ -5,4 +5,4 @@
   <%= bc_link t('backend.breadcrumb.transactions.history') %>
   <%= bc_link "#{@product.name}" %>
 <% end %>
-<%= render 'manufacturing/workorders/partials/history' , item: @transaction, versions: @versions %>
+<%= render 'partials/history' , item: @transaction, versions: @versions %>

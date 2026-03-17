@@ -1,0 +1,85 @@
+<div class="panel">
+  <div class="panel-heading">
+    <div class="container center-align">
+      <div class="modal-header">
+        <h4><%= t('.history') %></h4>
+      </div>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="overflow-x-auto">
+      <table class="highlight responsive-table w-full">
+        <thead>
+          <tr>
+            <th class="p-2"><%= t('.date') %></th>
+            <th class="p-2"><%= t('.status') %></th>
+            <th class="p-2"><%= t('.from') %></th>
+            <th class="p-2"><%= t('.to') %></th>
+            <th class="p-2"><%= t('.user') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% versions.each do |version| %>
+            <% next unless version.object_changes.present? %>
+
+            <% model = version.reify || version.item_type.constantize.new %>
+            <% jsonb_attributes = model.class.columns_hash.select { |_, c| c.type == :jsonb }.keys %>
+            <% changes = extract_changes(version, jsonb_attributes) %>
+
+            <% next if changes.empty? %>
+
+            <tr class="hover:bg-gray-50 transition">
+              <!-- DATE -->
+              <td class="p-3 text-xs text-gray-600 whitespace-nowrap">
+                <%= version.created_at.strftime("%d/%m/%Y %H:%M") %>
+              </td>
+
+              <!-- STATUS -->
+              <td class="p-3">
+                <% color =
+                  case version.event
+                  when 'create' then 'bg-green-100 text-green-700'
+                  when 'update' then 'bg-blue-100 text-blue-700'
+                  when 'destroy' then 'bg-red-100 text-red-700'
+                  end
+                %>
+                <span class="px-2 py-1 text-xs rounded-full font-medium <%= color %>">
+                  <%= t(".#{version.event}") %>
+                </span>
+              </td>
+
+              <!-- FROM -->
+              <td class="p-3 text-xl">
+                <div class="space-y-1">
+                  <% changes.each do |c| %>
+                    <div>
+                      <span class="font-medium text-gray-700"><%= c[:label] %>:</span>
+                      <span class="text-red-500"><%= c[:from].presence || '-' %></span>
+                    </div>
+                  <% end %>
+                </div>
+              </td>
+
+              <!-- TO -->
+              <td class="p-3 text-xl">
+                <div class="space-y-1">
+                  <% changes.each do |c| %>
+                    <div>
+                      <span class="font-medium text-gray-700"><%= c[:label] %>:</span>
+                      <span class="text-green-600"><%= c[:to].presence || '-' %></span>
+                    </div>
+                  <% end %>
+                </div>
+              </td>
+
+              <!-- USER -->
+              <td class="p-3 text-xm text-gray-600 whitespace-nowrap">
+                <%= version.whodunnit || '-' %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

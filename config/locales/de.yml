@@ -3805,16 +3805,6 @@ de:
           name: Name/Nummer
           user: Benutzer
           view_history: Verlauf anzeigen
-        history:
-          created: Erstellt
-          date: Datum
-          destroyed: Zerstört
-          from: Von
-          history: Geschichte
-          status: Status
-          to: bis
-          updated: Aktualisiert
-          user: Benutzer
         open_downtime_edit_form:
           choose_collaborator: Team / Maschienenbediener auswählen
           choose_downtime_issue: Ausfallzeit Typ auswählen
@@ -4216,6 +4206,16 @@ de:
     date_range_filters:
       since: Von
       till: Bis
+    history:
+      created: Erstellt
+      date: Datum
+      destroyed: Zerstört
+      from: Von
+      history: Geschichte
+      status: Status
+      to: bis
+      updated: Aktualisiert
+      user: Benutzer
     modal:
       close: Schließen
     panel_search:

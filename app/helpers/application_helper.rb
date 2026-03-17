@@ -133,4 +133,40 @@ module ApplicationHelper
 
     content_tag(:span, "#{sign}#{days_diff} days", class: color_class)
   end
+
+  def parse_jsonb(val)
+    res = val
+    3.times { res = JSON.parse(res) rescue res if res.is_a?(String) }
+    res.is_a?(Hash) ? res : {}
+  end
+
+  def extract_changes(version, jsonb_attributes)
+    return [] if version.object_changes.blank?
+
+    changes = JSON.parse(version.object_changes)
+    changes.except('updated_at').flat_map do |attribute, values|
+      if jsonb_attributes.include?(attribute)
+        old_v = parse_jsonb(values[0])
+        new_v = parse_jsonb(values[1])
+
+        (old_v.keys | new_v.keys).map do |key|
+          next if old_v[key] == new_v[key]
+
+          {
+            label: key.humanize,
+            from: old_v[key],
+            to: new_v[key]
+          }
+        end.compact
+      else
+        next if values[0] == values[1]
+
+        [{
+          label: attribute.humanize,
+          from: values[0],
+          to: values[1]
+        }]
+      end
+    end
+  end
 end

@@ -3805,16 +3805,6 @@ pt:
           name: Nome / Número
           user: Usuário
           view_history: Visualizar Histórico
-        history:
-          created: Erstellt
-          date: Data
-          destroyed: Destroyed
-          from: From
-          history: histórico
-          status: Status
-          to: To
-          updated: Atualizado
-          user: User
         open_downtime_edit_form:
           choose_collaborator: Escolha Operador/Equipe
           choose_downtime_issue: Escolha o tipo de parada
@@ -4216,6 +4206,16 @@ pt:
     date_range_filters:
       since: A partir de
       till: Até
+    history:
+      created: Erstellt
+      date: Data
+      destroyed: Destroyed
+      from: From
+      history: histórico
+      status: Status
+      to: To
+      updated: Atualizado
+      user: User
     modal:
       close: Perto
     panel_search:

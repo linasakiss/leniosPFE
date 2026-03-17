@@ -136,7 +136,7 @@ class Production < ApplicationRecord
   def orders
     # internal order hasn't demand line item to make sure that is work with all order types(internal & external) this query should be based on workorders not demand_line_items or with demand_line_items we need to make sure that internal order has demand_line_items(they hasn't now)
     orders = Order.includes(:workorders, :customer).where(workorders: { product_id: product_id }).where.not(step: 4)
-    orders.any? ? orders.uniq : Order.where.not(step: 4)
+    orders.any? ? orders.distinct : Order.where.not(step: 4)
   end
 
   def duration_validation

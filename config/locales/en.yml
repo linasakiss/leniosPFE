@@ -3805,16 +3805,6 @@ en:
           name: Name / Number
           user: User
           view_history: View History
-        history:
-          created: Created
-          date: Date
-          destroyed: destroyed
-          from: From
-          history: History
-          status: Status
-          to: To
-          updated: Updated
-          user: User
         open_downtime_edit_form:
           choose_collaborator: Choose Team Leader / Team
           choose_downtime_issue: Choose Downtime Issue
@@ -4216,6 +4206,16 @@ en:
     date_range_filters:
       since: From
       till: Until
+    history:
+      created: Created
+      date: Date
+      destroyed: destroyed
+      from: From
+      history: History
+      status: Status
+      to: To
+      updated: Updated
+      user: User
     modal:
       close: Close
     panel_search:

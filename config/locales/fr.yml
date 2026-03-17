@@ -3805,16 +3805,6 @@ fr:
           name: Nom / Numéro
           user: Responsable Production
           view_history: Voir Historique
-        history:
-          created: Créée
-          date: Date
-          destroyed: Supprimé
-          from: De
-          history: Historique
-          status: Etat
-          to: À
-          updated: Mise à jour
-          user: Responsable Production
         open_downtime_edit_form:
           choose_collaborator: Choisir Opérateur / Equipe
           choose_downtime_issue: Choisir Type d'arrêt
@@ -4216,6 +4206,16 @@ fr:
     date_range_filters:
       since: Du
       till: Jusqu'à
+    history:
+      created: Créée
+      date: Date
+      destroyed: Supprimé
+      from: De
+      history: Historique
+      status: Etat
+      to: À
+      updated: Mise à jour
+      user: Responsable Production
     modal:
       close: Fermer
     panel_search:

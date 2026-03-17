@@ -4,4 +4,4 @@
     <%= bc_link t('backend.breadcrumb.batch_groups.deleted_items'), deleted_batch_groups_batch_groups_path %>
     <%= bc_link @batch_group.number  %>
 <% end %>
-<%= render 'manufacturing/workorders/partials/history', item: @batch_group, versions: @versions %>
+<%= render 'partials/history', item: @batch_group, versions: @versions %>

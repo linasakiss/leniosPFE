@@ -62,7 +62,7 @@ module Manufacturing
       @machines = Machine.undeleted_machine
       if current_company.workorder_iteration_feature?
         current_iteration = Iteration.find_by(id: @workorder.current_iteration_id)
-        
+
         @is_first_iteration = current_iteration&.first_iteration?
         @is_last_iteration = current_iteration&.last_iteration?
       end
