@@ -7,7 +7,7 @@
           <div class="col s5">
             <%= demand_line_item_field.label :product %>
             <%= link_to t('activerecord.attributes.product.new'), new_inplace_products_path(turbo_frame: order_form, redirect_path: new_order_path), class: 'text-xs right' %>
-            <%= demand_line_item_field.select :product_id,options_for_select(@products.each { |p| p.order_time = @order.persisted? ? @order.created_at : Time.zone.now }.map { |p|["#{p.name} (min: #{p.min_sell_price(p.order_time) || 0.0})",p.id,{   'data-name': "#{p.name} (min: #{p.min_sell_price(p.order_time) || 0.0})",   'data-reference': p.reference }]}),{ prompt: t('.choose_product') },class: 'head-select product-select browser-default'%>
+            <%= demand_line_item_field.select :product_id, options_for_select(@products.each { |p| p.order_time = @order.persisted? ? @order.created_at : Time.zone.now }.map { |p| ["#{p.name} (min: #{p.min_sell_price(p.order_time) || 0.0})", p.id, { 'data-name': "#{p.name} (min: #{p.min_sell_price(p.order_time) || 0.0})", 'data-reference': p.reference }] }, demand_line_item_field.object.product_id), { prompt: t('.choose_product') }, class: 'head-select product-select browser-default' %>
           </div>
           <div class="col s3">
             <%= demand_line_item_field.label :unit_sell_price %>
@@ -34,8 +34,8 @@
           <div class="col s5 ">
             <%= demand_line_item_field.label :product, class: ("red-text" if demand_line_item_field.object.errors[:product_id].any?) %>
             <%= link_to t('activerecord.attributes.product.new'), new_inplace_products_path(turbo_frame: order_form, redirect_path: new_order_path), class: 'text-xs right' %>
-            <%= demand_line_item_field.select :product_id,options_for_select(@products.each { |p| p.order_time = @order.persisted? ? @order.created_at : Time.zone.now }.map { |p|["#{p.name} (min: #{p.min_sell_price(p.order_time) || 0.0})",p.id,{   'data-name': "#{p.name} (min: #{p.min_sell_price(p.order_time) || 0.0})",'data-reference': p.reference }]}),{ prompt: t('.choose_product') },class: 'select2 product-select browser-default'%>
-          </div>
+            <%= demand_line_item_field.select :product_id, options_for_select(@products.each { |p| p.order_time = @order.persisted? ? @order.created_at : Time.zone.now }.map { |p| ["#{p.name} (min: #{p.min_sell_price(p.order_time) || 0.0})", p.id, { 'data-name': "#{p.name} (min: #{p.min_sell_price(p.order_time) || 0.0})", 'data-reference': p.reference }] }, demand_line_item_field.object.product_id), { prompt: t('.choose_product') }, class: 'select2 product-select browser-default' %>          
+            </div>
           <div class="col s3">
             <%= demand_line_item_field.label :unit_sell_price %>
             <%= demand_line_item_field.number_field :unit_sell_price, step: :any, required: true %>
