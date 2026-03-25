@@ -17,7 +17,7 @@ module Bi
 
       def general_counter_energy
         @sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
-        @sorted_energy_consumptions_datapoints = calculate_consumed_electricity(params) if @sorted_energy_consumptions_datapoints.empty?
+        @sorted_energy_consumptions_datapoints = calculate_consumed_electricity if @sorted_energy_consumptions_datapoints.empty?
         @sorted_energy_consumptions_datapoints&.each do |_name, datapoints|
           @general_counter_consumed_electricity = datapoints&.map { |_key, value| value }&.sum&.round(3)
         end
