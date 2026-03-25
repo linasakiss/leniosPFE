@@ -5,13 +5,7 @@
   <td><%= l(order&.duedate, format: "%d %b, %Y") %></td>
   <td><%= order&.reference %></td>
   <td><%= order&.note %></td>
-  <% CustomProperty.where(related_model: 'Order').each do |custom_property| %>
-  <% if order.custom_properties.blank? || order.custom_properties[custom_property.internal_name].blank? %>
-  <td><%= 'N/A' %></td>
-  <% else %>
-  <td><%= order.custom_properties[custom_property.internal_name] %></td>
-  <% end %>
-  <% end %>
+
   <% order_totals = order.totals_cache&.dig('order_totals') || {} %>
 <td>
 
@@ -35,7 +29,13 @@
     <%= format_hours_and_minutes(order_totals['remaining_max']) %> (max)
   <% end %>
 </td>
-
+    <% CustomProperty.where(related_model: 'Order').each do |custom_property| %>
+  <% if order.custom_properties.blank? || order.custom_properties[custom_property.internal_name].blank? %>
+  <td><%= 'N/A' %></td>
+  <% else %>
+  <td><%= order.custom_properties[custom_property.internal_name] %></td>
+  <% end %>
+  <% end %>
   <td>
     <%= link_to icon('edit'),edit_order_path(order), class: "btn-floating" %>
     <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
