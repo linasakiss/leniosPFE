@@ -11,12 +11,13 @@ module Bi
         @energy_sensors = Energy.where.not(sensor_type: 'general')
       end
 
-      def calculate_consumed_electricity(argument)
+      def calculate_consumed_electricity(argument = {})
         Machine.new.calculate_consumed_electricity(params[:since], params[:till], argument)
       end
 
       def general_counter_energy
         @sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
+        @sorted_energy_consumptions_datapoints ||= calculate_consumed_electricity
         @sorted_energy_consumptions_datapoints&.each do |_name, datapoints|
           @general_counter_consumed_electricity = datapoints&.map { |_key, value| value }&.sum&.round(3)
         end
