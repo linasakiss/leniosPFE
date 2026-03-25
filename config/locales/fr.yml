@@ -2571,7 +2571,7 @@ fr:
         daily_energy_sensor:
           daily_energy_sensor: Consommation d'énergie de
         daily_general_counter_energy:
-          daily_energy_consumption: Consommation journaliére d'énergie
+          daily_energy_consumption: Consommation journaliére d'énergie générale
           ratio_consumed_electricity_per_productions: Ratio d'Electricité consommée par productions
         general_counter_energy:
           title: Consommation d'énergie électrique de l'usine

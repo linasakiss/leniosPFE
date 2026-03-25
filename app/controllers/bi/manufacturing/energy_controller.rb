@@ -17,8 +17,8 @@ module Bi
 
       def general_counter_energy
         @sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
-        @sorted_energy_consumptions_datapoints = calculate_consumed_electricity if @sorted_energy_consumptions_datapoints.empty?
-        @sorted_energy_consumptions_datapoints&.each do |_name, datapoints|
+        @energy_consumptions_datapoints = calculate_consumed_electricity if @sorted_energy_consumptions_datapoints.empty?
+        @energy_consumptions_datapoints&.each do |_name, datapoints|
           @general_counter_consumed_electricity = datapoints&.map { |_key, value| value }&.sum&.round(3)
         end
         @reference = t('activerecord.attributes.production.piece')
@@ -37,6 +37,7 @@ module Bi
 
       def ratio_daily_consumed_electricity
         sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
+        sorted_energy_consumptions_datapoints = calculate_consumed_electricity if sorted_energy_consumptions_datapoints.empty?
         @sum_quantity = Production.new.produced_quantity_between(params[:since], params[:till]).sum(:quantity)
 
         @average_daily_consumed_electricity = {}

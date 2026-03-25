@@ -2571,7 +2571,7 @@ de:
         daily_energy_sensor:
           daily_energy_sensor: Energieverbrauch von
         daily_general_counter_energy:
-          daily_energy_consumption: Täglicher Energieverbrauch
+          daily_energy_consumption: Täglicher Energieverbrauch der allgemeinen Zählers
           ratio_consumed_electricity_per_productions: Verhältnis Verbrauchter Strom pro Produktion
         general_counter_energy:
           title: Stromverbrauch im Werk
