@@ -56,22 +56,33 @@ module Bi
       end
 
       def daily_general_counter_energy
-        sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
+        machine_0_data = calculate_consumed_electricity(machine_id: 0)
+
+        data_for_average = if machine_0_data.present?
+                            machine_0_data
+                          else
+                            calculate_consumed_electricity
+                          end
+
         productions = Production.new.produced_quantity_between(params[:since], params[:till])
         @sum_quantity = productions.sum(:quantity)
-        sorted_energy_consumptions_datapoints&.each do |_name, datapoints|
-          @general_counter_consumed_electricity = datapoints&.map { |_key, value| value }&.sum&.round(3)
-        end
-        @average_consumed_electricity = @general_counter_consumed_electricity.to_f / @sum_quantity
+
+        @general_counter_consumed_electricity = data_for_average.values.flat_map { |points| points.map { |p| p[1].to_f } }.sum.round(3)
+
+        @average_consumed_electricity = @sum_quantity.positive? ? (@general_counter_consumed_electricity / @sum_quantity) : 0
+
         @reference = t('activerecord.attributes.production.piece')
+
         execute_energy_fromula
 
-        daily_energy_consumption = sorted_energy_consumptions_datapoints&.map do |k, v|
-          { k => v.group_by { |data| [DateTime.parse(data[0]).strftime('%Y-%m-%d'), data[2]] }.transform_values { |data_per_day| data_per_day.sum { |item| item[1] } }.map { |key, value| [key[0], value, key[1]] } }
-        end
+        @daily_energy_grouped = machine_0_data.map do |_, datapoints|
+          grouped = datapoints.group_by do |data|
+            [DateTime.parse(data[0]).strftime('%Y-%m-%d'), data[2]]
+          end
 
-        @daily_energy_grouped = daily_energy_consumption&.each_with_index&.map do |energy_data, index|
-          energy_data.keys.map { |date| [date, daily_energy_consumption[index][date]] }
+          grouped.transform_values do |items|
+            items.sum { |item| item[1].to_f }
+          end.map { |(date, unit), value| [date, value, unit] }
         end
 
         render partial: 'daily_general_counter_energy'
