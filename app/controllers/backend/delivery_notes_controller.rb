@@ -66,7 +66,7 @@ module Backend
     end
 
     def show
-      @transactions = @delivery_note.transactions.includes(:product, :user, :quality_checks, :batch, :transactorable, :delivery_note, :warehouse, order: [:customer])
+      @transactions = @delivery_note.transactions.includes(:product, :quality_checks, :batch, :transactorable, :delivery_note, :warehouse, order: [:customer])
       @transactions.each { |t| t.quality_checks = t.quality_checks.select(&:assigned?) }
       @transaction_custom_props = CustomProperty.where(related_model: 'Transaction').to_a
     end

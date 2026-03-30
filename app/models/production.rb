@@ -296,17 +296,19 @@ class Production < ApplicationRecord
   end
 
   def calculate_unit_weight_or_total_weight
+    return if quantity.to_f <= 0
+
     if total_weight.present?
-      update_column(:unit_weight, total_weight / quantity * 1000)
+      update_column(:unit_weight, total_weight.to_f / quantity * 1000)
       update_column(:user_weight, 'total_weight')
 
     elsif unit_weight.present?
-      update_column(:total_weight, unit_weight * quantity / 1000)
+      update_column(:total_weight, unit_weight.to_f * quantity.to_f / 1000)
       update_column(:user_weight, 'unit_weight')
     elsif product&.weight.present?
       product_unit_weight = product&.weight
       update_column(:unit_weight, product_unit_weight * 1000)
-      update_column(:total_weight, product_unit_weight * quantity)
+      update_column(:total_weight, product_unit_weight * quantity.to_f)
       update_column(:user_weight, 'unit_weight')
 
     end

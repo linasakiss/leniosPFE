@@ -9,7 +9,7 @@ module Backend
     end
 
     def stock_picking_notifications
-      @notifications = Notification.where(origin_type: 'StockPicking').order(created_at: :desc)
+      @notifications = Notification.includes(:origin).where(origin_type: 'StockPicking').order(created_at: :desc)
     end
 
     def alerts_recheck

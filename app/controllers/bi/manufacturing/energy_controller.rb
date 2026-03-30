@@ -58,11 +58,7 @@ module Bi
       def daily_general_counter_energy
         machine_0_data = calculate_consumed_electricity(machine_id: 0)
 
-        data_for_average = if machine_0_data.present?
-                            machine_0_data
-                          else
-                            calculate_consumed_electricity
-                          end
+        data_for_average = (machine_0_data.presence || calculate_consumed_electricity)
 
         productions = Production.new.produced_quantity_between(params[:since], params[:till])
         @sum_quantity = productions.sum(:quantity)
@@ -80,9 +76,10 @@ module Bi
             [DateTime.parse(data[0]).strftime('%Y-%m-%d'), data[2]]
           end
 
-          grouped.transform_values do |items|
+          transformed = grouped.transform_values do |items|
             items.sum { |item| item[1].to_f }
-          end.map { |(date, unit), value| [date, value, unit] }
+          end
+          transformed.map { |(date, unit), value| [date, value, unit] }
         end
 
         render partial: 'daily_general_counter_energy'
