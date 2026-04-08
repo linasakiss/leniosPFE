@@ -5,6 +5,16 @@ module Bi
     def daily_orders_value
       demand_line_item_by_day = DemandLineItem.includes(:order).where({ orders: { duedate: (params[:since] + @current_company.working_day_hours_shifting.hours)..(params[:till] + @current_company.working_day_hours_shifting.hours) } }).group_by { |demand_line_item| demand_line_item.order.duedate.to_date }
       @data = demand_line_item_by_day.map { |date, demand_line_items| [date, demand_line_items.sum(&:total_sell_price)] }
+      
+      # Prepare daily orders table data
+      @daily_orders_table = demand_line_item_by_day.map do |date, demand_line_items|
+        {
+          date: date.strftime('%Y-%m-%d'),
+          total_value: demand_line_items.sum(&:total_sell_price),
+          order_count: demand_line_items.map(&:order_id).uniq.count,
+          item_count: demand_line_items.count
+        }
+      end.sort_by { |item| item[:date] }.reverse
 
       render partial: 'daily_orders_value'
     end
@@ -58,26 +68,50 @@ module Bi
     end
 
     def orders_per_user
-      @chart = Product.includes(demand_line_items: :order).where(products: { is_final_product: true }).where(demand_line_items: { orders: { duedate: (params[:since] + @current_company.working_day_hours_shifting.hours)..(params[:till] + @current_company.working_day_hours_shifting.hours) } }).map do |product|
-        {
-          name: product.name,
-          data: DemandLineItem.includes(:order).joins("LEFT OUTER JOIN users ON  users.id = orders.ordered_by_id AND orders.ordered_by_type = 'User'").where(product_id: product.id).filtred_params(params).group('CONCAT(users.firstname, users.lastname)').sum(:quantity),
-          stack: 'stack 1'
-        }
-      end
-
+      @chart_data = Product.includes(demand_line_items: :order)
+        .where(products: { is_final_product: true })
+        .where(demand_line_items: { orders: { duedate: (params[:since] + @current_company.working_day_hours_shifting.hours)..(params[:till] + @current_company.working_day_hours_shifting.hours) } })
+        .map do |product|
+          {
+            name: product.name,
+            data: DemandLineItem.includes(:order)
+              .joins("LEFT OUTER JOIN users ON users.id = orders.ordered_by_id AND orders.ordered_by_type = 'User'")
+              .where(product_id: product.id)
+              .filtred_params(params)
+              .group('CONCAT(users.firstname, users.lastname)')
+              .sum(:quantity),
+            stack: 'stack 1'
+          }
+        end
+      
+      # Prepare table data for quantity
+      @table_data = prepare_orders_table_data('quantity')
+      @chart = @chart_data
+      
       render partial: 'orders_per_user'
     end
 
     def orders_per_user_value
-      @chart = Product.includes(demand_line_items: :order).where(products: { is_final_product: true }).where(demand_line_items: { orders: { duedate: (params[:since] + @current_company.working_day_hours_shifting.hours)..(params[:till] + @current_company.working_day_hours_shifting.hours) } }).map do |product|
-        {
-          name: product.name,
-          data: DemandLineItem.includes(:order).joins("LEFT OUTER JOIN users ON  users.id = orders.ordered_by_id AND orders.ordered_by_type = 'User'").where(product_id: product.id).filtred_params(params).group('CONCAT(users.firstname, users.lastname)').sum(:total_sell_price),
-          stack: 'stack 1'
-        }
-      end
-
+      @chart_data = Product.includes(demand_line_items: :order)
+        .where(products: { is_final_product: true })
+        .where(demand_line_items: { orders: { duedate: (params[:since] + @current_company.working_day_hours_shifting.hours)..(params[:till] + @current_company.working_day_hours_shifting.hours) } })
+        .map do |product|
+          {
+            name: product.name,
+            data: DemandLineItem.includes(:order)
+              .joins("LEFT OUTER JOIN users ON users.id = orders.ordered_by_id AND orders.ordered_by_type = 'User'")
+              .where(product_id: product.id)
+              .filtred_params(params)
+              .group('CONCAT(users.firstname, users.lastname)')
+              .sum(:total_sell_price),
+            stack: 'stack 1'
+          }
+        end
+      
+      # Prepare table data for value
+      @table_data = prepare_orders_table_data('value')
+      @chart = @chart_data
+      
       render partial: 'orders_per_user_value'
     end
 
@@ -259,5 +293,27 @@ module Bi
     def execute_energy_fromula
       instance_eval(@energy_formula) if @energy_formula
     end
+
+    def prepare_orders_table_data(type = 'quantity')
+  field = type == 'quantity' ? :quantity : :total_sell_price
+  
+  users_data = User.undeleted_user
+    .joins("LEFT JOIN orders ON orders.ordered_by_id = users.id AND orders.ordered_by_type = 'User'")
+    .joins("LEFT JOIN demand_line_items ON demand_line_items.order_id = orders.id")
+    .joins("LEFT JOIN products ON products.id = demand_line_items.product_id")
+    .where(orders: { 
+      duedate: (params[:since] + @current_company.working_day_hours_shifting.hours)..(params[:till] + @current_company.working_day_hours_shifting.hours),
+      products: { is_final_product: true }
+    })
+    .group('users.id', "CONCAT(users.firstname, ' ', users.lastname)")
+    .sum("demand_line_items.#{field}")
+    .map { |(user_id, user_name), total| { user_name: user_name, total: total } }
+    .sort_by { |item| -item[:total] }
+  
+  {
+    users_summary: users_data,
+    grand_total: users_data.sum { |u| u[:total] }
+  }
+end
   end
 end

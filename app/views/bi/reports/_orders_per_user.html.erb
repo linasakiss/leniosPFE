@@ -12,13 +12,49 @@
     </div>
   <% end %>
 </div>
-  
-<%= column_chart @chart, id: 'orders-per-user',library: { 
-  animation: { easing: 'easeOutQuart' },
-  scales: {
-    y: {
-      type: 'logarithmic',
-      position: 'left',
-    }
-  } 
-}, height: "40vh", zeros: true, stacked: true, remote: true, download: { filename: chart_file_name } %>
+
+<div class="flex gap-4 items-start">
+  <div class="flex-1 min-w-0">
+    <%= column_chart @chart, id: 'orders-per-user', library: {
+      animation: { easing: 'easeOutQuart' },
+      scales: {
+        y: {
+          type: 'logarithmic',
+          position: 'left',
+        }
+      }
+    }, height: "40vh", zeros: true, stacked: true, remote: true, download: { filename: chart_file_name } %>
+  </div>
+
+  <div class="w-80 shrink-0 overflow-auto max-h-[40vh] rounded-xl bg-darkelement border border-white/10">
+    <table class="w-full text-sm text-left">
+      <thead class="sticky top-0 bg-darkelement border-b border-white/10 text-gray-400 uppercase text-xs">
+        <tr>
+          <th class="px-3 py-2"><%= t('.product') %></th>
+          <th class="px-3 py-2"><%= t('.user') %></th>
+          <th class="px-3 py-2 text-right"><%= t('.quantity') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @chart.each do |series| %>
+          <% series[:data].each do |user_name, quantity| %>
+            <% next if quantity.to_f.zero? %>
+            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+              <td class="px-3 py-2 text-indigo-400 font-medium"><%= series[:name] %></td>
+              <td class="px-3 py-2 text-gray-300"><%= user_name.presence || t('.unknown') %></td>
+              <td class="px-3 py-2 text-right text-gray-200 font-mono"><%= number_with_delimiter(quantity.round) %></td>
+            </tr>
+          <% end %>
+        <% end %>
+      </tbody>
+      <tfoot class="sticky bottom-0 bg-darkelement border-t border-white/10">
+        <tr>
+          <td colspan="2" class="px-3 py-2 text-gray-400 font-semibold"><%= t('.total') %></td>
+          <td class="px-3 py-2 text-right text-white font-semibold font-mono">
+            <%= number_with_delimiter(@chart.sum { |s| s[:data].values.sum }.round) %>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

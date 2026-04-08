@@ -2804,10 +2804,20 @@ de:
         exclude_description: Schließen Sie Benutzer aus dem Bericht aus
         excluded_resources: Ausgeschlossene Benutzer
         update: Bestätigen
+        product: "Produkt"
+        user: "Bediener"
+        quantity: "Menge"
+        total: "Gesamt"
+        unknown: "Unbekannt"
       orders_per_user_value:
         exclude_description: Schließen Sie Benutzer aus dem Bericht aus
         excluded_resources: Ausgeschlossene Benutzer
         update: Bestätigen
+        product: "Produkt"
+        user: "Bediener"
+        value: "Wert"
+        total: "Gesamt"
+        unknown: "Unbekannt"
       paths:
         bi_reports_daily_energy_path: Tägliche
         bi_reports_daily_energy_sensor_path: Stromverbrauch der Maschine

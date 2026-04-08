@@ -2804,10 +2804,20 @@ en:
         exclude_description: Exclude users from the report
         excluded_resources: Excluded users
         update: To validate
+        product: "Product"        #  THIS
+        user: "Operator"          # THIS
+        quantity: "Qty"           # THIS
+        total: "Total"            # ADD THIS
+        unknown: "Unknown"   
       orders_per_user_value:
         exclude_description: Exclude users from the report
         excluded_resources: Excluded users
         update: Valider
+        product: "Product"        # ADD THIS
+        user: "Operator"          # ADD THIS
+        value: "Value"            # ADD THIS
+        total: "Total"            # ADD THIS
+        unknown: "Unknown"        # ADD THIS
       paths:
         bi_reports_daily_energy_path: Daily energy
         bi_reports_daily_energy_sensor_path: Energy consumption of machines

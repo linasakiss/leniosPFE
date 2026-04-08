@@ -2804,10 +2804,20 @@ pt:
         exclude_description: Excluir usuários do relatório
         excluded_resources: Usuários excluídos
         update: para validar
+        product: "Produto"
+        user: "Operador"
+        quantity: "Qtd"
+        total: "Total"
+        unknown: "Desconhecido"
       orders_per_user_value:
         exclude_description: Excluir usuários do relatório
         excluded_resources: Usuários excluídos
         update: para validar
+        product: "Produto"
+        user: "Operador"
+        value: "Valor"
+        total: "Total"
+        unknown: "Desconhecido"
       paths:
         bi_reports_daily_energy_path: energia diária
         bi_reports_daily_energy_sensor_path: Consumo de energia da máquina
