@@ -1,0 +1,35 @@
+<div class="overflow-auto max-h-[40vh] rounded-xl bg-darkelement border border-white/10">
+  <table class="w-full text-sm text-left">
+    <thead class="sticky top-0 bg-darkelement border-b border-white/10 text-gray-400 uppercase text-xs">
+      <tr>
+        <th class="px-3 py-2">Rank</th>
+        <th class="px-3 py-2">Product</th>
+        <th class="px-3 py-2 text-right">Value (€)</th>
+        <th class="px-3 py-2 text-right">%</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @table_data.present? %>
+        <% @table_data.each do |product| %>
+          <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+            <td class="px-3 py-2 text-gray-400">#<%= product[:rank] %></td>
+            <td class="px-3 py-2 text-gray-300"><%= product[:product_name] %></td>
+            <td class="px-3 py-2 text-right text-gray-200 font-mono"><%= number_to_currency(product[:value]) %></td>
+            <td class="px-3 py-2 text-right text-gray-200 font-mono"><%= number_to_percentage((product[:value].to_f / @grand_total * 100), precision: 1) if @grand_total > 0 %></td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="4" class="px-3 py-8 text-center text-gray-500">No data available</td>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot class="sticky bottom-0 bg-darkelement border-t border-white/10">
+      <tr class="font-semibold">
+        <td class="px-3 py-2 text-gray-400" colspan="2">Total</td>
+        <td class="px-3 py-2 text-right text-white font-mono"><%= number_to_currency(@grand_total) %></td>
+        <td class="px-3 py-2 text-right text-white font-mono">100%</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

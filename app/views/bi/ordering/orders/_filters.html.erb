@@ -1,0 +1,34 @@
+<div class="flex flex-wrap items-end gap-3">
+  <!-- Products Filter -->
+  <div>
+    <%= label_tag :product_id, "Products", class: "block text-xs font-medium text-gray-400 mb-1" %>
+    <%= select_tag :product_id, 
+          options_from_collection_for_select(Product.where(is_final_product: true), "id", "name", params[:product_id]),
+          include_blank: "All Products",
+          class: "px-2 py-1.5 text-sm rounded-lg border-gray-600 bg-gray-700 text-white w-40" %>
+  </div>
+  
+  <!-- Customers Filter -->
+  <div>
+    <%= label_tag :customer_id, "Customers", class: "block text-xs font-medium text-gray-400 mb-1" %>
+    <%= select_tag :customer_id, 
+          options_from_collection_for_select(Customer.all, "id", "name", params[:customer_id]),
+          include_blank: "All Customers",
+          class: "px-2 py-1.5 text-sm rounded-lg border-gray-600 bg-gray-700 text-white w-40" %>
+  </div>
+  
+  <!-- Sort Filter -->
+  <div>
+    <%= label_tag :sort_quantity, "Sort", class: "block text-xs font-medium text-gray-400 mb-1" %>
+    <%= select_tag :sort_quantity, 
+          options_for_select([["Most Ordered", "desc"], ["Least Ordered", "asc"]], params[:sort_quantity]),
+          include_blank: "No Sorting",
+          class: "px-2 py-1.5 text-sm rounded-lg border-gray-600 bg-gray-700 text-white w-36" %>
+  </div>
+  
+  <!-- Buttons -->
+  <div class="flex gap-2">
+    <%= submit_tag "Apply", class: "px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer" %>
+    <%= link_to "Reset", bi_ordering_overview_path, class: "px-3 py-1.5 text-sm bg-gray-600 text-white rounded-lg hover:bg-gray-500" %>
+  </div>
+</div>

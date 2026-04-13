@@ -1,64 +1,21 @@
-<div class="action-box print:hidden">
-  <%= link_to icon('settings'), 'javascript:void(0);', class: "btn-floating btn-small bg-amber-300 left-[94%] toggle-div", "data-target": 'report-user-value-settings' %>
-</div>
-<div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 dark:bg-darkelement hide" id="report-user-value-settings">
-  <%= t('.exclude_description') %>
-  <br>
-  <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
-    <div class="field max-w-lg mx-auto">
-      <%= f.label :excluded_resources, t('.excluded_resources') %><br>
-      <%= f.collection_select :reports_excluded_user_ids, User.undeleted_user.with_any_role(:production, :production_admin, :orders, :orders_admin), :id, :full_name, {}, :multiple => 'true' %>
-      <%= f.submit t('.update'), class: 'btn' %><br>
-    </div>
-  <% end %>
-</div>
-
-<div style="display: flex; gap: 20px; flex-wrap: wrap;">
-  <div style="flex: 1; min-width: 300px;">
-    <%= column_chart @chart, id: 'orders-per-user-value', library: { 
-      animation: { easing: 'easeOutQuart' },
-      scales: {
-        y: {
-          type: 'logarithmic',
-          position: 'left',
-        }
-      } 
-    }, height: "40vh", zeros: true, stacked: true, remote: true, download: { filename: chart_file_name } %>
-  </div>
-  
-  <div style="flex: 1; min-width: 300px; overflow: auto; max-height: 40vh;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-      <thead style="background: #f3f4f6; position: sticky; top: 0;">
-        <tr>
-          <th style="padding: 12px; text-align: left; border-bottom: 1px solid #e5e7eb;">Operator</th>
-          <th style="padding: 12px; text-align: right; border-bottom: 1px solid #e5e7eb;">Value (€)</th>
-          <th style="padding: 12px; text-align: right; border-bottom: 1px solid #e5e7eb;">%</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% if @table_data && @table_data[:users_summary].present? %>
-          <% @table_data[:users_summary].each do |user| %>
-            <tr style="border-bottom: 1px solid #e5e7eb;">
-              <td style="padding: 10px 12px;"><%= user[:user_name] %></td>
-              <td style="padding: 10px 12px; text-align: right; font-family: monospace;"><%= number_to_currency(user[:total]) %></td>
-              <td style="padding: 10px 12px; text-align: right; font-family: monospace;"><%= number_to_percentage((user[:total].to_f / @table_data[:grand_total] * 100), precision: 1) if @table_data[:grand_total] > 0 %></td>
-            </tr>
-          <% end %>
-        <% else %>
-          <tr>
-            <td colspan="3" style="padding: 40px 12px; text-align: center; color: #6b7280;">No data available</td>
-          </tr>
-        <% end %>
-      </tbody>
-      <% if @table_data && @table_data[:users_summary].present? %>
-        <tfoot style="background: #f9fafb; font-weight: bold; border-top: 2px solid #e5e7eb;">
-          <tr>
-            <td style="padding: 12px;">Total</td>
-            <td style="padding: 12px; text-align: right; font-family: monospace;"><%= number_to_currency(@table_data[:grand_total]) %></td>
-            <td style="padding: 12px; text-align: right; font-family: monospace;">100%</td>
-          </tr>
-        </tfoot>
-      <% end %>
-    </table>
-  </div>
+<div class="flex-1 min-w-0">
+  <%= column_chart @chart, id: 'orders-per-user-value', library: {
+    animation: { easing: 'easeOutQuart' },
+    colors: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'],
+    scales: {
+      y: {
+        type: 'logarithmic',
+        position: 'left',
+        grid: { color: '#E5E7EB' },
+        title: { display: true, text: 'Value (€)', color: '#4B5563' }
+      },
+      x: {
+        grid: { display: false },
+        title: { display: true, text: 'Operator', color: '#4B5563' }
+      }
+    },
+    plugins: {
+      legend: { position: 'top', labels: { color: '#4B5563' } }
+    }
+  }, height: "40vh", zeros: true, stacked: true, remote: true, download: { filename: chart_file_name } %>
 </div>

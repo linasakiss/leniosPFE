@@ -269,6 +269,72 @@
   .status.active {
     background-color: #28a745; /* Green */
   }
+   /* ========== BI FILTERS STYLING ========== */
+  
+  /* Filter select dropdowns */
+  .select-dropdown {
+    @apply bg-transparent border-b border-white/20 rounded-none h-12 w-full text-white;
+  }
+  
+  .select-dropdown option {
+    @apply bg-darkelement text-white py-2;
+  }
+  
+  /* Subnav search styling */
+  .subnav-search {
+    @apply relative mb-4;
+  }
+  
+  .subnav-search .prefix {
+    @apply absolute top-4 left-0 text-white/50;
+  }
+  
+  /* Apply and Reset buttons */
+  .btn-primary {
+    @apply px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer;
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors;
+  }
+  
+  /* Dark mode overrides for filters */
+  .dark .select-dropdown {
+    @apply border-b-white/10;
+  }
+  
+  .dark .select-dropdown option {
+    @apply bg-darksecondary;
+  }
+  
+  /* Multi-select styling */
+  select[multiple] {
+    @apply bg-darkelement border border-darkborder rounded-lg p-2 text-gray-200;
+  }
+  
+  select[multiple] option {
+    @apply p-2 border-b border-darkborder;
+  }
+  
+  select[multiple] option:checked {
+    @apply bg-blue-600 text-white;
+  }
+  
+  /* Filter section container */
+  .filters-container {
+    @apply bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 mb-6;
+  }
+  
+  /* Filter labels */
+  .filter-label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1;
+  }
+  
+  /* Filter inputs */
+  .filter-input {
+    @apply w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-blue-500 focus:border-blue-500;
+  }
+
 
 }
 

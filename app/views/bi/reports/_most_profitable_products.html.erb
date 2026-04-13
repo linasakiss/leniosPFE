@@ -1,0 +1,26 @@
+<div class="flex-1 min-w-0">
+  <%= column_chart @chart, 
+    id: 'most-profitable-products', 
+    colors: ["#10B981"],
+    library: {
+      animation: { easing: 'easeOutQuart' },
+      scales: {
+        y: {
+          position: 'left',
+          grid: { color: '#E5E7EB' },
+          title: { display: true, text: 'Value (€)', color: '#4B5563' }
+        },
+        x: {
+          grid: { display: false },
+          title: { display: true, text: 'Product', color: '#4B5563' }
+        }
+      },
+      plugins: {
+        legend: { position: 'top', labels: { color: '#4B5563' } }
+      }
+    }, 
+    height: "40vh", 
+    remote: true, 
+    download: { filename: chart_file_name } 
+  %>
+</div>

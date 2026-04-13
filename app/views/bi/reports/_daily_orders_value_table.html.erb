@@ -1,0 +1,38 @@
+<div class="overflow-auto max-h-[30vh] rounded-xl bg-darkelement border border-white/10">
+  <table class="w-full text-sm text-left">
+    <thead class="sticky top-0 bg-darkelement border-b border-white/10 text-gray-400 uppercase text-xs">
+      <tr>
+        <th class="px-3 py-2">Date</th>
+        <th class="px-3 py-2 text-right">Value (€)</th>
+        <th class="px-3 py-2 text-right">Orders</th>
+        <th class="px-3 py-2 text-right">Items</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @daily_orders_table.present? %>
+        <% @daily_orders_table.each do |day| %>
+          <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+            <td class="px-3 py-2 text-gray-300"><%= day[:date] %></td>
+            <td class="px-3 py-2 text-right text-gray-200 font-mono"><%= number_to_currency(day[:total_value]) %></td>
+            <td class="px-3 py-2 text-right text-gray-200 font-mono"><%= number_with_delimiter(day[:order_count]) %></td>
+            <td class="px-3 py-2 text-right text-gray-200 font-mono"><%= number_with_delimiter(day[:item_count]) %></td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="4" class="px-3 py-8 text-center text-gray-500">No data available</td>
+        </tr>
+      <% end %>
+    </tbody>
+    <% if @daily_orders_table.present? %>
+      <tfoot class="sticky bottom-0 bg-darkelement border-t border-white/10">
+        <tr class="font-semibold">
+          <td class="px-3 py-2 text-gray-400">Total</td>
+          <td class="px-3 py-2 text-right text-white font-mono"><%= number_to_currency(@daily_orders_table.sum { |d| d[:total_value] }) %></td>
+          <td class="px-3 py-2 text-right text-white font-mono"><%= number_with_delimiter(@daily_orders_table.sum { |d| d[:order_count] }) %></td>
+          <td class="px-3 py-2 text-right text-white font-mono"><%= number_with_delimiter(@daily_orders_table.sum { |d| d[:item_count] }) %></td>
+        </tr>
+      </tfoot>
+    <% end %>
+  </table>
+</div>

@@ -2786,6 +2786,9 @@ en:
       subnav:
         since: Since
         till: Until
+        products: "Products"
+        customers: "Customers"
+        sort_by_quantity: "Sort by Quantity"
     reports:
       daily_production:
         average_production: Average Production

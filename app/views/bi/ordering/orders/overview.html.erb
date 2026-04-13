@@ -6,39 +6,165 @@
 
 <%= content_for :container_fluid do %>use container fluid<% end %>
 
-<%= render 'bi/pages/subnav', search_path: bi_ordering_overview_path, compare_feature: true %>
+<!-- Subnav with date filters only -->
+<%= render 'bi/pages/subnav', search_path: bi_ordering_overview_path, compare_feature: false, show_orders_filters: true %>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-2" id="fullScreenBoard">
+  
+  <!-- Orders by operator (Quantity) - CHART CARD -->
   <div class="panel mt-1" id="orders-per-user-panel">
     <div class="panel-heading">
       <h4><%= t('.orders_per_operator_quantite') %></h4>
       <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
     </div>
     <div class="panel-body !pt-0">
-      <%= render_async bi_reports_orders_per_user_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
+      <%= render_async bi_reports_orders_per_user_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
     </div>
   </div>
 
+  <!-- Orders by operator (Quantity) - TABLE CARD -->
+  <div class="panel mt-1" id="orders-per-user-table-panel">
+    <div class="panel-heading">
+      <h4><%= t('.orders_per_operator_quantite') %> - Details</h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_orders_per_user_table_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Orders by operator (Value) - CHART CARD -->
   <div class="panel mt-1" id="orders-per-user-value-panel">
-    <div class="panel-heading ">
+    <div class="panel-heading">
       <h4><%= t('.orders_per_operator_valeur') %></h4>
       <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
     </div>
     <div class="panel-body !pt-0">
-      <%= render_async bi_reports_orders_per_user_value_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
+      <%= render_async bi_reports_orders_per_user_value_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
     </div>
   </div>
 
-  <div class="panel col-span-2" id="orders-per-user-value-panel">
-    <div class="panel-heading ">
+  <!-- Orders by operator (Value) - TABLE CARD -->
+  <div class="panel mt-1" id="orders-per-user-value-table-panel">
+    <div class="panel-heading">
+      <h4><%= t('.orders_per_operator_valeur') %> - Details</h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_orders_per_user_value_table_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Orders per Customer - CHART CARD -->
+  <div class="panel mt-1" id="orders-per-customer-panel">
+    <div class="panel-heading">
+      <h4><%= t('.orders_per_customer') %></h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_orders_per_customer_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Orders per Customer - TABLE CARD -->
+  <div class="panel mt-1" id="orders-per-customer-table-panel">
+    <div class="panel-heading">
+      <h4><%= t('.orders_per_customer') %> - Details</h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_orders_per_customer_table_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Orders per Product - CHART CARD -->
+  <div class="panel mt-1" id="orders-per-product-panel">
+    <div class="panel-heading">
+      <h4><%= t('.orders_per_product') %></h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_orders_per_product_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Orders per Product - TABLE CARD -->
+  <div class="panel mt-1" id="orders-per-product-table-panel">
+    <div class="panel-heading">
+      <h4><%= t('.orders_per_product') %> - Details</h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_orders_per_product_table_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Most Ordered Products - CHART CARD -->
+  <div class="panel mt-1">
+    <div class="panel-heading">
+      <h4>Most Ordered Products (Top 10)</h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_most_ordered_products_path(params.permit(:since, :till, :product_id, :customer_id, :sort_quantity)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Most Ordered Products - TABLE CARD -->
+  <div class="panel mt-1">
+    <div class="panel-heading">
+      <h4>Most Ordered Products - Details</h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_most_ordered_products_table_path(params.permit(:since, :till, :product_id, :customer_id, :sort_quantity)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Most Profitable Products - CHART CARD -->
+  <div class="panel mt-1">
+    <div class="panel-heading">
+      <h4>Most Profitable Products (Top 10)</h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_most_profitable_products_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Most Profitable Products - TABLE CARD -->
+  <div class="panel mt-1">
+    <div class="panel-heading">
+      <h4>Most Profitable Products - Details</h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_most_profitable_products_table_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <!-- Daily orders (Value) - CHART CARD (full width) -->
+  <div class="panel col-span-2 mt-1" id="daily-orders-panel">
+    <div class="panel-heading">
       <h4><%= t('.total_orders_value_per_day') %></h4>
       <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
     </div>
     <div class="panel-body !pt-0">
-      <%= render_async bi_reports_daily_orders_value_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
+      <%= render_async bi_reports_daily_orders_value_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
     </div>
   </div>
+
+  <!-- Daily orders (Value) - TABLE CARD (full width) -->
+  <div class="panel col-span-2 mt-1" id="daily-orders-table-panel">
+    <div class="panel-heading">
+      <h4><%= t('.total_orders_value_per_day') %> - Details</h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_daily_orders_value_table_path(params.permit(:since, :till, :product_id, :customer_id)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
 </div>
 
 <%= content_for :render_async %>
-

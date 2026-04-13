@@ -467,6 +467,17 @@ Rails.application.routes.draw do
         get 'topdowntime'
         get 'energy'
         get 'daily_orders_value'
+        get :orders_per_customer
+        get :orders_per_product
+        get :orders_per_user_table
+        get :orders_per_user_value_table
+        get :orders_per_customer_table
+        get :orders_per_product_table
+        get :daily_orders_value_table
+        get :most_ordered_products
+        get :most_ordered_products_table
+        get :most_profitable_products
+        get :most_profitable_products_table
         post 'daily_productions_per_machine'
       end
 
